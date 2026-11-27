@@ -1,0 +1,55 @@
+{
+  "version": "2026-11-26",
+  "root": "/Users/yuxianqi/.qlib/qlib_data/cn_data",
+  "stock_directories": 5456,
+  "schema": "For each field, SHA256 over lexicographically sorted stock directory plus individual file SHA256 or MISSING sentinel, newline terminated. Audit over original adjusted binary input files; no reconstructed point-in-time vendor snapshots.",
+  "groups": {
+    "open": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "2ae91f88076e61e15f27c64473f4a6c62f2846f342b2788ad08362e769f4e77f"
+    },
+    "high": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "7085bf570e106d010409621163e89c9df697e43eb54b4f4c81838db6660d48a3"
+    },
+    "low": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "87499d9729fee12a3df2db97cef006db91533f8183b0c0a07c0c8dabbbfedc94"
+    },
+    "close": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "43db5543eae6341c8bf96fc3fc00ff94a208ce230c3eeec7a90d24083c5d63a2"
+    },
+    "vwap": {
+      "files": 5247,
+      "ordered_stock_and_file_digest": "6c11e5fdd4a80de752df6ed023735e83e2fc741602b85a3014393352da2f2dee"
+    },
+    "volume": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "7aae62a51211c570afea685e7aa6a3e0480c5b7d3d72e210c9fbcf6e983f3efd"
+    },
+    "factor": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "817ed35101f1edcb88fc3649a3dac777684b8b0cc46355dd391e01874ab906a7"
+    },
+    "change": {
+      "files": 5456,
+      "ordered_stock_and_file_digest": "7a6252dd9f7077b5accd805502509d2a3b73d88d74b58c824aa029cbb209ed88"
+    }
+  },
+  "calendar": {
+    "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "size": 63822,
+    "sha256": "1c1e2eb57d09ff8d54180d13cb84edab2c2b2ea72ebbfdcc34afdd81fe3a6d8c"
+  },
+  "instruments": {
+    "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+    "size": 162812,
+    "sha256": "93f8e61cbace7445904e8505d048e2068c0e6d7f16e950f68d7b89a836000385"
+  },
+  "st": {
+    "path": "scripts/data_collector/tushare/st_daily.csv",
+    "size": 30332146,
+    "sha256": "97b912bc172fcd10e1c1eb682f2258655f581b7c3179d5e38e6dac24fd5b80d5"
+  }
+}

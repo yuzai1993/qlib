@@ -1,0 +1,105 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "inventory_kind": "asset_snapshot",
+  "exp_id": "topk-dropout/h7-market-error-risk-20261127",
+  "title": "H7 市场误差早停与等误报率仓位验证",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127",
+  "role": "experiment",
+  "changed_axes": [],
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+      "sha256": "05756a15565b3054181ae173ceade1564360f5d7412d2d67ca9f5f0c88c4f69b"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/harness-plan.json",
+      "sha256": "13842cb601d60d74b982c598544bdf3b7d8f0ced060557654e25ba6b5efcdb8f"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/records/45a55eb255a2bfe2a650dd68747dd3554513f53b05ebd0375232b61b5f58fa68.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_zero_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/scored-signals.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/tail-eligible.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/comparison.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/fold-calibration.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/model-comparison-note.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/paired-roc.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/pairs.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/execution-sources.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/harness-state.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/internal-jobs.jsonl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/interpretation.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/pre-prediction-freeze.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/reconciliation.json"
+  ],
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "821a1e057517bffdb17df62421a5444ab8c8fe1f274ab589b0860ff7135a9706"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/records"
+}

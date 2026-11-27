@@ -1,0 +1,32 @@
+{
+  "scientific_candidates": 2,
+  "repeated_parent": 1,
+  "matched_fixed": 3,
+  "accounts": 6,
+  "fits": 0,
+  "sessions_per_account": 1532,
+  "matching_corrections": 0,
+  "max_actual_mean_exposure_gap": 0.0029145603780521556,
+  "max_account_reconciliation_yuan": 5.820766091346741e-07,
+  "max_position_quantity_difference": 1.1641532182693481e-10,
+  "checks": {
+    "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reconciliation.json",
+    "sha256": "1c923ef6d2ba9c4c1eb0d25b32e7c440e93335fd9eae8df3f9c0af0503e8bc42",
+    "size": 4453
+  },
+  "browser": {
+    "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/browser-check.json",
+    "sha256": "f00a42458d61aad0be16f23d71b860cb382877ec10e65a5b954d074e3ef51892",
+    "size": 144
+  },
+  "links": 25,
+  "tables": 11,
+  "registered": {
+    "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/records/a8d5e87adbb830cc3b28d600cd56f46023145d3dd2998e17ab36655fcb961f35.json",
+    "sha256": "a8d5e87adbb830cc3b28d600cd56f46023145d3dd2998e17ab36655fcb961f35",
+    "size": 3920
+  },
+  "dry_run_errors": [],
+  "dry_run_deletions": [],
+  "new_warnings": []
+}

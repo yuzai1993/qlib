@@ -1,0 +1,23 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "Fifteen real train-only sessions persisted by train_regime_arm.save_session with direct artifacts_root links; this recipe creates no MLflow recorders. Formal platform result dry-run verified every owned session protected. Result deletion proposals outside campaign remain under their own ownership. Temporary sources and input arrays were audited and removed.",
+  "owned_result_deletions": 0,
+  "foreign_result_deletion_proposals": 0,
+  "verification": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/output-verification.json",
+    "size": 5760,
+    "sha256": "2522db80388e031e1167aa1335c6bad91b91d72b7b7ad492b20e077683e7bb56"
+  },
+  "ownership": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/temporary-ownership.json",
+    "size": 23403,
+    "sha256": "fb3248a7b704f1fe4589a08dd6667f5e9362c84d92be7b6792e3e9918dfcb674"
+  },
+  "platform_dry_run": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/retention-dry-run.json",
+    "size": 53084,
+    "sha256": "55e184b733109f608b8270c0c6eb3d3ae2167754094c5674a13918bfaa44d118"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "new100",
+  "elapsed_seconds": 10.14045786857605,
+  "inputs": {
+    "policy": "new100",
+    "signal_date": "prior close",
+    "initial_cap": 1.0
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/report_normal.csv",
+      "sha256": "12918ab68d868eadb58243acd4be4cd815deb784ca682e668677daed616ffa05",
+      "size": 287046
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/positions.csv.gz",
+      "sha256": "522b1db846da8d50d19f25129f80f49010bf40b700713c9bd524a793b3a8b12b",
+      "size": 238052
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/metrics.json",
+      "sha256": "531fcdc245be6bee03e49f4a3699494f8847533a9c995e0631a4306774c208cc",
+      "size": 12231
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/orders.csv.gz",
+      "sha256": "e3603eef4c626856d0da0bcd1f6cf76445523e0c66a8af6a8440987a1684a2ea",
+      "size": 379167
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/concentration.csv",
+      "sha256": "b490f5faff96031ed5f69236d6fe34595dae332478492e7f1e88b31f20297d9a",
+      "size": 135448
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/order-overlay.csv",
+      "sha256": "06feaba86c674feb3e9c86ca4ca1cb3bf32a935b0f582ad5dffa5c3961e5b7e3",
+      "size": 169680
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-recovery3-20261127-oothfa/account_adapter.py",
+    "sha256": "754deb3e64c04fa3d489d80fed7ad8c971a845b738817a78ec42541fac7dd111",
+    "size": 5082
+  }
+}

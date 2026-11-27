@@ -1,0 +1,19 @@
+{
+  "days": 1528,
+  "mean_abs_diff": 4.168541221704601e-07,
+  "max_abs_diff": 2.6783010204627783e-06,
+  "changed_raw_sign_days": 0,
+  "changed_ma5_alert_days": 0,
+  "days_pred_incomplete": 0,
+  "coverage_min": 1.0,
+  "source_old": {
+    "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/absolute-ensemble.pkl",
+    "size": 87607951,
+    "sha256": "6be8c60cbc47a72a255c82e0d59ebf3d08a8d3b41b505abf28d5236f8f282a80"
+  },
+  "market_comparison": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h20/forecast-vintage-check.csv",
+    "size": 133992,
+    "sha256": "39c5f692a721843adbc84b95500983cfb546a8d0d2e46aee1d34e862ccd59c0d"
+  }
+}

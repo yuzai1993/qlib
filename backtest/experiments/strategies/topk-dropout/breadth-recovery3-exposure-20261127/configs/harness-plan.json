@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "campaign_id": "breadth-recovery3-exposure-20261127",
+  "anchor_exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+  "idea": "Scale both prespecified binary targets by 10/9, holding three-close recovery, signal chronology, stock selection, trading costs and order resizing logic fixed.",
+  "track": "all_a_strategy",
+  "direction": "phase-m-v1-bt",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "allowed_changes": [
+    "two_target_exposures"
+  ],
+  "selection_rule": "Report all five accounts. Compare new100 vs old90 and each dynamic vs independently matched constant exposure: full net CAGR, Sharpe, drawdown amplitude, actual mean exposure; also report diagnostic windows and constant 100% reference. Verify that normal-day exposure exceeds 90% on investable days; otherwise diagnose implementation and do not claim 100% is implemented. No subsequent threshold selection or promotion.",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-11-27",
+  "inputs": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/signal-bridge.json",
+    "qlib/contrib/strategy/signal_strategy.py",
+    "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+    "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth3/report_normal.csv",
+    "qlib/backtest/executor.py",
+    "qlib/backtest/exchange.py",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json"
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 2,
+    "max_no_new_evidence_rounds": 2,
+    "concurrency": 1
+  },
+  "supplemental_budget": "One new scientific policy; one old parent, two exposure-matched fixed accounts, one static 100% account. Maximum two exposure-only matching corrections and one technical retry, zero fits, 2h, 1 concurrent account. Prior breadth-3/5/7 experiment is closed with 12 accounts. Historical/extension periods observed, including November 23–26."
+}

@@ -1,0 +1,30 @@
+{
+  "name": "gold45",
+  "elapsed_seconds": 10.207329034805298,
+  "inputs": {
+    "policy": "gold45",
+    "signal_date": "prior close"
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45/report_normal.csv",
+      "sha256": "595686b2962b10f8c2bc35554121055bc4d20f785f70db74df9a67684e13381d",
+      "size": 286671
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45/positions.csv.gz",
+      "sha256": "1b2e2b1a5232f1a68bbe48378ee45a6a3e41b628c867f119511b93b5fdc493c0",
+      "size": 240422
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45/metrics.json",
+      "sha256": "f9e959bf1d8fbff75aec3edaea86ea52834028f04b1fd3b2fddfd941a575eb98",
+      "size": 12211
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-tiers-20261126-KKfsDI/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

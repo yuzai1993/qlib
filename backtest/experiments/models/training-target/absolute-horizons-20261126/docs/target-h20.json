@@ -1,0 +1,104 @@
+{
+  "horizon": 20,
+  "n_base": 5448963,
+  "n_valid": 5448963,
+  "n_missing": 0,
+  "n_common": 5325222,
+  "mean": 0.020974621176719666,
+  "std": 0.14952820539474487,
+  "raw": {
+    "shape": [
+      5448963
+    ],
+    "columns": [
+      "h20"
+    ],
+    "dtypes": [
+      "float32"
+    ],
+    "index_sha256": "caedd978b05f0c2af702a46f896497b4b7ae74a6571494eaacf5d77416421b43",
+    "values_sha256": "ed9fd60eab386cf134fc34cb23ee9b515ce049a48640794445f3d01d44958bf0"
+  },
+  "base_mask_sha256": "80ad8d8833f7ed2234471c5886437e9b466e0c26882481c1d02b1627b08cbe68",
+  "coverage_per_year": {
+    "2004": {
+      "sum": 164511,
+      "size": 164511
+    },
+    "2005": {
+      "sum": 181374,
+      "size": 181374
+    },
+    "2006": {
+      "sum": 189847,
+      "size": 189847
+    },
+    "2007": {
+      "sum": 244539,
+      "size": 244539
+    },
+    "2008": {
+      "sum": 293576,
+      "size": 293576
+    },
+    "2009": {
+      "sum": 276265,
+      "size": 276265
+    },
+    "2010": {
+      "sum": 227646,
+      "size": 227646
+    },
+    "2011": {
+      "sum": 259801,
+      "size": 259801
+    },
+    "2012": {
+      "sum": 345673,
+      "size": 345673
+    },
+    "2013": {
+      "sum": 294408,
+      "size": 294408
+    },
+    "2014": {
+      "sum": 336621,
+      "size": 336621
+    },
+    "2015": {
+      "sum": 398016,
+      "size": 398016
+    },
+    "2016": {
+      "sum": 418589,
+      "size": 418589
+    },
+    "2017": {
+      "sum": 369358,
+      "size": 369358
+    },
+    "2018": {
+      "sum": 478957,
+      "size": 478957
+    },
+    "2019": {
+      "sum": 599875,
+      "size": 599875
+    },
+    "2020": {
+      "sum": 369907,
+      "size": 369907
+    }
+  },
+  "ref_probe_instruments": 46,
+  "ref_probe_rows": 69573,
+  "validated_against": "Qlib D.features for deterministic systematic instrument sample and all base dates, exact numeric and NaN equality",
+  "asof": "2026-11-25",
+  "control_vintage_differences": {
+    "comparable_rows": 5448963,
+    "identical_values": 3231034,
+    "median_abs": 0.0,
+    "p999_abs": 2.384185791015625e-07,
+    "max_abs": 4.76837158203125e-07
+  }
+}

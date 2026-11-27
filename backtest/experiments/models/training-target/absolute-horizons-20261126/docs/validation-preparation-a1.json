@@ -1,0 +1,20 @@
+{
+  "stage": "validation feature transport, no model fit",
+  "command": [
+    "/opt/anaconda3/envs/qlib/bin/python",
+    "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/prepare.py",
+    "valid"
+  ],
+  "pid": 5987,
+  "reason": "Original columnwise write to C-order disk array had completed 63/164 columns after approximately five minutes and multiple gigabytes of swap. Re-materialize identical C-order content in bounded row chunks; initializer and sample boundaries unchanged.",
+  "old_script_sha": "9c6dffb8aa95c7359b57c7ea0e07284f3f248e8a59aa0e38c58f3562901ec4a6",
+  "source_manifest": {
+    "path": "backtest/datasets/regime-adapt-cache/shared-v1/validation/50fd959518b0bbf3692afc5f35bbc2a56fa801adc49c79018d736b47e53d2fe7/manifest.json",
+    "sha256": "a4b5445d8d51aab20f5e5da0f231e49221aef4e6346bcc0ea42c0f49be59712e",
+    "size": 11122379
+  },
+  "partial_npy_shape": [
+    6483051,
+    164
+  ]
+}

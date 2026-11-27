@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/top5/s42-pred.pkl",
+      "size": 70871594,
+      "sha256": "085f7e7350c020e910a1adcc247263b1dd6ffdc0278d211d91349415fbd6b52c"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/top5/s1000-pred.pkl",
+      "size": 70871594,
+      "sha256": "31324b356590e4e04d759ff4f340398c871c14906d49bed26ddc823ea51867b8"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/top5/s2000-pred.pkl",
+      "size": 70871594,
+      "sha256": "5c8ed70fd583f48869f675292a4cdfb499d0db5f6365e504925bd826072ed920"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/top5/s3000-pred.pkl",
+      "size": 70871594,
+      "sha256": "01d1b24c8b8e49aca0ea7141c62a8ec8bf76742df989e84bdf074037182211c8"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/top5/s4000-pred.pkl",
+      "size": 70871594,
+      "sha256": "64943e92c454130eec5a1a5fcc95fc6fbcd167f276850dcb48742ac6d7071356"
+    }
+  ],
+  "ensemble": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/top5/ensemble.pkl",
+    "size": 70871619,
+    "sha256": "8b8ff4ab7795369dc12c6837fa093a08030beaf2c3b78dac133207d446c9eded"
+  },
+  "sessions": [
+    "h7_es_full200_20261127_s42",
+    "absolute_h7_market_20261126_s1000",
+    "h7_es_full200_20261127_s2000",
+    "h7_es_full200_20261127_s3000",
+    "h7_es_full200_20261127_s4000"
+  ],
+  "selected_prefixes": [
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/selected-2022.json",
+      "size": 6058,
+      "sha256": "8be1c76f676f7a548e7cf536056b2b85d4a3dd8fdc593a143eda43cc784fd543"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/selected-2023.json",
+      "size": 6057,
+      "sha256": "68dc3e4da6f1bbe1561adfa14f0009d735ecd9e9d95f1e9220bfd29c3543eb30"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/selected-2024.json",
+      "size": 6080,
+      "sha256": "62d9c63982013121e15ef2138140b1dfc48b5b40e5b5beebc712491d2ad8b9ec"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/selected-2025.json",
+      "size": 6045,
+      "sha256": "8d7768a1e91e0fa1fbf18f26a6e0a89fa91aae692fb1d96d75493e0393af1389"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/selected-2026.json",
+      "size": 6056,
+      "sha256": "8be0aadf18e2cd42e9874390f6d4cc28c8627db63843d912487f0f5bc26c13ef"
+    }
+  ]
+}

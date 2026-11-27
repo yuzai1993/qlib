@@ -1,0 +1,47 @@
+{
+  "name": "defense382_fixed",
+  "elapsed_seconds": 10.507208108901978,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "defense382",
+    "target": 0.7777684128791,
+    "initial_cap": 0.7777684128791
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382_fixed/report_normal.csv",
+      "sha256": "652c5ec3874e68c2b124ec7def0dae8728caac7cdf49ecc1f86e924ca33a7800",
+      "size": 287041
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382_fixed/positions.csv.gz",
+      "sha256": "13fddbb84b997a81620436b1fd66ee00673dbc7de43ec7ba22079ca304f64237",
+      "size": 242072
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382_fixed/metrics.json",
+      "sha256": "8a5e04e9affc97b1d658c794e9ab88c93572b53fdfa843252601ccd0ec4bfe45",
+      "size": 13603
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382_fixed/orders.csv.gz",
+      "sha256": "c20fbc0b56988950ee3e086b6c308609f16a4afa2965bc331df595f5e4dfc712",
+      "size": 425625
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382_fixed/concentration.csv",
+      "sha256": "bd3faa59f06476250068d29269c36c69fbae5995d86bbeb16348194da1f19b0f",
+      "size": 135310
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382_fixed/order-overlay.csv",
+      "sha256": "3b919983cf34e24c3a76f46c2bdbd5b3dbbf2071349ac8bb64e8eec911f91145",
+      "size": 188549
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-defense382-20261127-OdRTM6/account_adapter.py",
+    "sha256": "754deb3e64c04fa3d489d80fed7ad8c971a845b738817a78ec42541fac7dd111",
+    "size": 5082
+  }
+}

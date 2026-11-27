@@ -1,0 +1,254 @@
+{
+  "original_state": "closed",
+  "original_revision": 9,
+  "verified_accounts": [
+    "old90",
+    "old90_fixed",
+    "new100",
+    "new100_fixed",
+    "always100"
+  ],
+  "matching_policy_dates": 1532,
+  "quote_prerequisite": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/quote-snapshot.json",
+    "sha256": "a82b499b1bee68519e8a47eb2905a45770bf4f32cdaceddbb5a8ea3778eef42d",
+    "size": 324
+  },
+  "original_files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-state.json",
+      "sha256": "117b531b37d56ea965cc70daf18f54425696e1289165b3d4cdf9d9e7bc8cf864",
+      "size": 19558
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-cleanup.json",
+      "sha256": "e58d22da504c9a426ebbb3c01e3bbc3f0ce5f8d2a7dc099b58d451e06c29cc1a",
+      "size": 1055
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+      "sha256": "3352b5f1945cbf1f497bb874dcead35bcd10b23b30486b804a02b058a17a460b",
+      "size": 2761
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+      "sha256": "a396091c4a907a65529018a4ae56e4ad167189b6aa5d7d0aa4a34ec4d351d724",
+      "size": 461
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/input-validation.json",
+      "sha256": "78540614dd9334172d81f00db6241a18313d46a3f9797bb61a99724c9f902164",
+      "size": 4817
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/quote-snapshot.json",
+      "sha256": "a82b499b1bee68519e8a47eb2905a45770bf4f32cdaceddbb5a8ea3778eef42d",
+      "size": 324
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reproduction-sources.json",
+      "sha256": "73b273a77b1a22251d6e4ad5490d7dfebcce938b234f21119b69d971a833f2a7",
+      "size": 23903
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/comparison.json",
+      "sha256": "bdf437817ed6b6bd2b65d41f6ea73787e0a1a871e810b9d188669b7452af18d1",
+      "size": 34079
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+      "sha256": "2568b9cf22e7f89579ba193b6592e29eaab74e77a675668f52f8fade1d2494a2",
+      "size": 84508
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/decisions.csv.gz",
+      "sha256": "f4f8eb4f2a6ea2944c7a85ee425fa51258dc1825345c85820abe6611792f500b",
+      "size": 4056
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/detail.html",
+      "sha256": "137032b161875af7be82c63e5c8f91e7da67e069aac1a3f2408e613b2db97f53",
+      "size": 11328
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/records/ac99248f99da7822720e0d6cdc95636abfb2a3524a939e1f61a781dcf9077af9.json",
+      "sha256": "ac99248f99da7822720e0d6cdc95636abfb2a3524a939e1f61a781dcf9077af9",
+      "size": 4061
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/receipt.json",
+      "sha256": "ee0909ebb2c7e9ede23646d7bdac6f950375544f8edafb196781ac8297f2f3d0",
+      "size": 1889
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/report_normal.csv",
+      "sha256": "b7ab19bb874f4778011aa6a32ca1e8d1775011faae1e5eaa088e9cc73d84cc84",
+      "size": 287271
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/positions.csv.gz",
+      "sha256": "f5dc482f33e8e4a2b65ec0595e31230950c405f0fb2324d684115d0ffcc5f156",
+      "size": 240607
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/metrics.json",
+      "sha256": "3b3c1d134d9f435548c3bc8994288d554da6523be17791791d5921c1564ea22c",
+      "size": 12222
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/orders.csv.gz",
+      "sha256": "e50c661e1d48c778bf27b8c4f485a6bcafcb82446294a38d8870b0f8ba316625",
+      "size": 408388
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/concentration.csv",
+      "sha256": "80467ceefa82a0a124fac3d78bd9720dbeb0b2a55d23097e0f3d59bdd773bafc",
+      "size": 135819
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/order-overlay.csv",
+      "sha256": "8a1bb61c3df7d77f95bac9e906c27bfcc449e8bc58cf5ba1abb72ec02569267c",
+      "size": 170711
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/receipt.json",
+      "sha256": "549613e44edec8e83a9c415a852cd91adaae8e34b704a8999a39485aadc0de01",
+      "size": 1967
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/report_normal.csv",
+      "sha256": "752dc134a1875558e7a38eaefdd2e685c14d8f812b3cf85011d657666cd9abd3",
+      "size": 287163
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/positions.csv.gz",
+      "sha256": "aea3642db1a4fbc00abdb6d2ba6cc12ba5b320be4e514305fd45f57e126a23f4",
+      "size": 242386
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/metrics.json",
+      "sha256": "916613e4673a12f75d11fc5743d14c0f141b69ca04bc4dbc7133efdd886b4a2b",
+      "size": 12258
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/orders.csv.gz",
+      "sha256": "c40f6d7ba19678d3dbc7bd2fba0099e3b085cb7f017342a9e25c05aedb540122",
+      "size": 425626
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/concentration.csv",
+      "sha256": "fa4785b761d5244f3708d4ca6e29d4f517257e18cec579f9c2d96d759c45fc2e",
+      "size": 135411
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/order-overlay.csv",
+      "sha256": "75ee1e9e860c3d0edf58bae762d1c08df06dcadb64b3dbf681459f80cc73d699",
+      "size": 191482
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/receipt.json",
+      "sha256": "424dda6a81b749bc709ab05ffbfb9e317b8bf4b9df6f91a9488d411ec2a31f11",
+      "size": 1896
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/report_normal.csv",
+      "sha256": "12918ab68d868eadb58243acd4be4cd815deb784ca682e668677daed616ffa05",
+      "size": 287046
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/positions.csv.gz",
+      "sha256": "522b1db846da8d50d19f25129f80f49010bf40b700713c9bd524a793b3a8b12b",
+      "size": 238052
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/metrics.json",
+      "sha256": "531fcdc245be6bee03e49f4a3699494f8847533a9c995e0631a4306774c208cc",
+      "size": 12231
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/orders.csv.gz",
+      "sha256": "e3603eef4c626856d0da0bcd1f6cf76445523e0c66a8af6a8440987a1684a2ea",
+      "size": 379167
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/concentration.csv",
+      "sha256": "b490f5faff96031ed5f69236d6fe34595dae332478492e7f1e88b31f20297d9a",
+      "size": 135448
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/order-overlay.csv",
+      "sha256": "06feaba86c674feb3e9c86ca4ca1cb3bf32a935b0f582ad5dffa5c3961e5b7e3",
+      "size": 169680
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/receipt.json",
+      "sha256": "ace4c422d7bd3f990070fc5f44d5378bc26550050f48c55534aaca126af8edbd",
+      "size": 1977
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/report_normal.csv",
+      "sha256": "7ee54cdcd504af115e640df9f19151229940877b7e9056e95bbfdb3a6e7e854f",
+      "size": 287262
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/positions.csv.gz",
+      "sha256": "a937ede077d52c342f287bfd8f62b647554d650c1f35931be0f0bc9daae0022d",
+      "size": 241928
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/metrics.json",
+      "sha256": "d75e931e8f54772a3a404c3ba4d2bad0e136e1466a2e48532c629ee2416418d2",
+      "size": 12258
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/orders.csv.gz",
+      "sha256": "b2afab6fe956ee817c6e93073507710d61a265d8d6ed54d11b32dd9bd0c298df",
+      "size": 423269
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/concentration.csv",
+      "sha256": "3399965b940fa861623a7da082fbc04f23dff5cffa5c1b41225a5e1f69e7fa20",
+      "size": 135505
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/order-overlay.csv",
+      "sha256": "08f6a89cfd18d78c8b1f8d261abaaf29f5604299dab106a52926599556c314ee",
+      "size": 193043
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/receipt.json",
+      "sha256": "a23a01cc134763bed0330ce7e5e2c83e913a63261fb589320b8d6dce5d7ded4b",
+      "size": 1889
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/report_normal.csv",
+      "sha256": "f466b5ef1ee181963111117df049a81da987728889c87f5fb90cb176f16f80a9",
+      "size": 287310
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/positions.csv.gz",
+      "sha256": "ee0762b49245be8ed852834c1e39add68886a0c64c8fe038a14ab667797a3771",
+      "size": 236326
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/metrics.json",
+      "sha256": "925f510469ed36b29f5ddb36f204096d76d627eed3929a528cc694978880346e",
+      "size": 12175
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/orders.csv.gz",
+      "sha256": "a7ecec4133393c6875e2e5c92ab1d5368ea1c2b76f625640bd3bd4d7cb0312b8",
+      "size": 362724
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/concentration.csv",
+      "sha256": "7d1cc70d28fa96154d653b8dfbe6ae343c949fa0476a53423a9406870f665903",
+      "size": 135349
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/order-overlay.csv",
+      "sha256": "97db7544294188d8e1e4e64086000c23aa83ee8e9d1dec4fe5364a8ec5a47952",
+      "size": 169873
+    }
+  ]
+}

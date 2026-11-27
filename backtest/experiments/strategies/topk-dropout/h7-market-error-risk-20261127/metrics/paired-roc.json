@@ -1,0 +1,12 @@
+{
+  "horizon": 5,
+  "target_fpr": 0.1,
+  "folds": 5,
+  "point_delta_recall": 0.027881321208572396,
+  "paired_20day_95pct_interval": [
+    -0.02405407955305412,
+    0.08354556183586595
+  ],
+  "usable": 1000,
+  "method": "Paired circular moving blocks of 20 dated observations within each annual test fold, 1,000 replicates, seed 20261127. Interpolated ROC; equal fold averaging. Descriptive interval excludes model selection uncertainty."
+}

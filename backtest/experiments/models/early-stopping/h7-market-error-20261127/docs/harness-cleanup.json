@@ -1,0 +1,23 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "Four explicit direct-save LightGBM sessions and one verified historical 200-tree seed are protected by the platform retention dry-run. No MLflow recorders were created for these fits. No foreign ownership or baseline changes.",
+  "owned_result_deletions": 0,
+  "foreign_result_deletion_proposals": 0,
+  "verification": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/output-verification.json",
+    "size": 3670,
+    "sha256": "2bd42c461545c0912064d3303e562f65d04111fd0830211d82b3249087fe824e"
+  },
+  "ownership": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/temporary-ownership.json",
+    "size": 33688,
+    "sha256": "5d51cecb08f3fdd7d995b45dcd660b1473da54f26b3e87429bc6ba1b67f895d7"
+  },
+  "platform_dry_run": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/retention-dry-run.json",
+    "size": 53414,
+    "sha256": "d0d9c6a104a06230fe6b3019c1122a78e599e00dae84bbf95d53550003c58321"
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "exp_id": "training-target/absolute-horizons-20261126",
+  "archive_path": "backtest/experiments/models/training-target/absolute-horizons-20261126",
+  "kind": "model",
+  "track": "all_a",
+  "phase": "M",
+  "phase_m_protocol": "v1",
+  "direction": "training-target",
+  "date": "2026-11-26",
+  "state": "completed",
+  "experiment_type": "training_target",
+  "display_name": "个股绝对收益 H5/H7/H9 与 H20 市场预测",
+  "hypothesis": "Shorter individual-stock absolute returns may track near-term market reversals more promptly than H20. Compare equal-weight eligible forecasts with mature matching-horizon returns and relative-to-horizon training-mean MAE, correlation, sign balanced accuracy as diagnostics. Official stock head uses identical Top3×H5 for all. H7 is ex ante central horizon only.",
+  "baseline_ref": "training-target/h20-quantile10-p50-v5",
+  "data_version": "2026-11-25",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "train_pool": "all",
+  "test_pools": [
+    "all"
+  ],
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+  "portable_eval_output": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+  "detail_report": "backtest/experiments/models/training-target/absolute-horizons-20261126/reports/detail.html",
+  "configs": [
+    "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+    "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/harness-plan.json"
+  ],
+  "harness": {
+    "campaign_id": "absolute-horizons-20261126",
+    "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1"
+  },
+  "conclusion": "在各自成熟标签上，历史窗口裸预测方向的最高平衡准确率为 H7（54.01%），延长窗口为 H5（52.98%）。这两个点估计对应不同长度的标签；相同日期与统一 H5 目标另列。 在统一股票排序主格中，H5、H7、H9、H20 的扣费算术年化依次为 1.35%、8.94%、8.45%、21.45%，当前 v5 为 34.13%。",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "result_dirs": [
+    "backtest/result/absolute_h5_market_20261126_s42",
+    "backtest/result/absolute_h5_market_20261126_s1000",
+    "backtest/result/absolute_h5_market_20261126_s2000",
+    "backtest/result/absolute_h5_market_20261126_s3000",
+    "backtest/result/absolute_h5_market_20261126_s4000",
+    "backtest/result/absolute_h7_market_20261126_s42",
+    "backtest/result/absolute_h7_market_20261126_s1000",
+    "backtest/result/absolute_h7_market_20261126_s2000",
+    "backtest/result/absolute_h7_market_20261126_s3000",
+    "backtest/result/absolute_h7_market_20261126_s4000",
+    "backtest/result/absolute_h9_market_20261126_s42",
+    "backtest/result/absolute_h9_market_20261126_s1000",
+    "backtest/result/absolute_h9_market_20261126_s2000",
+    "backtest/result/absolute_h9_market_20261126_s3000",
+    "backtest/result/absolute_h9_market_20261126_s4000"
+  ],
+  "paired_control_ref": "training-target/absolute-return-h20-20261121",
+  "internal_arms": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/internal-arms.json",
+  "execution_audit": {
+    "three_internal_candidates": [
+      5,
+      7,
+      9
+    ],
+    "actual_new_fits": 15,
+    "control_model_fits": 0,
+    "representative_horizon": 7
+  },
+  "metrics_summary": {
+    "n_days": 1522,
+    "ann_excess": 0.053399623065719305,
+    "ir": 0.0942359310099145,
+    "ann": 0.12891269028839497,
+    "beta": 1.2997710244845635,
+    "ann_alpha": 0.03076299354240602,
+    "appraisal_ir": 0.055866681037592444,
+    "turnover_period": 0.90331795209844,
+    "turnover": 0.180663590419688,
+    "ann_cost": 0.03955809975829488,
+    "net_ann_excess": 0.013841523307424428,
+    "net_ann": 0.08935459053010009,
+    "net_ann_alpha": -0.00879510621588886,
+    "net_ann_vol": 0.7940343200320973,
+    "net_sharpe": 0.11253240354458244,
+    "rank_ic_mean": 0.04611148464822392
+  }
+}

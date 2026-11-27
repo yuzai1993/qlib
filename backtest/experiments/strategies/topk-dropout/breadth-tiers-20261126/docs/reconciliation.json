@@ -1,0 +1,204 @@
+{
+  "original": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 3.25031578540802e-07,
+    "cash_plus_holdings_max_error_yuan": 1.3969838619232178e-09,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/original/concentration.csv",
+        "sha256": "b209e4aff11f0ed54c31e8e779c4b08a099fdc4e89c6ef7532e187af12324514",
+        "size": 135487
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/original/order-overlay.csv",
+        "sha256": "80ee6323a6586c187c2d31bfac23ea8ce07a70286fed9d3dfa58b885437b2a86",
+        "size": 170500
+      }
+    ],
+    "prior_snapshot": {
+      "previous_version": "2026-11-24",
+      "prior_source": {
+        "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth5/report_normal.csv",
+        "sha256": "cbc07cc4ca2b799a982000f821f801cc57ea2d98a0222446fa6b30a453e71346",
+        "size": 286634
+      },
+      "largest_daily_net_return_difference": 2.837039309987882e-08,
+      "changed_days_abs_gt_1e-10": 526,
+      "CAGR_difference": -2.5066286823971495e-09,
+      "drawdown_difference": 1.00929609114786e-09
+    }
+  },
+  "original_fixed": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 3.511086106300354e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/original_fixed/concentration.csv",
+        "sha256": "fd934e187167e9cac22a21777b2d4c87db6c176a5efdd8a7943df94be8014cab",
+        "size": 135084
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/original_fixed/order-overlay.csv",
+        "sha256": "dae61afbd1505f19fa91934a2ef5224190f7ec050bf401f460f4297d798dd015",
+        "size": 190902
+      }
+    ]
+  },
+  "gold45": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 2.7101486921310425e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45/concentration.csv",
+        "sha256": "3c1723a9f93b1fae5959bc6cbb1062082b77c4be3c80c0e835519880e27f71a0",
+        "size": 135533
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45/order-overlay.csv",
+        "sha256": "94ad5dc2679234be4706ba50a1c3f7434d73506a957327269eafb95cd2c124c3",
+        "size": 170315
+      }
+    ]
+  },
+  "gold45_fixed": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 3.6600977182388306e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45_fixed/concentration.csv",
+        "sha256": "cc5d18214f02a929e538567ddb39167cee4a6ebb828f3905175e8ee1ee115a8e",
+        "size": 135042
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45_fixed/order-overlay.csv",
+        "sha256": "c6e8f81d6cf3848db4785c4d8a7b1efb6e1d72e9af3956729569bd71c668ea30",
+        "size": 192483
+      }
+    ]
+  },
+  "round45": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 2.798624336719513e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round45/concentration.csv",
+        "sha256": "ef6a4682caa1bb8e4dfb4ffcda7998926ccd7b9287001c756c40a64b4e18b2ce",
+        "size": 135541
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round45/order-overlay.csv",
+        "sha256": "45e93c67ca288bb16b2cc49747e0c904e4d03ab4addc1a8dc2c3d9c436d9af35",
+        "size": 170468
+      }
+    ]
+  },
+  "round45_fixed": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 3.3061951398849487e-07,
+    "cash_plus_holdings_max_error_yuan": 1.3969838619232178e-09,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round45_fixed/concentration.csv",
+        "sha256": "a8e1c494267431f416df0bafb837f04e9428718f2985c3f895335406af7d72eb",
+        "size": 135023
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round45_fixed/order-overlay.csv",
+        "sha256": "d4352670446c51659fb54724f448d87741bf95a51526184854b246bdae5bc79c",
+        "size": 192487
+      }
+    ]
+  },
+  "gold30": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 2.2118911147117615e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30/concentration.csv",
+        "sha256": "963c4750fc7f3475c55322784c627bfdba25de3e27d03f5be9fb0995fbe5b26e",
+        "size": 135671
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30/order-overlay.csv",
+        "sha256": "437400a1449ef4d68f076529d0ce3f0be0c00fd620bbc36a9acb39d3a2217adc",
+        "size": 169957
+      }
+    ]
+  },
+  "gold30_fixed": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 3.25031578540802e-07,
+    "cash_plus_holdings_max_error_yuan": 1.3969838619232178e-09,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30_fixed/concentration.csv",
+        "sha256": "0f8e5857de4a1bf73725d1dde00a8cf8c57d8f62fb4a4898bda2b1452437e918",
+        "size": 135019
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30_fixed/order-overlay.csv",
+        "sha256": "9d12a706318257df10657790e1d0e456161503f31a22e672c134598bfeb3bd1d",
+        "size": 190814
+      }
+    ]
+  },
+  "round30": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 2.2165477275848389e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30/concentration.csv",
+        "sha256": "3e65b58378e122a2a98333cb757a3ca668ff86b002f5cacb2d2f7111fac35591",
+        "size": 135604
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30/order-overlay.csv",
+        "sha256": "bf6f85963ccc481d8390f0c7c5807f00757a02c5caded0f255727c65ed3077e1",
+        "size": 169918
+      }
+    ]
+  },
+  "round30_fixed": {
+    "sessions": 1528,
+    "prior_close_verified": true,
+    "net_NAV_cumulative_max_error_yuan": 3.390014171600342e-07,
+    "cash_plus_holdings_max_error_yuan": 9.313225746154785e-10,
+    "positions_NAV_vs_report_max_error_yuan": 0.0,
+    "additional_evidence": [
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30_fixed/concentration.csv",
+        "sha256": "00a0fd5735d6867745dbf81074319b54bc86e0bbc19531e07efb160fd48b761d",
+        "size": 134958
+      },
+      {
+        "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30_fixed/order-overlay.csv",
+        "sha256": "d7f96cd6b41b50aca383eb9aeb5fab2f34e2a36b61d5d68f62200290907ab049",
+        "size": 192311
+      }
+    ]
+  }
+}

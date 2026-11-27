@@ -1,0 +1,156 @@
+{
+  "differences": [
+    {
+      "date": "2026-11-16",
+      "instrument": "SZ002732",
+      "feature": "STD20",
+      "tail_context": 0.02073044516146183,
+      "annual_context": 0.02073044329881668
+    },
+    {
+      "date": "2026-11-18",
+      "instrument": "SH688819",
+      "feature": "CORR20",
+      "tail_context": -0.30819442868232727,
+      "annual_context": -0.3081943988800049
+    },
+    {
+      "date": "2026-11-18",
+      "instrument": "SZ000792",
+      "feature": "CORD30",
+      "tail_context": 1.3435129631034215e-07,
+      "annual_context": 1.343512394669233e-07
+    },
+    {
+      "date": "2026-11-19",
+      "instrument": "SZ002737",
+      "feature": "CORD60",
+      "tail_context": -1.5355893765445217e-06,
+      "annual_context": -1.5355894902313594e-06
+    },
+    {
+      "date": "2026-11-24",
+      "instrument": "SZ002501",
+      "feature": "STD5",
+      "tail_context": 1.7753907741280273e-05,
+      "annual_context": 1.775395321601536e-05
+    },
+    {
+      "date": "2026-11-25",
+      "instrument": "SZ300400",
+      "feature": "CORD30",
+      "tail_context": 0.05629238486289978,
+      "annual_context": 0.05629238858819008
+    },
+    {
+      "date": "2026-11-26",
+      "instrument": "SZ000050",
+      "feature": "CORR10",
+      "tail_context": -0.4444449543952942,
+      "annual_context": -0.4444449245929718
+    }
+  ],
+  "shared_rows": 46989,
+  "columns": 164,
+  "differing_cells": 7,
+  "differing_rows": 7,
+  "all_tree_leaf_id_comparison": {
+    "H7": [
+      {
+        "model": "backtest/result/h7_es_full200_20261127_s42/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 200,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 200,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/h7_es_full200_20261127_s2000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 200,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/h7_es_full200_20261127_s3000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 200,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/h7_es_full200_20261127_s4000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 200,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      }
+    ],
+    "v2": [
+      {
+        "model": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 36,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 63,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 42,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 57,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 48,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      }
+    ],
+    "v5": [
+      {
+        "model": "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 57,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 75,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 118,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 60,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      },
+      {
+        "model": "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+        "n_trees": 95,
+        "rows": 7,
+        "distinct_leaf_ids": 0
+      }
+    ]
+  },
+  "all_leaf_assignments_identical": true
+}

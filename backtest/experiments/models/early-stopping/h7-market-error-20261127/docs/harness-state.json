@@ -1,0 +1,534 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "h7-market-error-20261127",
+    "idea": "Changing only training-prefix selection from validation Top5 H5 net annual return to eligible-market H7 MAE should reduce blocked test-market H7 MAE; direction accuracy and stock ranking may trade off. Both five-seed arms replay exactly the same full 200-tree paths, windows, patience50 and market universe.",
+    "track": "all_a_model",
+    "direction": "early-stopping",
+    "anchor_exp_id": "early-stopping/h7-market-error-20261127",
+    "archive_path": "backtest/experiments/models/early-stopping/h7-market-error-20261127",
+    "baseline_ref": "training-target/h20-quantile10-p50-v5",
+    "allowed_changes": [
+      "early_stopping_metric"
+    ],
+    "selection_rule": "Compare pooled and per-test-fold H7 MAE, bias, RMSE, direction balanced accuracy, matched-date errors, as well as H5 direction, true account in separate strategy archive, official stock ensemble Top3/H5 and RankIC in common rolling window. Use v5 as stock baseline control; original v5 used full historical early stopping and is contextual.",
+    "data_version": "2026-11-26",
+    "inputs": [
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/frozen-study.json",
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/training-inputs.json",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/target-h7.json",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/training-label.pkl",
+      "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "backtest/configs/regime-adapt/day_weights_m0_v1.csv",
+      "backtest/models/regime_adapt.py",
+      "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+      "backtest/scripts/evaluate/universe_filter.py"
+    ],
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 1,
+      "max_wall_hours": 8,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    },
+    "execution_budget": {
+      "max_model_fits": 4,
+      "new_label_horizons": [
+        7
+      ]
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/harness-plan.json",
+    "sha256": "a046ea4f8898d0487a2d905c48689f28cf63e22162cc7350cb516aaec6fa5828",
+    "size": 2387
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/frozen-study.json",
+      "sha256": "ede1a656139b3b0ff20067887c065b86b1f12c6e324226146819088b781b5584",
+      "size": 8947
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json",
+      "sha256": "a33dcadb92cdcc398bb24bb8f179504937fe2147c73e473a5efe498ffcccf3c0",
+      "size": 2029
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "1c1e2eb57d09ff8d54180d13cb84edab2c2b2ea72ebbfdcc34afdd81fe3a6d8c",
+      "size": 63822
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/training-inputs.json",
+      "sha256": "cb513b101aaae99ead2ec4dba4640ad0fc7bc714fab7ea565ae337f98904d329",
+      "size": 127123
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/target-h7.json",
+      "sha256": "f67a0410678b2cfb606c795e8c45d48f4016cf1ef593de4922d4ae6a74063931",
+      "size": 2189
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/training-label.pkl",
+      "sha256": "50f58354d0db7dd493b96dcfca8d685593a363d241986d66b600ab652bb3f3ca",
+      "size": 64792274
+    },
+    {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "sha256": "84e3efc14caac86b0978fa5387e89614896113f3276657c107f2dfc7d3feab6b",
+      "size": 11178449
+    },
+    {
+      "path": "backtest/configs/regime-adapt/day_weights_m0_v1.csv",
+      "sha256": "c729e0655081653b8829fbf341fa103742bf908f66ef9103cc2b0ad779df3fa6",
+      "size": 65715
+    },
+    {
+      "path": "backtest/models/regime_adapt.py",
+      "sha256": "9fd7fc084365535680cb8df08a263132c13561a5d5434f8b51a16c6d08a9526d",
+      "size": 15566
+    },
+    {
+      "path": "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+      "sha256": "8cc35a510bb1b95d047a963f595dc1a4b8ac8e3102056c2c8a78d5c2b22b6026",
+      "size": 68674
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "size": 11690
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "edefdbe4cc0d652e38b6964f812b723b4448f13c6f45c75091368e598da93ce9",
+  "baseline_model_ref": null,
+  "started_at": 1795709477.757072,
+  "deadline": 1795738277.757072,
+  "revision": 17,
+  "status": "closed",
+  "variants": {
+    "early-stopping/h7-market-error-20261127": {
+      "exp_id": "early-stopping/h7-market-error-20261127",
+      "archive_path": "backtest/experiments/models/early-stopping/h7-market-error-20261127",
+      "round": 1,
+      "hypothesis": "Changing only training-prefix selection from validation Top5 H5 net annual return to eligible-market H7 MAE should reduce blocked test-market H7 MAE; direction accuracy and stock ranking may trade off. Both five-seed arms replay exactly the same full 200-tree paths, windows, patience50 and market universe.",
+      "changed_axis": "early_stopping_metric",
+      "configs": [
+        {
+          "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/frozen-study.json",
+          "sha256": "ede1a656139b3b0ff20067887c065b86b1f12c6e324226146819088b781b5584",
+          "size": 8947
+        },
+        {
+          "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json",
+          "sha256": "a33dcadb92cdcc398bb24bb8f179504937fe2147c73e473a5efe498ffcccf3c0",
+          "size": 2029
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "h7-market-error-20261127/early-stopping/h7-market-error-20261127/a1",
+          "outcome": "succeeded",
+          "started_at": 1795709478.2458858,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-h7-mae-20261127.kXp18u/pipeline.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-market_mae.json",
+            "sha256": "2f96046f966104995cf5e691276133d7cd3036a8fcc0b3bfa577c8494bbf08a2",
+            "size": 226318
+          },
+          "finished_at": 1795711779.285034,
+          "evidence": [
+            {
+              "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-market_mae.json",
+              "sha256": "2f96046f966104995cf5e691276133d7cd3036a8fcc0b3bfa577c8494bbf08a2",
+              "size": 226318
+            },
+            {
+              "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/internal-arms.json",
+              "sha256": "ce27250f9556cccba95087bc7136f1c49ca956aa6640c2f58151997c668301e7",
+              "size": 7680
+            },
+            {
+              "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/market-evaluation.json",
+              "sha256": "4e2887e6c69d88d979449513f51aa42822fe44b53428a77fee0bf16aa8e7de37",
+              "size": 27010
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "b737e2cb0e00a9adcedb7300130a17793028022148667b687b94cd7c571b60b4",
+            "detail_report": "backtest/experiments/models/early-stopping/h7-market-error-20261127/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/reports/detail.html",
+              "sha256": "424df691fff01358eaa7c8a8c8196511c3823beef7e6de5c6f47f9282a6867a3",
+              "size": 26625
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_report.html",
+              "sha256": "ac829d36b69f3afc3a9571998c519b2f39819f73835810b740197f7d3648d78a",
+              "size": 24914
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "2022-01-04 至 2026-11-26 共 1146 个 H7 折内成熟日。市场 MAE 早停与 Top5 收益早停的误差分别为 3.06% 和 3.07%，相差 -0.81 个基点，4/5 个年度误差下降。两者零阈值方向平衡准确率分别为 52.12% 和 49.45%，误警率分别为 11.33% 和 13.00%。按年度分层的配对区块参考区间跨过零，误差优势的大小仍不确定。按市场 MAE、Top5 和当前 v5 排列，股票排序主格 Top3×H5 的扣费算术年化依次为 6.76%、8.71%、31.02%。",
+      "interpretation": "市场收益幅度、涨跌方向、选股收益用不同指标记录；年度间盈亏与误差差异按时间隔离。追加段尚不能评价预测准确率。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/harness-cleanup.json",
+      "sha256": "d3790fad8abba9c647927598e13cc2cd664aa7d438f8794af2d0c953ffca5270",
+      "size": 1110
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795709477.933963,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "archive_path": "backtest/experiments/models/early-stopping/h7-market-error-20261127",
+        "round": 1,
+        "changed_axis": "early_stopping_metric",
+        "hypothesis": "Changing only training-prefix selection from validation Top5 H5 net annual return to eligible-market H7 MAE should reduce blocked test-market H7 MAE; direction accuracy and stock ranking may trade off. Both five-seed arms replay exactly the same full 200-tree paths, windows, patience50 and market universe.",
+        "configs": [
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/frozen-study.json",
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795709478.245888,
+      "event": {
+        "type": "start",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-h7-mae-20261127.kXp18u/pipeline.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795709914.642566,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "job_id": "h7-full200-s42-a1",
+        "seed": 42,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+          "42"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795710033.854971,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-full200-s42-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s42.json"
+        ]
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795710035.767158,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "job_id": "h7-full200-s2000-a1",
+        "seed": 2000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+          "2000"
+        ]
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795710151.505708,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-full200-s2000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s2000.json"
+        ]
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795710153.4693341,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "job_id": "h7-full200-s3000-a1",
+        "seed": 3000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+          "3000"
+        ]
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795710265.888912,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-full200-s3000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s3000.json"
+        ]
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795710267.83554,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "job_id": "h7-full200-s4000-a1",
+        "seed": 4000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+          "4000"
+        ]
+      }
+    },
+    {
+      "revision": 10,
+      "time": 1795710381.8816268,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-full200-s4000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s4000.json"
+        ]
+      }
+    },
+    {
+      "revision": 11,
+      "time": 1795711779.285037,
+      "event": {
+        "type": "result",
+        "exp_id": "early-stopping/h7-market-error-20261127",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-market_mae.json",
+        "evidence": [
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-market_mae.json",
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/internal-arms.json",
+          "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/market-evaluation.json"
+        ]
+      }
+    },
+    {
+      "revision": 12,
+      "time": 1795711780.295871,
+      "event": {
+        "type": "registered",
+        "exp_id": "early-stopping/h7-market-error-20261127"
+      }
+    },
+    {
+      "revision": 13,
+      "time": 1795711780.8038862,
+      "event": {
+        "type": "reported",
+        "exp_id": "early-stopping/h7-market-error-20261127"
+      }
+    },
+    {
+      "revision": 14,
+      "time": 1795711781.001291,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "2022-01-04 至 2026-11-26 共 1146 个 H7 折内成熟日。市场 MAE 早停与 Top5 收益早停的误差分别为 3.06% 和 3.07%，相差 -0.81 个基点，4/5 个年度误差下降。两者零阈值方向平衡准确率分别为 52.12% 和 49.45%，误警率分别为 11.33% 和 13.00%。按年度分层的配对区块参考区间跨过零，误差优势的大小仍不确定。按市场 MAE、Top5 和当前 v5 排列，股票排序主格 Top3×H5 的扣费算术年化依次为 6.76%、8.71%、31.02%。",
+        "interpretation": "市场收益幅度、涨跌方向、选股收益用不同指标记录；年度间盈亏与误差差异按时间隔离。追加段尚不能评价预测准确率。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 15,
+      "time": 1795711781.0825841,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 16,
+      "time": 1795711851.0429592,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 17,
+      "time": 1795711851.238919,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {
+    "h7-full200-s42-a1": {
+      "job_id": "h7-full200-s42-a1",
+      "exp_id": "early-stopping/h7-market-error-20261127",
+      "attempt_id": "h7-market-error-20261127/early-stopping/h7-market-error-20261127/a1",
+      "seed": 42,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+        "42"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795709914.642564,
+      "finished_at": 1795710033.8549702,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s42.json",
+          "sha256": "20157189b4ccb3cebee07eb0ba16b9c4c34d383c6747cba8d72940a1360ff589",
+          "size": 1528
+        }
+      ]
+    },
+    "h7-full200-s2000-a1": {
+      "job_id": "h7-full200-s2000-a1",
+      "exp_id": "early-stopping/h7-market-error-20261127",
+      "attempt_id": "h7-market-error-20261127/early-stopping/h7-market-error-20261127/a1",
+      "seed": 2000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+        "2000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795710035.767157,
+      "finished_at": 1795710151.505706,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s2000.json",
+          "sha256": "586f67edf941fb74e3334e29f4700e6cc0227107d716381ab5642eed3e2b687e",
+          "size": 1536
+        }
+      ]
+    },
+    "h7-full200-s3000-a1": {
+      "job_id": "h7-full200-s3000-a1",
+      "exp_id": "early-stopping/h7-market-error-20261127",
+      "attempt_id": "h7-market-error-20261127/early-stopping/h7-market-error-20261127/a1",
+      "seed": 3000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+        "3000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795710153.469333,
+      "finished_at": 1795710265.88891,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s3000.json",
+          "sha256": "a8cb41049c693bfcec420ca7990fcb4e54760926fd0627badec2218e6fddd7e5",
+          "size": 1536
+        }
+      ]
+    },
+    "h7-full200-s4000-a1": {
+      "job_id": "h7-full200-s4000-a1",
+      "exp_id": "early-stopping/h7-market-error-20261127",
+      "attempt_id": "h7-market-error-20261127/early-stopping/h7-market-error-20261127/a1",
+      "seed": 4000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-h7-mae-20261127.kXp18u/fit.py",
+        "4000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795710267.835538,
+      "finished_at": 1795710381.8816252,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/full200-s4000.json",
+          "sha256": "029c97b9afe49d5c5cb167c12d5d632eb04036aa9a1f21886ebf1b9d80484f0d",
+          "size": 1538
+        }
+      ]
+    }
+  },
+  "checksum": "442d0278f8b4093205632287d0c1cb672ad88727377cea9cebfd879197c83ec1"
+}

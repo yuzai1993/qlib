@@ -1,0 +1,50 @@
+{
+  "scope": "Equivalent signal-date frozen inclusion and date/maturity rules; replace only frozen 11/20 source prices with 11/25 provider close fields. Both end 11/20.",
+  "rows": [
+    {
+      "horizon": 5,
+      "n_matured": 1522,
+      "daily_mean_absolute_difference": 1.248616557001993e-09,
+      "daily_max_absolute_difference": 1.4412040699740558e-08,
+      "mean_shift": -1.9184552075149206e-11,
+      "return_sign_changes": 0,
+      "days_changed_finite_exit_count": 0
+    },
+    {
+      "horizon": 7,
+      "n_matured": 1520,
+      "daily_mean_absolute_difference": 1.4220975243607634e-09,
+      "daily_max_absolute_difference": 6.318107603764389e-08,
+      "mean_shift": 6.173317801230773e-11,
+      "return_sign_changes": 0,
+      "days_changed_finite_exit_count": 0
+    },
+    {
+      "horizon": 9,
+      "n_matured": 1518,
+      "daily_mean_absolute_difference": 1.4295133192137202e-09,
+      "daily_max_absolute_difference": 2.131710052921676e-08,
+      "mean_shift": 2.216328362544959e-11,
+      "return_sign_changes": 0,
+      "days_changed_finite_exit_count": 0
+    },
+    {
+      "horizon": 20,
+      "n_matured": 1507,
+      "daily_mean_absolute_difference": 1.960090570711557e-09,
+      "daily_max_absolute_difference": 3.320075986357196e-08,
+      "mean_shift": 6.612610460991445e-11,
+      "return_sign_changes": 0,
+      "days_changed_finite_exit_count": 0
+    }
+  ],
+  "current_close_source": {
+    "n": 5514,
+    "sha256": "5958953b8e26ecc95c127ec254bd0b4ea327c5c41c160b836b897dad50b9623f"
+  },
+  "frozen_market": {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/market.pkl",
+    "size": 218722810,
+    "sha256": "19a268b2b691818172ec3261e74cca9716432302dc3125456b51f16f2be259d5"
+  }
+}

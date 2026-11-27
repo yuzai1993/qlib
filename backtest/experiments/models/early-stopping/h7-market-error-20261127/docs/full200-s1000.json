@@ -1,0 +1,28 @@
+{
+  "seed": 1000,
+  "model": {
+    "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "size": 61984184,
+    "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+  },
+  "session": "absolute_h7_market_20261126_s1000",
+  "full_saved_trees": 200,
+  "new_fit": false,
+  "original_proof": {
+    "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "model": {
+      "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 61984184,
+      "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+    },
+    "receipt": {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s1000-a1.json",
+      "size": 16249,
+      "sha256": "0e465d7202bda619d22db307524ce2348722651532524123b87322a3e9560b22"
+    },
+    "trees_saved": 200,
+    "historical_best": 200,
+    "fit_trace_rounds": 200
+  },
+  "identity": "Original seed1000 reached 200 and saved all tree objects; no hidden new fit."
+}

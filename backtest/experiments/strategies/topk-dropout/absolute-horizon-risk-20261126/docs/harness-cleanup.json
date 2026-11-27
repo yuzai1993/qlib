@@ -1,0 +1,22 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "Strategy account runs used direct Qlib backtest. All new fits belong to the separate model archive. The platform result cleanup dry-run had no candidates and no errors. Strategy task temp files removed after source preservation and verification.",
+  "mlruns_changed_files": [],
+  "ownership": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/temporary-ownership.json",
+    "sha256": "cd6a0bdca65e333078fd53c2accaa6c41b9f2803acdb21fdbcbbc4f65c05784d",
+    "size": 9139
+  },
+  "validation": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/validation.json",
+    "sha256": "0ff7d24c5de616a7700e3266577a8ccd1cc2abe4fd2eef8048b6c08544850a43",
+    "size": 1409
+  },
+  "result_plan": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/result-cleanup.json",
+    "sha256": "16c388d2e6685a88358659f58c3379faac527a40efedc5e3b718e6c271a9ca0a",
+    "size": 52347
+  }
+}

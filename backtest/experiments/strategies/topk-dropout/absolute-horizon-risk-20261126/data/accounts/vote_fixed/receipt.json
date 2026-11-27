@@ -1,0 +1,31 @@
+{
+  "name": "vote_fixed",
+  "elapsed_seconds": 10.125115156173706,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "vote",
+    "target": 0.8497966413770134
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/accounts/vote_fixed/report_normal.csv",
+      "sha256": "4fb0663e846a4afaccdce5a14567a8bd52a27b13f97c909c34d4d62c698cbd46",
+      "size": 286710
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/accounts/vote_fixed/positions.csv.gz",
+      "sha256": "13ef8aac8b6a0c7f6bf9afd26d5549da587ea12b18cc896e287dd18b76a2485a",
+      "size": 240473
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/accounts/vote_fixed/metrics.json",
+      "sha256": "529285b072a3e92a5a69fa0b75cbb0ee6b0a6cb028a67cb84d809994a168f0c1",
+      "size": 12199
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-risk-20261126-fQHNa9/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

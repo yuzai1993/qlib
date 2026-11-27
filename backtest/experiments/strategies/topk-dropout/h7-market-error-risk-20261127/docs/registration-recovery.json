@@ -1,0 +1,10 @@
+{
+  "stage": "after verified result and before append_registry",
+  "issue": "Path subscript in fingerprint validation raised TypeError. Corrected path join before registration.",
+  "recovery": "Resumed the same successful attempt. Asserted saved evaluation JSON equals reconstructed evaluation. Exactly one formal record, no additional account or fitting attempt.",
+  "evaluation": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+    "sha256": "821a1e057517bffdb17df62421a5444ab8c8fe1f274ab589b0860ff7135a9706",
+    "size": 67405
+  }
+}

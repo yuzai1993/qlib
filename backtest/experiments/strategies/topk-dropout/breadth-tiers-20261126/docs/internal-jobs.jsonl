@@ -1,0 +1,20 @@
+{"job": "original", "kind": "account", "status": "running", "time": 1795622945.414968, "policy": "original", "signal_date": "prior close"}
+{"job": "original", "kind": "account", "status": "succeeded", "time": 1795622955.87009, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/original/receipt.json"}
+{"job": "original_fixed", "kind": "account", "status": "running", "time": 1795622956.514997, "policy": "fixed", "paired": "original", "target": 0.720088038760592}
+{"job": "original_fixed", "kind": "account", "status": "succeeded", "time": 1795622966.731273, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/original_fixed/receipt.json"}
+{"job": "gold45", "kind": "account", "status": "running", "time": 1795622967.3282518, "policy": "gold45", "signal_date": "prior close"}
+{"job": "gold45", "kind": "account", "status": "succeeded", "time": 1795622977.537191, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45/receipt.json"}
+{"job": "gold45_fixed", "kind": "account", "status": "running", "time": 1795622978.145301, "policy": "fixed", "paired": "gold45", "target": 0.7290464833576541}
+{"job": "gold45_fixed", "kind": "account", "status": "succeeded", "time": 1795622988.410187, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold45_fixed/receipt.json"}
+{"job": "round45", "kind": "account", "status": "running", "time": 1795622989.110791, "policy": "round45", "signal_date": "prior close"}
+{"job": "round45", "kind": "account", "status": "succeeded", "time": 1795622999.6466, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round45/receipt.json"}
+{"job": "round45_fixed", "kind": "account", "status": "running", "time": 1795623000.508578, "policy": "fixed", "paired": "round45", "target": 0.7250379669194651}
+{"job": "round45_fixed", "kind": "account", "status": "succeeded", "time": 1795623011.8511071, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round45_fixed/receipt.json"}
+{"job": "gold30", "kind": "account", "status": "running", "time": 1795623012.5862541, "policy": "gold30", "signal_date": "prior close"}
+{"job": "gold30", "kind": "account", "status": "succeeded", "time": 1795623023.669104, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30/receipt.json"}
+{"job": "gold30_fixed", "kind": "account", "status": "running", "time": 1795623024.295465, "policy": "fixed", "paired": "gold30", "target": 0.689777516330969}
+{"job": "gold30_fixed", "kind": "account", "status": "succeeded", "time": 1795623034.544123, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30_fixed/receipt.json"}
+{"job": "round30", "kind": "account", "status": "running", "time": 1795623035.1424582, "policy": "round30", "signal_date": "prior close"}
+{"job": "round30", "kind": "account", "status": "succeeded", "time": 1795623045.33784, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30/receipt.json"}
+{"job": "round30_fixed", "kind": "account", "status": "running", "time": 1795623045.934718, "policy": "fixed", "paired": "round30", "target": 0.6831582088137504}
+{"job": "round30_fixed", "kind": "account", "status": "succeeded", "time": 1795623056.247015, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30_fixed/receipt.json"}

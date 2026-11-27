@@ -1,0 +1,52 @@
+{
+  "name": "defense0_fixed",
+  "elapsed_seconds": 10.428213119506836,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "defense0",
+    "target": 0.6426983469729409,
+    "initial_cap": 0.6426983469729409
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/report_normal.csv",
+      "sha256": "2896181465929cce0ba6e4c420c28b711412a45267ee4f210bef33055e276f70",
+      "size": 286798
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/positions.csv.gz",
+      "sha256": "7c7b2091257c79c638ae6e830826d14da70ad83d3f8c5c74806ce02cacc675d4",
+      "size": 242722
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/metrics.json",
+      "sha256": "40865680e3647d2359deed25ed3cc0e51150e951afc937291f99d0024414c877",
+      "size": 13636
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/orders.csv.gz",
+      "sha256": "d1136c49c641798e16a3d6890e8d3496af869969fe4fdbf591b7d26a6ef14a1a",
+      "size": 422838
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/concentration.csv",
+      "sha256": "18ea089254cf4720853eb7e2bbc399e41865e1dc375d16cb691038d5ae04ef55",
+      "size": 135337
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/order-overlay.csv",
+      "sha256": "0acd071e0fd11ebc66aa987de6e5db4839eb34f13a980de82458a5ca5462bb58",
+      "size": 192869
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0_fixed/defensive-inventory.csv.gz",
+      "sha256": "fcf6f47ee4381eb42e3d9dc9356d723e4870c1e8c10ba4a1334e4388b58c5c7a",
+      "size": 113
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-defense0-20261127-y5Yj7X/account_adapter.py",
+    "sha256": "d907cb7f66c83c2426cc47252f7c20cb354219c5c0f7db26199f96ecd3d36333",
+    "size": 5083
+  }
+}

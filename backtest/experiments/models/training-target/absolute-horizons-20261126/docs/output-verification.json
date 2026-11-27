@@ -1,0 +1,194 @@
+{
+  "verified_model_fits": {
+    "5": [
+      {
+        "seed": 42,
+        "n_trees": 8,
+        "evaluated_rounds": 58,
+        "best_step": 0.11603180656256915,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.209075927734375,
+        "seconds": 77.42563986778259
+      },
+      {
+        "seed": 1000,
+        "n_trees": 10,
+        "evaluated_rounds": 60,
+        "best_step": 0.15431271566881288,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.03350830078125,
+        "seconds": 77.1985411643982
+      },
+      {
+        "seed": 2000,
+        "n_trees": 3,
+        "evaluated_rounds": 53,
+        "best_step": 0.15147750070160998,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 6.155242919921875,
+        "seconds": 78.89740514755249
+      },
+      {
+        "seed": 3000,
+        "n_trees": 23,
+        "evaluated_rounds": 73,
+        "best_step": 0.06863191652184411,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 6.980316162109375,
+        "seconds": 86.22142004966736
+      },
+      {
+        "seed": 4000,
+        "n_trees": 9,
+        "evaluated_rounds": 59,
+        "best_step": 0.11045170826385031,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 6.2077484130859375,
+        "seconds": 76.01878786087036
+      }
+    ],
+    "7": [
+      {
+        "seed": 42,
+        "n_trees": 46,
+        "evaluated_rounds": 96,
+        "best_step": 0.21562662088637136,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.060699462890625,
+        "seconds": 107.73823595046997
+      },
+      {
+        "seed": 1000,
+        "n_trees": 200,
+        "evaluated_rounds": 200,
+        "best_step": 0.22387699354306084,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.0969696044921875,
+        "seconds": 193.59915685653687
+      },
+      {
+        "seed": 2000,
+        "n_trees": 184,
+        "evaluated_rounds": 200,
+        "best_step": 0.2373386175459993,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.0385894775390625,
+        "seconds": 192.4084279537201
+      },
+      {
+        "seed": 3000,
+        "n_trees": 195,
+        "evaluated_rounds": 200,
+        "best_step": 0.24687427503615525,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.09014892578125,
+        "seconds": 191.97113299369812
+      },
+      {
+        "seed": 4000,
+        "n_trees": 194,
+        "evaluated_rounds": 200,
+        "best_step": 0.21811240465288623,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.042877197265625,
+        "seconds": 193.26939702033997
+      }
+    ],
+    "9": [
+      {
+        "seed": 42,
+        "n_trees": 48,
+        "evaluated_rounds": 98,
+        "best_step": 0.12542066670159127,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 6.7640533447265625,
+        "seconds": 128.5451591014862
+      },
+      {
+        "seed": 1000,
+        "n_trees": 8,
+        "evaluated_rounds": 58,
+        "best_step": 0.16649634287997853,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.106353759765625,
+        "seconds": 76.51280426979065
+      },
+      {
+        "seed": 2000,
+        "n_trees": 69,
+        "evaluated_rounds": 119,
+        "best_step": 0.1853245085833267,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.05572509765625,
+        "seconds": 125.23629689216614
+      },
+      {
+        "seed": 3000,
+        "n_trees": 92,
+        "evaluated_rounds": 142,
+        "best_step": 0.14458022261518655,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.087371826171875,
+        "seconds": 142.0541229248047
+      },
+      {
+        "seed": 4000,
+        "n_trees": 32,
+        "evaluated_rounds": 82,
+        "best_step": 0.1797238359161133,
+        "max_canonical_delta": 0.0,
+        "rss_gib": 7.087921142578125,
+        "seconds": 94.66967606544495
+      }
+    ]
+  },
+  "15_jobs": 15,
+  "all_successful": true,
+  "hyperparameter_lock": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+    "size": 8843,
+    "sha256": "57e28f7d7106c4c34d3fc2ff75e5a71500f60c26e2ce60e762a5d82ae24fb675"
+  },
+  "strict_target_maturity_checked": true,
+  "canonical_report_source": {
+    "path": "backtest/experiments/reports/phase_m_v1_report.html",
+    "size": 24312,
+    "sha256": "58f9670582409becfd3a3aa6d19c15246a024e9d5d04ed54fb051c9055670bf7"
+  },
+  "detail": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/reports/detail.html",
+    "size": 31394,
+    "sha256": "3d2759e2fc58c63fa35ae808c13eec57e1e09623d1cc4236d25c8e512fedb8e9"
+  },
+  "detail_links": [
+    "../metrics/market-diagnostics.json",
+    "../metrics/internal-arms.json",
+    "../metrics/training-boundary.json"
+  ],
+  "result_cleanup_dry_run": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/retention-dry-run.json",
+    "size": 53084,
+    "sha256": "55e184b733109f608b8270c0c6eb3d3ae2167754094c5674a13918bfaa44d118"
+  },
+  "own_model_sessions_in_keep": [
+    "absolute_h5_market_20261126_s1000",
+    "absolute_h5_market_20261126_s2000",
+    "absolute_h5_market_20261126_s3000",
+    "absolute_h5_market_20261126_s4000",
+    "absolute_h5_market_20261126_s42",
+    "absolute_h7_market_20261126_s1000",
+    "absolute_h7_market_20261126_s2000",
+    "absolute_h7_market_20261126_s3000",
+    "absolute_h7_market_20261126_s4000",
+    "absolute_h7_market_20261126_s42",
+    "absolute_h9_market_20261126_s1000",
+    "absolute_h9_market_20261126_s2000",
+    "absolute_h9_market_20261126_s3000",
+    "absolute_h9_market_20261126_s4000",
+    "absolute_h9_market_20261126_s42"
+  ],
+  "own_model_sessions_in_delete": [],
+  "foreign_cleanup_candidates": 0,
+  "dry_run_errors": [],
+  "temporary_root": "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg"
+}

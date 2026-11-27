@@ -1,0 +1,40 @@
+{
+  "accounts": 6,
+  "sessions_per_account": 1186,
+  "max_paired_average_exposure_gap": 0.002003835906133178,
+  "nav_max_difference_yuan": 2.9616057872772217e-07,
+  "platform_title": "均线回补确认与 H7 市场误差早停",
+  "platform_dialog_verified": true,
+  "local_report": [
+    {
+      "viewport": [
+        1320,
+        900
+      ],
+      "tables": 6,
+      "links": 18,
+      "errors": []
+    },
+    {
+      "viewport": [
+        390,
+        840
+      ],
+      "tables": 6,
+      "links": 18,
+      "errors": []
+    }
+  ],
+  "cleanup_deletes": [],
+  "cleanup_warnings": 143,
+  "sources": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/analysis-sources.json",
+    "sha256": "85231dce4e642810bbfb765c99ba4a1449ec384db781d0c656a9537b14ad100b",
+    "size": 51510
+  },
+  "comparison": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/comparison.json",
+    "sha256": "5c34f6739978972c554257a72e7181ecb3c69fa746163148e50ca996dcd1e926",
+    "size": 78943
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "round30_fixed",
+  "elapsed_seconds": 10.311115980148315,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "round30",
+    "target": 0.6831582088137504
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30_fixed/report_normal.csv",
+      "sha256": "3b7d9b43fa4693108e51f414fd15c2dd549b53d0941466aa5dde615c6d2c1514",
+      "size": 285958
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30_fixed/positions.csv.gz",
+      "sha256": "d53c85af69a03a3c49d1ff25f037908e8d599c77def8a6ff6e0b9bac2f8a1fae",
+      "size": 242279
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/round30_fixed/metrics.json",
+      "sha256": "d38c16611370014f4693abf9de32729aca0ef6c96996ddcd7ede64a8e07d1ab2",
+      "size": 12216
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-tiers-20261126-KKfsDI/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

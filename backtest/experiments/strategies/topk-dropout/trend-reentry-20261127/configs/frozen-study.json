@@ -1,0 +1,57 @@
+{
+  "campaign": "trend-reentry-20261127",
+  "axis": "reentry_confirmation",
+  "primary": "confirm2",
+  "arms": {
+    "parent": 0,
+    "confirm2": 2,
+    "confirm1": 1
+  },
+  "data_version": "2026-11-26",
+  "period": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "bank_windows": {
+    "prior_full": [
+      "2020-08-03",
+      "2026-11-20"
+    ],
+    "prior_extension": [
+      "2026-08-03",
+      "2026-11-20"
+    ],
+    "november_prior": [
+      "2026-11-06",
+      "2026-11-20"
+    ],
+    "november": [
+      "2026-11-06",
+      "2026-11-26"
+    ],
+    "new4": [
+      "2026-11-23",
+      "2026-11-26"
+    ]
+  },
+  "cuts": [
+    0.236,
+    0.382,
+    0.618
+  ],
+  "caps": [
+    0.3,
+    0.6,
+    0.75,
+    0.9
+  ],
+  "recovery_days": 5,
+  "initial_cap": 0.9,
+  "history": "All windows through 2026-11-20 were already seen, including the motivating November case. Four added sessions are diagnostic, not a statistical forward validation. Prior Nov26 breadth experiment used 10 matched real accounts, zero fits; its predecessor 12, zero fits. This new bounded re-entry test does not reset those costs.",
+  "formula": "At each close compute identical gold30 raw cap and rolling 5-observation minimum (min_periods=1). Starting at 90%, assign base if it is at or below the current intervention cap. On a proposed increase to 60%, 75% or 90%, release directly to the confirmed base only if the last k consecutive closes satisfy EW NAV >= its 60-session MA; else retain the currently held target. Gate is only evaluated on increases. A failed gate cannot initiate a reduction and no additional sell command is introduced. Apply prior-close decisions at the next close. The same rule applies to every attempted increase after a prior cut.",
+  "selection": "Predeclared primary confirm2. Compare full-window and November net drawdown and cumulative return with parent and matched fixed. A risk improvement requires shallower full-window maximum drawdown than both controls; changes in CAGR, Sharpe, 2026-11 drawdown and four new sessions must be reported without selection. Report 1-day sensitivity either way. Analyze blocked upgrade episodes, when benchmark rebounded while held lower, actual exposures, orders and costs.",
+  "cost_budget": "2 new dynamic policies + 1 unchanged gold30 parent + 3 independently matched fixed controls. Up to 3 one-shot matching corrections, 1 technical retry, 0 model fits. One platform entry with six separately identified ledger jobs.",
+  "matching": "Each paired fixed target is the dynamic full-window mean actual stock weight; allow maximum 0.005 achieved mean-weight gap. If needed correct once by dynamic mean minus achieved fixed mean, without inspecting P&L.",
+  "reference": "gold30, breadth-tiers-20261126. Historical selection window + observed late extension; no promotion.",
+  "temp": "/private/tmp/qlib-reentry-20261127-hO9Kj1"
+}

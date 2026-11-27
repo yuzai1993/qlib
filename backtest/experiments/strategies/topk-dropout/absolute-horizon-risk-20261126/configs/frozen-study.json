@@ -1,0 +1,71 @@
+{
+  "model_study": "backtest/experiments/models/training-target/absolute-horizons-20261126",
+  "axis": "risk_forecast_horizon",
+  "experiments": [
+    "h20",
+    "h5",
+    "h7",
+    "h9",
+    "vote"
+  ],
+  "primary": "h7",
+  "windows": {
+    "full": [
+      "2020-08-03",
+      "2026-11-20"
+    ],
+    "historical": [
+      "2020-08-03",
+      "2026-07-31"
+    ],
+    "extension": [
+      "2026-08-03",
+      "2026-11-20"
+    ]
+  },
+  "bank_windows": {
+    "summer": [
+      "2026-05-12",
+      "2026-07-20"
+    ],
+    "autumn": [
+      "2026-08-18",
+      "2026-11-20"
+    ],
+    "november": [
+      "2026-11-06",
+      "2026-11-20"
+    ]
+  },
+  "frozen_market_paths": {
+    "5": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h5/market-daily.csv",
+    "7": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/market-daily.csv",
+    "9": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h9/market-daily.csv",
+    "20": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h20/market-daily.csv"
+  },
+  "score_definition": "Equal weight mean of five inverse-transformed individual-stock predictions in eligible universe. 5-trading-day trailing mean (min periods 1). Strictly negative = risk-off at next close, 45%; otherwise 90%. No fitting or thresholds on the eval window.",
+  "vote": "One vote per smoothed H5,H7,H9 mean strictly below zero; require at least two out of three. No weights.",
+  "selection_rule": "Compare each to H20 and its own fixed cap. Evidence of incremental drawdown protection requires a shallower full-period drawdown than its own fixed control. Report CAGR tradeoffs and extension separately, no automatic promotion. H7 primary set before fits as central requested horizon.",
+  "matching": "Use dynamic full-history actual mean equity as fixed target. If gap >0.005 allow one correction using exposure only. This is ex-post attribution.",
+  "metrics": "Account fees, CAGR, drawdown, Sharpe; own-H and common-H5 recall, false-positive rate, precision, label exits inside windows. Vote evaluated against H5. Repeat on shared mature signal dates of all horizons.",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-11-25",
+  "new_model_fits_this_account_campaign": 0,
+  "cost_budget": "5 dynamic + 5 fixed, max 5 corrections plus 2 technical retries. 6h wall time after input availability. New fits separately booked by model study.",
+  "price_provider_calendar": {
+    "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7",
+    "size": 63811
+  },
+  "prior_receipts": {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/docs/harness-state.json",
+    "sha256": "47701ce9af65d1453bec0e4bc909b00f5b6ca9b6c4afba770fe99019f610735a",
+    "size": 21669
+  }
+}

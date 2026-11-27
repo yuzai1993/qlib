@@ -1,0 +1,92 @@
+{
+  "jobs": 4,
+  "full_physical_trajectories": 5,
+  "prefix_numeric_probes": 62510,
+  "annual_prefix_selections": 50,
+  "stock_prediction_receipts": 3,
+  "h7_test_days": 1146,
+  "h5_test_days": 1156,
+  "market_signals": 1186,
+  "release": "2026-11-26",
+  "training_source_exact": true,
+  "all_folds_satisfy_purge_and_embargo": true,
+  "independent_daily_source_price_checks": [
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/price-proof-2021.json",
+      "size": 372,
+      "sha256": "9ff73637f3155b39ad11ae6f6b7d48c27caa6caf2baac8dacd208bfe88fda86b"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/price-proof-2022.json",
+      "size": 375,
+      "sha256": "5a5c45c014eb92bc9790ad6d1edfc20a0367ac1b79d2d0898663e16cc1c1cdfe"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/price-proof-2023.json",
+      "size": 375,
+      "sha256": "fdfc9a118f14fbb5dc0032399e804f1774adae0af7917494d0bb0c8d878b774a"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/price-proof-2024.json",
+      "size": 375,
+      "sha256": "1ff047a1dfa1321a0d1a592413fd58faaf05bc3b21bca29cd8b67347b1f1e621"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/price-proof-2025.json",
+      "size": 375,
+      "sha256": "c289313ac3c7c9d3ee5469a0feb750be7e713254ca6e54c25755e1c3dc841bee"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/price-proof-2026.json",
+      "size": 917,
+      "sha256": "45c02fe0f1c7b9406da38647aafffbbba05ed981e29bfeac78dbd7346c4f7af3"
+    }
+  ],
+  "data_and_sources": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/final-source-audit.json",
+    "size": 106065,
+    "sha256": "d11b989dab692b957776059762ad71bab40b58c4a67edd6ca358a98d9da51ac1"
+  },
+  "report": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/reports/detail.html",
+    "size": 26625,
+    "sha256": "424df691fff01358eaa7c8a8c8196511c3823beef7e6de5c6f47f9282a6867a3"
+  },
+  "phase_m_hub": {
+    "path": "backtest/experiments/reports/phase_m_v1_report.html",
+    "size": 24914,
+    "sha256": "ac829d36b69f3afc3a9571998c519b2f39819f73835810b740197f7d3648d78a"
+  },
+  "report_links": [
+    "market-by-year.png",
+    "../data/test-market.csv",
+    "../configs/folds.json",
+    "../metrics/internal-arms.json",
+    "../metrics/market-evaluation.json",
+    "../metrics/evaluation-market_mae.json",
+    "../metrics/evaluation-top5.json",
+    "../metrics/evaluation-v5.json",
+    "../docs/price-feature-vintage.json",
+    "../docs/tail-feature-bridge.json",
+    "../../../../strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json"
+  ],
+  "browser": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/report-qa.json",
+    "size": 705,
+    "sha256": "8b83e6fde6d6599458ee3cd8596857ece7cd80d42b8b4a8eb3923e3de414b3ef"
+  },
+  "retention_dry_run": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/retention-dry-run.json",
+    "size": 53414,
+    "sha256": "d0d9c6a104a06230fe6b3019c1122a78e599e00dae84bbf95d53550003c58321"
+  },
+  "owned_sessions_protected": [
+    "absolute_h7_market_20261126_s1000",
+    "h7_es_full200_20261127_s2000",
+    "h7_es_full200_20261127_s3000",
+    "h7_es_full200_20261127_s4000",
+    "h7_es_full200_20261127_s42"
+  ],
+  "foreign_deletion_proposals": 0,
+  "temporary_root": "/private/tmp/qlib-h7-mae-20261127.kXp18u"
+}

@@ -1,0 +1,21 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "Five direct Qlib accounts, zero fits or new MLflow files, no result deletion candidates, same preexisting 143 historical warnings, zero cleanup errors. All runtime inputs durable, task-only temporary directory removed.",
+  "validation": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/validation.json",
+    "sha256": "b5f497ab508e9dd857d823a8202201d5dd99854b7452eb61d53ab6de1654eadf",
+    "size": 1356
+  },
+  "dry_run": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/result-cleanup.json",
+    "sha256": "09eae89d1812c2f5e316f947c7bc711b4e9f6ca13eac1e210d7811a8c2f8b3b3",
+    "size": 52669
+  },
+  "temporary_ownership": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/temporary-ownership.json",
+    "sha256": "b3c6fa9a74a51d490c8bfe4028b0e8065657b7e2346ab131810909f3fd533f05",
+    "size": 3177
+  }
+}

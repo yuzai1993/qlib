@@ -1,0 +1,30 @@
+{
+  "files": [
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h5/market-daily.csv",
+      "sha256": "290f4965daff0efb0a902569eac7eb96472019081b5d3bfc867be57f5a9f0c0f",
+      "size": 125323
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/market-daily.csv",
+      "sha256": "cf0a1313c078ee4281b7897dc76acc84866e8d8c7c7967737c2cfc24842a36f3",
+      "size": 125259
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h9/market-daily.csv",
+      "sha256": "ed38e82c84bbc3d1da207812556def18932a0a3df6d7d4b049404e898ce11c5a",
+      "size": 124812
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h20/market-daily.csv",
+      "sha256": "93c5dd582c4e52e862a09d76b202799b34a40c444a958f4d80722fe656b5b3a4",
+      "size": 123307
+    }
+  ],
+  "h20_same_provider_vs_archived": {
+    "max_raw_delta": 2.678301020500942e-06,
+    "mean_raw_delta": 4.1685412217036644e-07,
+    "dates_with_policy_difference": 0
+  },
+  "maturity_verified_all": true
+}

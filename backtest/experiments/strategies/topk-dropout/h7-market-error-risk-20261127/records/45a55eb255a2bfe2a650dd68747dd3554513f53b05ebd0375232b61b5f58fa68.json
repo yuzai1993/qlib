@@ -1,0 +1,100 @@
+{
+  "exp_id": "topk-dropout/h7-market-error-risk-20261127",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-27",
+  "state": "completed",
+  "display_name": "H7 市场误差早停与等误报率仓位验证",
+  "hypothesis": "Validate changing only H7 early-stopping objective on forward-fold risk decisions and compare annual validation-matched false-alarm rates.",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-26",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "test_pools": [
+    "all"
+  ],
+  "train_pool": "all",
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/v2_top5.yaml"
+  ],
+  "harness": {
+    "campaign_id": "h7-market-error-risk-20261127",
+    "attempt_id": "h7-market-error-risk-20261127/topk-dropout/h7-market-error-risk-20261127/a1"
+  },
+  "conclusion": "按前一年兑现的市场涨跌校准阈值后，市场误差早停的扣费年化为30.32%、最大回撤30.63%。原Top5早停零阈值的年化为30.96%、最大回撤30.70%；市场误差方案的相近均仓固定账户分别为28.47%、28.59%。",
+  "eval_protocol": "历史v2选股、H7滚动市场预测、90%/45%总仓位，100万元、同均仓对照",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "frozen_model_dependencies": [
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/result/h7_es_full200_20261127_s42/run_01/artifacts_root/artifacts/trained_model",
+      "size": 3599573,
+      "sha256": "7a33787caf1e7dc273fb65c5dcbb9a3832bf4c83fd8ab8c8f8e2d785857964d0"
+    },
+    {
+      "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 61984184,
+      "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+    },
+    {
+      "path": "backtest/result/h7_es_full200_20261127_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 3541291,
+      "sha256": "271bad200da7e79db2f92beedb774bdd33403d2af0a5dea9c7595144abcfc52e"
+    },
+    {
+      "path": "backtest/result/h7_es_full200_20261127_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 3531419,
+      "sha256": "f17b8577003eaff7dced11076911725cb547618f95edac2fe02d4723936a11e7"
+    },
+    {
+      "path": "backtest/result/h7_es_full200_20261127_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 3597261,
+      "sha256": "0b6c53e3bebfe69ffe616f6d809c4a041172783e415d9f0a062a77c485051524"
+    }
+  ],
+  "execution_audit": {
+    "dynamic_policies": 3,
+    "fixed_controls": 3,
+    "ledger": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/internal-jobs.jsonl"
+  }
+}

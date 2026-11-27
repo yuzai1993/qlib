@@ -1,0 +1,411 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "h7-market-error-risk-20261127",
+    "idea": "Validate changing only H7 early-stopping objective on forward-fold risk decisions and compare annual validation-matched false-alarm rates.",
+    "anchor_exp_id": "topk-dropout/h7-market-error-risk-20261127",
+    "track": "all_a_strategy",
+    "direction": "phase-m-v1-bt",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127",
+    "baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "allowed_changes": [
+      "market_risk_score_and_frozen_calibration"
+    ],
+    "selection_rule": "The prespecified primary comparison is candidate_mae_matched vs control_top5_zero. A reduction in maximum drawdown versus both the control and its own exposure-matched static comparator, and higher common-H5 recall at equal false-positive rate on forward folds, supports the joint hypothesis. Report tradeoffs; no promotion.",
+    "data_version": "2026-11-26",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/execution-sources.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/v2_top5.yaml",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/fold-calibration.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/scored-signals.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/decisions.csv.gz",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/tail-eligible.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2022-market.csv",
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2023-market.csv",
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2024-market.csv",
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2025-market.csv",
+      "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2026-market.csv"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 4,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/harness-plan.json",
+    "sha256": "13842cb601d60d74b982c598544bdf3b7d8f0ced060557654e25ba6b5efcdb8f",
+    "size": 3998
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/execution-sources.json",
+      "sha256": "fb5d019fbff18a6d0e5c90301b7a5e815c27bebcc51771f4c2a8e7fdf95a0f0d",
+      "size": 24990
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+      "sha256": "05756a15565b3054181ae173ceade1564360f5d7412d2d67ca9f5f0c88c4f69b",
+      "size": 3065
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+      "size": 1607
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/fold-calibration.json",
+      "sha256": "3c714610810e6011b031aeb71523b5376534d500928ccdc0d6c6527690987618",
+      "size": 2015
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/scored-signals.csv.gz",
+      "sha256": "344df6f8e642f4421525e6c8ae23907ccc407d17a3665b194c40dbab425fc064",
+      "size": 85840
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/decisions.csv.gz",
+      "sha256": "225ae33dd2a59e93813d7a6b48cdd096670f5c1cf943906d5e7fd76457d9e6ee",
+      "size": 3242
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "1c1e2eb57d09ff8d54180d13cb84edab2c2b2ea72ebbfdcc34afdd81fe3a6d8c",
+      "size": 63822
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "size": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/tail-eligible.pkl",
+      "sha256": "9bd8009c1e904bf3a0d9e33aae11ad7cfa002588c08313c8ebb594dc1c9f4f75",
+      "size": 483056
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "sha256": "d38e4241b143fc80c98e9c9e166d7ed4cfa3e976d2662b3f631a10f5d007a413",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "sha256": "d81e21005cb12347d652f0acd15f687dd4ec0148a41c4640687d5e544a376133",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "sha256": "d779d49d78faf26aefd9ae20a15e21847ab1f7e6271c7b5fe1c4d36a704cb161",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "sha256": "009d438d41fb9cb087261baf7debf1ef07d2b1c7600c7b55b4ac9450cdb7c05c",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+      "sha256": "28e24567153d1e7ca0c6a3693579c4dafe222f55f2a9f336d712092ed9d56de7",
+      "size": 310582
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2022-market.csv",
+      "sha256": "d831e59dd049048aa8ef032e9766156d4e3bd699d0c29ae1afbd9f6effbca5dd",
+      "size": 81558
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2023-market.csv",
+      "sha256": "665ad7657dc4fcbf2a69504138cab89c0453ce4d27e207de23d3a364842228fc",
+      "size": 81585
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2024-market.csv",
+      "sha256": "af85a0280abb3e9e22a1574681e7ef10b0b3a3b9be339bca6b72cfc1cb4175cd",
+      "size": 81669
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2025-market.csv",
+      "sha256": "273f4b4f29b75a6f808efb2d3ea522f5438296179e413f6c96cc199764893921",
+      "size": 81844
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2026-market.csv",
+      "sha256": "c431b01052bbf7a3d7823667e9515fe426a30e4fc51904110f3351ef08a401bc",
+      "size": 77172
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "8db514bd7a5c66eb8d48e5d6997c68bb9b886bd822c3a8faf33aa0fef1b4d55b",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1795711576.5859141,
+  "deadline": 1795725976.5859141,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/h7-market-error-risk-20261127": {
+      "exp_id": "topk-dropout/h7-market-error-risk-20261127",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127",
+      "round": 1,
+      "hypothesis": "Validate changing only H7 early-stopping objective on forward-fold risk decisions and compare annual validation-matched false-alarm rates.",
+      "changed_axis": "market_risk_score_and_frozen_calibration",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+          "sha256": "05756a15565b3054181ae173ceade1564360f5d7412d2d67ca9f5f0c88c4f69b",
+          "size": 3065
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "h7-market-error-risk-20261127/topk-dropout/h7-market-error-risk-20261127/a1",
+          "outcome": "succeeded",
+          "started_at": 1795711577.648968,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-es-risk-20261127.KumhFi/run.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+            "sha256": "821a1e057517bffdb17df62421a5444ab8c8fe1f274ab589b0860ff7135a9706",
+            "size": 67405
+          },
+          "finished_at": 1795711913.8652558,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+              "sha256": "821a1e057517bffdb17df62421a5444ab8c8fe1f274ab589b0860ff7135a9706",
+              "size": 67405
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/reconciliation.json",
+              "sha256": "1e7debb61437071ebfc8d970e43cc6342946dc7840a4d8177ceaed5c89c23a9a",
+              "size": 1840
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "cd6926be6943ac296212856782edac2ea4a4ab62350f0b0e44af54b6445665c0",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/reports/detail.html",
+              "sha256": "8e40cd21bc4b5ecbecd5ab6c75481f1b80b6a5aedd2970c0b034e70d75259a86",
+              "size": 9396
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+              "sha256": "194ff9eaeaaa58e8703393ea082b2140db2ebc74ca8879d783f2fdeb0b7cf82d",
+              "size": 20471
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "按前一年兑现的市场涨跌校准阈值后，市场误差早停的扣费年化为30.32%、最大回撤30.63%。原Top5早停零阈值的年化为30.96%、最大回撤30.70%；市场误差方案的相近均仓固定账户分别为28.47%、28.59%。 验证年按原方案误报数配对，到下一年度按冻结阈值发出预警。合并所有到期的五日市场收益，原方案实际召回9.24%、误报11.09%，校准后的市场误差方案分别为12.86%、11.75%。留出年度的实际误报率可能偏离校准值。 在每个留出年度的ROC曲线上取相同10%误报率，五个年度等权的召回率为原方案11.72%、市场误差方案14.51%，差值+2.79个百分点。逐年使用20个交易日的连续区块配对抽样，差值的历史95%区间为-2.41至+8.35个百分点。该ROC比较是事后排序诊断，账户只使用事前冻结的校准值。",
+      "interpretation": "年度留出测试分别核对真实市场误报、同误报率召回、相近均仓的账户最大回撤。新增四日信号尚无到期H5/H7标签。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/harness-cleanup.json",
+      "sha256": "ea485c7c1a60808138397ae93c4cad0b19a55499e93449c371c8d1401aa9f777",
+      "size": 1037
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795711576.9357371,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/h7-market-error-risk-20261127",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127",
+        "round": 1,
+        "changed_axis": "market_risk_score_and_frozen_calibration",
+        "hypothesis": "Validate changing only H7 early-stopping objective on forward-fold risk decisions and compare annual validation-matched false-alarm rates.",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795711577.64897,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/h7-market-error-risk-20261127",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-es-risk-20261127.KumhFi/run.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795711913.865258,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/h7-market-error-risk-20261127",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/evaluation.json",
+          "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/reconciliation.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795711935.772235,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/h7-market-error-risk-20261127"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795711939.6971679,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/h7-market-error-risk-20261127"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795711994.6292,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "按前一年兑现的市场涨跌校准阈值后，市场误差早停的扣费年化为30.32%、最大回撤30.63%。原Top5早停零阈值的年化为30.96%、最大回撤30.70%；市场误差方案的相近均仓固定账户分别为28.47%、28.59%。 验证年按原方案误报数配对，到下一年度按冻结阈值发出预警。合并所有到期的五日市场收益，原方案实际召回9.24%、误报11.09%，校准后的市场误差方案分别为12.86%、11.75%。留出年度的实际误报率可能偏离校准值。 在每个留出年度的ROC曲线上取相同10%误报率，五个年度等权的召回率为原方案11.72%、市场误差方案14.51%，差值+2.79个百分点。逐年使用20个交易日的连续区块配对抽样，差值的历史95%区间为-2.41至+8.35个百分点。该ROC比较是事后排序诊断，账户只使用事前冻结的校准值。",
+        "interpretation": "年度留出测试分别核对真实市场误报、同误报率召回、相近均仓的账户最大回撤。新增四日信号尚无到期H5/H7标签。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795711994.706029,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795711995.005802,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795711995.193967,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {},
+  "checksum": "a0368f4f2c6622698c8f494fa58104d05743c0c46eea1c522392f269a963d71e"
+}

@@ -1,0 +1,13 @@
+{
+  "manifest": {
+    "path": "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+    "size": 9535,
+    "sha256": "45bdf3c225c399c61f6a79bb50deb31ea68d9e12deb50931d088feb001136583"
+  },
+  "ensemble": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/v5/ensemble.pkl",
+    "size": 70871619,
+    "sha256": "4ce59bf1ba2ef50f5ed0e5aafbab5ebebcd1856931f9a753b6f35f5d4e109370"
+  },
+  "interpretation": "Current frozen v5 over comparable 2022–2026 signals; its original model-selection window overlapped these years. Context only."
+}

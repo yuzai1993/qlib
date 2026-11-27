@@ -1,0 +1,43 @@
+{
+  "supplemental_phase_id": "breadth-recovery3-exposure-20261127/defense0",
+  "new_accounts": 2,
+  "reused_accounts": 7,
+  "cumulative_accounts": 9,
+  "scientific_candidates_new": 1,
+  "fits": 0,
+  "old_state_revision": 9,
+  "old_stage_fingerprints_preserved": true,
+  "account_days": 1532,
+  "quote_fingerprint_matches_prior": true,
+  "matching_actual_weight_gap": 0.002900364088997076,
+  "matching_corrections": 0,
+  "max_amount_reconstruction_error": 2.3283064365386963e-10,
+  "max_nav_cash_fee_turnover_error_yuan": 8.493661880493164e-07,
+  "full_zero_execution_audit": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/docs/zero-execution-audit.json",
+    "sha256": "f9b41d854270fd3abc8efad378ea93a836562d11d9d46134a627ea4521ef2011",
+    "size": 1170
+  },
+  "verified_residual_retry": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/docs/residual-retry.json",
+    "sha256": "425720d625262c97c202f32adb59f5e7871e9583302bcc0b15e7d44ead2f4130",
+    "size": 317
+  },
+  "browser": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/docs/browser-check.json",
+    "sha256": "8c9f71e970a739b44e5532aa26808458f07972a93ccd38c0470c3badfbdb15ca",
+    "size": 254
+  },
+  "overview": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/overview-with-cash.html",
+    "sha256": "585ccbfd252bb27c318b73512da54afb64b5c5a7afcc184ac82c05a1abef71f5",
+    "size": 4156
+  },
+  "detail": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/reports/detail.html",
+    "sha256": "21ac474e059222db471aed4aa603d7c736cbb4334b44b83bc30cfd43f0697360",
+    "size": 14409
+  },
+  "no_new_mlruns_files": true,
+  "historical_cleanup_warnings": 143
+}

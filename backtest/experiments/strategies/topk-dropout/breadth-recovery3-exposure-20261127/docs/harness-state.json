@@ -1,0 +1,418 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "breadth-recovery3-exposure-20261127",
+    "anchor_exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+    "idea": "Scale both prespecified binary targets by 10/9, holding three-close recovery, signal chronology, stock selection, trading costs and order resizing logic fixed.",
+    "track": "all_a_strategy",
+    "direction": "phase-m-v1-bt",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+    "baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "allowed_changes": [
+      "two_target_exposures"
+    ],
+    "selection_rule": "Report all five accounts. Compare new100 vs old90 and each dynamic vs independently matched constant exposure: full net CAGR, Sharpe, drawdown amplitude, actual mean exposure; also report diagnostic windows and constant 100% reference. Verify that normal-day exposure exceeds 90% on investable days; otherwise diagnose implementation and do not claim 100% is implemented. No subsequent threshold selection or promotion.",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "data_version": "2026-11-27",
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+      "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+      "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/input-validation.json",
+      "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reproduction-sources.json",
+      "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/signal-bridge.json",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/decisions.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth3/report_normal.csv",
+      "qlib/backtest/executor.py",
+      "qlib/backtest/exchange.py",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 2,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    },
+    "supplemental_budget": "One new scientific policy; one old parent, two exposure-matched fixed accounts, one static 100% account. Maximum two exposure-only matching corrections and one technical retry, zero fits, 2h, 1 concurrent account. Prior breadth-3/5/7 experiment is closed with 12 accounts. Historical/extension periods observed, including November 23–26."
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/harness-plan.json",
+    "sha256": "fa8643215fa34cd95fbee01e510b3d3b0c09370016700ebd663d63fc29192218",
+    "size": 4358
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+      "sha256": "3352b5f1945cbf1f497bb874dcead35bcd10b23b30486b804a02b058a17a460b",
+      "size": 2761
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+      "sha256": "a396091c4a907a65529018a4ae56e4ad167189b6aa5d7d0aa4a34ec4d351d724",
+      "size": 461
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/input-validation.json",
+      "sha256": "78540614dd9334172d81f00db6241a18313d46a3f9797bb61a99724c9f902164",
+      "size": 4817
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reproduction-sources.json",
+      "sha256": "73b273a77b1a22251d6e4ad5490d7dfebcce938b234f21119b69d971a833f2a7",
+      "size": 23903
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/signal-bridge.json",
+      "sha256": "77d23ce2797e3e245f8159a4fba442137ed833113495cd837a50b15848b12253",
+      "size": 439
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "87b40cfb43cdfb1e6f40df6be344b540b6d8f3d8f059eff2b542370ca383adb4",
+      "size": 34188
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "size": 87682873
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "dea4602a23a57a944be36a3d94d9b7d1dcca382f6b053b557244380e99a94003",
+      "size": 63833
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+      "size": 1607
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/decisions.csv.gz",
+      "sha256": "0bcf7b8143653e9237e74cf819f49695dbc168b1b14d52846c483cf683f54f3a",
+      "size": 4398
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth3/report_normal.csv",
+      "sha256": "33c4e945290d4f75884ff40173a4f9e355a21f1a97c7c918d71edb2f86bb0cbe",
+      "size": 286678
+    },
+    {
+      "path": "qlib/backtest/executor.py",
+      "sha256": "83c2596f569906663c18df6dc48033e57f0a365f706f963d47f6e6301c53ea1c",
+      "size": 26612
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f",
+      "size": 1203
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "size": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "8db514bd7a5c66eb8d48e5d6997c68bb9b886bd822c3a8faf33aa0fef1b4d55b",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1795786532.287425,
+  "deadline": 1795793732.287425,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/breadth-recovery3-exposure-20261127": {
+      "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+      "round": 1,
+      "hypothesis": "Scale both prespecified binary targets by 10/9, holding three-close recovery, signal chronology, stock selection, trading costs and order resizing logic fixed.",
+      "changed_axis": "two_target_exposures",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+          "sha256": "3352b5f1945cbf1f497bb874dcead35bcd10b23b30486b804a02b058a17a460b",
+          "size": 2761
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "breadth-recovery3-exposure-20261127/topk-dropout/breadth-recovery3-exposure-20261127/a1",
+          "outcome": "succeeded",
+          "started_at": 1795786533.869966,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-recovery3-20261127-oothfa/experiment.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+            "sha256": "2568b9cf22e7f89579ba193b6592e29eaab74e77a675668f52f8fade1d2494a2",
+            "size": 84508
+          },
+          "finished_at": 1795786690.1739168,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+              "sha256": "2568b9cf22e7f89579ba193b6592e29eaab74e77a675668f52f8fade1d2494a2",
+              "size": 84508
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reconciliation.json",
+              "sha256": "78f772b8f1ac536742dffd2b780fa49c607b4d5e0f8865dc6cbc842b6a1db87f",
+              "size": 4318
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "80b8d48ed85856af4fe475b1d8fb3a0d6da60b474b94e360dc27111d40badbe9",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/detail.html",
+              "sha256": "137032b161875af7be82c63e5c8f91e7da67e069aac1a3f2408e613b2db97f53",
+              "size": 11328
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+              "sha256": "b37f621c186d34e5e4620765811f4aae0041956cf6f31690fa25b57f7cc1e253",
+              "size": 20786
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "保持三日恢复和相同的69次切换，把正常／防守目标从90%／45%提高到100%／50%，全期扣费年化由29.75%升至33.82%，夏普由1.291升至1.314，最大回撤由19.55%加深至21.40%。两条动态曲线的最大回撤均发生在2022年3月2日至4月26日。",
+      "interpretation": "新方案实际均仓81.93%。其同均仓固定账户实际持仓81.63%，扣费年化29.05%、最大回撤27.94%。恒定100%账户实际均仓99.46%，年化32.32%、回撤33.86%。新动态相对同均仓固定账户年化高4.76个百分点，回撤浅6.54个百分点。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-cleanup.json",
+      "sha256": "e58d22da504c9a426ebbb3c01e3bbc3f0ce5f8d2a7dc099b58d451e06c29cc1a",
+      "size": 1055
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795786532.831329,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+        "round": 1,
+        "changed_axis": "two_target_exposures",
+        "hypothesis": "Scale both prespecified binary targets by 10/9, holding three-close recovery, signal chronology, stock selection, trading costs and order resizing logic fixed.",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795786533.8699672,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-recovery3-20261127-oothfa/experiment.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795786690.17392,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+          "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reconciliation.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795786691.207989,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795786695.34703,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795786695.544161,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "保持三日恢复和相同的69次切换，把正常／防守目标从90%／45%提高到100%／50%，全期扣费年化由29.75%升至33.82%，夏普由1.291升至1.314，最大回撤由19.55%加深至21.40%。两条动态曲线的最大回撤均发生在2022年3月2日至4月26日。",
+        "interpretation": "新方案实际均仓81.93%。其同均仓固定账户实际持仓81.63%，扣费年化29.05%、最大回撤27.94%。恒定100%账户实际均仓99.46%，年化32.32%、回撤33.86%。新动态相对同均仓固定账户年化高4.76个百分点，回撤浅6.54个百分点。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795786695.623106,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795786755.945288,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795786756.097999,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {},
+  "checksum": "ba45f04d0595b06fb4650b14ddfbf0adb51f728a3ba9a1b4d18a106aa39cf859"
+}

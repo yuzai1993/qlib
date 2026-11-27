@@ -1,0 +1,207 @@
+{
+  "representative": "market_mae",
+  "paired_control": "top5",
+  "arms": [
+    {
+      "arm": "top5",
+      "name": "Top5 收益早停",
+      "evaluation": {
+        "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-top5.json",
+        "size": 226368,
+        "sha256": "9910ff28b9cd86f104679ca4ee07192d3545863571306edec1661c0990a1c49c"
+      },
+      "stock_predictions": {
+        "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/test-predictions-top5.json",
+        "size": 2770,
+        "sha256": "c58f7ba71546aa9ced4262158ece509f98d88a28fc46ec6ada6a62dec8e511c2"
+      },
+      "saved_models": [
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s42/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3599573,
+          "sha256": "7a33787caf1e7dc273fb65c5dcbb9a3832bf4c83fd8ab8c8f8e2d785857964d0"
+        },
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 61984184,
+          "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+        },
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s2000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3541291,
+          "sha256": "271bad200da7e79db2f92beedb774bdd33403d2af0a5dea9c7595144abcfc52e"
+        },
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s3000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3531419,
+          "sha256": "f17b8577003eaff7dced11076911725cb547618f95edac2fe02d4723936a11e7"
+        },
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s4000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3597261,
+          "sha256": "0b6c53e3bebfe69ffe616f6d809c4a041172783e415d9f0a062a77c485051524"
+        }
+      ],
+      "prefixes": {
+        "2022": {
+          "42": 60,
+          "1000": 65,
+          "2000": 54,
+          "3000": 41,
+          "4000": 56
+        },
+        "2023": {
+          "42": 1,
+          "1000": 2,
+          "2000": 83,
+          "3000": 83,
+          "4000": 3
+        },
+        "2024": {
+          "42": 68,
+          "1000": 2,
+          "2000": 1,
+          "3000": 3,
+          "4000": 1
+        },
+        "2025": {
+          "42": 175,
+          "1000": 28,
+          "2000": 184,
+          "3000": 17,
+          "4000": 40
+        },
+        "2026": {
+          "42": 39,
+          "1000": 45,
+          "2000": 22,
+          "3000": 13,
+          "4000": 5
+        }
+      }
+    },
+    {
+      "arm": "market_mae",
+      "name": "市场 MAE 早停",
+      "evaluation": {
+        "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-market_mae.json",
+        "size": 226318,
+        "sha256": "2f96046f966104995cf5e691276133d7cd3036a8fcc0b3bfa577c8494bbf08a2"
+      },
+      "stock_predictions": {
+        "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/test-predictions-market_mae.json",
+        "size": 2806,
+        "sha256": "2a4a69d831aef3abe2b3ac2217947b076b493dbc09a251ed506e1354443a7955"
+      },
+      "saved_models": [
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s42/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3599573,
+          "sha256": "7a33787caf1e7dc273fb65c5dcbb9a3832bf4c83fd8ab8c8f8e2d785857964d0"
+        },
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 61984184,
+          "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+        },
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s2000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3541291,
+          "sha256": "271bad200da7e79db2f92beedb774bdd33403d2af0a5dea9c7595144abcfc52e"
+        },
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s3000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3531419,
+          "sha256": "f17b8577003eaff7dced11076911725cb547618f95edac2fe02d4723936a11e7"
+        },
+        {
+          "path": "backtest/result/h7_es_full200_20261127_s4000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 3597261,
+          "sha256": "0b6c53e3bebfe69ffe616f6d809c4a041172783e415d9f0a062a77c485051524"
+        }
+      ],
+      "prefixes": {
+        "2022": {
+          "42": 1,
+          "1000": 1,
+          "2000": 1,
+          "3000": 1,
+          "4000": 1
+        },
+        "2023": {
+          "42": 14,
+          "1000": 25,
+          "2000": 9,
+          "3000": 10,
+          "4000": 8
+        },
+        "2024": {
+          "42": 75,
+          "1000": 75,
+          "2000": 78,
+          "3000": 75,
+          "4000": 70
+        },
+        "2025": {
+          "42": 31,
+          "1000": 11,
+          "2000": 26,
+          "3000": 44,
+          "4000": 13
+        },
+        "2026": {
+          "42": 30,
+          "1000": 40,
+          "2000": 26,
+          "3000": 20,
+          "4000": 24
+        }
+      }
+    }
+  ],
+  "folds": [
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2022-market.csv",
+      "size": 81558,
+      "sha256": "d831e59dd049048aa8ef032e9766156d4e3bd699d0c29ae1afbd9f6effbca5dd"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2023-market.csv",
+      "size": 81585,
+      "sha256": "665ad7657dc4fcbf2a69504138cab89c0453ce4d27e207de23d3a364842228fc"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2024-market.csv",
+      "size": 81669,
+      "sha256": "af85a0280abb3e9e22a1574681e7ef10b0b3a3b9be339bca6b72cfc1cb4175cd"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2025-market.csv",
+      "size": 81844,
+      "sha256": "273f4b4f29b75a6f808efb2d3ea522f5438296179e413f6c96cc199764893921"
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2026-market.csv",
+      "size": 77172,
+      "sha256": "c431b01052bbf7a3d7823667e9515fe426a30e4fc51904110f3351ef08a401bc"
+    }
+  ],
+  "test_panel": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/test-market.csv",
+    "size": 184667,
+    "sha256": "ab98a6adc5982a7b845512c30946f27a6013c0f48a4bcd6acf01f426755aa539"
+  },
+  "market_metrics": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/market-evaluation.json",
+    "size": 27010,
+    "sha256": "4e2887e6c69d88d979449513f51aa42822fe44b53428a77fee0bf16aa8e7de37"
+  },
+  "baseline_evaluation": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/evaluation-v5.json",
+    "size": 223925,
+    "sha256": "c345aaae6b101f81b8b4870e086c1a09cd5b3cc3641f84ab30428e8ba05fcc1b"
+  },
+  "real_new_fits": 4,
+  "verified_historical_complete_path": 1,
+  "summary": "2022-01-04 至 2026-11-26 共 1146 个 H7 折内成熟日。市场 MAE 早停与 Top5 收益早停的误差分别为 3.06% 和 3.07%，相差 -0.81 个基点，4/5 个年度误差下降。两者零阈值方向平衡准确率分别为 52.12% 和 49.45%，误警率分别为 11.33% 和 13.00%。按年度分层的配对区块参考区间跨过零，误差优势的大小仍不确定。按市场 MAE、Top5 和当前 v5 排列，股票排序主格 Top3×H5 的扣费算术年化依次为 6.76%、8.71%、31.02%。"
+}

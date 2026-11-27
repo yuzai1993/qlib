@@ -1,0 +1,183 @@
+{
+  "current_model_baseline": "training-target/h20-quantile10-p50-v5",
+  "paired_control": "training-target/absolute-return-h20-20261121, archived git 8a2a1698, five real boosters and predictions verified by SHA",
+  "source_branch": "codex/local-drawdown-evidence-20261125",
+  "horizons": [
+    5,
+    7,
+    9
+  ],
+  "horizon_control": 20,
+  "representative_horizon": 7,
+  "hypothesis": "Shorter individual-stock absolute returns may track near-term market reversals more promptly than H20. Compare equal-weight eligible forecasts with mature matching-horizon returns and relative-to-horizon training-mean MAE, correlation, sign balanced accuracy as diagnostics. Official stock head uses identical Top3×H5 for all. H7 is ex ante central horizon only.",
+  "label": "close(t+H+1)/close(t+1)-1; no clipping or daily normalization. Per-H training-only global affine; same existing raw H20 base index, only own finite targets, no replacement. Report historical H20 training label alignment and any input drift.",
+  "training_inputs": {
+    "features": {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "sha256": "84e3efc14caac86b0978fa5387e89614896113f3276657c107f2dfc7d3feab6b",
+      "size": 11178449
+    },
+    "labels": {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/labels/d0fba1f64cd02c02862839f79f8cdf6f11460742e059ed4be0fa5ec5a00ae34a/manifest.json",
+      "sha256": "149403d0bb65b1c2d1a7242c343b413b01bee28eb25be2849a48568109e3e0e5",
+      "size": 11111985
+    },
+    "raw": {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/raw-labels/df8476bc2982cc8e2e192282373620db7df005f5b04df6ff1c578154c24299d7/manifest.json",
+      "sha256": "6a240e72e20dca2e25ca08b8d7f73510a933e12a43e167a860a1b06b4cb7f97c",
+      "size": 11105142
+    },
+    "validation": {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/validation/50fd959518b0bbf3692afc5f35bbc2a56fa801adc49c79018d736b47e53d2fe7/manifest.json",
+      "sha256": "a4b5445d8d51aab20f5e5da0f231e49221aef4e6346bcc0ea42c0f49be59712e",
+      "size": 11122379
+    }
+  },
+  "inputs": {
+    "close_calendar": {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "size": 63811,
+      "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7"
+    },
+    "universe": {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+      "size": 162812,
+      "sha256": "caf83d50172ffd87f2bfbd9947cf2bbb13a31dea9e9be61517c9fe0da97b0faa"
+    },
+    "eligible": {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/eligible-mask.pkl",
+      "size": 65780669,
+      "sha256": "ff7472934a8a3c3d81020276dd241f2e07b086bfed71bf33a4fd32f9c11d9316"
+    },
+    "market": {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/market.pkl",
+      "size": 218722810,
+      "sha256": "19a268b2b691818172ec3261e74cca9716432302dc3125456b51f16f2be259d5"
+    },
+    "control": {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-new-s42-a1-inputs.json",
+      "size": 17642,
+      "sha256": "277049908c408a142ad3d29be91ae7ae73bd335bd639088982d7f68e5cc64725"
+    },
+    "base": {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/training-label-absolute.pkl",
+      "size": 65463264,
+      "sha256": "b34aafb672b51240a27ce2937be737b097bf3c0c164b5267ba96fe50a1b6f862"
+    },
+    "st": {
+      "path": "scripts/data_collector/tushare/st_daily.csv",
+      "size": 30324546,
+      "sha256": "b6fac00ed48c5f3cbf732f635837848dfa4e4c06d23b7b98f588dd1f78d5577c"
+    },
+    "price_bins": {
+      "n": 5514,
+      "sha256": "5958953b8e26ecc95c127ec254bd0b4ea327c5c41c160b836b897dad50b9623f"
+    }
+  },
+  "source_controls": {
+    "boosters": [
+      {
+        "path": "backtest/result/absolute_h20_market_20261121_s42/run_01/artifacts_root/artifacts/trained_model",
+        "sha256": "cc5cb9f54624c07b0e98ca9df4627230f6c01121caf14c515894ea4d05e5717f",
+        "size": 59136156
+      },
+      {
+        "path": "backtest/result/absolute_h20_market_20261121_s1000/run_01/artifacts_root/artifacts/trained_model",
+        "sha256": "308fac9dd1472d451f9ac29947f47442363f776b88360fd568043a3175cb8829",
+        "size": 59015461
+      },
+      {
+        "path": "backtest/result/absolute_h20_market_20261121_s2000/run_01/artifacts_root/artifacts/trained_model",
+        "sha256": "b70b3656a09f105fd57a2f267200e1d6988b3a7a9d57f056d8d3db6a98e77d62",
+        "size": 59350514
+      },
+      {
+        "path": "backtest/result/absolute_h20_market_20261121_s3000/run_01/artifacts_root/artifacts/trained_model",
+        "sha256": "65d69c62020b78d261eda9fc5005e28fcb0c69b330bca8e3dd2689918a782af8",
+        "size": 59004716
+      },
+      {
+        "path": "backtest/result/absolute_h20_market_20261121_s4000/run_01/artifacts_root/artifacts/trained_model",
+        "sha256": "2e44b5476c0fa94120b431f05c38756d1a7c1ccdde2a6c9c0353dd8eedc487b7",
+        "size": 59865487
+      }
+    ],
+    "predictions": [
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s3000-pred.pkl",
+        "sha256": "7fde5902c59b24e2dac73b59c6fe99c4d8c00376daeb7064c120bc33971a7b69",
+        "size": 87607926
+      },
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s42-pred.pkl",
+        "sha256": "279369de982e02496016c1c212ba33a2075618a80a33927b5d49b6943e9f3fcd",
+        "size": 87607926
+      },
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s2000-pred.pkl",
+        "sha256": "545c50ece71f536b8c5219da86919c40fc752ba09613f23b31cb3f72298f348a",
+        "size": 87607926
+      },
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s1000-pred.pkl",
+        "sha256": "24d4196cff12e9284815054cb40d46dc31ae2f957a70bee3c5c5bafebed04b01",
+        "size": 87607926
+      },
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s4000-pred.pkl",
+        "sha256": "a25998c84164de8768c0ae3427bebe43d7ccb0876d95bb17af571f2840e25007",
+        "size": 87607926
+      },
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/ensemble.pkl",
+        "sha256": "c1f63987b4cabbf46eb66eeabac2eee605fa2ef2f287a9e9cb772d7932880bf7",
+        "size": 87607951
+      },
+      {
+        "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/absolute-ensemble.pkl",
+        "sha256": "6be8c60cbc47a72a255c82e0d59ebf3d08a8d3b41b505abf28d5236f8f282a80",
+        "size": 87607951
+      }
+    ]
+  },
+  "parameters": {
+    "colsample_bytree": 0.8879,
+    "learning_rate": 0.2,
+    "subsample": 0.8789,
+    "lambda_l1": 205.6999,
+    "lambda_l2": 580.9768,
+    "max_depth": 8,
+    "num_leaves": 210,
+    "num_threads": 8,
+    "num_boost_round": 200,
+    "early_stopping_rounds": 50
+  },
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "train_window": [
+    "2004-01-02",
+    "2020-07-31"
+  ],
+  "validation_window": [
+    "2020-08-03",
+    "2026-07-31"
+  ],
+  "validation_last_signal": "2026-07-23",
+  "early_stop": "top5_h5_net_ann patience50, 200 rounds cap, same existing validation frame and day weights",
+  "prediction": "All models including H20 applied on same 11/25 vintage annual DK_I frames with six-month warmup, up to 11/20. Pair stock signals against historical H20 archive as a diagnostic. Individual predictions in absolute return units, stock rankings daily z-scored five-seed mean. Market forecast averages five inverse-transformed raw predictions on signal-date frozen eligible universe with no future eligibility.",
+  "market_label": "Equal-weight valid return over signal-date eligible universe; realized only when exit on/before 11/20; entry and exit real dates reported. Use frozen matched market price panel for account-plane outcome; report counts for each denominator.",
+  "evaluation": "All-A historical selection 2020-08-03~2026-07-31 (early stopping), descriptive extension 2026-08-03~2026-11-20. Exit within each relevant endpoint. No tuning or promotion. Official metrics use current market sources with data_version=2026-11-25.",
+  "temporary_directory": "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg",
+  "budget": {
+    "fits": 15,
+    "new_scientific_arms": 3,
+    "max_hours": 8,
+    "concurrency": 1
+  },
+  "native_scope": "Single representative H7 model native attempt. Three stable internal scientific arms, all 15 fits tracked natively, all individual receipts/metrics persisted. No independent OOS claim."
+}

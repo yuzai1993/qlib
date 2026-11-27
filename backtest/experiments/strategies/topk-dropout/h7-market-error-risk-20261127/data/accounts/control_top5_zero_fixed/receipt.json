@@ -1,0 +1,31 @@
+{
+  "name": "control_top5_zero_fixed",
+  "elapsed_seconds": 8.184985160827637,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "control_top5_zero",
+    "target": 0.8508321139452681
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/report_normal.csv",
+      "sha256": "cccfae62f28aec17de5238f3c618c90c6f534c058a02307715746a5589b56fc4",
+      "size": 222512
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/positions.csv.gz",
+      "sha256": "ff47683536ca84a720703593218ca79a0ef671b38e8406b2c56a70a296bc5237",
+      "size": 187013
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/control_top5_zero_fixed/metrics.json",
+      "sha256": "cd1c90b9043af53cfbde45878fe4263bff960d80de07d949848510a112587b01",
+      "size": 10020
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-es-risk-20261127.KumhFi/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

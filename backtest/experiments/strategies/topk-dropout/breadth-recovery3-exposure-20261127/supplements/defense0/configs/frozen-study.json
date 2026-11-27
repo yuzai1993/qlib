@@ -1,0 +1,59 @@
+{
+  "data_version": "2026-11-27",
+  "score_version": "2026-11-26",
+  "period": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "axis": "defensive_target_only",
+  "arms": {
+    "defense0": {
+      "normal": 1.0,
+      "defensive": 0.0
+    }
+  },
+  "primary": "defense0",
+  "bank_windows": {
+    "prior_full": [
+      "2020-08-03",
+      "2026-11-20"
+    ],
+    "november_old": [
+      "2026-11-06",
+      "2026-11-20"
+    ],
+    "new4": [
+      "2026-11-23",
+      "2026-11-26"
+    ],
+    "summer": [
+      "2026-05-12",
+      "2026-07-20"
+    ],
+    "autumn": [
+      "2026-08-18",
+      "2026-11-20"
+    ]
+  },
+  "question": "Keep normal at 100% and reduce the defensive cap from 38.2% to exactly zero with the existing below-MA60 AND breadth below 40% trigger and three-clear-close recovery.",
+  "selection": "Report full and prespecified window net returns, drawdown, actual normal and defensive exposure, Sharpe; compare with own achieved-mean matched constant account and all seven prior real accounts. Reconcile every zero-cap stock, sellability each day, residual market value and timing, zero defensive buys, retry on subsequent days and return-to-normal buying. Daily close fills mean the first defensive day still bears prior holdings P&L. No tuning or further policy arms.",
+  "formula": "Weak = EW market NAV below 60-session MA AND share of eligible stocks above their own MA20 strictly below 40%. Any weak close cuts the target at the next close. Restore after three consecutive non-weak closes. Initialize in normal mode. Identical weak signals, only normal/defensive target levels change; raw caps do not scale account returns.",
+  "exposure_measurement": "State-conditioned actual exposure uses daily closing holdings/net assets grouped by the applied prior-close cap. Report all days including initial all-cash row, non-empty-stock sessions separately. First close has no prior score and no fill. Full-window matched fixed targets are ex post diagnostic, within 0.005 actual mean, single correction from weights only.",
+  "base_stock_selection": "Exact v2/s5 signal/top5/drop1/hold1/f100; base strategy risk_degree=.90 generates the same reference basket prescription for every arm. Final order sizing uses actual target * executable NAV minus fees and nontradable holdings, including 1.00. Verify order-budget identity and extra filed orders vs 90%.",
+  "budget": "Only two new accounts (dynamic and exposure-matched constant) and at most one exposure-only target correction within 0.005 achieved mean; fixed model, no fitting, two hours, serial accounts. Seven old accounts, cumulative nine expected.",
+  "initial_cash": 1000000,
+  "temporary_root": "/private/tmp/qlib-defense0-20261127-y5Yj7X",
+  "phase_id": "breadth-recovery3-exposure-20261127/defense0",
+  "parent_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+  "formal_tracking": "The original harness is closed and does not support adding a phase. Keep its contract, evaluation, early journal and report immutable. This supplement uses its own finite job and phase ledger, one additional registry event on original exp_id, additive overview and an independent result archive.",
+  "plan_frozen_at": 1795789101.348427,
+  "execution_audit": "Trading adapter identical after changing guard 0<cap<=1 to 0<=cap<=1. Zero stock budget keeps locked inventory, liquidates permitted whole holding and suppresses all buys. Passive instrumentation observes each held stock on each low-target day; each close rebuilds target from holdings. Cash earns zero. Initial normal target 100%, first day no prior score. Same quote fingerprint required before either run.",
+  "frozen_parent_phase": "breadth-recovery3-exposure-20261127/defense382"
+}

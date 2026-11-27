@@ -1,0 +1,10 @@
+{
+  "stage": "validation transport only, no fits",
+  "reason": "Pandas iloc[rows, column-list] selects columns first, creating whole-frame copy for each row chunk. Use direct Series NumPy views then stack sliced rows only. Canonical full frame and mask signatures checked in each preparation attempt.",
+  "source_sha": "c06dcd454621abe810655f82c30c3ea6cb788ad04d908f54ec257913f5f489ad",
+  "command": [
+    "/opt/anaconda3/envs/qlib/bin/python",
+    "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/prepare.py",
+    "valid"
+  ]
+}

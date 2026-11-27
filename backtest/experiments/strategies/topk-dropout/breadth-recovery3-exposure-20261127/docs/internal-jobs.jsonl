@@ -1,0 +1,10 @@
+{"job": "old90", "kind": "account", "status": "running", "time": 1795786565.643253, "policy": "old90", "signal_date": "prior close", "initial_cap": 0.9}
+{"job": "old90", "kind": "account", "status": "succeeded", "time": 1795786576.263315, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/receipt.json"}
+{"job": "old90_fixed", "kind": "account", "status": "running", "time": 1795786576.8685539, "policy": "fixed", "paired": "old90", "target": 0.738867897336093, "initial_cap": 0.738867897336093}
+{"job": "old90_fixed", "kind": "account", "status": "succeeded", "time": 1795786587.367713, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/receipt.json"}
+{"job": "new100", "kind": "account", "status": "running", "time": 1795786587.965004, "policy": "new100", "signal_date": "prior close", "initial_cap": 1.0}
+{"job": "new100", "kind": "account", "status": "succeeded", "time": 1795786598.1077812, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/receipt.json"}
+{"job": "new100_fixed", "kind": "account", "status": "running", "time": 1795786598.744713, "policy": "fixed", "paired": "new100", "target": 0.8193408900536758, "initial_cap": 0.8193408900536758}
+{"job": "new100_fixed", "kind": "account", "status": "succeeded", "time": 1795786609.569639, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/receipt.json"}
+{"job": "always100", "kind": "account", "status": "running", "time": 1795786610.167128, "policy": "constant100", "initial_cap": 1.0}
+{"job": "always100", "kind": "account", "status": "succeeded", "time": 1795786620.785585, "receipt": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/receipt.json"}

@@ -1,0 +1,388 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "breadth-tiers-20261126",
+    "anchor_exp_id": "topk-dropout/breadth-tiers-20261126",
+    "idea": "Can multi-level breadth conditioning reduce drawdown vs the same-snapshot binary parent and its own equal-average-exposure account? Does using golden cuts help versus rounded cuts when the target cap schedule is identical?",
+    "track": "all_a_strategy",
+    "direction": "phase-m-v1-bt",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126",
+    "baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "allowed_changes": [
+      "breadth_to_target_exposure"
+    ],
+    "selection_rule": "Report every predeclared cell. Primary gold45 vs original and independently matched fixed. Support for drawdown improvement requires smaller (less severe) full-window net MDD than BOTH, with CAGR and Sharpe shown jointly. No return-based calibration. Same cuts plus lower floor isolates extra deleveraging; same floor plus changed cuts tests whether exact golden thresholds matter. All windows already inspected historically; only diagnostic.",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "data_version": "2026-11-25",
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/frozen-study.json",
+      "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/input-validation.json",
+      "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reproduction-sources.json",
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/market-signals.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth5/report_normal.csv",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "qlib/backtest/exchange.py",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 2,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    },
+    "supplemental_budget": "4 new policy cells + 1 repeated binary parent + 5 matched fixed controls. Up to 5 prespecified exposure-only matching corrections, up to 1 full technical retry. Zero fits. Closing predecessor recorded 12 account jobs; prior market-risk and threshold rounds 56+10, 5 fits. No fresh out-of-sample window."
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/harness-plan.json",
+    "sha256": "e0d992287589867081a84d2dbf9445b34f33a77e5d6cef04abd97e9c74c59fb6",
+    "size": 3853
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/frozen-study.json",
+      "sha256": "b3015e5bb831cd89c2b40684e635d78a6a2714d96b7f4b28788c875c72e4ffb0",
+      "size": 3062
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/input-validation.json",
+      "sha256": "05f5f2730fefe1e06c567a3cf3f69875e2debf217babf7a00eb7632f903a538c",
+      "size": 4204
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reproduction-sources.json",
+      "sha256": "31b1b795b03935195eeb1df4120e825efa1692482140d69a472b0fc50a33da72",
+      "size": 20769
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "sha256": "0a18ef1556af5e4cc5339bcc6db6c9d5724eb174170227122a5d8e4f7a572afe",
+      "size": 81628634
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+      "sha256": "f7284465fcaa5288080df02e42471fcb1d186202fa7e8b67b020ccb4f1d4dc1d",
+      "size": 39538
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "87b40cfb43cdfb1e6f40df6be344b540b6d8f3d8f059eff2b542370ca383adb4",
+      "size": 34188
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/market-signals.csv.gz",
+      "sha256": "56be9eb51e2d23e36208da3ee8a422c92eb4cb6ead9b0e17b3e5fc04e1f23602",
+      "size": 41018
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth5/report_normal.csv",
+      "sha256": "cbc07cc4ca2b799a982000f821f801cc57ea2d98a0222446fa6b30a453e71346",
+      "size": 286634
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+      "size": 1607
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7",
+      "size": 63811
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f",
+      "size": 1203
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "8db514bd7a5c66eb8d48e5d6997c68bb9b886bd822c3a8faf33aa0fef1b4d55b",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1795622911.788647,
+  "deadline": 1795630111.788647,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/breadth-tiers-20261126": {
+      "exp_id": "topk-dropout/breadth-tiers-20261126",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126",
+      "round": 1,
+      "hypothesis": "Can multi-level breadth conditioning reduce drawdown vs the same-snapshot binary parent and its own equal-average-exposure account? Does using golden cuts help versus rounded cuts when the target cap schedule is identical?",
+      "changed_axis": "breadth_to_target_exposure",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/frozen-study.json",
+          "sha256": "b3015e5bb831cd89c2b40684e635d78a6a2714d96b7f4b28788c875c72e4ffb0",
+          "size": 3062
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "breadth-tiers-20261126/topk-dropout/breadth-tiers-20261126/a1",
+          "outcome": "succeeded",
+          "started_at": 1795622913.349531,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-tiers-20261126-KKfsDI/experiment.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/metrics/evaluation.json",
+            "sha256": "f52f457651a5a2c3d410716968445c86b6059eb3e3b6273853a51b8944a70596",
+            "size": 84814
+          },
+          "finished_at": 1795623140.689976,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/metrics/evaluation.json",
+              "sha256": "f52f457651a5a2c3d410716968445c86b6059eb3e3b6273853a51b8944a70596",
+              "size": 84814
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reconciliation.json",
+              "sha256": "d5b6633ddac8f0a3adac87a5a08ea91eacc90a59ab7f4eb8c87d471e43f819b2",
+              "size": 8594
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "eff7ea404c2a0e9cabafdbff1e9019142c19cf93b10055cb1ffaab72b7ad4d0d",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/reports/detail.html",
+              "sha256": "e468538072cfac3c94251689eb4d7210e4e61088f3a7a8dfc2972891022df86b",
+              "size": 13264
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+              "sha256": "cfa3470f70c22c9f60b41f335930230b3bdb137d6fe1c06b1e6f31936ef53a4c",
+              "size": 19560
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "黄金切点、最低45%仓的四档方案，全期最大回撤20.69%，比同均仓固定账户的25.52%小4.84个百分点，比原两档的20.94%小0.25个百分点。其扣费年化23.09%，低于原版25.48%及配对固定仓的26.70%；仓位切换由59次增加到134次。",
+      "interpretation": "相同黄金切点下，最低仓位由45%降至30%，回撤幅度从20.69%降至18.26%，年化从23.09%降至19.86%。整数切点采用相同降仓幅度，回撤从20.06%降至19.21%，年化从22.72%降至19.03%。两套切点的回撤排序随最低仓位反转，四档方案的夏普都低于原版。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/harness-cleanup.json",
+      "sha256": "4aed1e7fd03c637601ae507793e32a753f0dfc19fd939c851dfc5b6eb58eed40",
+      "size": 1081
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795622912.321621,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/breadth-tiers-20261126",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126",
+        "round": 1,
+        "changed_axis": "breadth_to_target_exposure",
+        "hypothesis": "Can multi-level breadth conditioning reduce drawdown vs the same-snapshot binary parent and its own equal-average-exposure account? Does using golden cuts help versus rounded cuts when the target cap schedule is identical?",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/frozen-study.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795622913.3495328,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/breadth-tiers-20261126",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-tiers-20261126-KKfsDI/experiment.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795623140.689982,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/breadth-tiers-20261126",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/metrics/evaluation.json",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/metrics/evaluation.json",
+          "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reconciliation.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795623141.708134,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/breadth-tiers-20261126"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795623145.8915682,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/breadth-tiers-20261126"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795623146.106768,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "黄金切点、最低45%仓的四档方案，全期最大回撤20.69%，比同均仓固定账户的25.52%小4.84个百分点，比原两档的20.94%小0.25个百分点。其扣费年化23.09%，低于原版25.48%及配对固定仓的26.70%；仓位切换由59次增加到134次。",
+        "interpretation": "相同黄金切点下，最低仓位由45%降至30%，回撤幅度从20.69%降至18.26%，年化从23.09%降至19.86%。整数切点采用相同降仓幅度，回撤从20.06%降至19.21%，年化从22.72%降至19.03%。两套切点的回撤排序随最低仓位反转，四档方案的夏普都低于原版。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795623146.201519,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795623243.358023,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795623243.5123289,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {},
+  "checksum": "0e2aa88225647df6155a83a9ce03197b2abb9863b803af44cff2af47f6b3bd58"
+}

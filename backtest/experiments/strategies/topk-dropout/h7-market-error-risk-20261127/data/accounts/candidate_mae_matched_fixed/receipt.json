@@ -1,0 +1,31 @@
+{
+  "name": "candidate_mae_matched_fixed",
+  "elapsed_seconds": 8.156857013702393,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "candidate_mae_matched",
+    "target": 0.8371149999086107
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/report_normal.csv",
+      "sha256": "df18960afa928f8040e1d04423b43682fc7e106b4dc230637d8a2ffe9927d2a2",
+      "size": 222401
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/positions.csv.gz",
+      "sha256": "733f4e8963e341e0eb9a699da312399a9cba12303507944ff06990f41d0fb80f",
+      "size": 187147
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/accounts/candidate_mae_matched_fixed/metrics.json",
+      "sha256": "d4d9846e70e90fa897b4a8e6638e72d821f1cf68bec5567be0793bc1774222f4",
+      "size": 10027
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-es-risk-20261127.KumhFi/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

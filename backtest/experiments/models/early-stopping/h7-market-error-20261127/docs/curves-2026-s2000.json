@@ -1,0 +1,59 @@
+{
+  "horizon": 7,
+  "year": 2026,
+  "seed": 2000,
+  "source": {
+    "path": "backtest/result/h7_es_full200_20261127_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "size": 3541291,
+    "sha256": "271bad200da7e79db2f92beedb774bdd33403d2af0a5dea9c7595144abcfc52e"
+  },
+  "source_panel": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/panel-2026.json",
+    "size": 876,
+    "sha256": "5f612dd38da7fef30f71de29d776587a767dbca2b1b9172c2321b85f9a5e4878"
+  },
+  "data": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/curves/2026-s2000.npz",
+    "size": 459798,
+    "sha256": "d316744c35e78371e5f721d2cb09b883292a82922c6ffb766b8860bef21eb897"
+  },
+  "iterations": 200,
+  "n_days": 217,
+  "direct_prefix_numeric_max_abs": 0.0,
+  "direct_prefix_probes": 1862,
+  "official_top5_name_and_return_probes": [
+    [
+      "2026-01-05",
+      1
+    ],
+    [
+      "2026-01-05",
+      20
+    ],
+    [
+      "2026-01-05",
+      100
+    ],
+    [
+      "2026-01-05",
+      200
+    ],
+    [
+      "2026-06-18",
+      1
+    ],
+    [
+      "2026-06-18",
+      20
+    ],
+    [
+      "2026-06-18",
+      100
+    ],
+    [
+      "2026-06-18",
+      200
+    ]
+  ],
+  "elapsed": 12.004901292268187
+}

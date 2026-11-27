@@ -1,0 +1,195 @@
+{
+  "purpose": "Supplementary sensitivity only; does not select thresholds or model. Paired differences versus H20 on common signals whose H20 has matured. Ground truth = H5 equal-weight eligible market return < 0. Each resample preserves model/date pairing. Circular moving-block percentile intervals, 2,000 replicates per length, seed 20261126 + block length. Regime shifts, model selection uncertainty, and multiple comparisons are not modeled.",
+  "mature_signal_days": 1507,
+  "outcome_down_days": 705,
+  "paired_intervals": {
+    "20": {
+      "h5": {
+        "recall": {
+          "difference": 0.011347517730496455,
+          "interval_95": [
+            -0.021677028722498545,
+            0.04947634504618392
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.0012468827930174563,
+          "interval_95": [
+            -0.032578631974415496,
+            0.03491656288541039
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.010100634937478998,
+          "interval_95": [
+            -0.02739587968532561,
+            0.05257750780568321
+          ]
+        }
+      },
+      "h7": {
+        "recall": {
+          "difference": 0.251063829787234,
+          "interval_95": [
+            0.18409079335203304,
+            0.32520601551080064
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.18703241895261846,
+          "interval_95": [
+            0.12428612796642302,
+            0.2542816681873478
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.06403141083461555,
+          "interval_95": [
+            -0.0008537596080144913,
+            0.13187007942814905
+          ]
+        }
+      },
+      "h9": {
+        "recall": {
+          "difference": 0.09219858156028368,
+          "interval_95": [
+            0.05124450951683748,
+            0.14050847613162934
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.06109725685785536,
+          "interval_95": [
+            0.01987364333798509,
+            0.10802436220222612
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.031101324702428323,
+          "interval_95": [
+            -0.015194847835742414,
+            0.07717493772667003
+          ]
+        }
+      },
+      "vote": {
+        "recall": {
+          "difference": 0.09219858156028368,
+          "interval_95": [
+            0.05124450951683748,
+            0.14050847613162934
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.06733167082294264,
+          "interval_95": [
+            0.025634517766497462,
+            0.11533708686750511
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.02486691073734104,
+          "interval_95": [
+            -0.02225858250396807,
+            0.07144392225533124
+          ]
+        }
+      }
+    },
+    "60": {
+      "h5": {
+        "recall": {
+          "difference": 0.011347517730496455,
+          "interval_95": [
+            -0.024638177486599168,
+            0.05430729668916742
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.0012468827930174563,
+          "interval_95": [
+            -0.03917250433214246,
+            0.036176022292666046
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.010100634937478998,
+          "interval_95": [
+            -0.026710490428441955,
+            0.05362475033455018
+          ]
+        }
+      },
+      "h7": {
+        "recall": {
+          "difference": 0.251063829787234,
+          "interval_95": [
+            0.18462645634664754,
+            0.32560230306539284
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.18703241895261846,
+          "interval_95": [
+            0.12132532218739116,
+            0.25976626016260157
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.06403141083461555,
+          "interval_95": [
+            -0.003959022246428894,
+            0.13502521380621463
+          ]
+        }
+      },
+      "h9": {
+        "recall": {
+          "difference": 0.09219858156028368,
+          "interval_95": [
+            0.0527046783625731,
+            0.14159417383238487
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.06109725685785536,
+          "interval_95": [
+            0.01668076070065328,
+            0.11758029172087926
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.031101324702428323,
+          "interval_95": [
+            -0.017289771346536552,
+            0.08289177851706764
+          ]
+        }
+      },
+      "vote": {
+        "recall": {
+          "difference": 0.09219858156028368,
+          "interval_95": [
+            0.0527046783625731,
+            0.14159417383238487
+          ]
+        },
+        "false_alarm_rate": {
+          "difference": 0.06733167082294264,
+          "interval_95": [
+            0.023222084367245658,
+            0.12418833475419151
+          ]
+        },
+        "recall_minus_false_alarm_rate": {
+          "difference": 0.02486691073734104,
+          "interval_95": [
+            -0.022996308631271688,
+            0.07602218614299659
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,617 @@
+{
+  "definition": "Daily Top3 over the same formal H5 usable labels and t+1 tradability, exact canonical selection by original row-priority over ties. Fractions count shared names /3; pairwise comparisons use all shared days.",
+  "arms": {
+    "5": {
+      "score_quality": {
+        "ensemble": {
+          "raw_min": -24.9508788828514,
+          "raw_max": 33.01564078803328,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s42-pred": {
+          "raw_min": -0.16948961131723148,
+          "raw_max": 0.167827271941952,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 0.7772750686552411,
+          "constant_days": 0
+        },
+        "s1000-pred": {
+          "raw_min": -0.19543562570437784,
+          "raw_max": 0.18606162425570447,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 0.9586875497748119,
+          "constant_days": 0
+        },
+        "s2000-pred": {
+          "raw_min": -0.0854939262950144,
+          "raw_max": 0.08409902659835637,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 0.14778004503236702,
+          "constant_days": 0
+        },
+        "s3000-pred": {
+          "raw_min": -0.2769562913965955,
+          "raw_max": 0.21337891660895464,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s4000-pred": {
+          "raw_min": -0.20894016204081514,
+          "raw_max": 0.17690271565484497,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 0.8900834942586295,
+          "constant_days": 0
+        }
+      },
+      "pairwise_top3": [
+        {
+          "a": "ensemble",
+          "b": "s42-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5784056066579063,
+          "all3_same": 0.13863337713534823
+        },
+        {
+          "a": "ensemble",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5788436268068331,
+          "all3_same": 0.15768725361366623
+        },
+        {
+          "a": "ensemble",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.47941305300043807,
+          "all3_same": 0.08672798948751642
+        },
+        {
+          "a": "ensemble",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5260621988611476,
+          "all3_same": 0.10446780551905388
+        },
+        {
+          "a": "ensemble",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5538764783180027,
+          "all3_same": 0.14848883048620237
+        },
+        {
+          "a": "s42-pred",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4275076653526062,
+          "all3_same": 0.06044678055190539
+        },
+        {
+          "a": "s42-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.33355234340779677,
+          "all3_same": 0.02890932982917214
+        },
+        {
+          "a": "s42-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3795444590451161,
+          "all3_same": 0.03350854139290407
+        },
+        {
+          "a": "s42-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3979413053000438,
+          "all3_same": 0.04730617608409987
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.32544897065265005,
+          "all3_same": 0.019053876478318004
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.38523872098116513,
+          "all3_same": 0.03876478318002628
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.38501971090670173,
+          "all3_same": 0.04402102496714849
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.27989487516425754,
+          "all3_same": 0.0164257555847569
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3293911519929917,
+          "all3_same": 0.035479632063074903
+        },
+        {
+          "a": "s3000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3690319754708717,
+          "all3_same": 0.03350854139290407
+        }
+      ]
+    },
+    "7": {
+      "score_quality": {
+        "ensemble": {
+          "raw_min": -17.873813495457686,
+          "raw_max": 23.73239606533723,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s42-pred": {
+          "raw_min": -0.3264854209713535,
+          "raw_max": 0.2706606803741573,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s1000-pred": {
+          "raw_min": -0.33749182199851124,
+          "raw_max": 0.30995403795363663,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s2000-pred": {
+          "raw_min": -0.36255160628493277,
+          "raw_max": 0.31459188147284256,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s3000-pred": {
+          "raw_min": -0.3329012852973839,
+          "raw_max": 0.3190818892244991,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s4000-pred": {
+          "raw_min": -0.34845899234590555,
+          "raw_max": 0.3293069957730628,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        }
+      },
+      "pairwise_top3": [
+        {
+          "a": "ensemble",
+          "b": "s42-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5091984231274639,
+          "all3_same": 0.10315374507227333
+        },
+        {
+          "a": "ensemble",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5832238282961016,
+          "all3_same": 0.15505913272010513
+        },
+        {
+          "a": "ensemble",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5788436268068331,
+          "all3_same": 0.12614980289093297
+        },
+        {
+          "a": "ensemble",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5840998685939554,
+          "all3_same": 0.1557161629434954
+        },
+        {
+          "a": "ensemble",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5985545335085414,
+          "all3_same": 0.1590013140604468
+        },
+        {
+          "a": "s42-pred",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3374945247481384,
+          "all3_same": 0.022996057818659658
+        },
+        {
+          "a": "s42-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3442838370565046,
+          "all3_same": 0.03153745072273324
+        },
+        {
+          "a": "s42-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.33267630310994306,
+          "all3_same": 0.021681997371879105
+        },
+        {
+          "a": "s42-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3458169075777486,
+          "all3_same": 0.0328515111695138
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.41261498028909327,
+          "all3_same": 0.04467805519053877
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4194042925974595,
+          "all3_same": 0.04664914586070959
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.43123083661848444,
+          "all3_same": 0.05059132720105125
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4211563731931669,
+          "all3_same": 0.04139290407358739
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4264126149802891,
+          "all3_same": 0.04533508541392904
+        },
+        {
+          "a": "s3000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4419623302671923,
+          "all3_same": 0.05913272010512484
+        }
+      ]
+    },
+    "9": {
+      "score_quality": {
+        "ensemble": {
+          "raw_min": -19.402973978810245,
+          "raw_max": 23.896570940909637,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s42-pred": {
+          "raw_min": -0.33613795697434323,
+          "raw_max": 0.38723663547272874,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s1000-pred": {
+          "raw_min": -0.18937658136711177,
+          "raw_max": 0.27279849453677935,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 0.858506828546082,
+          "constant_days": 0
+        },
+        "s2000-pred": {
+          "raw_min": -0.34806012210321696,
+          "raw_max": 0.37115931807440755,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s3000-pred": {
+          "raw_min": -0.355335129405595,
+          "raw_max": 0.37326408549522866,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s4000-pred": {
+          "raw_min": -0.3059114226571558,
+          "raw_max": 0.39047180287873395,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        }
+      },
+      "pairwise_top3": [
+        {
+          "a": "ensemble",
+          "b": "s42-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.604029785370127,
+          "all3_same": 0.16294349540078842
+        },
+        {
+          "a": "ensemble",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4439334209373631,
+          "all3_same": 0.06701708278580815
+        },
+        {
+          "a": "ensemble",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5781865965834428,
+          "all3_same": 0.15768725361366623
+        },
+        {
+          "a": "ensemble",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5448970652650021,
+          "all3_same": 0.12417871222076216
+        },
+        {
+          "a": "ensemble",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5943933420937363,
+          "all3_same": 0.1636005256241787
+        },
+        {
+          "a": "s42-pred",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.31230836618484453,
+          "all3_same": 0.022996057818659658
+        },
+        {
+          "a": "s42-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4456855015330705,
+          "all3_same": 0.06504599211563732
+        },
+        {
+          "a": "s42-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4281646955759965,
+          "all3_same": 0.053219448094612355
+        },
+        {
+          "a": "s42-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4305738063950942,
+          "all3_same": 0.04862023653088042
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.2691633815155497,
+          "all3_same": 0.013797634691195795
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.24529128339903636,
+          "all3_same": 0.013797634691195795
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.3434077967586509,
+          "all3_same": 0.030223390275952694
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4522558037669733,
+          "all3_same": 0.06110381077529566
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.40516863775733686,
+          "all3_same": 0.047963206307490146
+        },
+        {
+          "a": "s3000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.38677179150240915,
+          "all3_same": 0.04204993429697766
+        }
+      ]
+    },
+    "20": {
+      "score_quality": {
+        "ensemble": {
+          "raw_min": -18.112416600913782,
+          "raw_max": 17.456397649907323,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s42-pred": {
+          "raw_min": -0.3909099581466465,
+          "raw_max": 0.3338727676420489,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s1000-pred": {
+          "raw_min": -0.38002477045703265,
+          "raw_max": 0.3376132137718736,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s2000-pred": {
+          "raw_min": -0.4228332408749419,
+          "raw_max": 0.3456679529228151,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s3000-pred": {
+          "raw_min": -0.3675962775874642,
+          "raw_max": 0.29118666115440367,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        },
+        "s4000-pred": {
+          "raw_min": -0.48045361886973437,
+          "raw_max": 0.3817372831834125,
+          "finite_fraction": 1.0,
+          "daily_median_unique_fraction": 1.0,
+          "constant_days": 0
+        }
+      },
+      "pairwise_top3": [
+        {
+          "a": "ensemble",
+          "b": "s42-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.6329391151992992,
+          "all3_same": 0.19250985545335086
+        },
+        {
+          "a": "ensemble",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.6289969338589575,
+          "all3_same": 0.19185282522996058
+        },
+        {
+          "a": "ensemble",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.6233026719229084,
+          "all3_same": 0.19973718791064388
+        },
+        {
+          "a": "ensemble",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.6373193166885677,
+          "all3_same": 0.20959264126149804
+        },
+        {
+          "a": "ensemble",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.5908891809023215,
+          "all3_same": 0.15243101182654403
+        },
+        {
+          "a": "s42-pred",
+          "b": "s1000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4886114761279019,
+          "all3_same": 0.0795006570302234
+        },
+        {
+          "a": "s42-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.46452036793692514,
+          "all3_same": 0.07424441524310119
+        },
+        {
+          "a": "s42-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.48948751642575555,
+          "all3_same": 0.08344283837056504
+        },
+        {
+          "a": "s42-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4410862899693386,
+          "all3_same": 0.06438896189224705
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s2000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4542268944371441,
+          "all3_same": 0.07161629434954007
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.4875164257555848,
+          "all3_same": 0.08935611038107753
+        },
+        {
+          "a": "s1000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.42093736311870344,
+          "all3_same": 0.04467805519053877
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s3000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.46452036793692514,
+          "all3_same": 0.08278580814717477
+        },
+        {
+          "a": "s2000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.463425317564608,
+          "all3_same": 0.07030223390275953
+        },
+        {
+          "a": "s3000-pred",
+          "b": "s4000-pred",
+          "n": 1522,
+          "mean_name_overlap_fraction": 0.43911519929916776,
+          "all3_same": 0.06176084099868594
+        }
+      ]
+    }
+  }
+}

@@ -1,3 +1,5 @@
+> 2026-10-31 归档清理说明：只检查旧 CSI1000 归档配置的测试已随归档删除；下方命令改用当前归档完整性测试，训练执行功能测试继续保留。
+
 # B5 Rolling Retrain and Vol-Scaled Label Experiments Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -28,7 +30,7 @@
 ### Task 1: Rolling fold generation and parent-session runner
 
 **Files:**
-- Create: `backtest/scripts/run_rolling_retrain.py`
+- Create: `backtest/scripts/train/run_rolling_retrain.py`
 - Create: `tests/backtest/test_run_rolling_retrain.py`
 
 **Interfaces:**
@@ -78,7 +80,7 @@ Run: `/opt/anaconda3/envs/qlib/bin/python -m pytest tests/backtest/test_run_roll
 ### Task 2: Canonical rolling multi-pool IC evaluation
 
 **Files:**
-- Modify: `backtest/scripts/eval_ic_multi_pool.py`
+- Modify: `backtest/scripts/evaluate/eval_ic_multi_pool.py`
 - Modify: `tests/backtest/test_eval_ic_multi_pool.py`
 
 **Interfaces:**
@@ -114,7 +116,7 @@ Run: `/opt/anaconda3/envs/qlib/bin/python -m pytest tests/backtest/test_eval_ic_
 ### Task 3: Rolling-aware cleanup retention
 
 **Files:**
-- Modify: `backtest/scripts/cleanup_experiment_artifacts.py`
+- Modify: `backtest/scripts/maintenance/cleanup_experiment_artifacts.py`
 - Modify: `tests/backtest/test_cleanup_experiment_artifacts.py`
 
 **Interfaces:**
@@ -142,7 +144,7 @@ Run: `/opt/anaconda3/envs/qlib/bin/python -m pytest tests/backtest/test_cleanup_
 **Files:**
 - Create: `backtest/configs/label-risk-adjustment/vol20-scaled/lra_vol20_scaled_s{seed}.yaml` for all five seeds
 - Modify: `backtest/experiments/registry.jsonl`
-- Create: `backtest/experiments/ic/lra_vol20_scaled_test_1d.json`
+- Create: `backtest/experiments/label-risk-adjustment/vol20-scaled/metrics/lra_vol20_scaled_test_1d.json`
 
 **Interfaces:**
 - Consumes: B5 configs and ordinary train-only/evaluator scripts.
@@ -164,7 +166,7 @@ Run the phase-M config tests and a focused Qlib expression load over a short his
 
 - [ ] **Step 3: Train all five seeds**
 
-Run each YAML through `backtest/scripts/run_backtest.py`; require exit code zero and capture all five session names.
+Run each YAML through `backtest/scripts/train/run_backtest.py`; require exit code zero and capture all five session names.
 
 - [ ] **Step 4: Evaluate all three pools**
 
@@ -179,7 +181,7 @@ Add five-seed mean/std metrics, CSI1000 seed-paired comparison versus B5, data v
 **Files:**
 - Create: `backtest/configs/train-schedule/expanding-annual/ts_expanding_annual_s{seed}.yaml` for all five seeds
 - Modify: `backtest/experiments/registry.jsonl`
-- Create: `backtest/experiments/ic/ts_expanding_annual_test_1d.json`
+- Create: `backtest/experiments/train-schedule/expanding-annual/metrics/ts_expanding_annual_test_1d.json`
 
 **Interfaces:**
 - Consumes: Task 1 runner and Task 2 evaluator.
@@ -204,7 +206,7 @@ Record full metrics, CSI1000 seed-paired comparison, fold/year diagnostics, resu
 ### Task 6: Report, cleanup, and final verification
 
 **Files:**
-- Modify: `backtest/experiments/report.html` through its generator only
+- Modify: `backtest/experiments/reports/report.html` through its generator only
 
 **Interfaces:**
 - Consumes: finalized registry.
@@ -225,7 +227,7 @@ Run:
   tests/backtest/test_eval_ic_multi_pool.py \
   tests/backtest/test_cleanup_experiment_artifacts.py \
   tests/backtest/test_build_experiment_report.py \
-  tests/backtest/test_phase_m_train_only_configs.py -q
+  tests/backtest/test_research_archive.py -q
 ```
 
 - [ ] **Step 3: Dry-run cleanup and inspect the complete plan**

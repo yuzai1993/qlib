@@ -1,0 +1,79 @@
+{
+  "exp_id": "topk-dropout/trend-reentry-20261127",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-27",
+  "state": "completed",
+  "display_name": "黄金四档回补的60日均线确认",
+  "hypothesis": "Requiring two consecutive market closes back above MA60 before a breadth-led upgrade may limit renewed losses but miss initial rebounds.",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-26",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "test_pools": [
+    "all"
+  ],
+  "train_pool": "all",
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml"
+  ],
+  "harness": {
+    "campaign_id": "trend-reentry-20261127",
+    "attempt_id": "trend-reentry-20261127/topk-dropout/trend-reentry-20261127/a1"
+  },
+  "conclusion": "两日确认使全期最大回撤幅度从原版18.26%降至17.52%，比其同均仓固定账户23.48%小5.96个百分点。两日确认的扣费年化为16.29%，低于原版19.26%和固定账户21.67%。实际均仓由原版68.88%降至63.37%，夏普由0.995降至0.931。 原版在11月10日收盘确认广度恢复，11日收盘把目标从30%提高至60%。两个均线方案当时均维持30%。11月6日至20日，原版亏9.14%，两日确认亏6.14%，单日确认亏6.13%。新增11月23日至26日，三者一直维持30%目标仓位，均亏约2.74%。四个新日没有出现可检验回补选择的机会。",
+  "eval_protocol": "黄金四档最低30%、五日广度恢复，前收盘MA60确认；同均仓真实账户。",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "frozen_model_dependencies": [
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    }
+  ],
+  "execution_audit": {
+    "accounts": 6,
+    "new_fits": 0,
+    "scientific_candidates": 2,
+    "parent_controls": 1,
+    "fixed_controls": 3,
+    "ledger": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/internal-jobs.jsonl"
+  }
+}

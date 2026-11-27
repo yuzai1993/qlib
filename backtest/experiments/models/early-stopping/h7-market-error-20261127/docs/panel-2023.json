@@ -1,0 +1,31 @@
+{
+  "alignment": {
+    "shape": [
+      1186811,
+      4
+    ],
+    "columns": [
+      "eligible",
+      "tradable",
+      "h5",
+      "h7"
+    ],
+    "dtypes": [
+      "bool",
+      "bool",
+      "float32",
+      "float32"
+    ],
+    "index_sha256": "a2c76e3ec4a8878e5f6209f58edce25744187b8c672c4a8e51342bd2474985a9",
+    "values_sha256": "c9dc008185c270be61d055d66adbc20fdd21dcbf463af7a7b3498ae13eef3f7a"
+  },
+  "eligible": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/eligible-2023.pkl",
+    "size": 10740853,
+    "sha256": "20ad4c878f2a4002c173e36b08e4511b0fd0a815ea59b9521e80c9270a673db2"
+  },
+  "n": 1186811,
+  "n_eligible": 1124227,
+  "signal_count": 242,
+  "market_labels": "Forecast denominators include all names in signal-day universe; realized denominator excludes names without prices and dates without mature exits."
+}

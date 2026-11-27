@@ -4,8 +4,7 @@ import logging
 
 import pandas as pd
 
-from qlib.contrib.strategy.topk_dropout import select_topk_dropout
-from live_trading.modules.fees import fees_from_config, order_total_fee
+from qlib.contrib.strategy.topk_dropout import select_topk_dropout, stable_rank_scores
 
 logger = logging.getLogger("live_trading.order")
 
@@ -17,9 +16,33 @@ class OrderManager:
         strategy = config["strategy"]
         self.topk = strategy.get("topk", 10)
         self.n_drop = strategy.get("n_drop", 2)
+        self.initial_buy_count = strategy.get("initial_buy_count")
+        self.hold_thresh = int(strategy.get("hold_thresh", 1))
         self.risk_degree = float(strategy.get("risk_degree", 0.95))
+        self.force_sell_rank = strategy.get("force_sell_rank")
+        self.guarded_cash = strategy.get("execution_policy") == "post_sell_cash_v1"
         self.trade_unit = config["exchange"].get("trade_unit", 100)
-        self.fees = fees_from_config(config)
+
+    def _can_sell(
+        self,
+        position: dict,
+        *,
+        signal_date: str | None,
+        trade_dates: list[str] | None,
+    ) -> bool:
+        if self.hold_thresh <= 1:
+            return True
+        opened = position.get("opened_trade_date")
+        if not opened or not signal_date or not trade_dates:
+            return False
+        opened_ts = pd.Timestamp(opened)
+        signal_ts = pd.Timestamp(signal_date)
+        eligible_dates = {
+            pd.Timestamp(value)
+            for value in trade_dates
+            if opened_ts <= pd.Timestamp(value) <= signal_ts
+        }
+        return opened_ts in eligible_dates and len(eligible_dates) >= self.hold_thresh
 
     def generate_orders(
         self,
@@ -28,30 +51,64 @@ class OrderManager:
         cash: float,
         close_prices: dict,
         total_value: float,
+        *,
+        signal_date: str | None = None,
+        trade_dates: list[str] | None = None,
     ) -> list[dict]:
         """Generate buy/sell orders based on TopkDropout logic.
 
         Args:
             scores: Series {instrument: score}, the T-1 prediction signals
             current_positions: {instrument: {shares, cost_price, ...}}
-            cash: available cash
-            close_prices: {instrument: price} for today
+            cash: retained for caller compatibility; broker cash is applied by QMT
+            close_prices: retained for caller compatibility; QMT resolves official close
             total_value: current total account value
+            signal_date: prediction date used to measure completed holding days
+            trade_dates: trading calendar through signal_date
 
         Returns:
-            List of order dicts [{instrument, direction, target_shares}, ...]
+            SELL intents carry target_shares; BUY intents carry target_value.
         """
+        ranked = stable_rank_scores(scores)
+        forced = set()
+        if self.force_sell_rank is not None:
+            forced = set(current_positions) - set(ranked.index[:self.force_sell_rank])
+        sellable = [code for code, position in current_positions.items()
+                    if self._can_sell(position, signal_date=signal_date, trade_dates=trade_dates)]
         selection = select_topk_dropout(
             scores,
             current_positions,
             topk=self.topk,
             n_drop=self.n_drop,
+            initial_buy_count=self.initial_buy_count,
+            force_sell_rank=self.force_sell_rank,
+            sellable=sellable if self.guarded_cash else None,
         )
         if scores.dropna().empty:
             logger.warning("No effective scores available; refusing to generate orders")
             return []
-        sell_from_candidates = selection.sell
-        buy_list = selection.buy
+        sell_from_candidates = tuple(
+            instrument
+            for instrument in selection.sell
+            if instrument in forced or self._can_sell(
+                current_positions[instrument],
+                signal_date=signal_date,
+                trade_dates=trade_dates,
+            )
+        )
+        buy_count = max(
+            len(sell_from_candidates) + self.topk - len(current_positions),
+            0,
+        )
+        if len(current_positions) > self.topk:
+            logger.warning(
+                "positions=%d exceed topk=%d; suppress BUY until excess "
+                "positions are sold",
+                len(current_positions), self.topk,
+            )
+            buy_list = ()
+        else:
+            buy_list = selection.buy[:buy_count]
 
         orders = []
 
@@ -61,33 +118,17 @@ class OrderManager:
                     "instrument": inst,
                     "direction": "SELL",
                     "target_shares": current_positions[inst]["shares"],
+                    **({"shares_are_final": True} if self.guarded_cash else {}),
                 })
 
-        if buy_list:
-            estimated_sell_proceeds = 0.0
-            for inst in sell_from_candidates:
-                if inst in current_positions and inst in close_prices:
-                    gross_proceeds = (
-                        current_positions[inst]["shares"] * close_prices[inst]
-                    )
-                    estimated_sell_proceeds += gross_proceeds - order_total_fee(
-                        "SELL", gross_proceeds, self.fees,
-                    )
-
-            available_cash = cash + estimated_sell_proceeds
-            n_positions = max(len(buy_list), 1)
-            per_stock_budget = available_cash / n_positions * self.risk_degree
-
+        if buy_list and total_value > 0:
+            # Guarded execution sizes from confirmed post-sale broker cash.
+            per_stock_budget = 0.0 if self.guarded_cash else total_value * self.risk_degree / self.topk
             for inst in buy_list:
-                price = close_prices.get(inst)
-                if price is None or price <= 0:
-                    continue
-                target_shares = int(per_stock_budget / price // self.trade_unit) * self.trade_unit
-                if target_shares > 0:
-                    orders.append({
-                        "instrument": inst,
-                        "direction": "BUY",
-                        "target_shares": target_shares,
-                    })
+                orders.append({
+                    "instrument": inst,
+                    "direction": "BUY",
+                    "target_value": per_stock_budget,
+                })
 
         return orders

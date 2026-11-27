@@ -1,0 +1,50 @@
+{
+  "period": [
+    "2020-08-03",
+    "2026-11-20"
+  ],
+  "dynamic_and_fixed_verified": 10,
+  "signal_days": 1528,
+  "max_average_actual_weight_gap": 0.0030902253058440188,
+  "max_nav_difference_yuan": 5.513429641723633e-07,
+  "dryrun_delete_result_dirs": [],
+  "cleanup_warnings": 143,
+  "platform_archive_verified": "breadth-return-horizons-20261126",
+  "detail_browser": [
+    {
+      "viewport": [
+        1320,
+        900
+      ],
+      "tables": 9,
+      "verified_links": 27,
+      "width": 1320,
+      "page_errors": []
+    },
+    {
+      "viewport": [
+        390,
+        840
+      ],
+      "tables": 9,
+      "verified_links": 27,
+      "width": 390,
+      "page_errors": []
+    }
+  ],
+  "data": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/metrics/comparison.json",
+    "sha256": "109d3d9b40d5b3360234f999f96f9fef64f30ea2aba39095af7fbe5e51a8e363",
+    "size": 96460
+  },
+  "signal_overlap": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/metrics/consensus.json",
+    "sha256": "7850d248bdfade4b489cedc23d00728f9aa9d9e7bc36a2c8967ffc431cdd1910",
+    "size": 2299
+  },
+  "sources": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/analysis-sources.json",
+    "sha256": "9e0692494ee3de825a77d671a569c38f4c3831f23ea6f6cc9b3926a04717b5f8",
+    "size": 48476
+  }
+}

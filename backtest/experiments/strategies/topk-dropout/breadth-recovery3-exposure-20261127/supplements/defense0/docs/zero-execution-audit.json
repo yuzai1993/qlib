@@ -1,0 +1,32 @@
+{
+  "zero_signal_days": 541,
+  "empty_close_days": 540,
+  "residual_close_days": 1,
+  "defensive_buy_orders": 0,
+  "no_cash_yield_verified": true,
+  "defensive_sell_fills": 175,
+  "residual_security_days": 1,
+  "reasons": {
+    "sell_limit": 1
+  },
+  "max_residual_pct": 0.1979513204326125,
+  "max_residual_date": "2023-04-21",
+  "zero_budget_verified": true,
+  "all_opening_low_positions_observed": true,
+  "downshifts": 35,
+  "restorations": 34,
+  "restorations_with_buy": 34,
+  "min_reentry_actual_weight": 0.971243958907686,
+  "max_reentry_actual_weight": 0.9983314584250464,
+  "empty_close_rows_in_daily_account": 541,
+  "residual_positions": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/residual-positions.csv.gz",
+    "sha256": "c42648bdf996be7f331ece82b3cde3f2ba1b1ca4a0797cfb9e06493e39fef974",
+    "size": 235
+  },
+  "all_days": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/liquidation-daily.csv.gz",
+    "sha256": "da32c6235c6ad4ef463af758f8d95569aa2c37faabe30c00c5a5224a132d86cc",
+    "size": 65704
+  }
+}

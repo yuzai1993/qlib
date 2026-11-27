@@ -10,9 +10,13 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS = ROOT / "backtest" / "scripts"
-sys.path.insert(0, str(SCRIPTS))
+sys.path.insert(0, str(SCRIPTS.parents[1]))
 
-import phase_s_protocol as protocol  # noqa: E402
+import backtest.scripts.maintenance.phase_s_protocol as protocol  # noqa: E402
+
+
+def test_phase_s_full_segment_is_the_selection_contract():
+    assert protocol.FULL_SEGMENT == ("2020-01-13", "2026-07-31")
 
 
 def test_current_phase_s_model_set_excludes_cleaned_historical_b1():
@@ -80,6 +84,20 @@ def test_load_frozen_model_accepts_model_and_config_schema_used_by_b6(tmp_path):
 
     assert frozen.model_path == model.resolve()
     assert frozen.source_config == config.resolve()
+
+
+@pytest.mark.parametrize("model_ref", ["b1-m", "b6-m"])
+def test_missing_research_model_explains_removal_without_using_live_copy(tmp_path, model_ref):
+    live_model = tmp_path / "live_trading/models" / model_ref / "trained_model"
+    live_model.parent.mkdir(parents=True)
+    live_model.write_bytes(b"live-model-must-not-be-used")
+
+    with pytest.raises(FileNotFoundError, match="2026-11-01") as error:
+        protocol.load_frozen_model(tmp_path, model_ref)
+
+    assert "frozen model manifest missing" in str(error.value)
+    assert "显式重建" in str(error.value)
+    assert live_model.read_bytes() == b"live-model-must-not-be-used"
 
 
 def test_load_frozen_model_rejects_retained_path_outside_model_baseline(tmp_path):
@@ -198,6 +216,12 @@ def _metric_row(candidate_id: str, ir=1.0, ann=0.2, mdd=-0.1, turnover=12.0):
 )
 def test_select_valid_winner_uses_preregistered_tie_break_order(rows, expected):
     assert protocol.select_valid_winner(rows)["candidate_id"] == expected
+
+
+def test_select_strategy_winner_uses_same_preregistered_tie_break_order():
+    rows = [_metric_row("b", ir=0.1), _metric_row("a", ir=0.2)]
+
+    assert protocol.select_strategy_winner(rows)["candidate_id"] == "a"
 
 
 @pytest.mark.parametrize("bad_value", [None, math.nan, math.inf, -math.inf])

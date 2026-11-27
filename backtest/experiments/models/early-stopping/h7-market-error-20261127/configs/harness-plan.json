@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "campaign_id": "h7-market-error-20261127",
+  "idea": "Changing only training-prefix selection from validation Top5 H5 net annual return to eligible-market H7 MAE should reduce blocked test-market H7 MAE; direction accuracy and stock ranking may trade off. Both five-seed arms replay exactly the same full 200-tree paths, windows, patience50 and market universe.",
+  "track": "all_a_model",
+  "direction": "early-stopping",
+  "anchor_exp_id": "early-stopping/h7-market-error-20261127",
+  "archive_path": "backtest/experiments/models/early-stopping/h7-market-error-20261127",
+  "baseline_ref": "training-target/h20-quantile10-p50-v5",
+  "allowed_changes": [
+    "early_stopping_metric"
+  ],
+  "selection_rule": "Compare pooled and per-test-fold H7 MAE, bias, RMSE, direction balanced accuracy, matched-date errors, as well as H5 direction, true account in separate strategy archive, official stock ensemble Top3/H5 and RankIC in common rolling window. Use v5 as stock baseline control; original v5 used full historical early stopping and is contextual.",
+  "data_version": "2026-11-26",
+  "inputs": [
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/frozen-study.json",
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json",
+    "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/training-inputs.json",
+    "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/target-h7.json",
+    "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/training-label.pkl",
+    "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+    "backtest/configs/regime-adapt/day_weights_m0_v1.csv",
+    "backtest/models/regime_adapt.py",
+    "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+    "backtest/scripts/evaluate/universe_filter.py"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 1,
+    "max_wall_hours": 8,
+    "max_no_new_evidence_rounds": 2,
+    "concurrency": 1
+  },
+  "execution_budget": {
+    "max_model_fits": 4,
+    "new_label_horizons": [
+      7
+    ]
+  }
+}

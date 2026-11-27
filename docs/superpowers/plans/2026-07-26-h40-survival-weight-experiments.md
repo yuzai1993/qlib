@@ -1,3 +1,5 @@
+> 2026-10-31 归档清理说明：只检查旧 CSI1000 归档配置的测试已随归档删除；下方命令改用当前归档完整性测试，训练执行功能测试继续保留。
+
 # H40 Survival Weight Experiments Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -25,8 +27,8 @@
 
 **Files:**
 - Modify: `backtest/EXPERIMENT_STANDARD.md`
-- Modify: `backtest/scripts/build_experiment_report.py`
-- Modify: `backtest/scripts/cleanup_experiment_artifacts.py`
+- Modify: `backtest/scripts/report/build_experiment_report.py`
+- Modify: `backtest/scripts/maintenance/cleanup_experiment_artifacts.py`
 - Modify: `tests/backtest/test_build_experiment_report.py`
 - Modify: `tests/backtest/test_cleanup_experiment_artifacts.py`
 
@@ -64,8 +66,8 @@ Run the command from Step 2. Expected: all pass.
 
 ```bash
 git add backtest/EXPERIMENT_STANDARD.md \
-  backtest/scripts/build_experiment_report.py \
-  backtest/scripts/cleanup_experiment_artifacts.py \
+  backtest/scripts/report/build_experiment_report.py \
+  backtest/scripts/maintenance/cleanup_experiment_artifacts.py \
   tests/backtest/test_build_experiment_report.py \
   tests/backtest/test_cleanup_experiment_artifacts.py
 git commit -m "feat(backtest): prioritize CSI1000 experiments"
@@ -77,7 +79,7 @@ git commit -m "feat(backtest): prioritize CSI1000 experiments"
 
 **Files:**
 - Modify: `backtest/label_design/horizons.py`
-- Create: `backtest/scripts/freeze_h40_survival_weight_manifest.py`
+- Create: `backtest/scripts/prepare/freeze_h40_survival_weight_manifest.py`
 - Modify: `tests/backtest/test_label_horizons.py`
 - Create: `tests/backtest/test_h40_survival_weight_manifest.py`
 
@@ -118,7 +120,7 @@ Run the command from Step 3. Expected: all pass.
 
 ```bash
 git add backtest/label_design/horizons.py \
-  backtest/scripts/freeze_h40_survival_weight_manifest.py \
+  backtest/scripts/prepare/freeze_h40_survival_weight_manifest.py \
   tests/backtest/test_label_horizons.py \
   tests/backtest/test_h40_survival_weight_manifest.py
 git commit -m "feat(backtest): define H40 survival power labels"
@@ -155,7 +157,7 @@ Run:
 ```bash
 /opt/anaconda3/envs/qlib/bin/python -m pytest \
   tests/backtest/test_label_horizon_configs.py \
-  tests/backtest/test_phase_m_train_only_configs.py -q
+  tests/backtest/test_research_archive.py -q
 ```
 
 Also inspect the generated YAML matrix for 3 variants × 5 exact seeds.
@@ -216,7 +218,7 @@ Stop if it differs from Task 3.
 - Create: `backtest/experiments/ic/ld_survival_p*_h40_test_1d.json`
 - Create: `backtest/experiments/ic/ld_survival_p*_h40_test_self.json`
 - Modify: `backtest/experiments/registry.jsonl`
-- Regenerate: `backtest/experiments/report.html`
+- Regenerate: `backtest/experiments/reports/report.html`
 
 **Interfaces:**
 - Produces: three registry rows with `metrics_by_eval_label`.

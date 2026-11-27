@@ -1,0 +1,62 @@
+{
+  "2022": {
+    "validation_start": "2021-01-04",
+    "validation_signal_end": "2021-12-09",
+    "last_realization_used": "2021-12-17",
+    "embargo_n": 8,
+    "non_down_validation_days": 136,
+    "control_false_positives": 9,
+    "candidate_false_positives": 9,
+    "calibration_fpr_top5": 0.0661764705882353,
+    "calibration_fpr_candidate": 0.0661764705882353,
+    "mae_matched_cut": 0.00416891199829794
+  },
+  "2023": {
+    "validation_start": "2022-01-04",
+    "validation_signal_end": "2022-12-08",
+    "last_realization_used": "2022-12-08",
+    "embargo_n": 8,
+    "non_down_validation_days": 115,
+    "control_false_positives": 0,
+    "candidate_false_positives": 0,
+    "calibration_fpr_top5": 0.0,
+    "calibration_fpr_candidate": 0.0,
+    "mae_matched_cut": 0.0004573146121809305
+  },
+  "2024": {
+    "validation_start": "2023-01-03",
+    "validation_signal_end": "2023-12-07",
+    "last_realization_used": "2023-12-15",
+    "embargo_n": 8,
+    "non_down_validation_days": 114,
+    "control_false_positives": 0,
+    "candidate_false_positives": 0,
+    "calibration_fpr_top5": 0.0,
+    "calibration_fpr_candidate": 0.0,
+    "mae_matched_cut": -0.00231297370708682
+  },
+  "2025": {
+    "validation_start": "2024-01-02",
+    "validation_signal_end": "2024-12-09",
+    "last_realization_used": "2024-12-16",
+    "embargo_n": 8,
+    "non_down_validation_days": 111,
+    "control_false_positives": 33,
+    "candidate_false_positives": 33,
+    "calibration_fpr_top5": 0.2972972972972973,
+    "calibration_fpr_candidate": 0.2972972972972973,
+    "mae_matched_cut": 0.0007194176342652668
+  },
+  "2026": {
+    "validation_start": "2025-01-02",
+    "validation_signal_end": "2025-12-09",
+    "last_realization_used": "2025-12-11",
+    "embargo_n": 8,
+    "non_down_validation_days": 148,
+    "control_false_positives": 4,
+    "candidate_false_positives": 4,
+    "calibration_fpr_top5": 0.02702702702702703,
+    "calibration_fpr_candidate": 0.02702702702702703,
+    "mae_matched_cut": -0.0004114669063554502
+  }
+}

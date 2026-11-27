@@ -1,0 +1,102 @@
+{
+  "data_version": "2026-11-25",
+  "prediction_snapshot": "2026-11-20",
+  "period": [
+    "2020-08-03",
+    "2026-11-20"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "bank_windows": {
+    "summer": [
+      "2026-05-12",
+      "2026-07-20"
+    ],
+    "autumn": [
+      "2026-08-18",
+      "2026-11-20"
+    ],
+    "november": [
+      "2026-11-06",
+      "2026-11-20"
+    ]
+  },
+  "arms": {
+    "original": {
+      "cuts": [
+        0.4
+      ],
+      "caps": [
+        0.45,
+        0.9
+      ]
+    },
+    "gold45": {
+      "cuts": [
+        0.236,
+        0.382,
+        0.618
+      ],
+      "caps": [
+        0.45,
+        0.6,
+        0.75,
+        0.9
+      ]
+    },
+    "round45": {
+      "cuts": [
+        0.25,
+        0.4,
+        0.6
+      ],
+      "caps": [
+        0.45,
+        0.6,
+        0.75,
+        0.9
+      ]
+    },
+    "gold30": {
+      "cuts": [
+        0.236,
+        0.382,
+        0.618
+      ],
+      "caps": [
+        0.3,
+        0.6,
+        0.75,
+        0.9
+      ]
+    },
+    "round30": {
+      "cuts": [
+        0.25,
+        0.4,
+        0.6
+      ],
+      "caps": [
+        0.3,
+        0.6,
+        0.75,
+        0.9
+      ]
+    }
+  },
+  "primary": "gold45",
+  "axis": "breadth_to_target_exposure",
+  "question": "Can multi-level breadth conditioning reduce drawdown vs the same-snapshot binary parent and its own equal-average-exposure account? Does using golden cuts help versus rounded cuts when the target cap schedule is identical?",
+  "formula": "If equal-weight market NAV is below its 60-day MA, map observed breadth20 to caps using strict lower-than cuts (ties enter the higher bin). Otherwise raw target is 90%. Use the lowest raw target of the last five observed closes: immediate cut; every upgrade requires five consecutive closes at or above the new cap. First day uses 90%, subsequent fills use only prior closes.",
+  "selection": "Report every predeclared cell. Primary gold45 vs original and independently matched fixed. Support for drawdown improvement requires smaller (less severe) full-window net MDD than BOTH, with CAGR and Sharpe shown jointly. No return-based calibration. Same cuts plus lower floor isolates extra deleveraging; same floor plus changed cuts tests whether exact golden thresholds matter. All windows already inspected historically; only diagnostic.",
+  "full_cost": "4 new policy cells + 1 repeated binary parent + 5 matched fixed controls. Up to 5 prespecified exposure-only matching corrections, up to 1 full technical retry. Zero fits. Closing predecessor recorded 12 account jobs; prior market-risk and threshold rounds 56+10, 5 fits. No fresh out-of-sample window.",
+  "controls": "Ex post full-window fixed cap from dynamic mean actual equity exposure, tolerance 0.5 percentage point. One exposure-only correction allowed. Each account uses same exchange instance, v2 five-seed selection, costs, 1m initial account.",
+  "temporary_root": "/private/tmp/qlib-tiers-20261126-KKfsDI",
+  "owner": "tiers",
+  "python": "/opt/anaconda3/envs/qlib/bin/python"
+}

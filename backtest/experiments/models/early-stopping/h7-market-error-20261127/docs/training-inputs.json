@@ -1,0 +1,290 @@
+{
+  "source_label": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/training-label.pkl",
+    "size": 64792274,
+    "sha256": "50f58354d0db7dd493b96dcfca8d685593a363d241986d66b600ab652bb3f3ca"
+  },
+  "encoded": {
+    "shape": [
+      5393050
+    ],
+    "columns": [
+      "h7"
+    ],
+    "dtypes": [
+      "float32"
+    ],
+    "index_sha256": "2e34b411b960aa832db91bc9f5a1dbabfcd073d2ebd4624235b495e64cf9f923",
+    "values_sha256": "c1c1a42da3cceffc895fdb6b80e67c745a3d3fe497a397ae2acf6d0ba522bb13"
+  },
+  "raw": {
+    "shape": [
+      5393050
+    ],
+    "columns": [
+      "h7"
+    ],
+    "dtypes": [
+      "float32"
+    ],
+    "index_sha256": "2e34b411b960aa832db91bc9f5a1dbabfcd073d2ebd4624235b495e64cf9f923",
+    "values_sha256": "3e5f8aa06d8edcf9cc7854e6d80a0ff8aca41af560b142fe51508ef430bdf284"
+  },
+  "features_sha256": "1dd1e4ceb9a66cc065bd952d4579447688a3343ef78f10e9c05eecd3de867a2c",
+  "weights_file_sha256": "3b78647d56b6a9629fb972050206473a4d7d4c15f10d73d8363e64b5f5b715d8",
+  "rows": 5393050,
+  "blocks": [
+    {
+      "year": 2004,
+      "n": 163032,
+      "cache_sha": "7fda3e8018104982d88b579140ceac5dfc31d0c65d2278a19666ed2a8e68dd20"
+    },
+    {
+      "year": 2005,
+      "n": 178491,
+      "cache_sha": "5fa0478b7c8255edcaadb5b523955db8e638d9e5a376f4b13c89019ce694e350"
+    },
+    {
+      "year": 2006,
+      "n": 184092,
+      "cache_sha": "c0289217ae41f9dc7707d274a8de19ce9202e361426011eac88a1d14f44d47a2"
+    },
+    {
+      "year": 2007,
+      "n": 239688,
+      "cache_sha": "c91324e5c4038828fea5add4c402f109c04d5fb72e8e16c48082b444f66f078f"
+    },
+    {
+      "year": 2008,
+      "n": 288893,
+      "cache_sha": "8ec3271316a07181e8d625749da326211efd7d6c251cb9db1e13d225c6173ae3"
+    },
+    {
+      "year": 2009,
+      "n": 272012,
+      "cache_sha": "8aa85004b8aa8fa8963878b2932e524cb7ff0670acc29b7d9cd32537330a2124"
+    },
+    {
+      "year": 2010,
+      "n": 224006,
+      "cache_sha": "cab0be53c02482fc822599f16ed59b61f278eedac9cf3089b4e7031686d944b2"
+    },
+    {
+      "year": 2011,
+      "n": 255797,
+      "cache_sha": "f54e1611abbda94b37d35cb0fb7dab730d79ed0f1b742c8dedf16959b529f2d9"
+    },
+    {
+      "year": 2012,
+      "n": 342080,
+      "cache_sha": "5a8445fde60bfe16dc961f78383555a473863c0dab966a66e962a6e4facb78a3"
+    },
+    {
+      "year": 2013,
+      "n": 292654,
+      "cache_sha": "a0dba9fb7c6418fc1db86673fce165e5c4f9a8904a6de40a4ae189f9dc2874c7"
+    },
+    {
+      "year": 2014,
+      "n": 333439,
+      "cache_sha": "059c284c842ee1e1f30e279aae1309e9eaed6a04a9eb95837985e555aafa1fe6"
+    },
+    {
+      "year": 2015,
+      "n": 391473,
+      "cache_sha": "1de15f1ce3353d9ad476e9344d42e7d0c3b2a1ec32ef930b7ec348eb29413f4d"
+    },
+    {
+      "year": 2016,
+      "n": 414822,
+      "cache_sha": "70e4f9e250520979b5f6c9f40f1c64b82101d24cbcc3c028c1d5bd6087627eae"
+    },
+    {
+      "year": 2017,
+      "n": 367177,
+      "cache_sha": "e4f9d0bea6de21a8b034c60feb92d82752334d94e62fa5f9c49557e900307451"
+    },
+    {
+      "year": 2018,
+      "n": 477416,
+      "cache_sha": "a8665bd890e7441073874a73e34bdc63716ed9cf665616b2d611b334b5b5f8b0"
+    },
+    {
+      "year": 2019,
+      "n": 598660,
+      "cache_sha": "edee563ff13cd78f8ef5dcc4298fe957c75a265719cfbcc18d6b8c6fc7db4dfd"
+    },
+    {
+      "year": 2020,
+      "n": 369318,
+      "cache_sha": "0b1a00b95aae90829bf0b0c46216af4708c3d406a38c5b49ec1d6cf8ec6d5020"
+    }
+  ],
+  "columns": [
+    "KMID",
+    "KLEN",
+    "KMID2",
+    "KUP",
+    "KUP2",
+    "KLOW",
+    "KLOW2",
+    "KSFT",
+    "KSFT2",
+    "OPEN0",
+    "HIGH0",
+    "LOW0",
+    "VWAP0",
+    "ROC5",
+    "ROC10",
+    "ROC20",
+    "ROC30",
+    "ROC60",
+    "MA5",
+    "MA10",
+    "MA20",
+    "MA30",
+    "MA60",
+    "STD5",
+    "STD10",
+    "STD20",
+    "STD30",
+    "STD60",
+    "BETA5",
+    "BETA10",
+    "BETA20",
+    "BETA30",
+    "BETA60",
+    "RSQR5",
+    "RSQR10",
+    "RSQR20",
+    "RSQR30",
+    "RSQR60",
+    "RESI5",
+    "RESI10",
+    "RESI20",
+    "RESI30",
+    "RESI60",
+    "MAX5",
+    "MAX10",
+    "MAX20",
+    "MAX30",
+    "MAX60",
+    "MIN5",
+    "MIN10",
+    "MIN20",
+    "MIN30",
+    "MIN60",
+    "QTLU5",
+    "QTLU10",
+    "QTLU20",
+    "QTLU30",
+    "QTLU60",
+    "QTLD5",
+    "QTLD10",
+    "QTLD20",
+    "QTLD30",
+    "QTLD60",
+    "RANK5",
+    "RANK10",
+    "RANK20",
+    "RANK30",
+    "RANK60",
+    "RSV5",
+    "RSV10",
+    "RSV20",
+    "RSV30",
+    "RSV60",
+    "IMAX5",
+    "IMAX10",
+    "IMAX20",
+    "IMAX30",
+    "IMAX60",
+    "IMIN5",
+    "IMIN10",
+    "IMIN20",
+    "IMIN30",
+    "IMIN60",
+    "IMXD5",
+    "IMXD10",
+    "IMXD20",
+    "IMXD30",
+    "IMXD60",
+    "CORR5",
+    "CORR10",
+    "CORR20",
+    "CORR30",
+    "CORR60",
+    "CORD5",
+    "CORD10",
+    "CORD20",
+    "CORD30",
+    "CORD60",
+    "CNTP5",
+    "CNTP10",
+    "CNTP20",
+    "CNTP30",
+    "CNTP60",
+    "CNTN5",
+    "CNTN10",
+    "CNTN20",
+    "CNTN30",
+    "CNTN60",
+    "CNTD5",
+    "CNTD10",
+    "CNTD20",
+    "CNTD30",
+    "CNTD60",
+    "SUMP5",
+    "SUMP10",
+    "SUMP20",
+    "SUMP30",
+    "SUMP60",
+    "SUMN5",
+    "SUMN10",
+    "SUMN20",
+    "SUMN30",
+    "SUMN60",
+    "SUMD5",
+    "SUMD10",
+    "SUMD20",
+    "SUMD30",
+    "SUMD60",
+    "VMA5",
+    "VMA10",
+    "VMA20",
+    "VMA30",
+    "VMA60",
+    "VSTD5",
+    "VSTD10",
+    "VSTD20",
+    "VSTD30",
+    "VSTD60",
+    "WVMA5",
+    "WVMA10",
+    "WVMA20",
+    "WVMA30",
+    "WVMA60",
+    "VSUMP5",
+    "VSUMP10",
+    "VSUMP20",
+    "VSUMP30",
+    "VSUMP60",
+    "VSUMN5",
+    "VSUMN10",
+    "VSUMN20",
+    "VSUMN30",
+    "VSUMN60",
+    "VSUMD5",
+    "VSUMD10",
+    "VSUMD20",
+    "VSUMD30",
+    "VSUMD60",
+    "RNG120",
+    "HIGH120",
+    "IMAXC120",
+    "FREQ_UP20",
+    "FREQ_DOWN20",
+    "FREQ_MA60_20"
+  ],
+  "matches_previous_h7_features_labels_weights": true
+}

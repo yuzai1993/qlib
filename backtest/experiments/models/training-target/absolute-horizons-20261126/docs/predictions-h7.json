@@ -1,0 +1,108 @@
+{
+  "models": [
+    {
+      "path": "backtest/result/absolute_h7_market_20261126_s42/run_01/artifacts_root/artifacts/trained_model",
+      "size": 59311938,
+      "sha256": "9316aec58e09613c553940bc9786c19bfe45af77fd03fca60d8245281c6519f2"
+    },
+    {
+      "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 61984184,
+      "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+    },
+    {
+      "path": "backtest/result/absolute_h7_market_20261126_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 61699464,
+      "sha256": "db480c380e8315f29da6a61edcec9248b0b32d6286e9d7caf6771446ee5201a7"
+    },
+    {
+      "path": "backtest/result/absolute_h7_market_20261126_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 61860596,
+      "sha256": "17035ac38cd3a4e9e1be57a6554b7650b86301b537ec7ca83c9e682666713f4b"
+    },
+    {
+      "path": "backtest/result/absolute_h7_market_20261126_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "size": 61900576,
+      "sha256": "6a1bc60079ac32cea68f34bbc294b1dcf2765214517a018cf2e879e1dcbbc436"
+    }
+  ],
+  "predictions": [
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/s42-pred.pkl",
+      "size": 87608118,
+      "sha256": "90752538ca2a00b3857458dd492ba72a0f05e470180d81b7e786ec7a8b4fb1f1"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/s1000-pred.pkl",
+      "size": 87608118,
+      "sha256": "8ee76e8b4077cc6b814fefa488bdb0b6e78e71f2986cac568e44b680d16d284d"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/s2000-pred.pkl",
+      "size": 87608118,
+      "sha256": "fc6d9ceeaf0d26d2a61b49014e9e6f4d000e06ba60de1c7b8767f92c9836daec"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/s3000-pred.pkl",
+      "size": 87608118,
+      "sha256": "e4644b94cb8874d96c783aba07dd4eaa1b8b85a807a3d3cee6dbb7dd42229a63"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/s4000-pred.pkl",
+      "size": 87608118,
+      "sha256": "1161e83d360557b4019bba7a96efa2acb837ab558164aa331f54d3d4690324ae"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/ensemble.pkl",
+      "size": 87608143,
+      "sha256": "00704504f30142bf9dbdb64c0bdff639719842a286f1d33f735de66a0c96c72d"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/absolute-ensemble.pkl",
+      "size": 87608143,
+      "sha256": "b3bc850c80d75c1b4db1a2be49528a5c11a4ea9bfa4500c2a23f2742eb219b15"
+    }
+  ],
+  "market": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/market-daily.csv",
+    "size": 125259,
+    "sha256": "cf0a1313c078ee4281b7897dc76acc84866e8d8c7c7967737c2cfc24842a36f3"
+  },
+  "inference_frames": [
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2020.json",
+      "size": 11657,
+      "sha256": "e8a8edae3a00954364818bf591d4316116a5e185622be069b2c580cefb897b87"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2021.json",
+      "size": 11659,
+      "sha256": "c6a7ec736605bb281e14a8c09d1dee9c55a1315f44d4827065ad535a4e91cacd"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2022.json",
+      "size": 11659,
+      "sha256": "1ca84f17e83fd84a7baf60a4a1e8177f6beb967ea29147f1ad0666003e34dd64"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2023.json",
+      "size": 11659,
+      "sha256": "8d1546ff9803f934a7aef4993d4a3f7ccd0c4bf98ce3a8bee9a09263757dd17c"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2024.json",
+      "size": 11659,
+      "sha256": "258aa65211a29659d057225a239e265b0cf9ea7f26abfb48f7aad91792625a8c"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2025.json",
+      "size": 11659,
+      "sha256": "fca77237b9d696699f8ed861eab833fa1a1b2d35c5fe3415038adafcbd373010"
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2026.json",
+      "size": 11660,
+      "sha256": "e3c973f2d9f58157efa52212100fe78af94d0833f6c05d4ccffd2c3d7661ea47"
+    }
+  ]
+}

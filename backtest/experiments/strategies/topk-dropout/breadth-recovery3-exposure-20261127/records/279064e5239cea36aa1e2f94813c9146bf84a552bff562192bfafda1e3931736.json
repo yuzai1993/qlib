@@ -1,0 +1,87 @@
+{
+  "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-27",
+  "state": "completed",
+  "display_name": "三日恢复二档仓位：100%/38.2%、100%/50% 与 90%/45%",
+  "hypothesis": "Keep full 100% normal cap, 40% market breadth trigger, three-clear-close recovery and all other portfolio and data settings fixed. Test a lower 38.2% defensive cap.",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-27",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "test_pools": [
+    "all"
+  ],
+  "train_pool": "all",
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/overview.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/configs/frozen-study.json"
+  ],
+  "conclusion": "防守目标从50%降至38.2%后，全期扣费年化从33.82%降至32.92%，最大回撤从21.40%收窄至19.29%，夏普从1.314升至1.327。两者沿用相同的69次仓位切换。 100%/38.2%账户全期实际均仓77.78%，同均仓固定对照为77.48%。动态账户的年化高5.24个百分点，最大回撤浅7.49个百分点。正常档实际均仓99.48%，防守档为38.02%。",
+  "eval_protocol": "二档仓位、连续3日恢复，前收盘趋势与广度，配对真实账户。",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "frozen_model_dependencies": [
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    }
+  ],
+  "execution_audit": {
+    "cumulative_accounts": 7,
+    "accounts_this_supplement": 2,
+    "reused_original_accounts": 5,
+    "scientific_candidates_this_supplement": 1,
+    "exposure_matched_fixed_this_supplement": 1,
+    "new_fits": 0,
+    "ledger": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/docs/internal-jobs.jsonl"
+  },
+  "parent_harness": {
+    "campaign_id": "breadth-recovery3-exposure-20261127",
+    "attempt_id": "breadth-recovery3-exposure-20261127/topk-dropout/breadth-recovery3-exposure-20261127/a1"
+  },
+  "supplemental_phase_id": "breadth-recovery3-exposure-20261127/defense382",
+  "supplemental_sources": {
+    "data": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/metrics/comparison.json",
+    "ledger": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/docs/internal-jobs.jsonl",
+    "previous_evaluation": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json"
+  }
+}

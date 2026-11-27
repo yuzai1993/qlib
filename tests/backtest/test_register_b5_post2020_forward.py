@@ -10,8 +10,9 @@ from pathlib import Path
 
 import pytest
 
-from backtest.scripts import compare_b5_post2020_forward as comparator
-from backtest.scripts import register_b5_post2020_forward as register
+import backtest.scripts.evaluate.compare_b5_post2020_forward as comparator
+import backtest.scripts.register.register_b5_post2020_forward as register
+from backtest.scripts.register.experiment_registry import load_registry, write_registry
 
 
 SEEDS = [42, 1000, 2000, 3000, 4000]
@@ -34,6 +35,24 @@ GROUPS = {
         "effective_h40_train_end": "2022-11-03",
     },
 }
+
+
+@pytest.mark.parametrize("module_name", ["backtest.scripts.register.register_b5_post2020_forward", "backtest.scripts.register.register_b5_rankic_hyperparams"])
+def test_atomic_writer_resolves_destination_before_mkdir(tmp_path, monkeypatch, module_name):
+    import importlib
+
+    module = importlib.import_module(module_name)
+    monkeypatch.setattr(module, "_RESEARCH_ROOT", tmp_path)
+    old = "backtest/experiments/old/report.html"
+    new = "backtest/experiments/models/example/reports/report.html"
+    mapping = tmp_path / "backtest/experiments/_catalog/path_map.json"
+    mapping.parent.mkdir(parents=True)
+    mapping.write_text(json.dumps({"schema_version": 1, "paths": {old: new}}))
+
+    module._atomic_replace(tmp_path / old, b"report")
+
+    assert (tmp_path / new).read_bytes() == b"report"
+    assert not (tmp_path / old).parent.exists()
 
 
 def _sha256(path: Path) -> str:
@@ -316,7 +335,7 @@ def test_register_appends_control_then_expanded_and_builds_report(tmp_path):
 
     raw = bundle["registry_path"].read_bytes()
     assert raw.startswith(original + b"\n")
-    stored = [json.loads(line) for line in raw.splitlines() if line.strip()]
+    stored = load_registry(bundle["registry_path"])
     assert [row["exp_id"] for row in stored[-2:]] == [
         "train-recency/rankic-winner-stale",
         "train-recency/rankic-winner-post2020",
@@ -722,3 +741,15 @@ def test_cli_entrypoint_can_load_from_outside_the_repository(tmp_path):
 
     assert completed.returncode == 0, completed.stderr
     assert "--control-sessions" in completed.stdout
+
+
+def test_registration_hydrates_index_and_keeps_existing_event_bytes(tmp_path):
+    bundle = _setup(tmp_path)
+    registry = bundle["registry_path"]
+    original = load_registry(registry)
+    write_registry(registry, original, indexed=True)
+    prefix = registry.read_bytes()
+    control, expanded = _register(bundle)
+    assert registry.read_bytes().startswith(prefix)
+    assert load_registry(registry) == [*original, control, expanded]
+    assert all("metrics_summary" not in json.loads(line) for line in registry.read_text().splitlines())

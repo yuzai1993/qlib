@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "campaign_id": "absolute-horizons-20261126",
+  "idea": "Shorter individual-stock absolute returns may track near-term market reversals more promptly than H20. Compare equal-weight eligible forecasts with mature matching-horizon returns and relative-to-horizon training-mean MAE, correlation, sign balanced accuracy as diagnostics. Official stock head uses identical Top3×H5 for all. H7 is ex ante central horizon only.",
+  "track": "all_a_model",
+  "direction": "training-target",
+  "anchor_exp_id": "training-target/absolute-horizons-20261126",
+  "archive_path": "backtest/experiments/models/training-target/absolute-horizons-20261126",
+  "baseline_ref": "training-target/h20-quantile10-p50-v5",
+  "allowed_changes": [
+    "absolute_return_horizon"
+  ],
+  "selection_rule": "All-A historical selection 2020-08-03~2026-07-31 (early stopping), descriptive extension 2026-08-03~2026-11-20. Exit within each relevant endpoint. No tuning or promotion. Official metrics use current market sources with data_version=2026-11-25.",
+  "data_version": "2026-11-25",
+  "inputs": [
+    "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+    "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-new-s42-a1-inputs.json",
+    "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+    "backtest/datasets/regime-adapt-cache/shared-v1/labels/d0fba1f64cd02c02862839f79f8cdf6f11460742e059ed4be0fa5ec5a00ae34a/manifest.json",
+    "backtest/datasets/regime-adapt-cache/shared-v1/raw-labels/df8476bc2982cc8e2e192282373620db7df005f5b04df6ff1c578154c24299d7/manifest.json",
+    "backtest/datasets/regime-adapt-cache/shared-v1/validation/50fd959518b0bbf3692afc5f35bbc2a56fa801adc49c79018d736b47e53d2fe7/manifest.json",
+    "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+    "backtest/models/regime_adapt.py",
+    "backtest/scripts/train/train_regime_arm.py"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 1,
+    "max_wall_hours": 8,
+    "max_no_new_evidence_rounds": 2,
+    "concurrency": 1
+  },
+  "execution_budget": {
+    "max_model_fits": 15,
+    "new_label_horizons": [
+      5,
+      7,
+      9
+    ]
+  }
+}

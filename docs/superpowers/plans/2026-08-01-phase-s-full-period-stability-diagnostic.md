@@ -18,7 +18,7 @@
 - Run the existing 18 B1-M and 22 B6-M candidates; B1-S `topk-t10-d2-h1` is first.
 - Do not compute or display IR; use after-cost absolute portfolio returns.
 - Do not create `selected_candidate_id`, alter the existing Phase S winners, or modify live trading configuration.
-- Write a new `backtest/experiments/strategy_stability_report.html`; do not overwrite `strategy_report.html`.
+- Write a new `backtest/experiments/reports/strategy_stability_report.html`; do not overwrite `strategy_report.html`.
 - Registry conclusion is `diagnostic_no_selection` and cleanup retention eligibility is false.
 
 ---
@@ -26,7 +26,7 @@
 ### Task 1: Pure Stability Metric Contract
 
 **Files:**
-- Create: `backtest/scripts/strategy_stability_metrics.py`
+- Create: `backtest/scripts/evaluate/strategy_stability_metrics.py`
 - Create: `tests/backtest/test_strategy_stability_metrics.py`
 
 **Interfaces:**
@@ -79,7 +79,7 @@ Commit: `feat(backtest): add full-period stability metrics`
 ### Task 2: Hash-Verified Full Prediction Bundle
 
 **Files:**
-- Create: `backtest/scripts/prepare_strategy_stability_predictions.py`
+- Create: `backtest/scripts/prepare/prepare_strategy_stability_predictions.py`
 - Create: `tests/backtest/test_prepare_strategy_stability_predictions.py`
 
 **Interfaces:**
@@ -119,10 +119,10 @@ Commit: `feat(backtest): compose frozen full-period predictions`
 ### Task 3: Diagnostic Runner and Config Generation
 
 **Files:**
-- Create: `backtest/scripts/run_strategy_stability.py`
+- Create: `backtest/scripts/evaluate/run_strategy_stability.py`
 - Create: `tests/backtest/test_run_strategy_stability.py`
-- Modify: `backtest/scripts/run_strategy_sweep.py`
-- Modify: `backtest/scripts/phase_s_protocol.py`
+- Modify: `backtest/scripts/evaluate/run_strategy_sweep.py`
+- Modify: `backtest/scripts/maintenance/phase_s_protocol.py`
 
 **Interfaces:**
 - Consumes: composed prediction, composed manifest entry, frozen source config, `strategy_grid(model_ref)`, and Task 1 metric functions.
@@ -161,14 +161,14 @@ Commit: `feat(backtest): run continuous strategy stability diagnostics`
 ### Task 4: Diagnostic Registry Lifecycle and Separate HTML
 
 **Files:**
-- Create: `backtest/scripts/register_strategy_stability.py`
-- Create: `backtest/scripts/build_strategy_stability_report.py`
+- Create: `backtest/scripts/register/register_strategy_stability.py`
+- Create: `backtest/scripts/report/build_strategy_stability_report.py`
 - Create: `tests/backtest/test_register_strategy_stability.py`
 - Create: `tests/backtest/test_build_strategy_stability_report.py`
 
 **Interfaces:**
 - Consumes: composed prediction manifest and two `full_results.json` files.
-- Produces: registry rows `strategy-stability-full-period/b1-m` and `/b6-m`, plus `backtest/experiments/strategy_stability_report.html`.
+- Produces: registry rows `strategy-stability-full-period/b1-m` and `/b6-m`, plus `backtest/experiments/reports/strategy_stability_report.html`.
 
 - [ ] **Step 1: Write failing preregistration/finalization tests**
 
@@ -195,7 +195,7 @@ Commit: `feat(backtest): register and report strategy stability`
 ### Task 5: Diagnostic-Aware Cleanup
 
 **Files:**
-- Modify: `backtest/scripts/cleanup_experiment_artifacts.py`
+- Modify: `backtest/scripts/maintenance/cleanup_experiment_artifacts.py`
 - Modify: `tests/backtest/test_cleanup_experiment_artifacts.py`
 
 **Interfaces:**
@@ -223,8 +223,8 @@ Commit: `fix(backtest): clean non-selecting strategy diagnostics safely`
 ### Task 6: Freeze Protocol and Generate Full Predictions
 
 **Files:**
-- Create: `backtest/experiments/strategy-stability/20260801_full_period/protocol.json`
-- Create: `backtest/experiments/strategy-stability/20260801_full_period/prediction_manifest.json`
+- Create: `backtest/experiments/_shared/phase-s/protocol.json`
+- Create: `backtest/experiments/_shared/phase-s/prediction_manifest.json`
 - Modify: `backtest/experiments/registry.jsonl`
 
 **Interfaces:**
@@ -251,7 +251,7 @@ Commit: `exp(backtest): preregister full-period stability diagnostic`
 - Create: `backtest/configs/strategy-stability/b1-m/*.yaml`
 - Create: `backtest/configs/strategy-stability/b6-m/*.yaml`
 - Create: `backtest/experiments/strategy-stability/20260801_full_period/b1-m/full_results.json`
-- Create: `backtest/experiments/strategy-stability/20260801_full_period/b6-m/full_results.json`
+- Create: `backtest/experiments/strategy-stability-full-period/b6-m/data/full_results.json`
 
 **Interfaces:**
 - Consumes: Task 3 runner and Task 6 prediction bundle.
@@ -275,8 +275,8 @@ Use the same frozen bundle and `--resume-summary`; preserve all prior attempts.
 
 **Files:**
 - Modify: `backtest/experiments/registry.jsonl`
-- Create: `backtest/experiments/strategy_stability_report.html`
-- Modify: `backtest/experiments/report.html`
+- Create: `backtest/experiments/reports/strategy_stability_report.html`
+- Modify: `backtest/experiments/reports/report.html`
 
 **Interfaces:**
 - Consumes: Tasks 4, 5 and 7 outputs.

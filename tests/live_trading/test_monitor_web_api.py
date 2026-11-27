@@ -18,6 +18,8 @@ from live_trading.web.app import create_app
 
 BATCH = "20260713_csi300_topk10_001"
 OLD_BATCH = "20260713_csi300_topk10_000"
+PROBE_STRATEGY_ID = "csi1000_pr49_one_lot_probe"
+PROBE_BATCH = "20260714_csi1000_pr49_one_lot_probe_001"
 
 
 def _fill_event(coid, status="FILLED", side="BUY", code="600000.SH",
@@ -32,7 +34,7 @@ def _fill_event(coid, status="FILLED", side="BUY", code="600000.SH",
 @pytest.fixture
 def client(tmp_path):
     db = tmp_path / "live.db"
-    recorder = LiveRecorder(str(db))
+    recorder = LiveRecorder(str(db), opening_value_adjustment=-681_126.98)
     recorder.set_cash(100000.0)
     order_dicts = [
         {
@@ -41,9 +43,10 @@ def client(tmp_path):
             "stock_code": "600000.SH",
             "instrument_qlib": "SH600000",
             "side": "BUY",
-            "quantity": 800,
-            "price_type": "FIX",
-            "limit_price": 10.6,
+            "quantity": 0,
+            "target_value": 8_500.0,
+            "price_type": "CLOSE_AUCTION_LIMIT",
+            "limit_price": 0.0,
             "priority": 20,
             "reason": "topk_dropout",
         },
@@ -53,9 +56,10 @@ def client(tmp_path):
             "stock_code": "000001.SZ",
             "instrument_qlib": "SZ000001",
             "side": "BUY",
-            "quantity": 500,
-            "price_type": "FIX",
-            "limit_price": 12.1,
+            "quantity": 0,
+            "target_value": 6_100.0,
+            "price_type": "CLOSE_AUCTION_LIMIT",
+            "limit_price": 0.0,
             "priority": 20,
             "reason": "topk_dropout",
         },
@@ -68,6 +72,7 @@ def client(tmp_path):
         signal_date="2026-07-12",
         account_id="88813528",
         account_type="STOCK",
+        account_environment="SIMULATION",
         mode="LIVE",
         created_at="2026-07-12T20:00:00+08:00",
         order_count=len(orders),
@@ -114,14 +119,59 @@ def client(tmp_path):
 
     recorder.record_cash_flow("2026-07-13", "DIVIDEND", 380.0,
                               stock_code="600000.SH", note="派息")
+    recorder.set_execution_state(
+        "csi300_topk10", "PAUSED", "sell probe accepted; await user",
+        changed_at="2026-07-13T18:00:00+08:00",
+    )
+    recorder.record_batch(PROBE_BATCH, "2026-07-14", "LIVE", planned_orders=1)
+    with recorder._conn() as conn:
+        conn.execute(
+            "UPDATE batches SET strategy_id=? WHERE batch_id=?",
+            (PROBE_STRATEGY_ID, PROBE_BATCH),
+        )
+        conn.execute(
+            """INSERT INTO operator_probe_lifecycle
+               (strategy_id, stock_code, buy_batch_id, buy_trade_date,
+                sell_batch_id, sell_trade_date, state, updated_at)
+               VALUES (?,?,?,?,NULL,NULL,'BUY_FILLED',?)""",
+            (
+                PROBE_STRATEGY_ID, "600000.SH", PROBE_BATCH, "2026-07-14",
+                "2026-07-14T16:00:00+08:00",
+            ),
+        )
 
     config = {
         "live": {"bridge_root": str(tmp_path / "bridge"),
-                 "strategy_id": "csi300_topk10", "default_mode": "SIMULATE"},
+                 "strategy_id": "csi300_topk10", "default_mode": "SIMULATE",
+                 "execution_session": "CLOSE_AUCTION"},
+        "monitor": {"benchmark_name": "中证1000"},
         "storage": {"db_path": str(db)},
     }
     app = create_app(config, Path("/"))
     return TestClient(app)
+
+
+def test_overview_reads_the_execution_session_from_the_loaded_config(tmp_path):
+    db = tmp_path / "live.db"
+    LiveRecorder(str(db), opening_cash=100_000.0)
+    app = create_app({
+        "live": {
+            "bridge_root": str(tmp_path / "bridge"),
+            "strategy_id": "alla_v4_ladder_k3h5_postclose_real",
+            "execution_session": "AFTER_HOURS_FIXED_PRICE",
+            "default_mode": "LIVE",
+        },
+        "monitor": {"benchmark_name": "中证全指"},
+        "storage": {"db_path": str(db)},
+    }, Path("/"))
+    data = TestClient(app).get("/api/overview").json()
+    assert data["strategy_id"] == "alla_v4_ladder_k3h5_postclose_real"
+    assert data["execution_profile"] == "AFTER_HOURS_FIXED_PRICE"
+    main_row = next(
+        row for row in data["strategy_statuses"]
+        if row["strategy_id"] == "alla_v4_ladder_k3h5_postclose_real"
+    )
+    assert main_row["execution_profile"] == "AFTER_HOURS_FIXED_PRICE"
 
 
 def test_overview(client):
@@ -130,17 +180,54 @@ def test_overview(client):
     data = r.json()
     assert data["snapshot"]["date"] == "2026-07-13"
     # 10 万 - 两笔买入(8400+6000) - 费用 + 分红 380
-    fees = (order_total_fee("BUY", 8400.0, DEFAULT_FEES)
-            + order_total_fee("BUY", 6000.0, DEFAULT_FEES))
+    fees = (order_total_fee("BUY", 8400.0, DEFAULT_FEES, "600000.SH")
+            + order_total_fee("BUY", 6000.0, DEFAULT_FEES, "000001.SZ"))
     assert data["cash"] == pytest.approx(85600.0 - fees + 380.0)
+    assert data["account_value_adjustment"] == pytest.approx(-681_126.98)
     assert data["position_count"] == 2
     assert len(data["recent_alerts"]) == 1
+    assert data["market_value"] == pytest.approx(15_050.0)
+    assert data["total_value"] == pytest.approx(data["cash"] + 15_050.0)
+    assert data["nav"] == pytest.approx(1.0039)
+    assert data["sharpe"] is None  # 只有 1 个有效日收益
+    assert data["n_returns"] == 1
+    assert data["max_drawdown"] == pytest.approx(0.0)
+    assert data["total_fees"] == pytest.approx(fees)
 
 
 def test_overview_exposes_active_account_and_batch(client):
     data = client.get("/api/overview").json()
     assert data["account_id"] == "88813528"
     assert data["active_batch_id"] == BATCH
+    assert data["mode"] == "LIVE"
+    assert data["benchmark_name"] == "中证1000"
+
+
+def test_overview_exposes_paused_main_and_running_probe_without_crossing_batches(
+    client,
+):
+    data = client.get("/api/overview").json()
+
+    assert data["strategy_id"] == "csi300_topk10"
+    assert data["active_batch_id"] == BATCH
+    assert data["execution_state"] == "PAUSED"
+    assert data["execution_profile"] == "CLOSE_AUCTION"
+    assert data["probe_lifecycle"] == {
+        "strategy_id": PROBE_STRATEGY_ID,
+        "stock_code": "600000.SH",
+        "stock_name": "浦发银行",
+        "buy_batch_id": PROBE_BATCH,
+        "buy_trade_date": "2026-07-14",
+        "sell_batch_id": None,
+        "sell_trade_date": None,
+        "state": "BUY_FILLED",
+        "updated_at": "2026-07-14T16:00:00+08:00",
+    }
+    statuses = {row["strategy_id"]: row for row in data["strategy_statuses"]}
+    assert statuses["csi300_topk10"]["execution_state"] == "PAUSED"
+    assert statuses[PROBE_STRATEGY_ID]["execution_state"] == "RUNNING"
+    assert statuses[PROBE_STRATEGY_ID]["execution_profile"] \
+        == "AFTER_HOURS_FIXED_PRICE"
 
 
 def test_nav(client):
@@ -158,6 +245,49 @@ def test_positions(client):
     assert len(data["positions"]) == 2
     sh = next(p for p in data["positions"] if p["stock_code"] == "600000.SH")
     assert sh["close_price"] == 11.0 and sh["snapshot_date"] == "2026-07-13"
+    assert sh["market_value"] == pytest.approx(8_800.0)
+    assert sh["profit"] == pytest.approx(400.0)
+    assert data["total_value"] == pytest.approx(data["cash"] + 15_050.0)
+
+
+def test_positions_mark_from_fill_when_snapshot_missing(tmp_path):
+    db = tmp_path / "live.db"
+    recorder = LiveRecorder(str(db), opening_cash=100_000.0)
+    order = SignalOrder(
+        batch_id=BATCH, client_order_id="20260713001B",
+        stock_code="600000.SH", instrument_qlib="SH600000",
+        side="BUY", quantity=0, target_value=8_500.0,
+        price_type="CLOSE_AUCTION_LIMIT", limit_price=0.0, priority=20,
+        reason="topk_dropout",
+    )
+    header = BatchHeader(
+        batch_id=BATCH, strategy_id="csi300_topk10",
+        trade_date="2026-07-13", signal_date="2026-07-12",
+        account_id="88813528", account_type="STOCK",
+        account_environment="SIMULATION", mode="LIVE",
+        created_at="2026-07-12T20:00:00+08:00", order_count=1, checksum="",
+    )
+    recorder.record_publish_plan(header, [order])
+    recorder.apply_fill(_fill_event("20260713001B"))
+    store = MonitorStore(str(db))
+    store.upsert_daily_snapshot({
+        "date": "2026-07-13", "cash": 100_000.0, "market_value": 0.0,
+        "total_value": 100_000.0, "daily_return": None, "cumulative_return": 0.0,
+        "position_count": 0, "turnover": None,
+    })
+    app = create_app({
+        "live": {"bridge_root": str(tmp_path / "bridge"),
+                 "strategy_id": "csi300_topk10", "default_mode": "LIVE",
+                 "execution_session": "CLOSE_AUCTION"},
+        "monitor": {"benchmark_name": "中证全指"},
+        "storage": {"db_path": str(db)},
+    }, Path("/"))
+    data = TestClient(app).get("/api/positions").json()
+    sh = next(p for p in data["positions"] if p["stock_code"] == "600000.SH")
+    assert sh["close_price"] == pytest.approx(10.5)
+    assert sh["market_value"] == pytest.approx(8_400.0)
+    ov = TestClient(app).get("/api/overview").json()
+    assert ov["total_value"] == pytest.approx(ov["cash"] + sh["market_value"])
 
 
 def test_positions_history(client):
@@ -240,12 +370,89 @@ def test_cashflows(client):
     assert data["cash"] > 0
 
 
-def test_spa_renders_account_and_batch_lifecycle():
+def test_spa_keeps_core_pages_and_hides_ops_noise():
+    html = (REPO_ROOT / "live_trading/web/static/index.html").read_text(
+        encoding="utf-8",
+    )
     js = (REPO_ROOT / "live_trading/web/static/js/app.js").read_text(
         encoding="utf-8",
     )
-    assert "ov.account_id" in js
-    assert "ov.active_batch_id" in js
+    assert 'data-page="dashboard"' in html
+    assert 'data-page="batches"' in html
+    assert 'data-page="predictions"' in html
+    assert 'data-page="positions"' not in html
+    assert 'data-page="cashflows"' not in html
+    assert 'data-page="pipeline"' not in html
+    assert 'data-page="alerts"' not in html
+    assert "strategy-badge" not in html
+    assert "execution-status" not in html
+    assert "ov.nav" in js
+    assert "ov.sharpe" in js
+    assert "ov.max_drawdown" in js
+    assert "positionsTable(pos)" in js
+    assert "ov.total_value" in js
+    assert "ov.total_fees" in js
+    assert "累计交易费用" in js
+    assert "目标买入金额" in js
+    assert "限价" not in js
+    assert "<th>批次</th></tr>" in js
     assert "lifecycle_status" in js
-    assert "已废弃" in js
-    assert "账号" in js
+
+
+def test_web_monitor_exposes_no_marker_or_publish_controls(client):
+    app = client.app
+    methods = {
+        method
+        for route in app.routes
+        for method in getattr(route, "methods", set())
+        if route.path.startswith("/api")
+    }
+    assets = "\n".join(
+        (REPO_ROOT / path).read_text(encoding="utf-8")
+        for path in (
+            "live_trading/web/static/index.html",
+            "live_trading/web/static/js/app.js",
+            "live_trading/web/static/js/monitor_runtime.js",
+        )
+    )
+
+    assert methods <= {"GET", "HEAD"}
+    assert "PR49_LIVE_OK" not in assets
+    assert "LIVE_OK_" not in assets
+    assert "/publish" not in assets
+
+
+def test_probe_config_still_labels_shared_main_batches_close_auction(tmp_path):
+    db = tmp_path / "shared.db"
+    recorder = LiveRecorder(str(db))
+    main_batch = "20260713_csi1000_b6m_b2s_postclose_real_001"
+    recorder.record_batch(main_batch, "2026-07-13", "LIVE", 0)
+    recorder.record_batch(PROBE_BATCH, "2026-07-14", "LIVE", 0)
+    with recorder._conn() as conn:
+        conn.execute(
+            "UPDATE batches SET strategy_id=? WHERE batch_id=?",
+            ("csi1000_b6m_b2s_postclose_real", main_batch),
+        )
+        conn.execute(
+            "UPDATE batches SET strategy_id=? WHERE batch_id=?",
+            (PROBE_STRATEGY_ID, PROBE_BATCH),
+        )
+    app = create_app({
+        "live": {
+            "bridge_root": str(tmp_path / "bridge" / "pr49_probe"),
+            "strategy_id": PROBE_STRATEGY_ID,
+            "execution_session": "AFTER_HOURS_FIXED_PRICE",
+            "default_mode": "LIVE",
+        },
+        "storage": {"db_path": str(db)},
+    }, Path("/"))
+
+    rows = {
+        row["strategy_id"]: row
+        for row in TestClient(app).get("/api/batches").json()
+    }
+
+    assert rows["csi1000_b6m_b2s_postclose_real"]["execution_profile"] \
+        == "CLOSE_AUCTION"
+    assert rows[PROBE_STRATEGY_ID]["execution_profile"] \
+        == "AFTER_HOURS_FIXED_PRICE"

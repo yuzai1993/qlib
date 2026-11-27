@@ -7,7 +7,13 @@ import pytest
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT))
 
-from live_trading.modules.snapshot import build_snapshot, sum_live_fills_amount
+from live_trading.modules.snapshot import (
+    apply_benchmark_closes,
+    build_snapshot,
+    compute_performance_metrics,
+    sum_live_fills_amount,
+    value_live_book,
+)
 
 
 POSITIONS = {
@@ -149,6 +155,19 @@ def test_benchmark_missing_keeps_account_fields():
     assert daily["total_value"] == pytest.approx(25050.0)
 
 
+@pytest.mark.parametrize("previous_close,previous_cumulative,want_daily", [
+    (None, None, None), (4000.0, None, 0.01),
+])
+def test_benchmark_history_gap_does_not_restart_cumulative_return(previous_close, previous_cumulative, want_daily):
+    daily, _, _ = build_snapshot(
+        "2026-09-16", {}, 10000, {}, 4040.0,
+        {"total_value": 10000, "cumulative_return": 0.0,
+         "benchmark_close": previous_close, "benchmark_cumulative_return": previous_cumulative}, 0,
+    )
+    assert daily["benchmark_daily_return"] == (None if want_daily is None else pytest.approx(want_daily))
+    assert daily["benchmark_cumulative_return"] is None
+
+
 def test_turnover():
     daily, _, _ = build_snapshot(
         "2026-07-13", POSITIONS, 10000.0, PRICES, 4000.0, None,
@@ -164,6 +183,18 @@ def test_cash_only_account():
     assert rows == [] and missing == []
     assert daily["total_value"] == 500000.0
     assert daily["position_count"] == 0
+
+
+def test_account_value_adjustment_changes_nav_not_cash():
+    daily, rows, missing = build_snapshot(
+        "2026-08-03", {}, 9_949_714.06, {}, 5000.0, None, 0.0,
+        account_value_adjustment=-681_126.98,
+    )
+
+    assert rows == [] and missing == []
+    assert daily["cash"] == pytest.approx(9_949_714.06)
+    assert daily["account_value_adjustment"] == pytest.approx(-681_126.98)
+    assert daily["total_value"] == pytest.approx(9_268_587.08)
 
 
 def test_sum_live_fills_amount():
@@ -228,3 +259,74 @@ def test_performance_baseline_populates_first_day_returns():
     assert daily["benchmark_daily_return"] == pytest.approx(-0.018456686)
     assert daily["benchmark_cumulative_return"] == pytest.approx(-0.018456686)
     assert daily["excess_return"] == pytest.approx(0.023785530)
+
+
+def test_performance_metrics_empty():
+    assert compute_performance_metrics([]) == {
+        "nav": None, "sharpe": None, "max_drawdown": None, "n_returns": 0,
+    }
+
+
+def test_performance_metrics_first_day_is_unit_nav():
+    metrics = compute_performance_metrics([
+        {"date": "2026-07-12", "daily_return": None, "cumulative_return": 0.0},
+    ])
+    assert metrics["nav"] == pytest.approx(1.0)
+    assert metrics["sharpe"] is None
+    assert metrics["max_drawdown"] == pytest.approx(0.0)
+    assert metrics["n_returns"] == 0
+
+
+def test_value_live_book_marks_to_cash_plus_stock():
+    book = value_live_book(
+        {"600000.SH": {"shares": 800, "avg_cost": 10.0}},
+        cash=10_000.0,
+        prices={"600000.SH": 11.0},
+    )
+    assert book["market_value"] == pytest.approx(8_800.0)
+    assert book["total_value"] == pytest.approx(18_800.0)
+    assert book["cash_weight"] == pytest.approx(10_000.0 / 18_800.0)
+    row = book["positions"][0]
+    assert row["close_price"] == pytest.approx(11.0)
+    assert row["profit"] == pytest.approx(800.0)
+    assert row["weight"] == pytest.approx(8_800.0 / 18_800.0)
+
+
+def test_value_live_book_skips_missing_prices():
+    book = value_live_book(
+        {"600000.SH": {"shares": 800, "avg_cost": 10.0}},
+        cash=10_000.0,
+        prices={},
+    )
+    assert book["market_value"] == pytest.approx(0.0)
+    assert book["total_value"] == pytest.approx(10_000.0)
+    assert book["positions"][0]["close_price"] is None
+    assert book["positions"][0]["weight"] is None
+
+
+def test_apply_benchmark_closes_compounds_from_first_print():
+    rows = apply_benchmark_closes(
+        [{"date": "2026-08-28", "daily_return": None},
+         {"date": "2026-08-31", "daily_return": 0.0},
+         {"date": "2026-09-01", "daily_return": 0.0}],
+        {"2026-08-28": 100.0, "2026-08-31": 110.0, "2026-09-01": 99.0},
+    )
+    assert rows[0]["benchmark_cumulative_return"] == pytest.approx(0.0)
+    assert rows[1]["benchmark_daily_return"] == pytest.approx(0.10)
+    assert rows[1]["benchmark_cumulative_return"] == pytest.approx(0.10)
+    assert rows[2]["benchmark_cumulative_return"] == pytest.approx(1.10 * 0.90 - 1)
+
+
+def test_performance_metrics_nav_sharpe_and_drawdown():
+    # 日收益 +10%、-5% → 净值 1.10、1.045；相对峰值回撤 1.045/1.10-1
+    metrics = compute_performance_metrics([
+        {"date": "2026-07-12", "daily_return": None, "cumulative_return": 0.0},
+        {"date": "2026-07-13", "daily_return": 0.10, "cumulative_return": 0.10},
+        {"date": "2026-07-14", "daily_return": -0.05, "cumulative_return": 0.045},
+    ])
+    assert metrics["nav"] == pytest.approx(1.045)
+    mean = (0.10 - 0.05) / 2
+    std = ((0.10 - mean) ** 2 + (-0.05 - mean) ** 2) ** 0.5  # ddof=1, n=2
+    assert metrics["sharpe"] == pytest.approx(mean / std * (250 ** 0.5))
+    assert metrics["max_drawdown"] == pytest.approx(1.045 / 1.10 - 1)
+    assert metrics["n_returns"] == 2

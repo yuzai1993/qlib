@@ -1,0 +1,111 @@
+{
+  "parent": {
+    "filled_amount_vs_position_max": 5.820766091346741e-11,
+    "cash_from_fills_yuan": 2.852175384759903e-09,
+    "fees_from_fills_yuan": 4.670255293603987e-10,
+    "turnover_from_fills_yuan": 4.954636096954346e-07,
+    "net_NAV_yuan": 2.4354085326194763e-07,
+    "cash_plus_stocks_yuan": 9.313225746154785e-10,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9453,
+    "positive_fills": 9453,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/receipt.json",
+      "sha256": "c045ae725ad87d77170258852441030195b9c61dc497f215427a15f55709ea73",
+      "size": 1792
+    },
+    "prior_prefix_bridge": {
+      "quote_version_old": "2026-11-25",
+      "quote_version_new": "2026-11-26",
+      "sessions": 1528,
+      "max_abs_daily_net_difference": 1.3932209301167897e-08,
+      "CAGR_difference": 4.5207837473526524e-11
+    }
+  },
+  "parent_fixed": {
+    "filled_amount_vs_position_max": 1.1641532182693481e-10,
+    "cash_from_fills_yuan": 9.546056389808655e-09,
+    "fees_from_fills_yuan": 6.041318556526676e-10,
+    "turnover_from_fills_yuan": 4.833564162254333e-07,
+    "net_NAV_yuan": 3.296881914138794e-07,
+    "cash_plus_stocks_yuan": 9.313225746154785e-10,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9809,
+    "positive_fills": 9809,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/receipt.json",
+      "sha256": "c89541795ab50414e788b4ed8fabfebef7a08024c89a3ec6164138a977bfe702",
+      "size": 1857
+    }
+  },
+  "confirm2": {
+    "filled_amount_vs_position_max": 5.820766091346741e-11,
+    "cash_from_fills_yuan": 1.234002411365509e-08,
+    "fees_from_fills_yuan": 4.072262527188286e-10,
+    "turnover_from_fills_yuan": 4.3213367462158203e-07,
+    "net_NAV_yuan": 2.0954757928848267e-07,
+    "cash_plus_stocks_yuan": 9.313225746154785e-10,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9356,
+    "positive_fills": 9356,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/receipt.json",
+      "sha256": "a2974fe189debddf877b0bf5661a2b82fdccdb86e6587f53f76e1ca2637ac7e2",
+      "size": 1809
+    }
+  },
+  "confirm2_fixed": {
+    "filled_amount_vs_position_max": 7.275957614183426e-11,
+    "cash_from_fills_yuan": 5.820766091346741e-09,
+    "fees_from_fills_yuan": 5.614992915070616e-10,
+    "turnover_from_fills_yuan": 4.745088517665863e-07,
+    "net_NAV_yuan": 2.849847078323364e-07,
+    "cash_plus_stocks_yuan": 1.3969838619232178e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9779,
+    "positive_fills": 9779,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/receipt.json",
+      "sha256": "985e1eac680cab4c4764ff97e0cd6be3f14ad842d9d16c9e8f274d5f38117942",
+      "size": 1874
+    }
+  },
+  "confirm1": {
+    "filled_amount_vs_position_max": 1.1641532182693481e-10,
+    "cash_from_fills_yuan": 5.820766091346741e-09,
+    "fees_from_fills_yuan": 3.77212927560322e-10,
+    "turnover_from_fills_yuan": 4.814937710762024e-07,
+    "net_NAV_yuan": 2.1886080503463745e-07,
+    "cash_plus_stocks_yuan": 9.313225746154785e-10,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9369,
+    "positive_fills": 9369,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/receipt.json",
+      "sha256": "95cdade522fdc538cfda86e21766986d9551e29608c28535cf1593f425836b9f",
+      "size": 1809
+    }
+  },
+  "confirm1_fixed": {
+    "filled_amount_vs_position_max": 5.820766091346741e-11,
+    "cash_from_fills_yuan": 8.847564458847046e-09,
+    "fees_from_fills_yuan": 4.597495717462152e-10,
+    "turnover_from_fills_yuan": 5.820766091346741e-07,
+    "net_NAV_yuan": 2.798624336719513e-07,
+    "cash_plus_stocks_yuan": 9.313225746154785e-10,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9774,
+    "positive_fills": 9774,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/receipt.json",
+      "sha256": "97824fdaeb8d7d2e791d04c969f91259f30b71862c18b31d98f6a244452f5ce8",
+      "size": 1874
+    }
+  }
+}

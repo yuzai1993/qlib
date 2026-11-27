@@ -13,14 +13,26 @@ from fastapi import APIRouter, Query
 from live_trading.modules.code_map import qmt_to_qlib
 from live_trading.modules.fill_importer import FillImporter, LiveRecorder
 from live_trading.modules.monitor_store import MonitorStore
+from live_trading.modules.snapshot import (
+    compute_performance_metrics,
+    value_live_book,
+)
 
 MONITOR_STAGES = ["postmarket", "report", "evening"]
+PROBE_STRATEGY_ID = "csi1000_pr49_one_lot_probe"
+# Historical operator-probe pairing. Do not retarget this at the ladder:
+# a leftover probe config would then be able to pause the new main.
+MAIN_REAL_STRATEGY_ID = "csi1000_b6m_b2s_postclose_real"
+PROBE_PROFILE = "AFTER_HOURS_FIXED_PRICE"
 
 
-def create_router(config: dict, project_root: Path) -> APIRouter:
+def create_router(
+    config: dict, project_root: Path, *, read_only: bool = False,
+    monitor_store: Optional[MonitorStore] = None,
+) -> APIRouter:
     db_path = str(project_root / config["storage"]["db_path"])
-    recorder = LiveRecorder(db_path)
-    store = MonitorStore(db_path)
+    recorder = LiveRecorder(db_path, read_only=read_only)
+    store = monitor_store if monitor_store is not None else MonitorStore(db_path, read_only=read_only)
     importer = FillImporter(config["live"]["bridge_root"], recorder)
 
     def _names() -> dict:
@@ -32,12 +44,101 @@ def create_router(config: dict, project_root: Path) -> APIRouter:
         out["name"] = names.get(row.get("stock_code"), "")
         return out
 
+    def _latest_active(strategy_id: str, mode: str = None):
+        for batch in recorder.list_batches(limit=1000, strategy_id=strategy_id):
+            if batch.get("superseded_by"):
+                continue
+            if mode is None or batch.get("mode") == mode:
+                return batch
+        return None
+
+    def _profile_name(strategy_id: str) -> str:
+        if strategy_id == PROBE_STRATEGY_ID:
+            return PROBE_PROFILE
+        current_id = config["live"].get("strategy_id", "")
+        if strategy_id == current_id:
+            return config["live"].get("execution_session") or "CLOSE_AUCTION"
+        return "CLOSE_AUCTION"
+
+    def _probe_lifecycle():
+        lifecycle = recorder.get_operator_probe_lifecycle(PROBE_STRATEGY_ID)
+        if lifecycle is None:
+            return None
+        result = dict(lifecycle)
+        result["stock_name"] = _names().get(result.get("stock_code"), "")
+        return result
+
+    def _probe_execution_state(lifecycle):
+        if lifecycle is None:
+            return "ARMED"
+        return {
+            "BUY_PLANNED": "RUNNING",
+            "BUY_FILLED": "RUNNING",
+            "SELL_PLANNED": "RUNNING",
+            "CLOSED": "DONE",
+            "FAILED": "FAILED",
+        }.get(lifecycle.get("state"), "FAILED")
+
+    def _fill_mark_prices(asof: Optional[str]) -> dict:
+        """现价优先级：估值快照 > 券商市值/股数 > 成交均价。
+
+        券商/成交按快照日再回落到今天，避免日报早于回执入库时整页空白。
+        """
+        prices = {}
+        current = recorder.get_positions()
+        if asof:
+            for row in store.get_position_snapshots(asof):
+                if row.get("close_price") is not None:
+                    prices[row["stock_code"]] = float(row["close_price"])
+        today = _date.today().strftime("%Y-%m-%d")
+        mark_days = []
+        for day in (asof, today):
+            if day and day not in mark_days:
+                mark_days.append(day)
+        for day in mark_days:
+            broker_mv = recorder.get_broker_position_market_values(day)
+            for code, mv in broker_mv.items():
+                if code in prices or mv is None:
+                    continue
+                shares = current.get(code, {}).get("shares")
+                if shares:
+                    prices[code] = float(mv) / shares
+            for fill in recorder.get_fills_by_dates([day]):
+                if fill.get("status") not in {"FILLED", "PARTIAL"}:
+                    continue
+                code = fill.get("stock_code")
+                px = fill.get("avg_price")
+                if code and px and code not in prices:
+                    prices[code] = float(px)
+        return prices
+
+    def _live_book(asof: Optional[str] = None):
+        latest = store.get_latest_snapshot()
+        mark_date = asof or (latest["date"] if latest else None)
+        book = value_live_book(
+            recorder.get_positions(),
+            recorder.get_cash(),
+            _fill_mark_prices(mark_date),
+        )
+        book["snapshot_date"] = mark_date
+        return book
+
     router = APIRouter()
 
     @router.get("/overview")
     def overview():
         latest = store.get_latest_snapshot()
-        active = recorder.get_latest_active_batch("LIVE")
+        book = _live_book(latest["date"] if latest else None)
+        current_strategy_id = config["live"].get("strategy_id", "")
+        active = _latest_active(current_strategy_id, "LIVE")
+        lifecycle = _probe_lifecycle()
+        main_strategy_id = (
+            MAIN_REAL_STRATEGY_ID
+            if current_strategy_id == PROBE_STRATEGY_ID
+            else current_strategy_id
+        )
+        main_state = recorder.get_execution_state(main_strategy_id)["state"]
+        probe_state = _probe_execution_state(lifecycle)
         today = _date.today().strftime("%Y-%m-%d")
         events = store.get_pipeline_events(trade_date=today)
         stage_status = {}
@@ -47,17 +148,61 @@ def create_router(config: dict, project_root: Path) -> APIRouter:
                 "at": e["created_at"],
             }
         alerts = store.get_alerts(limit=5)
+        metrics = compute_performance_metrics(store.get_snapshots())
         return {
             "snapshot": latest,
-            "cash": recorder.get_cash(),
-            "position_count": len(recorder.get_positions()),
+            "nav": metrics["nav"],
+            "sharpe": metrics["sharpe"],
+            "max_drawdown": metrics["max_drawdown"],
+            "n_returns": metrics["n_returns"],
+            "total_fees": recorder.sum_fees(),
+            "cash": book["cash"],
+            "market_value": book["market_value"],
+            "total_value": book["total_value"],
+            "account_value_adjustment": recorder.get_value_adjustment(),
+            "position_count": len(book["positions"]),
             "today": today,
             "stages": stage_status,
             "recent_alerts": alerts,
-            "strategy_id": config["live"].get("strategy_id", ""),
-            "mode": config["live"].get("default_mode", ""),
+            "strategy_id": current_strategy_id,
+            "mode": (
+                active.get("mode", "") if active
+                else config["live"].get("default_mode") or "LIVE"
+            ),
+            "benchmark_name": config.get("monitor", {}).get(
+                "benchmark_name", "基准",
+            ),
             "account_id": active.get("account_id", "") if active else "",
             "active_batch_id": active.get("batch_id", "") if active else "",
+            "execution_state": (
+                probe_state
+                if current_strategy_id == PROBE_STRATEGY_ID else main_state
+            ),
+            "execution_profile": _profile_name(current_strategy_id),
+            "probe_lifecycle": lifecycle,
+            "strategy_statuses": [
+                {
+                    "strategy_id": main_strategy_id,
+                    "execution_profile": _profile_name(main_strategy_id),
+                    "execution_state": main_state,
+                    "active_batch_id": (
+                        (_latest_active(main_strategy_id, "LIVE") or {}).get(
+                            "batch_id", "",
+                        )
+                    ),
+                },
+                {
+                    "strategy_id": PROBE_STRATEGY_ID,
+                    "execution_profile": PROBE_PROFILE,
+                    "execution_state": probe_state,
+                    "active_batch_id": (
+                        (_latest_active(PROBE_STRATEGY_ID, "LIVE") or {}).get(
+                            "batch_id", "",
+                        )
+                    ),
+                    "probe_lifecycle": lifecycle,
+                },
+            ],
         }
 
     @router.get("/nav")
@@ -86,35 +231,22 @@ def create_router(config: dict, project_root: Path) -> APIRouter:
 
     @router.get("/positions")
     def positions():
-        current = recorder.get_positions()
         latest = store.get_latest_snapshot()
-        snap_rows = {}
-        if latest:
-            snap_rows = {r["stock_code"]: r
-                         for r in store.get_position_snapshots(latest["date"])}
+        book = _live_book(latest["date"] if latest else None)
         names = _names()
         pred_date, preds = _latest_predictions()
         result = []
-        for code, p in sorted(current.items()):
-            row = snap_rows.get(code, {})
+        for row in book["positions"]:
             result.append(_attach_score({
-                "stock_code": code,
-                "name": names.get(code, ""),
-                "shares": p["shares"],
-                "avg_cost": p["avg_cost"],
-                "close_price": row.get("close_price"),
-                "market_value": row.get("market_value"),
-                "profit": row.get("profit"),
-                "weight": row.get("weight"),
-                "snapshot_date": latest["date"] if latest else None,
-            }, preds, code))
-        cash_weight = None
-        if latest and latest.get("total_value"):
-            cash_weight = latest["cash"] / latest["total_value"]
+                **row,
+                "name": names.get(row["stock_code"], ""),
+                "snapshot_date": book["snapshot_date"],
+            }, preds, row["stock_code"]))
         return {
             "positions": result,
-            "cash": recorder.get_cash(),
-            "cash_weight": cash_weight,
+            "cash": book["cash"],
+            "cash_weight": book["cash_weight"],
+            "total_value": book["total_value"],
             "prediction_date": pred_date,
         }
 
@@ -154,6 +286,7 @@ def create_router(config: dict, project_root: Path) -> APIRouter:
             result.append({
                 **b,
                 **r,
+                "execution_profile": _profile_name(b.get("strategy_id", "")),
                 "raw_missing": raw_missing,
                 "missing": 0 if superseded else raw_missing,
                 "lifecycle_status": (

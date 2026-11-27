@@ -1,0 +1,1104 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "absolute-horizons-20261126",
+    "idea": "Shorter individual-stock absolute returns may track near-term market reversals more promptly than H20. Compare equal-weight eligible forecasts with mature matching-horizon returns and relative-to-horizon training-mean MAE, correlation, sign balanced accuracy as diagnostics. Official stock head uses identical Top3×H5 for all. H7 is ex ante central horizon only.",
+    "track": "all_a_model",
+    "direction": "training-target",
+    "anchor_exp_id": "training-target/absolute-horizons-20261126",
+    "archive_path": "backtest/experiments/models/training-target/absolute-horizons-20261126",
+    "baseline_ref": "training-target/h20-quantile10-p50-v5",
+    "allowed_changes": [
+      "absolute_return_horizon"
+    ],
+    "selection_rule": "All-A historical selection 2020-08-03~2026-07-31 (early stopping), descriptive extension 2026-08-03~2026-11-20. Exit within each relevant endpoint. No tuning or promotion. Official metrics use current market sources with data_version=2026-11-25.",
+    "data_version": "2026-11-25",
+    "inputs": [
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-new-s42-a1-inputs.json",
+      "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "backtest/datasets/regime-adapt-cache/shared-v1/labels/d0fba1f64cd02c02862839f79f8cdf6f11460742e059ed4be0fa5ec5a00ae34a/manifest.json",
+      "backtest/datasets/regime-adapt-cache/shared-v1/raw-labels/df8476bc2982cc8e2e192282373620db7df005f5b04df6ff1c578154c24299d7/manifest.json",
+      "backtest/datasets/regime-adapt-cache/shared-v1/validation/50fd959518b0bbf3692afc5f35bbc2a56fa801adc49c79018d736b47e53d2fe7/manifest.json",
+      "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+      "backtest/models/regime_adapt.py",
+      "backtest/scripts/train/train_regime_arm.py"
+    ],
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 1,
+      "max_wall_hours": 8,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    },
+    "execution_budget": {
+      "max_model_fits": 15,
+      "new_label_horizons": [
+        5,
+        7,
+        9
+      ]
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/harness-plan.json",
+    "sha256": "11335657aa12a23d1c545ea67a8b16fda3d8e28217e44cd516ed2ee0b8e89307",
+    "size": 2467
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+      "sha256": "57e28f7d7106c4c34d3fc2ff75e5a71500f60c26e2ce60e762a5d82ae24fb675",
+      "size": 8843
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7",
+      "size": 63811
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-new-s42-a1-inputs.json",
+      "sha256": "277049908c408a142ad3d29be91ae7ae73bd335bd639088982d7f68e5cc64725",
+      "size": 17642
+    },
+    {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "sha256": "84e3efc14caac86b0978fa5387e89614896113f3276657c107f2dfc7d3feab6b",
+      "size": 11178449
+    },
+    {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/labels/d0fba1f64cd02c02862839f79f8cdf6f11460742e059ed4be0fa5ec5a00ae34a/manifest.json",
+      "sha256": "149403d0bb65b1c2d1a7242c343b413b01bee28eb25be2849a48568109e3e0e5",
+      "size": 11111985
+    },
+    {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/raw-labels/df8476bc2982cc8e2e192282373620db7df005f5b04df6ff1c578154c24299d7/manifest.json",
+      "sha256": "6a240e72e20dca2e25ca08b8d7f73510a933e12a43e167a860a1b06b4cb7f97c",
+      "size": 11105142
+    },
+    {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/validation/50fd959518b0bbf3692afc5f35bbc2a56fa801adc49c79018d736b47e53d2fe7/manifest.json",
+      "sha256": "a4b5445d8d51aab20f5e5da0f231e49221aef4e6346bcc0ea42c0f49be59712e",
+      "size": 11122379
+    },
+    {
+      "path": "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+      "sha256": "8cc35a510bb1b95d047a963f595dc1a4b8ac8e3102056c2c8a78d5c2b22b6026",
+      "size": 68674
+    },
+    {
+      "path": "backtest/models/regime_adapt.py",
+      "sha256": "9fd7fc084365535680cb8df08a263132c13561a5d5434f8b51a16c6d08a9526d",
+      "size": 15566
+    },
+    {
+      "path": "backtest/scripts/train/train_regime_arm.py",
+      "sha256": "8dfa2fcb39097ee0d19ea1c29dcbe3641e3237d9831b27c1db327a0fa6419a75",
+      "size": 33129
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "edefdbe4cc0d652e38b6964f812b723b4448f13c6f45c75091368e598da93ce9",
+  "baseline_model_ref": null,
+  "started_at": 1795622938.9386399,
+  "deadline": 1795651738.9386399,
+  "revision": 39,
+  "status": "closed",
+  "variants": {
+    "training-target/absolute-horizons-20261126": {
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "archive_path": "backtest/experiments/models/training-target/absolute-horizons-20261126",
+      "round": 1,
+      "hypothesis": "Shorter individual-stock absolute returns may track near-term market reversals more promptly than H20. Compare equal-weight eligible forecasts with mature matching-horizon returns and relative-to-horizon training-mean MAE, correlation, sign balanced accuracy as diagnostics. Official stock head uses identical Top3×H5 for all. H7 is ex ante central horizon only.",
+      "changed_axis": "absolute_return_horizon",
+      "configs": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+          "sha256": "57e28f7d7106c4c34d3fc2ff75e5a71500f60c26e2ce60e762a5d82ae24fb675",
+          "size": 8843
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+          "outcome": "succeeded",
+          "started_at": 1795622939.389516,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/pipeline.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+            "sha256": "f8d8936ed90666b83627f9389394b0cbae4cbd72c88af305123a5a187d32ecae",
+            "size": 279464
+          },
+          "finished_at": 1795627369.921366,
+          "evidence": [
+            {
+              "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+              "sha256": "f8d8936ed90666b83627f9389394b0cbae4cbd72c88af305123a5a187d32ecae",
+              "size": 279464
+            },
+            {
+              "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/internal-arms.json",
+              "sha256": "2927c6e34ca02e3deb9a036e2470da1c80bd44c9b3eb01f9be75328e8ffb81a3",
+              "size": 11228
+            },
+            {
+              "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/market-diagnostics.json",
+              "sha256": "b4a05badaee38367cf4cd106af69930231096221e883e6111ca5df07976cde9e",
+              "size": 46768
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "c6e8d2d5ba7da5b71efaf5d48090171fc91e77f92473d25163a0e13c64c3cd8f",
+            "detail_report": "backtest/experiments/models/training-target/absolute-horizons-20261126/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/reports/detail.html",
+              "sha256": "3d2759e2fc58c63fa35ae808c13eec57e1e09623d1cc4236d25c8e512fedb8e9",
+              "size": 31394
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_report.html",
+              "sha256": "58f9670582409becfd3a3aa6d19c15246a024e9d5d04ed54fb051c9055670bf7",
+              "size": 24312
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "在各自成熟标签上，历史窗口裸预测方向的最高平衡准确率为 H7（54.01%），延长窗口为 H5（52.98%）。这两个点估计对应不同长度的标签；相同日期与统一 H5 目标另列。 在统一股票排序主格中，H5、H7、H9、H20 的扣费算术年化依次为 1.35%、8.94%、8.45%、21.45%，当前 v5 为 34.13%。",
+      "interpretation": "三个期限已分别对固定H5及各自目标核对。训练标签跨7月底，九月起切片单列。重叠窗口和早停限制所有结果的样本外解释。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/harness-cleanup.json",
+      "sha256": "9dc1369bca51147356b24a88c8b69af834cd822f818a2c518662a18b209b151e",
+      "size": 1253
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795622939.103965,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "archive_path": "backtest/experiments/models/training-target/absolute-horizons-20261126",
+        "round": 1,
+        "changed_axis": "absolute_return_horizon",
+        "hypothesis": "Shorter individual-stock absolute returns may track near-term market reversals more promptly than H20. Compare equal-weight eligible forecasts with mature matching-horizon returns and relative-to-horizon training-mean MAE, correlation, sign balanced accuracy as diagnostics. Official stock head uses identical Top3×H5 for all. H7 is ex ante central horizon only.",
+        "configs": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795622939.389517,
+      "event": {
+        "type": "start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/pipeline.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795624465.725076,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h5-s42-a1",
+        "seed": 42,
+        "label_horizon": 5,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "5",
+          "42"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795624547.217636,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h5-s42-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s42-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795624550.915634,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h5-s1000-a1",
+        "seed": 1000,
+        "label_horizon": 5,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "5",
+          "1000"
+        ]
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795624632.27248,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h5-s1000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s1000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795624636.044582,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h5-s2000-a1",
+        "seed": 2000,
+        "label_horizon": 5,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "5",
+          "2000"
+        ]
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795624717.735889,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h5-s2000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s2000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795624721.4570189,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h5-s3000-a1",
+        "seed": 3000,
+        "label_horizon": 5,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "5",
+          "3000"
+        ]
+      }
+    },
+    {
+      "revision": 10,
+      "time": 1795624812.626713,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h5-s3000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s3000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 11,
+      "time": 1795624816.348259,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h5-s4000-a1",
+        "seed": 4000,
+        "label_horizon": 5,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "5",
+          "4000"
+        ]
+      }
+    },
+    {
+      "revision": 12,
+      "time": 1795624896.2630668,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h5-s4000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s4000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 13,
+      "time": 1795624930.2886221,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h7-s42-a1",
+        "seed": 42,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "7",
+          "42"
+        ]
+      }
+    },
+    {
+      "revision": 14,
+      "time": 1795625044.78812,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-s42-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s42-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 15,
+      "time": 1795625048.667145,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h7-s1000-a1",
+        "seed": 1000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "7",
+          "1000"
+        ]
+      }
+    },
+    {
+      "revision": 16,
+      "time": 1795625261.761021,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-s1000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s1000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 17,
+      "time": 1795625265.782333,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h7-s2000-a1",
+        "seed": 2000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "7",
+          "2000"
+        ]
+      }
+    },
+    {
+      "revision": 18,
+      "time": 1795625476.4969878,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-s2000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s2000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 19,
+      "time": 1795625480.293021,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h7-s3000-a1",
+        "seed": 3000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "7",
+          "3000"
+        ]
+      }
+    },
+    {
+      "revision": 20,
+      "time": 1795625691.543139,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-s3000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s3000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 21,
+      "time": 1795625695.30864,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h7-s4000-a1",
+        "seed": 4000,
+        "label_horizon": 7,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "7",
+          "4000"
+        ]
+      }
+    },
+    {
+      "revision": 22,
+      "time": 1795625907.444245,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h7-s4000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s4000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 23,
+      "time": 1795626040.121933,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h9-s42-a1",
+        "seed": 42,
+        "label_horizon": 9,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "9",
+          "42"
+        ]
+      }
+    },
+    {
+      "revision": 24,
+      "time": 1795626175.4697769,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h9-s42-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s42-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 25,
+      "time": 1795626179.2391412,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h9-s1000-a1",
+        "seed": 1000,
+        "label_horizon": 9,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "9",
+          "1000"
+        ]
+      }
+    },
+    {
+      "revision": 26,
+      "time": 1795626259.582977,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h9-s1000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s1000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 27,
+      "time": 1795626263.509203,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h9-s2000-a1",
+        "seed": 2000,
+        "label_horizon": 9,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "9",
+          "2000"
+        ]
+      }
+    },
+    {
+      "revision": 28,
+      "time": 1795626397.352461,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h9-s2000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s2000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 29,
+      "time": 1795626401.118337,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h9-s3000-a1",
+        "seed": 3000,
+        "label_horizon": 9,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "9",
+          "3000"
+        ]
+      }
+    },
+    {
+      "revision": 30,
+      "time": 1795626553.943954,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h9-s3000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s3000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 31,
+      "time": 1795626557.7188668,
+      "event": {
+        "type": "fit_start",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "job_id": "h9-s4000-a1",
+        "seed": 4000,
+        "label_horizon": 9,
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+          "9",
+          "4000"
+        ]
+      }
+    },
+    {
+      "revision": 32,
+      "time": 1795626658.076874,
+      "event": {
+        "type": "fit_result",
+        "job_id": "h9-s4000-a1",
+        "outcome": "succeeded",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s4000-a1.json"
+        ]
+      }
+    },
+    {
+      "revision": 33,
+      "time": 1795627369.921369,
+      "event": {
+        "type": "result",
+        "exp_id": "training-target/absolute-horizons-20261126",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+        "evidence": [
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/internal-arms.json",
+          "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/market-diagnostics.json"
+        ]
+      }
+    },
+    {
+      "revision": 34,
+      "time": 1795627370.786408,
+      "event": {
+        "type": "registered",
+        "exp_id": "training-target/absolute-horizons-20261126"
+      }
+    },
+    {
+      "revision": 35,
+      "time": 1795627371.333705,
+      "event": {
+        "type": "reported",
+        "exp_id": "training-target/absolute-horizons-20261126"
+      }
+    },
+    {
+      "revision": 36,
+      "time": 1795627371.629201,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "在各自成熟标签上，历史窗口裸预测方向的最高平衡准确率为 H7（54.01%），延长窗口为 H5（52.98%）。这两个点估计对应不同长度的标签；相同日期与统一 H5 目标另列。 在统一股票排序主格中，H5、H7、H9、H20 的扣费算术年化依次为 1.35%、8.94%、8.45%、21.45%，当前 v5 为 34.13%。",
+        "interpretation": "三个期限已分别对固定H5及各自目标核对。训练标签跨7月底，九月起切片单列。重叠窗口和早停限制所有结果的样本外解释。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 37,
+      "time": 1795627371.706211,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 38,
+      "time": 1795627457.899526,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 39,
+      "time": 1795627458.1035001,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {
+    "h5-s42-a1": {
+      "job_id": "h5-s42-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 42,
+      "label_horizon": 5,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "5",
+        "42"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795624465.7250738,
+      "finished_at": 1795624547.217634,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s42-a1.json",
+          "sha256": "19012c95b10304eb7ff6906998bb50d03c18c1123eabe09c583202a25dd404aa",
+          "size": 6766
+        }
+      ]
+    },
+    "h5-s1000-a1": {
+      "job_id": "h5-s1000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 1000,
+      "label_horizon": 5,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "5",
+        "1000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795624550.915633,
+      "finished_at": 1795624632.272476,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s1000-a1.json",
+          "sha256": "ce1ebac6565fa8108403fa1e1ef7f0f582dd7e5ae72dff12efd44723fbd83b2d",
+          "size": 6869
+        }
+      ]
+    },
+    "h5-s2000-a1": {
+      "job_id": "h5-s2000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 2000,
+      "label_horizon": 5,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "5",
+        "2000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795624636.044579,
+      "finished_at": 1795624717.735887,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s2000-a1.json",
+          "sha256": "4ec82d1c7c317c0fabd0c5a6eb88edb89947a5172d87f866bd3c2dfb852f14b6",
+          "size": 6390
+        }
+      ]
+    },
+    "h5-s3000-a1": {
+      "job_id": "h5-s3000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 3000,
+      "label_horizon": 5,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "5",
+        "3000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795624721.4570181,
+      "finished_at": 1795624812.6267111,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s3000-a1.json",
+          "sha256": "8438bcad498a00b09f8e260483506e0a43ec00e7b002b9b40ed23cc3276cecd6",
+          "size": 7802
+        }
+      ]
+    },
+    "h5-s4000-a1": {
+      "job_id": "h5-s4000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 4000,
+      "label_horizon": 5,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "5",
+        "4000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795624816.348257,
+      "finished_at": 1795624896.263065,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h5-s4000-a1.json",
+          "sha256": "c2e2f5ebc4218b10b53ca2c67242ae24f97f0b7c5894af4bf055aa1f17a96962",
+          "size": 6878
+        }
+      ]
+    },
+    "h7-s42-a1": {
+      "job_id": "h7-s42-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 42,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "7",
+        "42"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795624930.28862,
+      "finished_at": 1795625044.7881181,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s42-a1.json",
+          "sha256": "5b52e4611432021d50ff3134f7bea9b7eb105126c6ee6c8057c9e3681c2e4e87",
+          "size": 9114
+        }
+      ]
+    },
+    "h7-s1000-a1": {
+      "job_id": "h7-s1000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 1000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "7",
+        "1000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795625048.6671429,
+      "finished_at": 1795625261.761019,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s1000-a1.json",
+          "sha256": "0e465d7202bda619d22db307524ce2348722651532524123b87322a3e9560b22",
+          "size": 16249
+        }
+      ]
+    },
+    "h7-s2000-a1": {
+      "job_id": "h7-s2000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 2000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "7",
+        "2000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795625265.782331,
+      "finished_at": 1795625476.4969869,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s2000-a1.json",
+          "sha256": "8698b4ab2651d27dfc2a62e6e99d8b3dd18514d052c6a183a95161b5a884658e",
+          "size": 16276
+        }
+      ]
+    },
+    "h7-s3000-a1": {
+      "job_id": "h7-s3000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 3000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "7",
+        "3000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795625480.29302,
+      "finished_at": 1795625691.543138,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s3000-a1.json",
+          "sha256": "601710ceb8bb1e952f8be72acfa93483e083ff5e344107497f24d6cfc3ea0d9c",
+          "size": 16376
+        }
+      ]
+    },
+    "h7-s4000-a1": {
+      "job_id": "h7-s4000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 4000,
+      "label_horizon": 7,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "7",
+        "4000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795625695.308639,
+      "finished_at": 1795625907.444244,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s4000-a1.json",
+          "sha256": "06f75c67e76b2f581828b536c4d5143ff1467d177b3116978b53851ca519e879",
+          "size": 16266
+        }
+      ]
+    },
+    "h9-s42-a1": {
+      "job_id": "h9-s42-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 42,
+      "label_horizon": 9,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "9",
+        "42"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795626040.121931,
+      "finished_at": 1795626175.4697752,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s42-a1.json",
+          "sha256": "1fa3d3973b6a3bcbadc1f61690a469a26b8b2f94ac6528d2a5537d3e87b6ca0a",
+          "size": 9301
+        }
+      ]
+    },
+    "h9-s1000-a1": {
+      "job_id": "h9-s1000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 1000,
+      "label_horizon": 9,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "9",
+        "1000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795626179.239139,
+      "finished_at": 1795626259.582976,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s1000-a1.json",
+          "sha256": "49de02f60d66e1cc51f50998bcad54f8b1eeabe27a5f8deca23622df24f24761",
+          "size": 6670
+        }
+      ]
+    },
+    "h9-s2000-a1": {
+      "job_id": "h9-s2000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 2000,
+      "label_horizon": 9,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "9",
+        "2000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795626263.509202,
+      "finished_at": 1795626397.352459,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s2000-a1.json",
+          "sha256": "c977111fa3458061e6a9a11600c7437cb0ef5937f099982d7ffa60336f19d527",
+          "size": 10737
+        }
+      ]
+    },
+    "h9-s3000-a1": {
+      "job_id": "h9-s3000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 3000,
+      "label_horizon": 9,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "9",
+        "3000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795626401.118335,
+      "finished_at": 1795626553.9439528,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s3000-a1.json",
+          "sha256": "4f4b2eb6dd1790e332fffb91320b4021c7e11fd4cc95b4a80a8b7992d5cc1d62",
+          "size": 12284
+        }
+      ]
+    },
+    "h9-s4000-a1": {
+      "job_id": "h9-s4000-a1",
+      "exp_id": "training-target/absolute-horizons-20261126",
+      "attempt_id": "absolute-horizons-20261126/training-target/absolute-horizons-20261126/a1",
+      "seed": 4000,
+      "label_horizon": 9,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/fit.py",
+        "9",
+        "4000"
+      ],
+      "outcome": "succeeded",
+      "started_at": 1795626557.7188659,
+      "finished_at": 1795626658.0768719,
+      "evidence": [
+        {
+          "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h9-s4000-a1.json",
+          "sha256": "7492d43f9f45838aad94c5fc76164e870784505d89f9f2a7b28289048726f55b",
+          "size": 8215
+        }
+      ]
+    }
+  },
+  "checksum": "c7f51a88ca7b3a15eed960a5b0db2287d8eb961d7646ba26e39f266205531237"
+}

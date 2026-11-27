@@ -1,0 +1,49 @@
+{
+  "data_version": "2026-11-27",
+  "score_version": "2026-11-26",
+  "period": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "axis": "two_target_exposures",
+  "arms": {
+    "old90": {
+      "normal": 0.9,
+      "defensive": 0.45
+    },
+    "new100": {
+      "normal": 1.0,
+      "defensive": 0.5
+    }
+  },
+  "primary": "new100",
+  "bank_windows": {
+    "prior_full": [
+      "2020-08-03",
+      "2026-11-20"
+    ],
+    "november_old": [
+      "2026-11-06",
+      "2026-11-20"
+    ],
+    "new4": [
+      "2026-11-23",
+      "2026-11-26"
+    ]
+  },
+  "question": "Scale both prespecified binary targets by 10/9, holding three-close recovery, signal chronology, stock selection, trading costs and order resizing logic fixed.",
+  "selection": "Report all five accounts. Compare new100 vs old90 and each dynamic vs independently matched constant exposure: full net CAGR, Sharpe, drawdown amplitude, actual mean exposure; also report diagnostic windows and constant 100% reference. Verify that normal-day exposure exceeds 90% on investable days; otherwise diagnose implementation and do not claim 100% is implemented. No subsequent threshold selection or promotion.",
+  "formula": "Weak = EW market NAV below 60-session MA AND share of eligible stocks above their own MA20 strictly below 40%. Any weak close cuts the target at the next close. Restore after three consecutive non-weak closes. Initialize in normal mode. Identical weak signals, only normal/defensive target levels change; raw caps do not scale account returns.",
+  "exposure_measurement": "State-conditioned actual exposure uses daily closing holdings/net assets grouped by the applied prior-close cap. Report all days including initial all-cash row, non-empty-stock sessions separately. First close has no prior score and no fill. Full-window matched fixed targets are ex post diagnostic, within 0.005 actual mean, single correction from weights only.",
+  "base_stock_selection": "Exact v2/s5 signal/top5/drop1/hold1/f100; base strategy risk_degree=.90 generates the same reference basket prescription for every arm. Final order sizing uses actual target * executable NAV minus fees and nontradable holdings, including 1.00. Verify order-budget identity and extra filed orders vs 90%.",
+  "budget": "One new scientific policy; one old parent, two exposure-matched fixed accounts, one static 100% account. Maximum two exposure-only matching corrections and one technical retry, zero fits, 2h, 1 concurrent account. Prior breadth-3/5/7 experiment is closed with 12 accounts. Historical/extension periods observed, including November 23–26.",
+  "initial_cash": 1000000,
+  "temporary_root": "/private/tmp/qlib-recovery3-20261127-oothfa"
+}

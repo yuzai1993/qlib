@@ -1,0 +1,53 @@
+{
+  "horizon_data": [
+    {
+      "horizon": 5,
+      "training_rows": 5396919,
+      "last_signal": "2020-07-30",
+      "crossing_rows": 10772,
+      "crossing_fraction": 0.0019959536172397623,
+      "crossing_distinct_signals": 3,
+      "crossing_first_signal": "2020-07-27",
+      "crossing_last_signal": "2020-07-30",
+      "latest_training_label_exit": "2020-08-07",
+      "post_cutoff_entries": 0
+    },
+    {
+      "horizon": 7,
+      "training_rows": 5393050,
+      "last_signal": "2020-07-30",
+      "crossing_rows": 14355,
+      "crossing_fraction": 0.0026617591158991667,
+      "crossing_distinct_signals": 4,
+      "crossing_first_signal": "2020-07-23",
+      "crossing_last_signal": "2020-07-30",
+      "latest_training_label_exit": "2020-08-11",
+      "post_cutoff_entries": 0
+    },
+    {
+      "horizon": 9,
+      "training_rows": 5390896,
+      "last_signal": "2020-07-30",
+      "crossing_rows": 17927,
+      "crossing_fraction": 0.003325421228678869,
+      "crossing_distinct_signals": 5,
+      "crossing_first_signal": "2020-07-20",
+      "crossing_last_signal": "2020-07-30",
+      "latest_training_label_exit": "2020-08-13",
+      "post_cutoff_entries": 0
+    },
+    {
+      "horizon": 20,
+      "training_rows": 5448963,
+      "last_signal": "2020-07-30",
+      "crossing_rows": 50150,
+      "crossing_fraction": 0.009203586076837005,
+      "crossing_distinct_signals": 14,
+      "crossing_first_signal": "2020-07-03",
+      "crossing_last_signal": "2020-07-30",
+      "latest_training_label_exit": "2020-08-28",
+      "post_cutoff_entries": 0
+    }
+  ],
+  "interpretation": "Fit uses original training signal cutoff and next-day entry, so last H exits can mature after July 31. No change to historical recipe. Matched September-1 onward diagnostic excludes the training outcome overlap; early stopping still uses the historical period."
+}

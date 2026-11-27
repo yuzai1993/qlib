@@ -13,7 +13,7 @@ from backtest.models.rankic_early_stop import (
     fixed_next_day_valid_frame,
     mean_daily_rank_ic,
 )
-from backtest.scripts.eval_protocol import daily_ic
+from backtest.scripts.evaluate.eval_protocol import daily_ic
 
 
 def test_mean_daily_rank_ic_is_equal_weighted_by_day():
@@ -520,6 +520,51 @@ def test_rankic_fit_uses_instance_protocol_without_preparing_test(monkeypatch):
     assert captured["frames"] == (train, valid)
     assert dataset.prepare_calls == [("train", ["feature", "label"], "learn")]
     assert all(call[0] != "test" for call in dataset.prepare_calls)
+
+
+def test_fit_prepared_feeds_frames_directly_without_dataset(monkeypatch):
+    """Fails if the chunked-preparation entry bypasses the adapter contract."""
+    from backtest.models import rankic_early_stop
+
+    train = _model_frame(np.arange(40, dtype=float), days=("2019-12-02", "2019-12-03"))
+    valid = _model_frame(np.arange(40, dtype=float))
+    captured = {}
+
+    def fake_parent_fit(self, prepared_dataset):
+        captured["frames"] = prepared_dataset.prepare(
+            ["train", "valid"],
+            col_set=["feature", "label"],
+            data_key="learn",
+        )
+        return "fit-result"
+
+    monkeypatch.setattr(rankic_early_stop.DEnsembleModel, "fit", fake_parent_fit)
+    model = RankICEarlyStoppingDEnsembleModel(early_stopping_rounds=20)
+    model.rankic_evals_result = [{"stale": True}]
+
+    result = model.fit_prepared(train, valid)
+
+    assert result == "fit-result"
+    assert captured["frames"] == (train, valid)
+    assert model.rankic_evals_result == []
+
+
+def test_fit_prepared_rejects_mismatched_feature_columns(monkeypatch):
+    """Fails if train/valid feature schema drift goes undetected."""
+    from backtest.models import rankic_early_stop
+
+    train = _model_frame(np.arange(40, dtype=float), days=("2019-12-02", "2019-12-03"))
+    valid = _model_frame(np.arange(40, dtype=float))
+    valid = valid[valid.columns[::-1]]  # 打乱列顺序
+    monkeypatch.setattr(
+        rankic_early_stop.DEnsembleModel,
+        "fit",
+        lambda self, ds: pytest.fail("must not reach parent fit"),
+    )
+    model = RankICEarlyStoppingDEnsembleModel(early_stopping_rounds=20)
+
+    with pytest.raises(ValueError, match="feature columns"):
+        model.fit_prepared(train, valid)
 
 
 def test_rankic_fit_keeps_h40_train_for_three_submodels_and_parent_prediction(monkeypatch):

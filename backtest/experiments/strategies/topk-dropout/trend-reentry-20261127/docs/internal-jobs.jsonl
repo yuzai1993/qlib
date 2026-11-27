@@ -1,0 +1,12 @@
+{"job": "parent", "kind": "account", "status": "running", "time": 1795709801.645735, "policy": "parent", "signal_date": "prior close"}
+{"job": "parent", "kind": "account", "status": "succeeded", "time": 1795709812.018549, "receipt": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/receipt.json"}
+{"job": "parent_fixed", "kind": "account", "status": "running", "time": 1795709812.641608, "policy": "fixed", "paired": "parent", "target": 0.6887564961543706}
+{"job": "parent_fixed", "kind": "account", "status": "succeeded", "time": 1795709824.072692, "receipt": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/receipt.json"}
+{"job": "confirm2", "kind": "account", "status": "running", "time": 1795709824.6860569, "policy": "confirm2", "signal_date": "prior close"}
+{"job": "confirm2", "kind": "account", "status": "succeeded", "time": 1795709835.043682, "receipt": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/receipt.json"}
+{"job": "confirm2_fixed", "kind": "account", "status": "running", "time": 1795709835.6541781, "policy": "fixed", "paired": "confirm2", "target": 0.6336973793923202}
+{"job": "confirm2_fixed", "kind": "account", "status": "succeeded", "time": 1795709846.0732338, "receipt": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/receipt.json"}
+{"job": "confirm1", "kind": "account", "status": "running", "time": 1795709846.6800299, "policy": "confirm1", "signal_date": "prior close"}
+{"job": "confirm1", "kind": "account", "status": "succeeded", "time": 1795709857.073075, "receipt": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/receipt.json"}
+{"job": "confirm1_fixed", "kind": "account", "status": "running", "time": 1795709857.683351, "policy": "fixed", "paired": "confirm1", "target": 0.6396788086484294}
+{"job": "confirm1_fixed", "kind": "account", "status": "succeeded", "time": 1795709868.129097, "receipt": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/receipt.json"}

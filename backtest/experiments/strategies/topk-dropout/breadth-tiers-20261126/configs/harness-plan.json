@@ -1,0 +1,56 @@
+{
+  "schema_version": 2,
+  "campaign_id": "breadth-tiers-20261126",
+  "anchor_exp_id": "topk-dropout/breadth-tiers-20261126",
+  "idea": "Can multi-level breadth conditioning reduce drawdown vs the same-snapshot binary parent and its own equal-average-exposure account? Does using golden cuts help versus rounded cuts when the target cap schedule is identical?",
+  "track": "all_a_strategy",
+  "direction": "phase-m-v1-bt",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "allowed_changes": [
+    "breadth_to_target_exposure"
+  ],
+  "selection_rule": "Report every predeclared cell. Primary gold45 vs original and independently matched fixed. Support for drawdown improvement requires smaller (less severe) full-window net MDD than BOTH, with CAGR and Sharpe shown jointly. No return-based calibration. Same cuts plus lower floor isolates extra deleveraging; same floor plus changed cuts tests whether exact golden thresholds matter. All windows already inspected historically; only diagnostic.",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-11-25",
+  "inputs": [
+    "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+    "qlib/contrib/strategy/signal_strategy.py",
+    "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/market-signals.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth5/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+    "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "qlib/backtest/exchange.py",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv"
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 2,
+    "max_no_new_evidence_rounds": 2,
+    "concurrency": 1
+  },
+  "supplemental_budget": "4 new policy cells + 1 repeated binary parent + 5 matched fixed controls. Up to 5 prespecified exposure-only matching corrections, up to 1 full technical retry. Zero fits. Closing predecessor recorded 12 account jobs; prior market-risk and threshold rounds 56+10, 5 fits. No fresh out-of-sample window."
+}

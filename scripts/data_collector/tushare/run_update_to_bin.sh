@@ -77,6 +77,7 @@ NORMALIZE_DIR="scripts/data_collector/tushare/normalize"
 # ---------- 1) 个股/指数日线增量 dump ----------
 log "===== update_data_to_bin ====="
 if "$PYTHON" scripts/data_collector/tushare/collector.py update_data_to_bin \
+  --end_date "${QLIB_LIVE_BUSINESS_DATE:-$(date +%Y-%m-%d)}" \
   --qlib_dir ~/.qlib/qlib_data/cn_data \
   --source_dir "$SOURCE_DIR" \
   --normalize_dir "$NORMALIZE_DIR"
@@ -151,6 +152,22 @@ if [[ "$adj_status" -ne 0 ]]; then
     "${adj_output}
 
 除权日 close 收益率与 \$change 偏差过大，历史前复权可能未正确回溯。"
+fi
+
+# ---------- 5) ST 日频名单（stock_st + namechange）----------
+log "===== ST daily index update ====="
+if "$PYTHON" scripts/data_collector/tushare/st_calendar.py update \
+  --qlib-dir ~/.qlib/qlib_data/cn_data
+then
+  log "st_calendar update OK"
+else
+  status=$?
+  alert_fail "ST日频名单日更" \
+    "st_calendar.py update 退出码：${status}
+
+最近日志：
+----------------------------------------
+$(tail -n 80 "$logfile" || echo "无法读取日志")"
 fi
 
 # ---------- 汇总 ----------

@@ -11,7 +11,8 @@ from pathlib import Path
 # daily_snapshot 的全部列（upsert 时按此顺序取值）
 _SNAPSHOT_COLS = [
     "date", "cash", "market_value", "receivables",
-    "pending_market_value", "tax_provision", "total_value",
+    "pending_market_value", "tax_provision", "account_value_adjustment",
+    "total_value",
     "daily_return", "cumulative_return",
     "benchmark_close", "benchmark_daily_return", "benchmark_cumulative_return",
     "excess_return", "position_count", "turnover",
@@ -27,16 +28,31 @@ _POSITION_COLS = [
 class MonitorStore:
     """监控表 SQLite 存储。"""
 
-    def __init__(self, db_path: str):
+    def __init__(self, db_path: str, read_only: bool = False):
         self.db_path = Path(db_path)
-        self.db_path.parent.mkdir(parents=True, exist_ok=True)
-        self._init_db()
+        self.read_only = read_only
+        if self.read_only:
+            if not self.db_path.is_file():
+                raise FileNotFoundError(
+                    f"monitor ledger unavailable for read-only access: {self.db_path}"
+                )
+        else:
+            self.db_path.parent.mkdir(parents=True, exist_ok=True)
+            self._init_db()
 
     @contextmanager
     def _conn(self):
-        conn = sqlite3.connect(str(self.db_path))
+        if self.read_only:
+            conn = sqlite3.connect(
+                self.db_path.resolve().as_uri() + "?mode=ro", uri=True,
+            )
+        else:
+            conn = sqlite3.connect(str(self.db_path))
         conn.row_factory = sqlite3.Row
-        conn.execute("PRAGMA journal_mode=WAL")
+        if self.read_only:
+            conn.execute("PRAGMA query_only=ON")
+        else:
+            conn.execute("PRAGMA journal_mode=WAL")
         try:
             yield conn
             conn.commit()
@@ -56,6 +72,7 @@ class MonitorStore:
                     receivables REAL NOT NULL DEFAULT 0,
                     pending_market_value REAL NOT NULL DEFAULT 0,
                     tax_provision REAL NOT NULL DEFAULT 0,
+                    account_value_adjustment REAL NOT NULL DEFAULT 0,
                     total_value REAL NOT NULL,
                     daily_return REAL,
                     cumulative_return REAL,
@@ -110,6 +127,7 @@ class MonitorStore:
             for col in (
                 "fees", "external_flow", "receivables",
                 "pending_market_value", "tax_provision",
+                "account_value_adjustment",
             ):
                 if col not in cols:
                     conn.execute(
@@ -125,7 +143,7 @@ class MonitorStore:
         with self._conn() as conn:
             zero_default = {
                 "receivables", "pending_market_value", "tax_provision",
-                "fees", "external_flow",
+                "account_value_adjustment", "fees", "external_flow",
             }
             values = [
                 (row.get(c) if row.get(c) is not None else 0.0)

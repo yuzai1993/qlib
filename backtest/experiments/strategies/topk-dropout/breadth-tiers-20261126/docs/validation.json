@@ -1,0 +1,53 @@
+{
+  "sessions_per_account": 1528,
+  "accounts": 10,
+  "new_scientific_policies": 4,
+  "binary_control": 1,
+  "matched_fixed_controls": 5,
+  "technical_retries": 0,
+  "matching_corrections": 0,
+  "fits": 0,
+  "maximum_paired_mean_weight_gap": 0.002957745210124374,
+  "maximum_reconciliation_error_yuan": 3.6600977182388306e-07,
+  "source_dependencies_reverified": 20,
+  "historical_models": 5,
+  "seed_predictions": 5,
+  "report": {
+    "browser": "Chrome, headless on macOS",
+    "desktop_viewport": [
+      1360,
+      900
+    ],
+    "mobile_viewport": [
+      390,
+      840
+    ],
+    "page_errors": 0,
+    "tables": 8,
+    "verified_local_links": 25,
+    "page_width_matches_viewport": true,
+    "desktop_first_screen_viewed": true,
+    "detail": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/reports/detail.html",
+      "sha256": "e468538072cfac3c94251689eb4d7210e4e61088f3a7a8dfc2972891022df86b",
+      "size": 13264
+    }
+  },
+  "registry_record": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/records/87f35ab3da1f508845170bd55640565f0a17fc735113bbd5cd674a42efc914f3.json",
+    "sha256": "87f35ab3da1f508845170bd55640565f0a17fc735113bbd5cd674a42efc914f3",
+    "size": 3911
+  },
+  "mlflow_new_or_changed_files": [],
+  "unchanged_preexisting_cleanup_warnings": 143,
+  "formula_sources": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reproduction-sources.json",
+    "sha256": "31b1b795b03935195eeb1df4120e825efa1692482140d69a472b0fc50a33da72",
+    "size": 20769
+  },
+  "reconciliation": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/reconciliation.json",
+    "sha256": "d5b6633ddac8f0a3adac87a5a08ea91eacc90a59ab7f4eb8c87d471e43f819b2",
+    "size": 8594
+  }
+}

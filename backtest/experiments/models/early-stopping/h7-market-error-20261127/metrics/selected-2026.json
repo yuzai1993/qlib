@@ -1,0 +1,190 @@
+{
+  "fold": {
+    "year": 2026,
+    "valid_start": "2025-01-02",
+    "valid_end": "2025-12-09",
+    "valid_last_h7_exit": "2025-12-19",
+    "valid_last_h5_exit": "2025-12-17",
+    "test_start": "2026-01-05",
+    "test_end": "2026-11-26",
+    "train_exit_to_valid_clear_sessions": 1065,
+    "validation_exit_to_test_clear_sessions": 8
+  },
+  "seeds": {
+    "42": {
+      "top5": {
+        "best": 39,
+        "stopped": 89,
+        "marker": "patience50",
+        "value": 0.8555436467498518
+      },
+      "market_mae": {
+        "best": 30,
+        "stopped": 80,
+        "marker": "patience50",
+        "value": -0.023461448522365404
+      }
+    },
+    "1000": {
+      "top5": {
+        "best": 45,
+        "stopped": 95,
+        "marker": "patience50",
+        "value": 0.6287334738656757
+      },
+      "market_mae": {
+        "best": 40,
+        "stopped": 90,
+        "marker": "patience50",
+        "value": -0.023479309030371532
+      }
+    },
+    "2000": {
+      "top5": {
+        "best": 22,
+        "stopped": 72,
+        "marker": "patience50",
+        "value": 0.6321258443322791
+      },
+      "market_mae": {
+        "best": 26,
+        "stopped": 76,
+        "marker": "patience50",
+        "value": -0.023425745857035486
+      }
+    },
+    "3000": {
+      "top5": {
+        "best": 13,
+        "stopped": 63,
+        "marker": "patience50",
+        "value": 0.609332149645628
+      },
+      "market_mae": {
+        "best": 20,
+        "stopped": 70,
+        "marker": "patience50",
+        "value": -0.023428879407299333
+      }
+    },
+    "4000": {
+      "top5": {
+        "best": 5,
+        "stopped": 55,
+        "marker": "patience50",
+        "value": 0.6854465937303671
+      },
+      "market_mae": {
+        "best": 24,
+        "stopped": 74,
+        "marker": "patience50",
+        "value": -0.023399782734029206
+      }
+    }
+  },
+  "objective_proofs": {
+    "42": {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/objective-2026-s42.json",
+      "size": 16730,
+      "sha256": "4f7765b56526f70968031160941d527361654d0868a67af763251c2e3d95c4e9"
+    },
+    "1000": {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/objective-2026-s1000.json",
+      "size": 16704,
+      "sha256": "36f34e95d60d677dc77c5a8807c76e7e1955d24274f4fa9fd0f98200d10e603d"
+    },
+    "2000": {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/objective-2026-s2000.json",
+      "size": 16744,
+      "sha256": "dae02ae2e330480af99571b605109a3200d5622b05fdb45dc7e097e3d194f9e3"
+    },
+    "3000": {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/objective-2026-s3000.json",
+      "size": 16821,
+      "sha256": "a3b42b55d4f9dad17dfe4b9120194278ba49633d4e6a8271cf332d576a0c4800"
+    },
+    "4000": {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/metrics/objective-2026-s4000.json",
+      "size": 16684,
+      "sha256": "eced96a4352e228ba66b493427954f52e872776a54a4b65103bf7de5b4f9d9aa"
+    }
+  },
+  "direct_saved_model_checks": {
+    "2025-top5-42": {
+      "direct_all_dates_max_abs_mean_delta": 9.020562075079397e-17,
+      "official_top5_metric": 0.8555436467498525
+    },
+    "2025-market_mae-42": {
+      "direct_all_dates_max_abs_mean_delta": 7.112366251504909e-17,
+      "validated_market_mae": 0.023461448522365397
+    },
+    "2025-top5-1000": {
+      "direct_all_dates_max_abs_mean_delta": 4.683753385137379e-17,
+      "official_top5_metric": 0.6287334738656757
+    },
+    "2025-market_mae-1000": {
+      "direct_all_dates_max_abs_mean_delta": 7.979727989493313e-17,
+      "validated_market_mae": 0.02347930903037155
+    },
+    "2025-top5-2000": {
+      "direct_all_dates_max_abs_mean_delta": 4.85722573273506e-17,
+      "official_top5_metric": 0.632125844332279
+    },
+    "2025-market_mae-2000": {
+      "direct_all_dates_max_abs_mean_delta": 7.28583859910259e-17,
+      "validated_market_mae": 0.023425745857035506
+    },
+    "2025-top5-3000": {
+      "direct_all_dates_max_abs_mean_delta": 5.0306980803327406e-17,
+      "official_top5_metric": 0.6093321496456281
+    },
+    "2025-market_mae-3000": {
+      "direct_all_dates_max_abs_mean_delta": 6.245004513516506e-17,
+      "validated_market_mae": 0.023428879407299333
+    },
+    "2025-top5-4000": {
+      "direct_all_dates_max_abs_mean_delta": 8.239936510889834e-17,
+      "official_top5_metric": 0.6854465937303668
+    },
+    "2025-market_mae-4000": {
+      "direct_all_dates_max_abs_mean_delta": 5.0306980803327406e-17,
+      "validated_market_mae": 0.023399782734029206
+    },
+    "2026-top5-42": {
+      "direct_all_dates_max_abs_mean_delta": 5.724587470723463e-17
+    },
+    "2026-market_mae-42": {
+      "direct_all_dates_max_abs_mean_delta": 6.245004513516506e-17
+    },
+    "2026-top5-1000": {
+      "direct_all_dates_max_abs_mean_delta": 5.204170427930421e-17
+    },
+    "2026-market_mae-1000": {
+      "direct_all_dates_max_abs_mean_delta": 9.71445146547012e-17
+    },
+    "2026-top5-2000": {
+      "direct_all_dates_max_abs_mean_delta": 6.245004513516506e-17
+    },
+    "2026-market_mae-2000": {
+      "direct_all_dates_max_abs_mean_delta": 6.418476861114186e-17
+    },
+    "2026-top5-3000": {
+      "direct_all_dates_max_abs_mean_delta": 7.979727989493313e-17
+    },
+    "2026-market_mae-3000": {
+      "direct_all_dates_max_abs_mean_delta": 6.591949208711867e-17
+    },
+    "2026-top5-4000": {
+      "direct_all_dates_max_abs_mean_delta": 6.331740687315346e-17
+    },
+    "2026-market_mae-4000": {
+      "direct_all_dates_max_abs_mean_delta": 5.0306980803327406e-17
+    }
+  },
+  "market_panel": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2026-market.csv",
+    "size": 77172,
+    "sha256": "c431b01052bbf7a3d7823667e9515fe426a30e4fc51904110f3351ef08a401bc"
+  },
+  "fit_rule": "first strict best and stop after 50 nonimproving iterations, or cap at 200. Top5 objective maximized; market_mae selection value is negative MAE."
+}

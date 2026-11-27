@@ -1,0 +1,102 @@
+[
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+    "sha256": "0a18ef1556af5e4cc5339bcc6db6c9d5724eb174170227122a5d8e4f7a572afe",
+    "size": 81628634
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+    "sha256": "f7284465fcaa5288080df02e42471fcb1d186202fa7e8b67b020ccb4f1d4dc1d",
+    "size": 39538
+  },
+  {
+    "path": "qlib/contrib/strategy/signal_strategy.py",
+    "sha256": "87b40cfb43cdfb1e6f40df6be344b540b6d8f3d8f059eff2b542370ca383adb4",
+    "size": 34188
+  },
+  {
+    "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+    "size": 7327
+  },
+  {
+    "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+    "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+    "size": 59420562
+  },
+  {
+    "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+    "size": 59858749
+  },
+  {
+    "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+    "size": 59520498
+  },
+  {
+    "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+    "size": 59768134
+  },
+  {
+    "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+    "size": 59607205
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+    "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+    "size": 87682873
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+    "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+    "size": 87682873
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+    "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+    "size": 87682873
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+    "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+    "size": 87682873
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+    "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+    "size": 87682873
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/market-signals.csv.gz",
+    "sha256": "56be9eb51e2d23e36208da3ee8a422c92eb4cb6ead9b0e17b3e5fc04e1f23602",
+    "size": 41018
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/accounts/breadth5/report_normal.csv",
+    "sha256": "cbc07cc4ca2b799a982000f821f801cc57ea2d98a0222446fa6b30a453e71346",
+    "size": 286634
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+    "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+    "size": 1607
+  },
+  {
+    "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7",
+    "size": 63811
+  },
+  {
+    "path": "qlib/backtest/exchange.py",
+    "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+    "size": 44661
+  },
+  {
+    "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f",
+    "size": 1203
+  }
+]

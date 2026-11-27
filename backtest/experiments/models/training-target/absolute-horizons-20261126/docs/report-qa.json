@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "body": 1280,
+      "viewport": 1280,
+      "tables": 18,
+      "imageLoaded": true
+    },
+    {
+      "body": 390,
+      "viewport": 390,
+      "tables": 18,
+      "imageLoaded": true
+    }
+  ],
+  "page_errors": [],
+  "figure": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/reports/market-forecasts-extension.png",
+    "size": 202186,
+    "sha256": "9de8a5ce829aa0596a48804af6a114c8ed2e7f6f3f568777bb511b0c81473aaf"
+  },
+  "detail": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/reports/detail.html",
+    "size": 31394,
+    "sha256": "3d2759e2fc58c63fa35ae808c13eec57e1e09623d1cc4236d25c8e512fedb8e9"
+  },
+  "sources": [
+    {
+      "path": "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/figure.py",
+      "size": 1335,
+      "sha256": "21e6c4df0222fe92215348468c1575d199e66abadd8d3b7964065bda532d8164",
+      "text": "from common import *\nimport pandas as pd,matplotlib\nmatplotlib.use('Agg')\nimport matplotlib.pyplot as plt\nfrom matplotlib.ticker import PercentFormatter\nimport matplotlib.dates as mdates\ndef main():\n plt.rcParams.update({'font.size':10,'axes.spines.top':False,'axes.spines.right':False})\n fig,axs=plt.subplots(4,1,figsize=(10.8,8),sharex=True,constrained_layout=True)\n for h,ax in zip([5,7,9,20],axs):\n  df=pd.read_csv(hdata(h)/'market-daily.csv',parse_dates=['datetime']).set_index('datetime').loc['2026-08-03':]\n  ax.axhline(0,color='#9CA6AC',lw=.8);ax.plot(df.index,df.realized,color='#21657D',lw=1.65,label='Realized eligible-stock mean');ax.plot(df.index,df.forecast,color='#C25F2D',lw=1.8,label='Five-seed forecast')\n  ax.set_ylabel(f'H{h} return');ax.yaxis.set_major_formatter(PercentFormatter(1,decimals=0));ax.grid(axis='y',alpha=.2);ax.margins(x=.005)\n axs[0].legend(ncol=2,loc='lower left',bbox_to_anchor=(0,1.01),frameon=False);axs[-1].xaxis.set_major_locator(mdates.WeekdayLocator(byweekday=mdates.MO,interval=2));axs[-1].xaxis.set_major_formatter(mdates.DateFormatter('%b %d'));axs[-1].set_xlabel('Signal date in 2026')\n fig.suptitle('Market return forecasts and matured outcomes',fontsize=15,x=.07,ha='left');fig.savefig(M/'reports/market-forecasts-extension.png',dpi=145);plt.close(fig)\nif __name__=='__main__':main()\n\n"
+    },
+    {
+      "path": "/private/tmp/qlib-absolute-horizons-20261126.wCgqAg/browser_qa.py",
+      "size": 1599,
+      "sha256": "072deed3b1264d2cef301e74a8024672b55b49586eef263928f1f68816c68bd9",
+      "text": "from common import *\nfrom playwright.sync_api import sync_playwright\np=T/'figure.py';s=p.read_text();old=\"loc='upper left',frameon=False\";new=\"loc='lower left',bbox_to_anchor=(0,1.01),frameon=False\"\nif old in s:p.write_text(s.replace(old,new))\nsub('figure.py')\nwith sync_playwright() as pw:\n browser=pw.chromium.launch(headless=True,executable_path='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',args=['--disable-gpu','--disable-background-networking'])\n page=browser.new_page(viewport={'width':1280,'height':850},device_scale_factor=1);issues=[];page.on('pageerror',lambda e:issues.append(str(e)))\n page.goto((M/'reports/detail.html').as_uri());page.wait_for_load_state('load')\n assert page.title()=='绝对收益期限与市场预测'\n widths=[] \n for w in [1280,390]:\n  page.set_viewport_size({'width':w,'height':850});dims=page.evaluate('''() => ({body:document.documentElement.scrollWidth,viewport:innerWidth,tables:document.querySelectorAll(\"table\").length,imageLoaded:document.querySelector(\"img\").naturalWidth>0})''');assert dims['body']<=w and dims['tables']>=16 and dims['imageLoaded'];widths.append(dims);page.screenshot(path=str(T/f'report-{w}.png'))\n assert not issues\n browser.close()\ndump(M/'docs/report-qa.json',{'checks':widths,'page_errors':issues,'figure':fp(M/'reports/market-forecasts-extension.png'),'detail':fp(M/'reports/detail.html'),'sources':[{**fp(T/f),'text':(T/f).read_text()} for f in ['figure.py','browser_qa.py']],'purpose':'Desktop/mobile report renders; all tables and real plot image available; temporary screenshot previews removed after QA.'})\n\n"
+    }
+  ],
+  "purpose": "Desktop/mobile report renders; all tables and real plot image available; temporary screenshot previews removed after QA."
+}

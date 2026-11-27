@@ -1,0 +1,424 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "trend-reentry-20261127",
+    "anchor_exp_id": "topk-dropout/trend-reentry-20261127",
+    "idea": "Requiring two consecutive market closes back above MA60 before a breadth-led upgrade may limit renewed losses but miss initial rebounds.",
+    "track": "all_a_strategy",
+    "direction": "phase-m-v1-bt",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127",
+    "baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "allowed_changes": [
+      "reentry_confirmation"
+    ],
+    "selection_rule": "Predeclared primary confirm2. Compare full-window and November net drawdown and cumulative return with parent and matched fixed. A risk improvement requires shallower full-window maximum drawdown than both controls; changes in CAGR, Sharpe, 2026-11 drawdown and four new sessions must be reported without selection. Report 1-day sensitivity either way. Analyze blocked upgrade episodes, when benchmark rebounded while held lower, actual exposures, orders and costs.",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "data_version": "2026-11-26",
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json",
+      "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/inputs.json",
+      "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/input-validation.json",
+      "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/prefix-check.json",
+      "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reproduction-sources.json",
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+      "qlib/backtest/exchange.py",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/decisions.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30/report_normal.csv",
+      "qlib/backtest/executor.py",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 2,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    },
+    "supplemental_budget": "2 new dynamic policies + 1 unchanged gold30 parent + 3 independently matched fixed controls. Up to 3 one-shot matching corrections, 1 technical retry, 0 model fits. One platform entry with six separately identified ledger jobs."
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/harness-plan.json",
+    "sha256": "61303e3feb761c0c13824e06fc86d250fa86a233e43c9a8f4ed7cbf915db1d70",
+    "size": 4252
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json",
+      "sha256": "3ed76c3bdc72bb59a2b9e153011e91478cbb7edcfe6fa0d7048d61dec44eae7e",
+      "size": 2871
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/inputs.json",
+      "sha256": "a396091c4a907a65529018a4ae56e4ad167189b6aa5d7d0aa4a34ec4d351d724",
+      "size": 461
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/input-validation.json",
+      "sha256": "bb0e0010360ca0ebee46b5ec0ffb182f714c7cfa1ff14c45dd3afde1b057070f",
+      "size": 5025
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/prefix-check.json",
+      "sha256": "06a167c99a3cd1f04b9f8d3a8ed446038e988a8637e5015ed599682dd839fe55",
+      "size": 246
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reproduction-sources.json",
+      "sha256": "493c064e9df876b8918d1dd4501ce1a651167f8dbfa43c6600f231bdad03602e",
+      "size": 22278
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "sha256": "0a18ef1556af5e4cc5339bcc6db6c9d5724eb174170227122a5d8e4f7a572afe",
+      "size": 81628634
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "87b40cfb43cdfb1e6f40df6be344b540b6d8f3d8f059eff2b542370ca383adb4",
+      "size": 34188
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+      "size": 1607
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f",
+      "size": 1203
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "size": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "1c1e2eb57d09ff8d54180d13cb84edab2c2b2ea72ebbfdcc34afdd81fe3a6d8c",
+      "size": 63822
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/decisions.csv.gz",
+      "sha256": "522ea98e3052b4d723eada9a54b385733ba1f92aeb5fa439bd303a9d55e8f3d6",
+      "size": 4352
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30/report_normal.csv",
+      "sha256": "3ad96aabe9d109f979ce3fcc89586c2564be8321e8de11d3d2c362938c9261f2",
+      "size": 287017
+    },
+    {
+      "path": "qlib/backtest/executor.py",
+      "sha256": "83c2596f569906663c18df6dc48033e57f0a365f706f963d47f6e6301c53ea1c",
+      "size": 26612
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "8db514bd7a5c66eb8d48e5d6997c68bb9b886bd822c3a8faf33aa0fef1b4d55b",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1795709769.5506802,
+  "deadline": 1795716969.5506802,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/trend-reentry-20261127": {
+      "exp_id": "topk-dropout/trend-reentry-20261127",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127",
+      "round": 1,
+      "hypothesis": "Requiring two consecutive market closes back above MA60 before a breadth-led upgrade may limit renewed losses but miss initial rebounds.",
+      "changed_axis": "reentry_confirmation",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json",
+          "sha256": "3ed76c3bdc72bb59a2b9e153011e91478cbb7edcfe6fa0d7048d61dec44eae7e",
+          "size": 2871
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "trend-reentry-20261127/topk-dropout/trend-reentry-20261127/a1",
+          "outcome": "succeeded",
+          "started_at": 1795709771.225554,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-reentry-20261127-hO9Kj1/experiment.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+            "sha256": "71f4cebd988337e495265d962a14bbd8af10423c93e589864b1af8d46cca7834",
+            "size": 87564
+          },
+          "finished_at": 1795709974.6762471,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+              "sha256": "71f4cebd988337e495265d962a14bbd8af10423c93e589864b1af8d46cca7834",
+              "size": 87564
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reconciliation.json",
+              "sha256": "1c923ef6d2ba9c4c1eb0d25b32e7c440e93335fd9eae8df3f9c0af0503e8bc42",
+              "size": 4453
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "ac824ddfdc3121e2161e516aaabcf27cfd7de6b1cbee2fad5144f2ca2a53ad52",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/reports/detail.html",
+              "sha256": "874fae8b753827cd544eba92ae56f45790cf9461fe7e520686e7cee80fa2cc62",
+              "size": 15763
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+              "sha256": "5ca79fe2628fac96ce710e1ae40db9e06d2fc1c8a9db771d622745ccab3fb23e",
+              "size": 20161
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "两日确认使全期最大回撤幅度从原版18.26%降至17.52%，比其同均仓固定账户23.48%小5.96个百分点。两日确认的扣费年化为16.29%，低于原版19.26%和固定账户21.67%。实际均仓由原版68.88%降至63.37%，夏普由0.995降至0.931。",
+      "interpretation": "原版在11月10日收盘确认广度恢复，11日收盘把目标从30%提高至60%。两个均线方案当时均维持30%。11月6日至20日，原版亏9.14%，两日确认亏6.14%，单日确认亏6.13%。新增11月23日至26日，三者一直维持30%目标仓位，均亏约2.74%。四个新日没有出现可检验回补选择的机会。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/harness-cleanup.json",
+      "sha256": "30ad88fd9da01beb4c215b34080303bcc3b93bbf24ac80cc0bc5035ad79136fc",
+      "size": 973
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795709770.1189818,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/trend-reentry-20261127",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127",
+        "round": 1,
+        "changed_axis": "reentry_confirmation",
+        "hypothesis": "Requiring two consecutive market closes back above MA60 before a breadth-led upgrade may limit renewed losses but miss initial rebounds.",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795709771.225555,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/trend-reentry-20261127",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-reentry-20261127-hO9Kj1/experiment.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795709974.6762502,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/trend-reentry-20261127",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+          "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reconciliation.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795709976.0136588,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/trend-reentry-20261127"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795709981.981554,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/trend-reentry-20261127"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795709982.2203462,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "两日确认使全期最大回撤幅度从原版18.26%降至17.52%，比其同均仓固定账户23.48%小5.96个百分点。两日确认的扣费年化为16.29%，低于原版19.26%和固定账户21.67%。实际均仓由原版68.88%降至63.37%，夏普由0.995降至0.931。",
+        "interpretation": "原版在11月10日收盘确认广度恢复，11日收盘把目标从30%提高至60%。两个均线方案当时均维持30%。11月6日至20日，原版亏9.14%，两日确认亏6.14%，单日确认亏6.13%。新增11月23日至26日，三者一直维持30%目标仓位，均亏约2.74%。四个新日没有出现可检验回补选择的机会。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795709982.36745,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795710015.854229,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795710016.036758,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {},
+  "checksum": "a40c1262db0015d7accc6cf3e80ff2c285027591910a18dc1f5cf6bc71a45309"
+}

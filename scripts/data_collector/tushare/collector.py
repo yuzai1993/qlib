@@ -110,6 +110,22 @@ class TushareCollectorCN(BaseCollector):
     """A 股日线采集（Tushare Pro）：日线 + 复权因子，close 为真实收盘价，支持增量与复权回溯。"""
 
     retry = 2
+    TUSHARE_BATCH_ROW_LIMIT = 6000
+    MIN_BATCH_UNIVERSE_SIZE = 100
+    MIN_BATCH_COVERAGE = 0.9
+    DAILY_BATCH_COLUMNS = {
+        "ts_code",
+        "trade_date",
+        "open",
+        "high",
+        "low",
+        "close",
+        "vol",
+        "amount",
+        "pct_chg",
+    }
+    ADJ_BATCH_COLUMNS = {"ts_code", "trade_date", "adj_factor"}
+    INDEX_DOWNLOAD_ATTEMPTS = 3
 
     def __init__(
         self,
@@ -125,6 +141,7 @@ class TushareCollectorCN(BaseCollector):
     ):
         if interval != "1d":
             raise ValueError("TushareCollectorCN only supports interval='1d'")
+        self._limit_nums_requested = limit_nums is not None
         super().__init__(
             save_dir=save_dir,
             start=start,
@@ -137,7 +154,10 @@ class TushareCollectorCN(BaseCollector):
             limit_nums=limit_nums,
         )
 
-    INDEX_LIST = {"csi300": "000300", "csi100": "000903", "csi500": "000905", "csi1000": "000852"}
+    INDEX_LIST = {
+        "csi300": "000300", "csi100": "000903", "csi500": "000905",
+        "csi1000": "000852", "csi_all": "000985",
+    }
 
     def get_instrument_list(self) -> List[str]:
         logger.info("get HS stock symbols (Tushare)...")
@@ -159,6 +179,103 @@ class TushareCollectorCN(BaseCollector):
                 "TUSHARE_TOKEN is not set. Get token at https://tushare.pro/user/token"
             )
         return ts.pro_api(token)
+
+    @staticmethod
+    def _require_batch_columns(frame: pd.DataFrame, required: set, name: str) -> None:
+        missing = sorted(required - set(frame.columns))
+        if missing:
+            raise ValueError(f"{name} batch missing columns: {missing}")
+
+    def _prepare_trade_date_batch(
+        self,
+        daily: pd.DataFrame,
+        adj: pd.DataFrame,
+        trade_date: str,
+    ) -> pd.DataFrame:
+        """Validate and convert one full-market response before any source file is written."""
+        if daily is None or daily.empty:
+            raise ValueError("daily batch is empty")
+        if len(daily) >= self.TUSHARE_BATCH_ROW_LIMIT:
+            raise ValueError(
+                f"daily batch reached Tushare row limit ({self.TUSHARE_BATCH_ROW_LIMIT}); response may be truncated"
+            )
+        self._require_batch_columns(daily, self.DAILY_BATCH_COLUMNS, "daily")
+        if adj is None or adj.empty:
+            raise ValueError("adj_factor batch is empty")
+        if len(adj) >= self.TUSHARE_BATCH_ROW_LIMIT:
+            raise ValueError(
+                f"adj_factor batch reached Tushare row limit ({self.TUSHARE_BATCH_ROW_LIMIT}); response may be truncated"
+            )
+        self._require_batch_columns(adj, self.ADJ_BATCH_COLUMNS, "adj_factor")
+
+        daily = daily.copy()
+        adj = adj.copy()
+        expected_date = pd.Timestamp(trade_date).normalize()
+        daily_dates = pd.to_datetime(daily["trade_date"], format="%Y%m%d", errors="raise").dt.normalize()
+        adj_dates = pd.to_datetime(adj["trade_date"], format="%Y%m%d", errors="raise").dt.normalize()
+        if not daily_dates.eq(expected_date).all():
+            unexpected = sorted(daily.loc[~daily_dates.eq(expected_date), "trade_date"].astype(str).unique())
+            raise ValueError(f"daily batch has unexpected trade_date: {unexpected}")
+        if not adj_dates.eq(expected_date).all():
+            unexpected = sorted(adj.loc[~adj_dates.eq(expected_date), "trade_date"].astype(str).unique())
+            raise ValueError(f"adj_factor batch has unexpected trade_date: {unexpected}")
+        if daily.duplicated(["ts_code", "trade_date"]).any():
+            raise ValueError("daily batch contains duplicate stock/date rows")
+        if adj.duplicated(["ts_code", "trade_date"]).any():
+            raise ValueError("adj_factor batch contains duplicate stock/date rows")
+
+        daily["symbol"] = daily["ts_code"].map(_ts_code_to_symbol)
+        universe = set(self.instrument_list)
+        daily = daily[daily["symbol"].isin(universe)].copy()
+        if len(universe) >= self.MIN_BATCH_UNIVERSE_SIZE:
+            coverage = daily["symbol"].nunique() / len(universe)
+            if coverage < self.MIN_BATCH_COVERAGE:
+                raise ValueError(
+                    f"daily batch universe coverage {coverage:.2%} is below {self.MIN_BATCH_COVERAGE:.0%}"
+                )
+
+        adj = adj[["ts_code", "trade_date", "adj_factor"]]
+        daily = daily.merge(adj, on=["ts_code", "trade_date"], how="left")
+        missing_adj = int(daily["adj_factor"].isna().sum())
+        if missing_adj:
+            logger.warning(f"daily batch has {missing_adj} rows without adj_factor; using 1.0")
+        daily["adj_factor"] = daily["adj_factor"].fillna(1.0)
+        daily = daily.rename(columns={"trade_date": "date", "vol": "volume"})
+        daily["date"] = pd.to_datetime(daily["date"], format="%Y%m%d")
+        daily["pct_chg"] = daily["pct_chg"].astype(float)
+        columns = [
+            "date",
+            "open",
+            "high",
+            "low",
+            "close",
+            "volume",
+            "amount",
+            "adj_factor",
+            "pct_chg",
+            "symbol",
+        ]
+        return daily[columns].sort_values(["symbol", "date"]).reset_index(drop=True)
+
+    def _should_use_trade_date_batch(self) -> bool:
+        return (
+            not self._limit_nums_requested
+            and self.start_datetime.normalize() == self.end_datetime.normalize()
+        )
+
+    def _collect_trade_date_batch(self) -> None:
+        trade_date = self.start_datetime.strftime("%Y%m%d")
+        pro = self._get_pro()
+        logger.info(f"get full-market daily batch for trade_date={trade_date}...")
+        daily = pro.daily(trade_date=trade_date)
+        adj = pro.adj_factor(trade_date=trade_date)
+        prepared = self._prepare_trade_date_batch(daily, adj, trade_date)
+        for symbol, frame in prepared.groupby("symbol", sort=True):
+            self.save_instrument(symbol, frame.copy())
+        logger.info(
+            f"full-market daily batch saved: trade_date={trade_date}, "
+            f"active_symbols={prepared['symbol'].nunique()}, rows={len(prepared)}"
+        )
 
     @deco_retry(retry=retry)
     def get_data(
@@ -206,22 +323,97 @@ class TushareCollectorCN(BaseCollector):
         out["symbol"] = symbol
         return out
 
+    def _download_index_frame(self, pro, ts_code, begin, end, expected_dates, history_start=None):
+        """Retry upstream failures, validating quotes before they can replace local history."""
+        for attempt in range(1, self.INDEX_DOWNLOAD_ATTEMPTS + 1):
+            try:
+                self.sleep()
+                df = pro.index_daily(ts_code=ts_code, start_date=begin, end_date=end)
+                if df is None or df.empty:
+                    raise ValueError("empty index response")
+                self._require_batch_columns(df, self.DAILY_BATCH_COLUMNS, "index_daily")
+                if not df["ts_code"].eq(ts_code).all():
+                    raise ValueError(f"unexpected index code for {ts_code}")
+                dates = pd.to_datetime(df["trade_date"], format="%Y%m%d").dt.strftime("%Y%m%d")
+                if dates.duplicated().any():
+                    raise ValueError("duplicate index trade_date")
+                if not dates.between(begin, end).all():
+                    raise ValueError("unexpected index trade_date outside requested range")
+                if not set(dates).issubset(expected_dates):
+                    raise ValueError("unexpected index trade_date on a closed day")
+                # On a first historical download, data before the index's first
+                # available quote cannot be verified. Once local history exists,
+                # its start anchors coverage so a truncated response cannot move it.
+                first_available = min(history_start, dates.min()) if history_start else dates.min()
+                required_dates = {d for d in expected_dates if d >= first_available}
+                missing = sorted(required_dates - set(dates))
+                if missing:
+                    raise ValueError(f"index missing trading dates: {missing}")
+                prices = df[["open", "high", "low", "close"]].apply(pd.to_numeric, errors="coerce")
+                if not (np.isfinite(prices) & (prices > 0)).all().all():
+                    raise ValueError("invalid index OHLC prices")
+                return df
+            except Exception as exc:
+                logger.warning(f"index_daily {ts_code} attempt {attempt}/{self.INDEX_DOWNLOAD_ATTEMPTS}: {exc}")
+                if attempt == self.INDEX_DOWNLOAD_ATTEMPTS:
+                    raise
+
+    def _download_index_calendar(self, pro, begin, end):
+        """Retry temporary calendar failures without treating missing data as a holiday."""
+        # Request closed days too: an empty response must not be mistaken for a holiday.
+        for attempt in range(1, self.INDEX_DOWNLOAD_ATTEMPTS + 1):
+            try:
+                self.sleep()
+                calendar = pro.trade_cal(exchange="SSE", start_date=begin, end_date=end)
+                if calendar is None or calendar.empty:
+                    raise RuntimeError("index trading calendar is empty")
+                self._require_batch_columns(calendar, {"cal_date", "is_open"}, "trade_cal")
+                calendar_dates = pd.to_datetime(calendar["cal_date"], format="%Y%m%d").dt.strftime("%Y%m%d")
+                if set(calendar_dates) != set(pd.date_range(begin, end).strftime("%Y%m%d")):
+                    raise RuntimeError("index trading calendar is incomplete")
+                open_flags = pd.to_numeric(calendar["is_open"], errors="coerce")
+                if not open_flags.isin([0, 1]).all():
+                    raise RuntimeError("index trading calendar has invalid is_open flags")
+                return set(calendar_dates[open_flags == 1])
+            except Exception as exc:
+                logger.warning(f"index trade_cal {begin}~{end} attempt {attempt}/{self.INDEX_DOWNLOAD_ATTEMPTS}: {exc}")
+                if attempt == self.INDEX_DOWNLOAD_ATTEMPTS:
+                    raise RuntimeError(f"index trading calendar failed for {begin}~{end}: {exc}") from exc
+
     def download_index_data(self):
-        """通过 Tushare index_daily 接口下载 CSI300/CSI100/CSI500 指数日线数据。"""
+        """Download all configured benchmarks; any unavailable trading date fails the update."""
         pro = self._get_pro()
         _format = "%Y%m%d"
         _begin = self.start_datetime.strftime(_format)
         _end = self.end_datetime.strftime(_format)
+        expected_dates = self._download_index_calendar(pro, _begin, _end)
+        if not expected_dates:
+            logger.info("no trading dates in index download range")
+            return
 
+        failures = []
         for _index_name, _index_code in self.INDEX_LIST.items():
             logger.info(f"get bench data: {_index_name}({_index_code})......")
             try:
-                self.sleep()
-                ts_code = f"{_index_code}.SH"
-                df = pro.index_daily(ts_code=ts_code, start_date=_begin, end_date=_end)
-                if df is None or df.empty:
-                    logger.warning(f"{_index_name} returned empty data")
-                    continue
+                symbol = f"sh{_index_code}"
+                _path = self.save_dir.joinpath(f"{symbol}.csv")
+                _old = pd.read_csv(_path) if _path.exists() else None
+                history_start = None
+                if _old is not None and not _old.empty:
+                    _old["date"] = pd.to_datetime(_old["date"])
+                    history_start = _old["date"].min().strftime(_format)
+                suffixes = ("CSI", "SH") if _index_code == "000985" else ("SH",)
+                df = None
+                errors = []
+                for suffix in suffixes:
+                    ts_code = f"{_index_code}.{suffix}"
+                    try:
+                        df = self._download_index_frame(pro, ts_code, _begin, _end, expected_dates, history_start)
+                        break
+                    except Exception as exc:
+                        errors.append(f"{ts_code}: {exc}")
+                if df is None:
+                    raise RuntimeError("; ".join(errors))
 
                 df = df.rename(columns={"trade_date": "date", "vol": "volume"})
                 df["date"] = pd.to_datetime(df["date"])
@@ -232,27 +424,33 @@ class TushareCollectorCN(BaseCollector):
                 else:
                     df["pct_chg"] = np.nan
 
-                symbol = f"sh{_index_code}"
                 out_cols = ["date", "open", "high", "low", "close", "volume", "amount", "adj_factor", "pct_chg"]
                 out = df[[c for c in out_cols if c in df.columns]].copy()
                 out["symbol"] = symbol
 
-                _path = self.save_dir.joinpath(f"{symbol}.csv")
-                if _path.exists():
-                    _old = pd.read_csv(_path)
-                    _old["date"] = pd.to_datetime(_old["date"])
+                if _old is not None:
                     out = pd.concat([_old, out], sort=False)
                 out.drop_duplicates(subset=["date"], keep="last", inplace=True)
                 out.sort_values("date", inplace=True)
                 out.to_csv(_path, index=False)
                 logger.info(f"{_index_name} saved to {_path}, rows={len(out)}")
             except Exception as e:
-                logger.warning(f"get {_index_name} error: {e}")
-                continue
+                logger.error(f"get {_index_name} error: {e}")
+                failures.append(f"{_index_name}: {e}")
+        if failures:
+            raise RuntimeError("index download failed: " + "; ".join(failures))
 
     def collector_data(self):
-        """先采集个股数据，再采集指数数据。"""
-        super().collector_data()
+        """单日优先按交易日批量采集；异常或回补任务使用逐股票路径。"""
+        if self._should_use_trade_date_batch():
+            try:
+                self._collect_trade_date_batch()
+            except Exception as exc:
+                logger.warning(f"full-market daily batch failed, falling back to per-symbol collection: {exc}")
+                super().collector_data()
+        else:
+            logger.info("use per-symbol collection for multi-day or limited run")
+            super().collector_data()
         self.download_index_data()
 
 

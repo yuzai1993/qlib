@@ -1,0 +1,103 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "kind": "strategy",
+  "track": "all_a",
+  "exp_id": "topk-dropout/trend-reentry-20261127",
+  "title": "黄金四档回补的60日均线确认",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "inventory_kind": "asset_snapshot",
+  "role": "experiment",
+  "changed_axes": [],
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json",
+      "sha256": "3ed76c3bdc72bb59a2b9e153011e91478cbb7edcfe6fa0d7048d61dec44eae7e"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/harness-plan.json",
+      "sha256": "61303e3feb761c0c13824e06fc86d250fa86a233e43c9a8f4ed7cbf915db1d70"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/inputs.json",
+      "sha256": "a396091c4a907a65529018a4ae56e4ad167189b6aa5d7d0aa4a34ec4d351d724"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/records/a8d5e87adbb830cc3b28d600cd56f46023145d3dd2998e17ab36655fcb961f35.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm2_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/parent_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/attribution.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/comparison.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/confirm1-episodes.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/confirm2-episodes.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/pairs.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/metrics/sensitivity-attribution.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/harness-state.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/internal-jobs.jsonl",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/interpretation.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/prefix-check.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reconciliation.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reproduction-sources.json"
+  ],
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "71f4cebd988337e495265d962a14bbd8af10423c93e589864b1af8d46cca7834"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/records"
+}

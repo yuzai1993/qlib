@@ -1,0 +1,24 @@
+{
+  "frozen_at_utc": "2026-11-26T16:26:54.277265+00:00",
+  "fold_data_available": 0,
+  "decisions": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+      "sha256": "05756a15565b3054181ae173ceade1564360f5d7412d2d67ca9f5f0c88c4f69b",
+      "size": 3065
+    },
+    {
+      "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json",
+      "sha256": "a33dcadb92cdcc398bb24bb8f179504937fe2147c73e473a5efe498ffcccf3c0",
+      "size": 2029
+    }
+  ],
+  "forecast_transform_and_metrics": {
+    "design.py": "96292cfb075d26d2b8997cfffb20778c5d22d33725499dc40925f057e1f0a705",
+    "evaluate_accounts.py": "ac2f84325d7767428bdbb9c3ab491c706b40af42301d3ac23ef5f0f5a54db077",
+    "run.py": "e2b578f25a14b6b1f6f7ab2928344bacc6c9cc379003655d262179885dc9f2e6",
+    "account_adapter.py": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "runner_base.py": "3ede920c63d383341f115e0576ee0ed0594d9b36f17c8bf73d53483d20b7d5cc"
+  },
+  "development_inputs_are_newest_available_at_freeze": "2026-11-26"
+}

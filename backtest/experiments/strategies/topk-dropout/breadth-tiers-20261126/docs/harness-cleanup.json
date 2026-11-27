@@ -1,0 +1,21 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "10 direct accounts, zero new fits, no changed MLflow files. Platform dry-run proposed no deletions, 0 errors, same 143 historical warnings as previous campaign. All frozen runtime inputs are durable. Task temporary directory removed after source snapshots, account and report verification.",
+  "validation": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/validation.json",
+    "sha256": "cad1286fc0f0ec8f52be03da8c4f513c90397db858ba8bd8648be5fdef9fb13b",
+    "size": 1824
+  },
+  "ownership": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/temporary-ownership.json",
+    "sha256": "8878644b4a064164b0dfe0a30f4db3b9bcae2e0a8a7107b02ed8c5594736f96b",
+    "size": 2709
+  },
+  "result_plan": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/result-cleanup.json",
+    "sha256": "f4134dcba380e08c224d51c709783a477edb99e537594257c71d1b1770e91ac5",
+    "size": 51063
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "total_eligible_stock_days": 1062553,
+  "date_rows": 217,
+  "5": {
+    "mean_equal_weight_return_max_abs_delta": 0.0,
+    "max_finite_count_delta": 0,
+    "finite_stock_days": 1031744,
+    "mature_dates": 211
+  },
+  "7": {
+    "mean_equal_weight_return_max_abs_delta": 0.0,
+    "max_finite_count_delta": 0,
+    "finite_stock_days": 1021733,
+    "mature_dates": 209
+  },
+  "tail_shared": {
+    "dates": [
+      "2026-11-16",
+      "2026-11-26"
+    ],
+    "rows": 46989,
+    "columns": 164,
+    "all_feature_values_exact": false,
+    "features_max_difference": 2.9802322387695312e-08,
+    "numbers_nonmatching_or_distinct_missingness": 7,
+    "eligibility_changes": 0,
+    "mask": {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/tail-eligible.pkl",
+      "size": 483056,
+      "sha256": "9bd8009c1e904bf3a0d9e33aae11ad7cfa002588c08313c8ebb594dc1c9f4f75"
+    }
+  }
+}

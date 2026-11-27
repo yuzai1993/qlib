@@ -1,0 +1,62 @@
+{
+  "folds": [
+    {
+      "year": 2022,
+      "valid_start": "2021-01-04",
+      "valid_end": "2021-12-09",
+      "valid_last_h7_exit": "2021-12-21",
+      "valid_last_h5_exit": "2021-12-17",
+      "test_start": "2022-01-04",
+      "test_end": "2022-12-30",
+      "train_exit_to_valid_clear_sessions": 96,
+      "validation_exit_to_test_clear_sessions": 8
+    },
+    {
+      "year": 2023,
+      "valid_start": "2022-01-04",
+      "valid_end": "2022-12-08",
+      "valid_last_h7_exit": "2022-12-20",
+      "valid_last_h5_exit": "2022-12-16",
+      "test_start": "2023-01-03",
+      "test_end": "2023-12-29",
+      "train_exit_to_valid_clear_sessions": 339,
+      "validation_exit_to_test_clear_sessions": 8
+    },
+    {
+      "year": 2024,
+      "valid_start": "2023-01-03",
+      "valid_end": "2023-12-07",
+      "valid_last_h7_exit": "2023-12-19",
+      "valid_last_h5_exit": "2023-12-15",
+      "test_start": "2024-01-02",
+      "test_end": "2024-12-31",
+      "train_exit_to_valid_clear_sessions": 581,
+      "validation_exit_to_test_clear_sessions": 8
+    },
+    {
+      "year": 2025,
+      "valid_start": "2024-01-02",
+      "valid_end": "2024-12-09",
+      "valid_last_h7_exit": "2024-12-19",
+      "valid_last_h5_exit": "2024-12-17",
+      "test_start": "2025-01-02",
+      "test_end": "2025-12-31",
+      "train_exit_to_valid_clear_sessions": 823,
+      "validation_exit_to_test_clear_sessions": 8
+    },
+    {
+      "year": 2026,
+      "valid_start": "2025-01-02",
+      "valid_end": "2025-12-09",
+      "valid_last_h7_exit": "2025-12-19",
+      "valid_last_h5_exit": "2025-12-17",
+      "test_start": "2026-01-05",
+      "test_end": "2026-11-26",
+      "train_exit_to_valid_clear_sessions": 1065,
+      "validation_exit_to_test_clear_sessions": 8
+    }
+  ],
+  "train_last_signal": "2020-07-30",
+  "last_training_label_exit": "2020-08-11",
+  "embargo": "8 complete trading sessions after the last H7 validation exit and strictly before the first test signal. Last validation signal plus8 trading days = actual exit."
+}

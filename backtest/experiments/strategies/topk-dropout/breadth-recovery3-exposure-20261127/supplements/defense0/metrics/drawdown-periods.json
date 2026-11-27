@@ -1,0 +1,44 @@
+[
+  {
+    "peak_owner": "defense0",
+    "from_peak_close": "2022-09-09",
+    "to_trough_close": "2023-11-02",
+    "days": 275,
+    "defense_execution_days": 102,
+    "changes": {
+      "defense0": -0.25330676758187554,
+      "defense0_fixed": -0.020820045893650496,
+      "defense382": -0.09880383055841502,
+      "new100": -0.09613211865729754,
+      "old90": -0.08790582521969403
+    }
+  },
+  {
+    "peak_owner": "defense382",
+    "from_peak_close": "2020-09-22",
+    "to_trough_close": "2021-02-04",
+    "days": 90,
+    "defense_execution_days": 62,
+    "changes": {
+      "defense0": -0.1263753002336293,
+      "defense0_fixed": -0.11401225532552561,
+      "defense382": -0.19286842083112232,
+      "new100": -0.1814163985670052,
+      "old90": -0.16558619843871092
+    }
+  },
+  {
+    "peak_owner": "new100",
+    "from_peak_close": "2022-03-02",
+    "to_trough_close": "2022-04-26",
+    "days": 37,
+    "defense_execution_days": 34,
+    "changes": {
+      "defense0": -0.10645394643695116,
+      "defense0_fixed": -0.21989181551965187,
+      "defense382": -0.19101540537046546,
+      "new100": -0.2140191961965222,
+      "old90": -0.1954718738648813
+    }
+  }
+]

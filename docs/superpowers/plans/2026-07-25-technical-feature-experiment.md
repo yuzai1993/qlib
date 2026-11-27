@@ -1,3 +1,5 @@
+> 2026-10-31 归档清理说明：旧技术特征实验 YAML 已随 CSI1000 档案删除；只检查这些历史文件的用例已移除，功能验证保留在 `test_technical_feature_handler.py`。
+
 # B1-M Technical Feature Experiment Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
@@ -15,7 +17,7 @@
 - Train pool is CSI1000 and seeds are exactly `[42, 1000, 2000, 3000, 4000]`.
 - Valid is `2020-01-13` through `2021-07-15`; test is `2021-07-16` through `2026-07-16`.
 - Test pools are exactly `csi300`, `csi500`, and `csi1000`.
-- Evaluation uses `backtest/scripts/eval_ic_multi_pool.py`.
+- Evaluation uses `backtest/scripts/evaluate/eval_ic_multi_pool.py`.
 - Test results must not change the pre-registered feature definitions.
 
 ---
@@ -40,7 +42,7 @@
 
 **Files:**
 - Create: `backtest/configs/feature-technical/{bollinger,momentum,trend,combined}/*.yaml`
-- Test: `tests/backtest/test_technical_feature_configs.py`
+- Test: `tests/backtest/test_technical_feature_handler.py`
 
 **Interfaces:**
 - Consumes: `Alpha158Technical` and B1-M seed configs
@@ -61,7 +63,7 @@
 - Consumes: twenty YAML configs
 - Produces: five trained sessions and one three-pool evaluation JSON per variant
 
-- [ ] Run every YAML with `/opt/anaconda3/envs/qlib/bin/python backtest/scripts/run_backtest.py --config <path>`.
+- [ ] Run every YAML with `/opt/anaconda3/envs/qlib/bin/python backtest/scripts/train/run_backtest.py --config <path>`.
 - [ ] Confirm each session `metrics.json` reports `status: success` and capture exact session names.
 - [ ] Run `eval_ic_multi_pool.py` per variant with all five `session:seed` inputs and the three default pools.
 - [ ] Validate each evaluation JSON contains five seeds for every pool and the fixed test segment.
@@ -70,7 +72,7 @@
 
 **Files:**
 - Modify: `backtest/experiments/registry.jsonl`
-- Regenerate: `backtest/experiments/report.html`
+- Regenerate: `backtest/experiments/reports/report.html`
 
 **Interfaces:**
 - Consumes: evaluation JSONs and B1-M metrics

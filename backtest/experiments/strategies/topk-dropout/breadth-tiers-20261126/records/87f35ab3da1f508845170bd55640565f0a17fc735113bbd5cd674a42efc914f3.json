@@ -1,0 +1,78 @@
+{
+  "exp_id": "topk-dropout/breadth-tiers-20261126",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-26",
+  "state": "completed",
+  "display_name": "趋势过滤下的市场广度四档仓位验证",
+  "hypothesis": "Can multi-level breadth conditioning reduce drawdown vs the same-snapshot binary parent and its own equal-average-exposure account? Does using golden cuts help versus rounded cuts when the target cap schedule is identical?",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-25",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "test_pools": [
+    "all"
+  ],
+  "train_pool": "all",
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml"
+  ],
+  "harness": {
+    "campaign_id": "breadth-tiers-20261126",
+    "attempt_id": "breadth-tiers-20261126/topk-dropout/breadth-tiers-20261126/a1"
+  },
+  "conclusion": "黄金切点、最低45%仓的四档方案，全期最大回撤20.69%，比同均仓固定账户的25.52%小4.84个百分点，比原两档的20.94%小0.25个百分点。其扣费年化23.09%，低于原版25.48%及配对固定仓的26.70%；仓位切换由59次增加到134次。 相同黄金切点下，最低仓位由45%降至30%，回撤幅度从20.69%降至18.26%，年化从23.09%降至19.86%。整数切点采用相同降仓幅度，回撤从20.06%降至19.21%，年化从22.72%降至19.03%。两套切点的回撤排序随最低仓位反转，四档方案的夏普都低于原版。",
+  "eval_protocol": "前日趋势与广度映射至目标仓位；s5 历史 v2 五种子选股、真实账户与同均仓固定对照",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "frozen_model_dependencies": [
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    }
+  ],
+  "execution_audit": {
+    "accounts": 10,
+    "new_fits": 0,
+    "scientific_candidates": 4,
+    "parent_controls": 1,
+    "fixed_controls": 5,
+    "ledger": "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/docs/internal-jobs.jsonl"
+  }
+}

@@ -1,455 +1,290 @@
-# Qlib → QMT 实盘信号桥：通俗说明与运维手册
+# 全A Top5 生产实盘
 
-> 设计文档：[`docs/superpowers/specs/2026-07-11-qmt-live-signal-bridge-design.md`](../docs/superpowers/specs/2026-07-11-qmt-live-signal-bridge-design.md)
-> QMT 侧部署：[`qmt_strategy/README_QMT.md`](qmt_strategy/README_QMT.md)
+2026-10-30已切换Mac生产调度到 `alla_v2_top5d1f100_postclose_real_active`：历史v2五种子模型、Topk5/drop1/hold1/跌出前100强卖、risk=1.0。实际策略ID为 `alla_v2_top5d1f100_postclose_real`，独立账本为 `live_trading/data/alla_v2_top5d1f100_postclose_real.db`，共享根为 `/Volumes/qmt_bridge`。交接现金244607元、空仓，原30万元资本与旧账本历史保留。
 
----
+现网复用 `com.yuxianqi.qlib-live-scheduler`，工作日20:00运行原有 postclose→publish→evening 流程，含回执导入、行情更新、日报及Server酱告警。安装不会立即运行。首次定时触发为10月30日20:00，生成下一开市日11月2日的信号；已经发布的1030新版002批次不重复生成。
 
-## 一、这套系统在干什么（3 分钟版）
+监控在 `http://127.0.0.1:8090`，右上角“账本”默认选择“全A Top5 · 新版”，可切换旧阶梯和CSI1000历史账本；全部账本查询只读。新账本没有首份盘后快照时仍显示现金和待执行计划，净值待首次日报生成。Windows继续使用[新版剪贴板QMT与relay](qmt_strategy/README_TOPK_CLIPBOARD.md)。
 
-一句话：**Mac 上的 qlib 每晚算出「明天该买什么、卖什么」，写成一张"购物清单"文件；Windows 上的 QMT 第二天早上照单下单，并把"小票"（成交回执）写回来。**
+股票名称缓存在各自账本的 `stock_names` 表。新建账本后首次手工发布前，应加载 `~/.qlib_live_env`，运行 `/opt/anaconda3/envs/qlib/bin/python live_trading/scripts/refresh_stock_names.py --config alla_v2_top5d1f100_postclose_real_active`；日常盘后流水线已有名称刷新步骤。10月30日已补齐新账本5919条名称，执行计划的5只股票均已在页面核验，其他18张表的数据未改变。
 
-为什么这么绕？因为：
+Top5买单的“按可用现金分配”表示：卖单全部终态后，由Windows读取券商快照，一次冻结每只预算为“券商可用现金 × risk / 实际候选数”，再按报价、手续费和整手计算股数；不会在每笔成交后重新平分余额。Mac账本用于展示和核算，未必包含执行时的冻结款、转账及未同步成交。此次空仓、5只候选、risk=1，若券商现金仍为244607元，每只预算为48921.40元；该数值是当前条件下的预算，最终以执行时快照为准。
 
-1. 模型和数据（qlib、LightGBM、Alpha158）都在 Mac 上，QMT 只能跑在 Windows 上；
-2. 券商关闭了 MiniQMT 外部 API，程序不能直接连券商下单，只有 QMT 客户端**内部**的策略能调用下单函数 `passorder`；
-3. 所以两边用一个**共享文件夹**传纸条：Mac 写信号文件进去，QMT 读出来下单，再把回执写回去。
-
-```
-【Mac，每晚】                 【共享文件夹】              【Windows + QMT，次日盘中】
- qlib 数据更新
- 模型打分            ──►      inbox/   信号文件    ──►      内置策略轮询读取
- 生成买卖清单                                               校验 → passorder 下单
-                                                            盘中盯委托状态
- 导入回执、对账      ◄──      outbound/ 回执文件   ◄──      写成交回执
-```
-
-### 几个关键保险丝（为什么敢自动化）
-
-| 保险丝 | 作用 |
-|--------|------|
-| 信号文件写完才写 `.done` 标记 | QMT 绝不会读到半截文件 |
-| 每张清单带日期（`trade_date`） | 昨天的旧清单今天绝不执行（比如 Windows 昨天没开机） |
-| 每张清单带指纹（checksum） | 文件传输损坏就整批拒绝 |
-| 每笔订单有唯一编号 | 同一笔绝不重复下单，重复投递自动跳过 |
-| 模拟/实盘双开关 | 文件里 `mode=LIVE` **且** Windows 上有当日 `LIVE_OK` 文件，才碰真钱 |
-| 先卖后买 | 卖出资金到账后才买入，避免资金不足 |
-| 14:56 强制收尾 | 没成交的单子统一撤掉、写回执，绝不留悬案 |
-
-### 每天钱和股票怎么记账
-
-- Mac 侧有一个本地账本（SQLite：`live_trading/data/*.db`），记录每批信号、每笔回执、当前持仓和现金；
-- 账本**只认 LIVE 回执**——模拟回执只留档，不改持仓；
-- 每笔成交**自动扣交易费用**（佣金/印花税/过户费，费率见配置 `fees` 段）；公司行为按**登记日权益、派息日现金、红股上市日持仓**分阶段入账，红利税按 20% 记准备金；出入金用 `record_cash_flow.py` 登记（见 §7.5）；
-- 账本是"推算值"（按回执累计），所以要**定期和 QMT 界面里的真实持仓人工核对**（见下文周检），差额用 `record_cash_flow.py --type CORRECTION` 校正。
-
----
-
-## 二、Mac 侧部署（一次性，约 20 分钟）
-
-> Windows 侧部署见 [`qmt_strategy/README_QMT.md`](qmt_strategy/README_QMT.md)。建议顺序：先 Windows 建好共享目录，再做本节。
-
-### 2.1 挂载 Windows 共享目录
-
-前提：Windows 上 `D:\qmt_bridge` 已设为 SMB 共享（README_QMT 第 1 节），两台机器同一局域网。
-
-**方式 A：Finder（简单）**
-
-1. Finder → 前往 → 连接服务器（`⌘K`）→ `smb://<Windows局域网IP>/qmt_bridge`
-2. 输入 Windows 账号密码，勾选「在钥匙串中记住此密码」
-3. 挂载后路径即 `/Volumes/qmt_bridge`
-
-**方式 B：命令行**
+当前人工命令均使用显式操作配置：
 
 ```bash
-mkdir -p ~/mnt/qmt_bridge
-mount_smbfs //用户名@<Windows-IP>/qmt_bridge ~/mnt/qmt_bridge
+launchctl print gui/$(id -u)/com.yuxianqi.qlib-live-scheduler
+bash live_trading/run_import_cron.sh alla_v2_top5d1f100_postclose_real_active
+bash live_trading/run_monitor_cron.sh report alla_v2_top5d1f100_postclose_real_active
+# 仅在查明阶段缺失、确认没有并发任务后人工恢复：
+bash live_trading/run_scheduler_cron.sh alla_v2_top5d1f100_postclose_real_active
 ```
 
-> 注意：两种方式挂载点不同 —— 方式 A 是 `/Volumes/qmt_bridge`，方式 B 是 `~/mnt/qmt_bridge`。
-> 本文档后续命令均以 `/Volumes/qmt_bridge` 为例；若用方式 B，请把示例路径和
-> 配置里的 `live.bridge_root` 一并换成 `/Users/<你>/mnt/qmt_bridge`（配置里写绝对路径，别用 `~`）。
-> 方式 B 重启后不会自动重挂，且卸载后 Finder 挂载会回到 `/Volumes`，建议二选一固定使用方式 A。
+部署与验证记录：`live_trading/logs/bt_v5_services_enabled_20261030.json`。原plist和本机环境文件的私有备份路径记录在其中。新版调度日志为 `live_trading/logs/alla_v2_top5d1f100_postclose_real_active_scheduler.{stdout,stderr}.log`。详细交接见 [BT v5切换记录](BT_V5_CUTOVER.md)。
 
-**开机自动挂载（推荐，否则重启后 crontab 会写失败）：**
-系统设置 → 通用 → 登录项 → 添加该共享卷；或在「连接服务器」的个人收藏中保留。
+当前 Top5 的 parity 配置在 `backtest/experiments/_shared/deployment-parity/alla_v2_top5d1f100_parity.yaml`。2026-10-31 整理后，保留的 parity 配置统一归入 `backtest/experiments/`，`backtest/configs/` 不再维护 parity；旧阶梯 K1 对照档位于 `backtest/experiments/_shared/deployment-parity/alla_v4_ladder_k1h5_parity.yaml`；CSI300、阶梯 K3 与两套 CSI1000 的对应 parity 已删除，相关 live 配置和账本仅作历史查阅，不能直接恢复发布。
 
-验证（方式 B 则替换为你的挂载点）：
+## 旧阶梯运行说明（历史留档，当前生产以上文为准）
+
+此前活动系统是 `alla_v4_ladder_k1h5_postclose_real`。模型是 v4 五种子 RankIC ES
+日截面 z-score 等权，执行是收盘集合竞价 `prType=11`：竞价前提交，买单按最后成交价
+上浮 0.2%，卖单按下浮 0.2%，再夹到当日涨跌停。策略曾用 **top1 × horizon=5、
+仓位 100%、期初 30 万** 观察，并预留 100 万的
+`alla_v4_ladder_k3h5_postclose_real`，这是当时的切换计划。K3 现仅保留历史配置/账本供只读查阅，已删除对应 parity 并移除 live YAML 的 parity 映射，不能直接恢复发布；恢复前须重建并验证配对。历史研究基线 BT v4 的 k3×h5 配置保持不变。
+
+**执行开关是 QMT 策略的启停，不是 `LIVE_OK_` / `PR49_LIVE_OK_`。**
+Mac 只发布信号；Windows 上策略在跑、inbox 有 LIVE 批次，到点就会下单。不要为日常交易建 marker。
+发布 wrapper 会主动 unset `LIVE_TRADING_CONFIRM`。
+
+生产根是 `/Users/yuxianqi/Project/qlib`，不是 `qlib_exp` worktree。真实资金账号只通过本机
+`QMT_REAL_ACCOUNT_ID` 与 QMT UI 绑定，不写入 Git。
+
+## 固定契约
+
+| 项目 | 值 |
+|---|---|
+| 历史 K1 配置 | `live_trading/configs/alla_v4_ladder_k1h5_postclose_real.yaml` |
+| 对照配置 | `backtest/experiments/_shared/deployment-parity/alla_v4_ladder_k1h5_parity.yaml` |
+| 股票池 / benchmark | 全A 四重过滤 / `SH000985` |
+| 账户口径 | 账本期初 300,000 元、价值调整 0；真实账号只在 QMT 本地绑定 |
+| 策略 | `CohortLadderStrategy` topk=1 horizon=5 risk_degree=1.0 |
+| 模型 | v4 五种子日截面 z-score 等权 |
+| 账本 | `live_trading/data/alla_v4_ladder_k1h5_postclose_real.db` |
+| 账户 | QMT 策略源码里的 `ACCOUNT_ID`；启停策略即开关 |
+| 执行 | 收盘集合竞价 `prType=11`，14:57:05 提交 / 15:00:05 撤单 / 15:00:30 终态 / 17:00 再拍账户快照；限价=竞价前最后成交价买卖各偏 0.2% |
+| 授权 | 无 marker。QMT 启停即开关 |
+| 历史 K3 配置 | `alla_v4_ladder_k3h5_postclose_real`（原切换计划：100 万、top3×h5、risk 0.90；现仅供只读查阅，恢复前须重建并验证配对） |
+
+这不是旧 CSI1000 的「欠仓到 30 只再卖」。每天买当日第 1 名开一层，持满 5 个交易日到期卖；
+同一只可以多层叠加。每日买入预算是 `总资产 × 1.0 / 5`，再和现金取小。买单只带
+`target_value`、计划股数为 0；QMT 用竞价前最后成交价算整手，买单按该价上浮 0.2% 预留现金。
+同名到期卖与当日买在 bridge 提交时刻净额化。
+
+## 账本现金与费用
+
+- 现金由账本按成交、费用、出入金及公司行为维护；不使用券商快照现金覆盖或校正。
+  22:00 之前的券商现金不准；即使是 22:00 之后的快照，也不自动替换账本现金。
+  快照仍保留作持仓核对，活动配置的 `monitor.broker_reconcile.cash_check` 保持 `false`。
+- 按本账户约定，过户费仅沪市买卖双向收取，深市不收；佣金和卖出印花税规则不变。
+- 人工现金校正必须有明确金额和原因，记入 `cash_flows` 的 `CORRECTION`，保留审计记录。
+
+## 未调度的配置
+
+| 配置 | 状态 |
+|---|---|
+| `alla_v4_ladder_k3h5_postclose_real` | 仅留历史配置/账本供只读查阅；2026-10-31 已删除对应 parity 配置并移除 live YAML 的 parity 映射，不能直接恢复发布 |
+| `csi1000_b6m_b2s_postclose` / `csi1000_b6m_b2s_postclose_real` | 已停用，仅留历史账本/配置信息；2026-10-31 已删除对应 parity 配置，缺少 parity 时发布门禁会报错，不能直接恢复发布。没有 `PAUSED` 行时 CLI `--get` 会显示默认 ACTIVE，这不是停机证明 |
+| `csi300_topk10_live` | 更早的 B1 正式盘，仅留历史配置/账本供只读查阅；2026-10-31 已删除对应 parity 配置并移除 live YAML 的 parity 映射，不能直接恢复发布 |
+
+CSI1000 一手 SELL / 快照 / marker 验收原文已迁到
+[CSI1000 一手 SELL 验收](qmt_strategy/CSI1000_OPERATOR_SELL_RUNBOOK.md)，
+不要把它当成现网日常命令。探针清单见
+[PR49_PROBE_CHECKLIST.md](qmt_strategy/PR49_PROBE_CHECKLIST.md)。
+
+## 文件与数据流
+
+```text
+T 日 20:00 Mac  postclose（导入 → postmarket → Tushare 日更 → 股票名 → 成功才日报）
+             → 发布下一开市日 protocol-v2 批次 → evening 完整性检查
+                                  │
+                                  ▼
+T+1 日 Windows QMT  14:57:05 提交 → prType=11 last±0.2% → 15:00:30 终态 / 17:00 再拍账户快照
+```
+
+现网工作日 20:00 启动，行情完整性检查通过后才发布。发布只装信号日前 150 个日历日的特征表
+（滚动窗由 Qlib 自动向前取）。旧 cron 示例中的 22:30 不是现网时间。
+
+BUY 计划只携带 `target_value`。只有查询到真实委托号才记录 `ACCEPTED`。持久日志在
+`D:\qmt_bridge\logs`。
+
+## 本地只读检查
 
 ```bash
-ls /Volumes/qmt_bridge          # 应看到 inbox outbound state 等子目录
-touch /Volumes/qmt_bridge/inbox/_write_test && rm /Volumes/qmt_bridge/inbox/_write_test
+/opt/anaconda3/envs/qlib/bin/python \
+  live_trading/scripts/check_backtest_parity.py \
+  --config alla_v4_ladder_k1h5_postclose_real
+
+openssl dgst -sha256 live_trading/models/v4_rankices/s42/trained_model
+openssl dgst -sha256 live_trading/models/v4_rankices/s1000/trained_model
+openssl dgst -sha256 live_trading/models/v4_rankices/s2000/trained_model
+openssl dgst -sha256 live_trading/models/v4_rankices/s3000/trained_model
+openssl dgst -sha256 live_trading/models/v4_rankices/s4000/trained_model
+
+/opt/anaconda3/envs/qlib/bin/python \
+  live_trading/scripts/run_publish_signals.py \
+  --config alla_v4_ladder_k1h5_postclose_real \
+  --trade-date YYYY-MM-DD --dry-run
 ```
 
-### 2.2 修改配置
+正式发布默认拒绝 stale signal，并在写共享目录前通过五种子 SHA 和 Live/Backtest parity 门禁。
+`st_daily.csv` 缺失或 `max_date` 落后于 `signal_date` 时发布失败，须先成功跑完日更。
 
-编辑 `live_trading/configs/csi300_topk10_live.yaml`：
+## 外部环境
 
-```yaml
-live:
-  bridge_root: "/Volumes/qmt_bridge"   # 改成你的实际挂载点
-  account_id: ""                        # 留空，账号走环境变量（推荐，不进 git）
-```
-
-资金账号通过环境变量提供（加入 `~/.zshrc`）：
+密钥与账户放在 `~/.qlib_live_env`，不要提交：
 
 ```bash
-export QMT_ACCOUNT_ID="你的资金账号"
+export TUSHARE_TOKEN='...'
+export LIVE_CONFIG_ID='alla_v4_ladder_k1h5_postclose_real'
 ```
 
-### 2.3 Python 环境
+发布器不读账号环境变量，批次头也不再带 `mode` / `account_environment` / `account_id`。
+QMT 用策略源码里的 `ACCOUNT_ID` 下单。`QMT_REAL_ACCOUNT_ID` 只给探针/快照工具用。
 
-复用 qlib 环境即可，无新增依赖（只用到 qlib / pandas / yaml / sqlite3 标准库）：
+Windows 安装与生产渲染见 [QMT 部署说明](qmt_strategy/README_QMT.md)。仓库里的
+`qmt_signal_bridge.py` 是保守模板（集合竞价、一手上限、不抵销）。生产形态由
+`live_trading/scripts/render_qmt_runtime.py` 渲出：收盘集合竞价、开启阶梯抵销、
+`MAX_ORDER_QUANTITY=0`。不要直接拿仓库模板当生产脚本。
+
+Mac 的 `live.bridge_root` 必须指向已挂载的共享目录。调度/导入/发布会先跑
+`live_trading/scripts/ensure_bridge_mount.sh`，复用当前用户可访问的已有 SMB 挂载；
+断开时通过系统 NetFS 服务自动重连。默认 `/Volumes/qmt_bridge` 由系统创建，
+不要求普通用户执行 `sudo` 或在 `/Volumes` 下自行建目录。可在 `~/.qlib_live_env`
+覆盖 `QLIB_BRIDGE_SMB_URL`（默认 `//qmtshare@192.168.0.110/qmt_bridge`，也接受 `smb://`）。
+
+自动连接使用 `NoUI`，需要当前登录用户已有可用的 SMB 凭据（例如首次在 Finder
+连接时保存到钥匙串）；不会弹出登录框等待输入。调度必须加载到 `gui/<uid>` 用户会话：
+cron 的独立认证会话可能被钥匙串 ACL 拒绝（`NetFS status 80 / EAUTH`），即使同一用户
+在终端中连接正常。不要通过放宽钥匙串权限或把密码写入脚本解决。连接最多等 45 秒，随后复核
+配置路径确为挂载点且 `inbox` 可写；不能把本地同名目录误当成已连接的共享盘。
+网络/认证失败会打印无凭据的错误并阻止后续调度。已有挂载失效时只尝试普通卸载，
+忙碌则停止，不强制卸载。自定义的 `QLIB_BRIDGE_ROOT` 必须与 `live.bridge_root`
+一致，且指向共享卷的挂载根目录。
+`/Volumes` 下的一级挂载目录名须与 SMB 共享名一致；若要另取目录名，使用当前
+用户可创建的目录。名称不匹配会在连接前拒绝，避免挂到非预期目录。
 
 ```bash
-/opt/anaconda3/envs/qlib/bin/python -m pytest tests/live_trading/ -q   # 应全部通过
+test -d /Volumes/qmt_bridge/inbox
+test -w /Volumes/qmt_bridge/inbox
 ```
 
-### 2.4 初始化实盘账本
+## 调度
 
-首次使用前，把 QMT 界面里的**真实持仓和可用资金**灌入 Mac 账本（空仓则只需 set_cash）：
+[用户 LaunchAgent](launchd/com.yuxianqi.qlib-live-scheduler.plist) 是 macOS 现网调度模板：
+
+- 在已登录用户的 `gui/<uid>` 会话中，每个工作日 **20:00** 启动一次；
+- Python 调度器再按交易所日历检查业务日期：休市日不运行导入、预测和发布，记录 `calendar.json` 的 `SKIPPED_CLOSED_DAY`；日历查询失败则报错停止，不能猜测是否开市；
+- `RunAtLoad=false`、`KeepAlive=false`，安装、登录或任务失败时不额外启动流水线；运行期间用 `caffeinate -i` 防止空闲睡眠；
+- launchd 会在睡眠后补交定时事件，入口 `run_scheduler_launchd.sh` 只允许工作日 20:00–23:59 启动；跨日唤醒会跳过并记录日志，需按缺失业务日期人工恢复；
+- 入口固定 `QLIB_LIVE_BUSINESS_DATE`，挂载或流水线跨午夜时，阶段回执、行情截止日、日报日期和下一开市日计算仍使用入口的业务日期；不要在 `~/.qlib_live_env` 固定设置该变量；
+- 先串行运行回执导入、`postmarket`、Tushare 行情更新和股票名称缓存刷新；仅在行情更新成功后运行 `report`；
+- Tushare 日更（`run_update_to_bin.sh`）在复权巡检之后会增量刷新 ST 日频名单
+  `scripts/data_collector/tushare/st_daily.csv`；发布脚本按 `signal_date` 做四重宇宙过滤，
+  命中 ST / 退市整理期则剔除。缓存缺失或落后于 `signal_date` 时发布失败；
+- postclose 完成后立即发布下一开市日，发布完成后立即运行 `evening` 完整性检查；
+- 三个阶段之间没有额外定时或等待。
+
+调度器把每日阶段回执原子写到
+`live_trading/.scheduler/<config>/<YYYY-MM-DD>/<stage>.json`。每次调用都按
+postclose → publish → evening 的固定顺序补齐尚无回执的阶段；无论成功还是失败，每阶段每天都只自动尝试一次。某阶段失败会让整条流水线最终返回非零，但不会阻止后续阶段执行，失败后按告警人工恢复，不会盲目重试。
+
+分层推进以 `QLIB_LIVE_BUSINESS_DATE` 为截止日，手工导入可用 `run_import_fills.py --date YYYY-MM-DD` 指定。上海时间 15:00 前最多结算到前一天，不能提前结算当天。按交易日历顺序补齐尚未结算的开市日；不再读取最新计划批次的未来日期。未到业务日、回执缺失或仍为非终态时不推进，也不写入“零成交”空层。真正的开市日无计划时仍记空层；已过时的重复导入不再次推进。历史版本若已写入未来空层，须先备份、按实际回执重建分层，不能简单修改日期。
+
+两项依赖权威收盘价的对账只能放在 `report`，因为 `postmarket` 跑在行情更新之前：
+`NETTING_CLOSE_MISMATCH`（bridge 定量用价是否等于权威收盘价）与 `FILL_RATIO_*`
+（买入侧加权成交率与回退触发：连续 3 日 < 80%，或任一日 < 50%）。行情更新失败会连带跳过
+`report`，这两项当天就没有对账证据——必须先修好数据再手工补跑
+`run_monitor_cron.sh report alla_v4_ladder_k1h5_postclose_real`。
+
+`run_postclose_cron.sh` 即使遇到导入、postmarket 或股票名称刷新告警也会继续后续步骤；
+行情更新失败时跳过日报。股票名称刷新到本地 SQLite，Web 页面只读本地数据。
+该脚本在整个流水线期间持有 `.locks/<config>_postclose.lock`，并与发布任务双向锁检查；
+任一方向发现并发都失败关闭。
+
+所有 wrapper 都支持位置参数 config ID，也支持 `LIVE_CONFIG_ID` / `QLIB_LIVE_CONFIG_ID`，
+默认 `alla_v4_ladder_k1h5_postclose_real`。残留 `.locks/<config>_*.lock` 时应先确认没有任务运行，再人工删除。监控 WARN/CRIT 的退出码会原样返回。系统不自动重试失败阶段或补发。
+
+部署或迁移机器时先检查现有任务。确认没有旧 CSI300 / CSI1000 调度及重复任务，
+按实际生产根目录调整 plist 路径，在当前用户下安装（不要用 `sudo`）：
 
 ```bash
-/opt/anaconda3/envs/qlib/bin/python - <<'EOF'
-import sys; sys.path.insert(0, ".")
-from live_trading.modules.fill_importer import LiveRecorder
-
-r = LiveRecorder("live_trading/data/csi300_topk10_live.db")
-r.set_cash(1000000.0)                      # 以 QMT 界面可用资金为准
-# 已有持仓则逐只登记（QMT 代码格式，数量，成本价）：
-# r.upsert_position("600000.SH", 800, 10.52)
-print("cash:", r.get_cash())
-print("positions:", r.get_positions())
-EOF
+mkdir -p ~/Library/LaunchAgents live_trading/logs
+cp live_trading/launchd/com.yuxianqi.qlib-live-scheduler.plist ~/Library/LaunchAgents/
+plutil -lint ~/Library/LaunchAgents/com.yuxianqi.qlib-live-scheduler.plist
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.yuxianqi.qlib-live-scheduler.plist
+launchctl print gui/$(id -u)/com.yuxianqi.qlib-live-scheduler
+crontab -l
 ```
 
-> 此脚本不触发 qlib 并行取数，heredoc 可用。
+确认 LaunchAgent 已加载后，备份 crontab 并只移除本策略的旧 `run_scheduler_cron.sh` 条目。
+保留其他任务；不要再安装 [旧 cron 示例](crontab.csi1000_postclose.example)。
+更新已加载的 plist 前先确认任务没有运行，再 `launchctl bootout gui/$(id -u)/com.yuxianqi.qlib-live-scheduler`，复制并重新 `bootstrap`。
+入口日志为 `live_trading/logs/<config>_scheduler.stdout.log` 和 `_scheduler.stderr.log`，共享盘认证失败也会落盘。
 
-### 2.5 首次链路验证（必做）
+## 监控服务
+
+实盘监控已整合到[量化研究平台](../quant_platform/README.md)，由 macOS `launchd` 常驻托管，登录后自动启动，异常退出后自动拉起。服务只监听本机
+`127.0.0.1:8090`，旧 8082 不再单独运行，不会直接暴露给局域网。仓库模板是
+`live_trading/launchd/com.yuxianqi.qlib-live-monitor.plist`，部署到
+`~/Library/LaunchAgents/` 后由 `launchctl` 加载。
 
 ```bash
-# 1. 先 dry-run 看订单是否合理（会加载模型和数据，几分钟）
-/opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_publish_signals.py \
-    --config csi300_topk10_live --trade-date <下一交易日> --mode SIMULATE --dry-run
-
-# 2. 正式发布 SIMULATE 批次
-#（去掉 --dry-run 重跑）
-
-# 3. 确认文件已落到共享目录
-ls /Volumes/qmt_bridge/inbox/
-
-# 4. 次日盘中 Windows 消费后，回来导入回执
-/opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_import_fills.py \
-    --config csi300_topk10_live
+launchctl print gui/$(id -u)/com.yuxianqi.qlib-live-monitor
+curl --noproxy 127.0.0.1 --fail http://127.0.0.1:8090/api/overview
+open http://127.0.0.1:8090
 ```
 
-SIMULATE 批次回执应为每单一条 `SKIPPED simulated`，且导入后持仓/现金**不变**——这说明隔离正确。
+标准输出与错误日志分别写入
+`live_trading/logs/alla_v4_ladder_k1h5_postclose_real_web_service.stdout.log` 和
+`live_trading/logs/alla_v4_ladder_k1h5_postclose_real_web_service.stderr.log`。
+统一入口直接运行 `python -m quant_platform`，只读加载活动配置和账本，不加载交易密钥。旧 `run_web_service.sh` 保留为回退入口。`run_monitor_cron.sh` 仍负责快照、告警与日报，不受 Web 服务整合影响。
 
-### 2.6 定时任务（crontab）
+指数日线会按交易日历校验日期、代码和 OHLC 价格，每个代码最多尝试 3 次；
+任一指数仍缺失时，日更返回非零并走现有失败告警，不再仅记 warning 后报成功。
+首次历史采集从接口返回的首个有效日期验证覆盖；已有本地历史时以历史起点约束回补完整性。
+日报缺少有效基准收盘价时记录 `BENCHMARK_MISSING`（WARN），保留账户估值，
+基准和超额收益显示为空。历史基准有缺口时记录 `BENCHMARK_HISTORY_MISSING`，
+累计基准收益保持为空，不能恢复取价后直接归零；须按日期补齐缺失日及后续快照的基准字段。
 
-本机当前约定（工作日）：
-
-```cron
-# live: 导入 QMT 回执 + 盘后对账监控
-0 16 * * 1-5 /Users/yuxianqi/Project/qlib/live_trading/run_import_cron.sh && /Users/yuxianqi/Project/qlib/live_trading/run_monitor_cron.sh postmarket
-# live: Tushare→qlib 日线增量（信号与收盘价依赖；约 1.5–2h，赶在 20:30 日报前完成）
-30 16 * * 1-5 /Users/yuxianqi/Project/qlib/scripts/data_collector/tushare/run_update_to_bin.sh
-# live: 快照 + 微信日报
-30 20 * * 1-5 /Users/yuxianqi/Project/qlib/live_trading/run_monitor_cron.sh report
-# live: 发布下一交易日 LIVE 信号（脚本内 caffeinate，防中途休眠）
-30 21 * * 1-5 /Users/yuxianqi/Project/qlib/live_trading/run_publish_cron.sh
-# live: 漏发兜底（Idle Sleep 导致 21:30 未触发时补发；已有批次则 skip）
-5 22 * * 1-5 /Users/yuxianqi/Project/qlib/live_trading/run_publish_catchup_cron.sh
-# live: 下一交易日信号发布检查（catchup 之后）
-15 22 * * 1-5 /Users/yuxianqi/Project/qlib/live_trading/run_monitor_cron.sh evening
-```
-
-包装脚本会读取 `~/.qlib_live_env`，日志写到 `live_trading/logs/`。发布脚本通过 Tushare 交易日历解析下一开市日，并要求 Mac 侧 `LIVE_TRADING_CONFIRM=YES`；QMT 侧仍必须有当日 `LIVE_OK_<trade_date>` 才会真报单。
-
-> **休眠注意**：macOS 在 Idle Sleep 时会**跳过**到期 cron（不会醒来补跑）。接电源并关闭「电池/节能 → 闲置时自动进入睡眠」，或在系统设置里保持夜间醒着，否则仍可能整段漏发（catchup 也救不了「整晚都在睡」的情况）。
-
----
-
-## 三、日常操作流程（每个交易日）
-
-### 晚上（T-1 日，Mac，约 21:00 后）
-
-数据更新完成后发布次日信号：
+## 日常命令
 
 ```bash
-# 1.（确认当日 Tushare→qlib 数据已更新）
+# 查看今天三个阶段的自动尝试状态
+find live_trading/.scheduler/alla_v4_ladder_k1h5_postclose_real/$(date +%Y-%m-%d) \
+  -maxdepth 1 -name '*.json' -print
 
-# 2. 正常由 21:30 定时任务发布；手工补跑时用同一包装脚本
-bash live_trading/run_publish_cron.sh
+# 当日收盘流水线（导入 → 检查 → 更新 → 日报）
+bash live_trading/run_postclose_cron.sh alla_v4_ladder_k1h5_postclose_real
 
-# 需要预览时再显式指定下一交易日并加 --dry-run
+# 发布下一开市日
+bash live_trading/run_publish_cron.sh alla_v4_ladder_k1h5_postclose_real
+
+# 数据库没有下一交易日批次时，检查发布日志后人工补发（不要加入 crontab）
+bash live_trading/run_publish_catchup_cron.sh alla_v4_ladder_k1h5_postclose_real
+
+# 数据库已有批次但共享文件缺失时，按明确交易日幂等重发
+bash live_trading/run_publish_cron.sh \
+  alla_v4_ladder_k1h5_postclose_real YYYY-MM-DD
+
+# 导入并打印 planned/terminal/missing
+bash live_trading/run_import_cron.sh alla_v4_ladder_k1h5_postclose_real
+
+# 分阶段监控
+bash live_trading/run_monitor_cron.sh postmarket alla_v4_ladder_k1h5_postclose_real
+bash live_trading/run_monitor_cron.sh report alla_v4_ladder_k1h5_postclose_real
+bash live_trading/run_monitor_cron.sh evening alla_v4_ladder_k1h5_postclose_real
+
+# 查看 durable 执行状态（无行时默认 ACTIVE，不是「已确认在跑」）
+/opt/anaconda3/envs/qlib/bin/python \
+  live_trading/scripts/set_execution_state.py \
+  --config alla_v4_ladder_k1h5_postclose_real --get
 ```
 
-发布前会先把不可变订单计划原子写入本地账本，再把 `.done` 暴露给 QMT；同一 `batch_id` 的冲突重试会拒绝覆盖，避免产生“已下单但账本不知道”的回执孤儿。
-
-**发布后自查（1 分钟）：**
-
-- 终端输出 `published N orders`；
-- 共享目录 `inbox/` 里出现 `signal_*.jsonl` 和 `.done` 两个文件；
-- 订单数量合理（常规日 ≤ 2 买 + 2 卖；建仓日约 10 买）。
-
-### 早上（T 日，Windows，9:15 前，约 2 分钟）
-
-1. QMT 已登录（行情+交易），策略交易在运行中；
-2. 若今天要**实盘**：手工创建当日开关文件 `D:\qmt_bridge\state\LIVE_OK_<今天日期>`（模拟日跳过此步）；
-3. 瞄一眼策略日志有 `[qlib_bridge] initialized`。
-
-### 盘中（T 日，可选）
-
-不需要盯盘。策略在 **14:45 尾盘窗口**消费信号（贴近回测的收盘价成交口径）：先卖后买，买入锚定实时卖一价、卖出锚定实时买一价，并加入小缓冲（买 +0.3% / 卖 -0.3%）；对手盘缺失时退回最新价，最终价格受 QMT 当日涨跌停价约束。信号里的 `limit_price`（昨收 ±1%）只在实时行情完全不可用时作为故障回退价。14:56 自动撤未成单，14:57 强制写回执。想看进度就看 QMT 策略输出日志或 `outbound/fills_*.jsonl`。
-
-### 下午（T 日，Mac，15:30 后，约 2 分钟）
-
-```bash
-python live_trading/scripts/run_import_fills.py --config csi300_topk10_live
-```
-
-**看输出三行字：**
-
-- `imported N fill events`——有回执进来；
-- `[OK ] <batch_id> planned=X terminal=X missing=0`——对上了；
-- 持仓和现金列表——和你预期一致。
-
-如果显示 `[WARN] ... missing>0`，说明有订单没收到终态回执，按第四节排障。
-
----
-
-## 四、每周 / 每月运维
-
-### 周检（约 10 分钟，建议周五盘后）
-
-1. **持仓核对（最重要）**：打开 QMT 界面持仓页，逐只对比 `run_import_fills.py` 打印的持仓。数量不一致时用人工校正入口修正 Mac 账本：
-
-```python
-from live_trading.modules.fill_importer import LiveRecorder
-r = LiveRecorder("live_trading/data/csi300_topk10_live.db")
-r.upsert_position("600000.SH", 800, 10.52)   # 以 QMT 界面为准
-r.set_cash(123456.78)
-```
-
-2. **现金核对**：Mac 账本已自动计交易费、分红到账和已结算红利税，但仍是按回执推算值；和 QMT 可用资金有差异时查明原因后用带备注的 `CORRECTION` 校正；
-3. **归档清理**：`archive/` 目录只增不减，超过几百个文件可打包移走；
-4. **磁盘与共享**：Mac 上 `ls /Volumes/qmt_bridge/inbox` 确认 SMB 挂载还活着。
-
-### 月检
-
-- 成交质量回顾：比较 `fills.avg_price` 与下单日志中的最终报单价；如果成交率仍偏低，再单独评估撤单追价，不要通过收紧昨收边界控制风险；
-- 拒单/过期率：`EXPIRED`、`REJECTED` 占比高说明限价太保守或流动性有问题；
-- 对齐门禁：运行 `python live_trading/scripts/check_backtest_parity.py --config csi300_topk10_live`；只有 `csi300_live_parity` 是实盘正式对照回测，任一关键参数漂移都会阻止发布。
-
----
-
-## 五、故障排查速查表
-
-按"哪一环没动静"定位：
-
-### 1. 晚上发布失败
-
-| 报错 | 原因与处理 |
-|------|-----------|
-| `refusing LIVE mode` | 没设环境变量：`export LIVE_TRADING_CONFIRM=YES` |
-| `account_id missing` | 配置 `live.account_id` 为空且没设 `QMT_ACCOUNT_ID` 环境变量 |
-| `batch ... already published` | 当天已发过；如需重发用 `--seq 2` 生成新批次 |
-| `orders exceed max_orders_per_day` | 订单数异常膨胀，先检查持仓账本是否漂移，不要盲目调大上限 |
-| 写文件报错 / 挂载点不存在 | SMB 掉了，Finder 重新挂载 Windows 共享 |
-
-### 2. 早上 QMT 不消费信号
-
-按顺序检查：
-
-1. `inbox/` 里 `.jsonl` 和 `.done` 都在吗？（只有 jsonl 没有 done = 发布中断，重新发布）
-2. QMT 策略在运行吗？有行情 tick 吗？（**9:25 前和非交易日不会有动作，正常**）
-3. 策略日志说什么？
-   - `expired`：信号的 `trade_date` 不是今天——昨晚发错日期或今天补跑，重新发布正确日期；
-   - `duplicate`：这个 batch_id 已处理过——想重跑就换 `--seq`；
-   - `checksum mismatch`：文件传坏了，重新发布。
-
-### 3. 消费了但没下真单
-
-- 回执里全是 `SKIPPED simulated`：文件是 SIMULATE 模式，或 **忘了建当日 `LIVE_OK` 文件**（最常见）；
-- 回执 `SKIPPED insufficient sellable volume`：可卖数量不足（T+1：今天买的今天不能卖），正常保护；
-- 回执 `SKIPPED insufficient cash`：可用资金不足，检查资金是否在所选柜台（极速柜台需先划拨）；
-- 有 `ACCEPTED` 但界面无委托：看 QMT 消息栏被柜台拒绝的原因（权限、价格笼子等）。
-
-### 4. 下午导入异常
-
-| 现象 | 处理 |
-|------|------|
-| `imported 0 fill events` | `outbound/` 没有 `.done`——QMT 侧没跑完或没跑；确认策略当天在运行。若 14:55 后仍无 done，说明盘中策略挂了，需人工去 QMT 界面核对当日委托，手工补记账本 |
-| `missing > 0` | 个别订单无终态回执，对照 QMT 界面委托记录，手工确认后用 `upsert_position` / `set_cash` 校正 |
-| 导入报 `SELL fill ... exceeds ledger position` | 账本与实际严重漂移；该回执事务已回滚，立即停止次日发布，按 QMT 实际持仓/现金全量校正后重导 |
-| `BROKER_POSITION_MISMATCH` / `BROKER_CASH_MISMATCH` | 二道对账发现账本与券商不一致（见下节），停止次日发布后核对 |
-
-### 5. 紧急停止
-
-任何时候想停：
-
-1. **最快**：QMT 界面停止该策略交易（或关 QMT）；
-2. 删掉当日 `LIVE_OK` 文件（新批次不会再下真单）；
-3. 晚上不发布信号即可（没有信号 = 没有交易）。
-
-已发出的委托去 QMT 界面手工撤单。
-
----
-
-## 六、日常关注点清单（打印贴桌上）
-
-**每天必看（合计 5 分钟）：**
-
-- [ ] 晚上：发布输出 `published N orders`，N 合理
-- [ ] 早上：QMT 在线 + 策略运行中 +（实盘日）LIVE_OK 已建
-- [ ] 下午：`run_import_fills` 显示 `missing=0`，持仓无意外变化
-
-**红线（出现即停，先查后跑）：**
-
-- 持仓出现负数 / 与 QMT 界面对不上超过 1 只股票
-- 同一天出现两个 batch 都被执行（幂等失效，理论不应发生）
-- 回执文件 14:55 后仍未出现（盘中策略挂了）
-- 单日 `REJECTED`+`ERROR` 超过订单半数
-- 二道对账报 `BROKER_POSITION_MISMATCH` / `BROKER_CASH_MISMATCH` / `CASH_NEGATIVE`
-
-**容易忘的三件事：**
-
-1. 实盘日早上建 `LIVE_OK_<日期>` 文件（忘了 = 当天全部空跑，属于安全侧失误，不亏钱但踏空）；
-2. 节后第一天确认 Mac 数据更新正常再发布；
-3. 换模型 / 改配置后，先发 SIMULATE 批次走一轮再上实盘。
-
----
-
-## 七、监控平台
-
-> 设计文档：[`docs/superpowers/specs/2026-07-13-live-monitor-platform-design.md`](../docs/superpowers/specs/2026-07-13-live-monitor-platform-design.md)
-
-监控平台自动盯三件事：**账户**（每日净值快照、收益 vs 沪深300）、**流程**（发布/回执/数据更新是否按时完成）、**告警**（微信推送 + 每日日报）。数据写入实盘账本同一个 db 的新增表（`daily_snapshot` / `position_snapshot` / `pipeline_events` / `alerts`），Web 仪表盘只读展示。
-
-### 7.1 一次性配置
-
-微信推送用 Server酱：到 <https://sct.ftqq.com> 微信扫码登录，复制 SendKey，加入 `~/.zshrc`（不进 git）：
-
-```bash
-export SERVERCHAN_SENDKEY="SCT..."
-```
-
-不想推微信就把配置 `monitor.notify.channel` 改为 `none`（告警仍会记入 db 和 Web 告警页）。也支持 `pushplus`（env `PUSHPLUS_TOKEN`）。
-
-### 7.2 三个检查时点（cron）
-
-| stage | 时点 | 盯什么 |
-|-------|------|--------|
-| `postmarket` | 16:00 导入回执后 | 当日批次对账 missing=0？拒单率？卖超持仓？ |
-| `report` | 20:30 数据更新后 | 数据已含今日 → 建净值快照 → 日亏/回撤/连亏 → 推日报 |
-| `evening` | 22:00 发布信号后 | Tushare 下一开市日批次已入库且 inbox 文件齐全？ |
-
-```cron
-0  16 * * 1-5  cd /Users/yuxianqi/Project/qlib && /opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_import_fills.py --config csi300_topk10_live >> live_trading/logs/import_cron.log 2>&1 && /opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_monitor.py --config csi300_topk10_live --stage postmarket >> live_trading/logs/monitor_cron.log 2>&1
-30 20 * * 1-5  cd /Users/yuxianqi/Project/qlib && /opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_monitor.py --config csi300_topk10_live --stage report >> live_trading/logs/monitor_cron.log 2>&1
-0  22 * * 1-5  cd /Users/yuxianqi/Project/qlib && /opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_monitor.py --config csi300_topk10_live --stage evening >> live_trading/logs/monitor_cron.log 2>&1
-```
-
-> import 与 postmarket 用 `&&` 串联，确保先导入后检查。非交易日 monitor 自动跳过。
-> 补历史某天的快照：`run_monitor.py --stage report --date YYYY-MM-DD`（重跑覆盖，天然幂等）。
-
-### 7.3 Web 仪表盘
-
-```bash
-/opt/anaconda3/envs/qlib/bin/python live_trading/scripts/run_web.py --config csi300_topk10_live
-# 浏览器打开 http://127.0.0.1:8081
-```
-
-七个页面：概览（净值曲线 + 今日流程状态灯）、持仓（当前 + 按日回看，含现金占比与最新预测分）、批次与成交（执行计划附 signal_date 预测分）、预测信号（每日均值曲线、top3/bottom3、按日期 + 标的查询，代码/名称联想）、资金流水（出入金/分红/税费）、流程健康矩阵、告警历史。只读，随开随关，不影响交易链路。
-
-预测分数由 `run_publish_signals.py` 发布时自动写入 `predictions` 表（dry-run 不落库）。补历史信号日的分数：
-
-```bash
-/opt/anaconda3/envs/qlib/bin/python live_trading/scripts/backfill_predictions.py --config csi300_topk10_live
-# 默认回填 batches 表中缺失的全部 signal_date；--dates 指定日期，--force 覆盖重算
-```
-
-### 7.4 注意事项
-
-- 出入金请用 `record_cash_flow.py` 登记（而不是直接 `set_cash`），快照日收益会自动剔除出入金影响，不再失真；
-- 告警同日同规则只推一次微信，重跑 monitor 不会重复轰炸；全部告警记录在 `alerts` 表和 Web 告警页；
-- 微信推送失败不影响监控本身（db 里照记），连续收不到日报时检查 `SERVERCHAN_SENDKEY` 和网络。
-
-### 7.5 二道对账（券商快照 vs 本地账本）
-
-回执只反映策略「以为」成交了什么，漏记就无人发现。所以桥接在批次终结时（14:45~14:57）额外向 `outbound/` 写一份券商自己的口径，并在 15:01 后用收盘后的账户状态覆盖重写（终结时那份只是 QMT 提前关闭时的兜底，盘中市值/资金口径可能不准）：
-
-| 文件 | 内容 | 来源 |
-|------|------|------|
-| `account_{batch}.jsonl` + `.done` | `account_snapshot` 一行（可用资金 / 总资产 / 市值） | `get_trade_detail_data(..., "ACCOUNT")` |
-| 同一文件 | 每只股票一行 `broker_position`（股数 / 可卖量 / 成本） | `get_trade_detail_data(..., "POSITION")` |
-
-`run_import_fills.py` 导入回执后顺带把快照入库（`broker_account_snapshot` / `broker_position_snapshot`，按 batch 覆盖式、幂等），随后 `run_monitor.py --stage postmarket` 逐股比对：
-
-| 规则 | 级别 | 触发条件 |
-|------|------|----------|
-| `BROKER_POSITION_MISMATCH` | CRIT | 任一股票券商股数 ≠ 账本股数 |
-| `BROKER_CASH_MISMATCH` | CRIT | 账本现金与券商可用资金差额 > `thresholds.cash_tolerance`（默认 100 元） |
-| `CASH_NEGATIVE` | CRIT | 账本现金为负 |
-| `BROKER_SNAPSHOT_MISSING` | WARN | 当日有 LIVE 批次但没拿到券商快照（桥接版本旧 / 查询失败） |
-
-快照查询失败不会阻断批次终结（只记日志），SIMULATE 批次不查券商。差额核对清楚后用 `record_cash_flow --type CORRECTION` 校正，不要直接 `set_cash`（否则日收益失真）。
-
-**模拟盘例外**：QMT 模拟账户的可用资金/市值口径不可信（与界面显示都对不上），现金以本地账本为准。配置 `monitor.broker_reconcile.cash_check: false` 可关闭两条现金类告警（`CASH_NEGATIVE` / `BROKER_CASH_MISMATCH`），持仓对账不受影响。**切换到真实账户后务必改回 `true`**。
-
-> 为什么需要它：科创板限价单单笔上限 10 万股，QMT 会把大单拆成多个合同编号但 `remark` 相同。桥接曾因此只记到最后一个子单的成交量，持仓少记 20 万股（2026-07-28 688223），仅靠回执自查发现不了。
-
-### 7.6 交易费用、分红与红利税
-
-**费用规则（2026 现行，自动扣减）**：每笔 LIVE 成交入账时同步扣费——
-
-| 项目 | 费率 | 方向 | 说明 |
-|------|------|------|------|
-| 佣金 | 万 2.5（配置 `fees.commission_rate`，按开户实际改） | 双向 | 单笔最低 5 元，已含规费 |
-| 印花税 | 0.05% | 仅卖出 | 2023-08-28 起减半 |
-| 过户费 | 0.001% | 双向 | 沪深统一 |
-
-部分成交多次回执时按订单累计额重算费用、只扣增量，最低佣金全订单只收一次，重复导入不重复扣（幂等）。每笔费用记在 `fills.applied_fee`，当日合计进快照 `fees` 字段和日报。
-
-**分红/送股（report 阶段自动处理）**：每天 20:30 monitor 查询当日实施的除权除息事件（tushare `dividend`，需 `TUSHARE_TOKEN`）。权益股数只认**股权登记日收盘快照**：除息日卖出仍有权益，除息日买入没有权益。缺少登记日快照时发 `CORP_ACTION_ENTITLEMENT_MISSING`，不会用当前持仓猜测。
-
-- 除息日：确认税前现金红利应收、待上市送转股，并按 20% 确认红利税准备；不增加可交易现金或普通持仓；
-- 派息日 `pay_date`：应收转为现金，写 `DIVIDEND` 流水；
-- 红股上市日 `div_listdate`：待上市股数转入普通持仓并摊薄剩余持仓成本；
-- 派息日或红股上市日缺失：只挂应收/待上市并告警，不回退到除息日提前结算；
-- 快照总资产口径：现金 + 已上市市值 + 应收红利 + 待上市股市值 - 红利税准备。
-
-**红利税规则（财税〔2015〕101号）**：派息时不扣税；卖出时券商按持股期限补扣——持股 ≤1 个月 20%、1 个月~1 年 10%、>1 年免税（先进先出）。系统的 20% 是保守**准备金**，不是已扣现金。券商实际扣税后，用对应 `event_key` 结算准备金；实际税少于准备金时，差额会自然回到当日净值。
-
-**出入金与校正（手工 CLI）**：
-
-```bash
-# 入金 / 出金（出金用负数）
-python live_trading/scripts/record_cash_flow.py --config csi300_topk10_live --type DEPOSIT --amount 500000
-# 与 QMT 对账后的投资相关现金校正（差额正负均可，必须写原因）
-python live_trading/scripts/record_cash_flow.py --config csi300_topk10_live --type CORRECTION --amount -12.35 --note "成交费用对账差额"
-# 查看分红事件及 event_key
-python live_trading/scripts/record_cash_flow.py --config csi300_topk10_live --list-events
-# 券商实际扣红利税 50 元（金额传正数，程序实际扣现金并释放准备）
-python live_trading/scripts/record_cash_flow.py --config csi300_topk10_live --type DIVIDEND_TAX_SETTLEMENT --event-key <event_key> --amount 50
-# 查看流水
-python live_trading/scripts/record_cash_flow.py --config csi300_topk10_live --list
-```
-
-只有 DEPOSIT / WITHDRAW 算外部出入金并从快照日收益剔除；CORRECTION、DIVIDEND、DIVIDEND_TAX、BONUS_SHARES 都计入投资损益。全部流水在 Web「资金流水」页可看，公司行为状态也可通过 `GET /api/corporate-actions` 查询。
-
----
-
-## 八、关键路径与文件速查
-
-| 东西 | 位置 |
-|------|------|
-| 共享目录（Windows） | `D:\qmt_bridge\{inbox,processing,outbound,archive,state,logs}` |
-| 共享目录（Mac 挂载） | 配置 `live.bridge_root`（默认 `/Volumes/qmt_bridge`） |
-| 实盘账本 | `live_trading/data/csi300_topk10_live.db` |
-| 发布/导入脚本 | `live_trading/scripts/run_publish_signals.py` / `run_import_fills.py` |
-| QMT 策略源码 | `live_trading/qmt_strategy/qmt_signal_bridge.py` |
-| QMT 策略日志 | QMT 安装目录 `userdata\log\XtClient_FormulaOutput_*.log` |
-| 策略内时间参数 | 14:45 尾盘窗口开始下单；卖单最多等 4 分钟后开始买入；14:56 撤单；14:57 强制写回执 |
-| LIVE 双开关 | 信号 `mode=LIVE`（需 env `LIVE_TRADING_CONFIRM=YES`）+ `state\LIVE_OK_<日期>` |
+人工恢复前先查看
+`live_trading/logs/alla_v4_ladder_k1h5_postclose_real_publish_cron.log`。
+若 SMB 不可访问，先恢复挂载；若 `postclose` 锁存在，先确认盘后流水线是否仍在运行。
+不要和正在跑的调度任务叠在一起手工补跑。
+
+## 失败关闭与恢复
+
+- parity、模型 SHA、目标信号日、账户环境/账号、共享目录或批次内容冲突任一失败：不发布；
+- 同 batch 的字节完全相同：幂等成功；不同：拒绝覆盖；
+- QMT 重启：从 `processing/` 和 `state/active_*.json` 恢复，已标记提交的订单不重提；
+- 活动状态损坏：保留 `.corrupt_*` 证据并把整批视为可能已提交，只查询/撤单/终结，绝不重提；
+- 畸形或超限批次：移入 archive；已有同名归档不覆盖，使用 `.repeat_*` 保留两份；
+- 14:57:05 提交竞价、15:00:05 撤未完成单，15:00:30 写终态；
+- 回滚：卸载调度 LaunchAgent、停止 QMT 策略、保留 SQLite 与 bridge archive。不要自动恢复旧 CSI300 / CSI1000 调度。
+
+发生账本/券商持仓股数对不上时，先停 QMT 策略并停止下一日 LIVE 发布，再按委托、成交和账户快照核对。
+日常对账只比持仓股数，先不对现金和费用；账本价值调整固定为 0。任何人工账本修正都应使用有审计记录的管理入口。
+`execution_state=PAUSED` 不再挡住主发布器；要当天不下单，停 Windows 上的 QMT 策略。

@@ -1,0 +1,34 @@
+{
+  "scientific_candidates": 1,
+  "dynamic_arms": 2,
+  "matched_fixed": 2,
+  "constant_full_reference": 1,
+  "account_jobs": 5,
+  "sessions_per_account": 1532,
+  "model_fits": 0,
+  "matching_corrections": 0,
+  "technical_retries": 0,
+  "max_matched_actual_weight_difference": 0.0030052027987022,
+  "max_amount_error": 1.1641532182693481e-10,
+  "max_cash_NAV_fees_turnover_error_yuan": 8.493661880493164e-07,
+  "common_score_end": "2026-11-26",
+  "quote_snapshot": "2026-11-27",
+  "registered": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/records/ac99248f99da7822720e0d6cdc95636abfb2a3524a939e1f61a781dcf9077af9.json",
+    "sha256": "ac99248f99da7822720e0d6cdc95636abfb2a3524a939e1f61a781dcf9077af9",
+    "size": 4061
+  },
+  "browser": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/browser-check.json",
+    "sha256": "846b4b0c2bb6e28090e941e580e08ab76f7b0cb2a2a1a856a37b175ba46a5cc2",
+    "size": 141
+  },
+  "checks": {
+    "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reconciliation.json",
+    "sha256": "78f772b8f1ac536742dffd2b780fa49c607b4d5e0f8865dc6cbc842b6a1db87f",
+    "size": 4318
+  },
+  "verified_frozen_inputs": true,
+  "retained_warning_count": 143,
+  "new_or_changed_mlflow_files": []
+}

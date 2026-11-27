@@ -1,0 +1,110 @@
+{
+  "horizon": 5,
+  "n_base": 5448963,
+  "n_valid": 5396919,
+  "n_missing": 52044,
+  "n_common": 5325222,
+  "mean": 0.005077113397419453,
+  "std": 0.07319547981023788,
+  "raw": {
+    "shape": [
+      5396919
+    ],
+    "columns": [
+      "h5"
+    ],
+    "dtypes": [
+      "float32"
+    ],
+    "index_sha256": "6967af77fd78711a97ee374dacff24d736f11e38085848e60657763ccd85a020",
+    "values_sha256": "b2c45ae575d8e1c2e4e637a8aabe45509e96ce203413d5b0b5b5d0a3e1a7c703"
+  },
+  "base_mask_sha256": "b1e65610dd81ee7036b787941152ebff921a5f5720d5527a4c16cdf0c5e1f283",
+  "coverage_per_year": {
+    "2004": {
+      "sum": 162978,
+      "size": 164511
+    },
+    "2005": {
+      "sum": 178728,
+      "size": 181374
+    },
+    "2006": {
+      "sum": 184778,
+      "size": 189847
+    },
+    "2007": {
+      "sum": 239918,
+      "size": 244539
+    },
+    "2008": {
+      "sum": 288931,
+      "size": 293576
+    },
+    "2009": {
+      "sum": 272017,
+      "size": 276265
+    },
+    "2010": {
+      "sum": 224161,
+      "size": 227646
+    },
+    "2011": {
+      "sum": 255789,
+      "size": 259801
+    },
+    "2012": {
+      "sum": 342010,
+      "size": 345673
+    },
+    "2013": {
+      "sum": 292837,
+      "size": 294408
+    },
+    "2014": {
+      "sum": 333853,
+      "size": 336621
+    },
+    "2015": {
+      "sum": 392041,
+      "size": 398016
+    },
+    "2016": {
+      "sum": 415382,
+      "size": 418589
+    },
+    "2017": {
+      "sum": 367497,
+      "size": 369358
+    },
+    "2018": {
+      "sum": 477647,
+      "size": 478957
+    },
+    "2019": {
+      "sum": 598933,
+      "size": 599875
+    },
+    "2020": {
+      "sum": 369419,
+      "size": 369907
+    }
+  },
+  "ref_probe_instruments": 46,
+  "ref_probe_rows": 69573,
+  "validated_against": "Qlib D.features for deterministic systematic instrument sample and all base dates, exact numeric and NaN equality",
+  "asof": "2026-11-25",
+  "encoded": {
+    "shape": [
+      5396919
+    ],
+    "columns": [
+      "h5"
+    ],
+    "dtypes": [
+      "float32"
+    ],
+    "index_sha256": "6967af77fd78711a97ee374dacff24d736f11e38085848e60657763ccd85a020",
+    "values_sha256": "4ad2ffe16900541b5f2490e5bb4304f8ff3cb8c3e483f4d46428834d3a8d063d"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-27",
+  "state": "completed",
+  "display_name": "三日恢复二档仓位：100%/50% 与 90%/45%",
+  "hypothesis": "Scale both prespecified binary targets by 10/9, holding three-close recovery, signal chronology, stock selection, trading costs and order resizing logic fixed.",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-27",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "test_pools": [
+    "all"
+  ],
+  "train_pool": "all",
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml"
+  ],
+  "harness": {
+    "campaign_id": "breadth-recovery3-exposure-20261127",
+    "attempt_id": "breadth-recovery3-exposure-20261127/topk-dropout/breadth-recovery3-exposure-20261127/a1"
+  },
+  "conclusion": "保持三日恢复和相同的69次切换，把正常／防守目标从90%／45%提高到100%／50%，全期扣费年化由29.75%升至33.82%，夏普由1.291升至1.314，最大回撤由19.55%加深至21.40%。两条动态曲线的最大回撤均发生在2022年3月2日至4月26日。 新方案实际均仓81.93%。其同均仓固定账户实际持仓81.63%，扣费年化29.05%、最大回撤27.94%。恒定100%账户实际均仓99.46%，年化32.32%、回撤33.86%。新动态相对同均仓固定账户年化高4.76个百分点，回撤浅6.54个百分点。",
+  "eval_protocol": "二档仓位、连续3日恢复，前收盘趋势与广度，配对真实账户。",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "frozen_model_dependencies": [
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    }
+  ],
+  "execution_audit": {
+    "accounts": 5,
+    "new_fits": 0,
+    "scientific_candidates": 1,
+    "parent_controls": 1,
+    "fixed_controls": 2,
+    "constant_full_reference": 1,
+    "ledger": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/internal-jobs.jsonl"
+  }
+}

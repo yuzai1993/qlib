@@ -1,0 +1,51 @@
+{
+  "name": "defense0",
+  "elapsed_seconds": 9.821669816970825,
+  "inputs": {
+    "policy": "defense0",
+    "signal_date": "prior close",
+    "initial_cap": 1.0
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/report_normal.csv",
+      "sha256": "404b2725709f71f23f8c5a47c4cf9718c7b20b94a98c0fdea36687b0471fb8fd",
+      "size": 254073
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/positions.csv.gz",
+      "sha256": "2fdca3465ba428c409fe98e57b1800a1321acf589bc885b0e6d3597b2d5e9a97",
+      "size": 153233
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/metrics.json",
+      "sha256": "7e1a2c45d3a0514f134e80290a80d3ced7b0a17a6b44cc5d55ed8c6c6a64129f",
+      "size": 13446
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/orders.csv.gz",
+      "sha256": "e32a246427aab04168da40243ee19f1eb6907f20fc5d05650a06b1fa5c723739",
+      "size": 236233
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/concentration.csv",
+      "sha256": "973edffa17cc8db7b868dbaa46d5782240ad4558d76fb53fd1bd0af0972feeb1",
+      "size": 119213
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/order-overlay.csv",
+      "sha256": "91bf0727b8244448ffd97c6a82e384464b99c52f0a9264b73148c7d550fdbaf5",
+      "size": 154194
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/data/accounts/defense0/defensive-inventory.csv.gz",
+      "sha256": "4ff66310f842e9727a8f44e2ef1629f6b9398c3ba40a20a045d5b8f210929dd9",
+      "size": 4638
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-defense0-20261127-y5Yj7X/account_adapter.py",
+    "sha256": "d907cb7f66c83c2426cc47252f7c20cb354219c5c0f7db26199f96ecd3d36333",
+    "size": 5083
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "data_version": "2026-11-25",
+  "calendar": {
+    "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "size": 63811,
+    "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7"
+  },
+  "labels": {
+    "2": {
+      "shape": [
+        6873717
+      ],
+      "columns": [
+        "Ref($close, -3)/Ref($close, -1) - 1"
+      ],
+      "dtypes": [
+        "float32"
+      ],
+      "index_sha256": "5e4e98bab8ead3ebfca478ec891fd40aaac3fa75ad7db546fceb3651f88d1c0d",
+      "values_sha256": "c8430d5c8cc77022f68cd4b52b44074240ef2facb5d3fbe5c390c5e542c92bf8"
+    },
+    "3": {
+      "shape": [
+        6868722
+      ],
+      "columns": [
+        "Ref($close, -4)/Ref($close, -1) - 1"
+      ],
+      "dtypes": [
+        "float32"
+      ],
+      "index_sha256": "841d3247ec31d42b5acd8b7871349ef4b0a02f7e52e374f4b37f0e957924f0a3",
+      "values_sha256": "16d6ed11739e15876402886f58f706d187bce1b39dc835b88c271895e1e7f769"
+    },
+    "4": {
+      "shape": [
+        6863727
+      ],
+      "columns": [
+        "Ref($close, -5)/Ref($close, -1) - 1"
+      ],
+      "dtypes": [
+        "float32"
+      ],
+      "index_sha256": "fc3fd61267e52c62cad7a54bb6ec658b876eaaaa8fe1e0e2d814c4b47a4056b8",
+      "values_sha256": "038763cfe302a67bf58698b1536284b0978f2ff3389303569cbc1ed80d712eed"
+    },
+    "5": {
+      "shape": [
+        6858733
+      ],
+      "columns": [
+        "Ref($close, -6)/Ref($close, -1) - 1"
+      ],
+      "dtypes": [
+        "float32"
+      ],
+      "index_sha256": "3a38969cd78a4e0d553eed070f230a8172e120412518473e225352e3e2666efd",
+      "values_sha256": "85094565fa10501531494c90ed7c7ee6e569e2333fb12e8122ae58cdab512f08"
+    }
+  },
+  "tradable": {
+    "shape": [
+      7300822
+    ],
+    "columns": [
+      "None"
+    ],
+    "dtypes": [
+      "bool"
+    ],
+    "index_sha256": "5424af0e48ceb9abad1fb336e728bb97ac79a0c2e56084c62cf7d629003a3cde",
+    "values_sha256": "f875438b0230effa4c520d2e61954339f04e3ae53045d94fe8b596bfa4bab174"
+  },
+  "st": {
+    "path": "scripts/data_collector/tushare/st_daily.csv",
+    "size": 30324546,
+    "sha256": "b6fac00ed48c5f3cbf732f635837848dfa4e4c06d23b7b98f588dd1f78d5577c"
+  },
+  "regime": {
+    "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "size": 1203,
+    "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f"
+  },
+  "cutoffs": {
+    "2": "2026-11-17",
+    "3": "2026-11-16",
+    "4": "2026-11-13",
+    "5": "2026-11-12"
+  }
+}

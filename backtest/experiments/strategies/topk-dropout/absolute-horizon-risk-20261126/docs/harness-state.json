@@ -1,0 +1,490 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "absolute-horizon-risk-20261126",
+    "idea": "Test shorter return forecasts for position sizing, including a majority vote",
+    "anchor_exp_id": "topk-dropout/absolute-horizon-risk-20261126",
+    "track": "all_a_strategy",
+    "direction": "phase-m-v1-bt",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126",
+    "baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "allowed_changes": [
+      "risk_forecast_horizon"
+    ],
+    "selection_rule": "Compare each to H20 and its own fixed cap. Evidence of incremental drawdown protection requires a shallower full-period drawdown than its own fixed control. Report CAGR tradeoffs and extension separately, no automatic promotion. H7 primary set before fits as central requested horizon.",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "data_version": "2026-11-25",
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/risk-signals-complete.csv",
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/market-forecast-diagnostics.csv",
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/eligible-mask.pkl",
+      "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/absolute-ensemble.pkl",
+      "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/accounts/risk_market_absolute/report_normal.csv",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s42-pred.pkl",
+      "backtest/result/absolute_h20_market_20261121_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s1000-pred.pkl",
+      "backtest/result/absolute_h20_market_20261121_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s2000-pred.pkl",
+      "backtest/result/absolute_h20_market_20261121_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s3000-pred.pkl",
+      "backtest/result/absolute_h20_market_20261121_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s4000-pred.pkl",
+      "backtest/result/absolute_h20_market_20261121_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h5/market-daily.csv",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/market-daily.csv",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h9/market-daily.csv",
+      "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h20/market-daily.csv",
+      "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/execution-sources.json",
+      "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/frozen-study.json",
+      "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/v2_top5.yaml",
+      "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/decisions.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/market-signals.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/market-inputs.json",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 6,
+      "max_no_new_evidence_rounds": 2,
+      "concurrency": 1
+    },
+    "internal_costs": "5 dynamic + 5 fixed, max 5 corrections plus 2 technical retries. 6h wall time after input availability. New fits separately booked by model study."
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/harness-plan.json",
+    "sha256": "683a15a0606e8c8ceca71943a70715636fd276c4a85a171d6a83ae13865658f9",
+    "size": 5230
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/risk-signals-complete.csv",
+      "sha256": "7d88433788ff74c4a74898e62feab3b0ea0408b864a8c182f3720c5c8865f2dd",
+      "size": 334141
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/market-forecast-diagnostics.csv",
+      "sha256": "a3dea828a6083af04cbdbd574122e6057ef66196c7f9e08de8af17c7d4129803",
+      "size": 346305
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "sha256": "0a18ef1556af5e4cc5339bcc6db6c9d5724eb174170227122a5d8e4f7a572afe",
+      "size": 81628634
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/eligible-mask.pkl",
+      "sha256": "ff7472934a8a3c3d81020276dd241f2e07b086bfed71bf33a4fd32f9c11d9316",
+      "size": 65780669
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/absolute-ensemble.pkl",
+      "sha256": "6be8c60cbc47a72a255c82e0d59ebf3d08a8d3b41b505abf28d5236f8f282a80",
+      "size": 87607951
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/accounts/risk_market_absolute/report_normal.csv",
+      "sha256": "559bb7f5b67f2208e283f42c1b64884c43382ea1ab6fb8bc6bd37e3661e02071",
+      "size": 286880
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+      "sha256": "f7284465fcaa5288080df02e42471fcb1d186202fa7e8b67b020ccb4f1d4dc1d",
+      "size": 39538
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "87b40cfb43cdfb1e6f40df6be344b540b6d8f3d8f059eff2b542370ca383adb4",
+      "size": 34188
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s42-pred.pkl",
+      "sha256": "279369de982e02496016c1c212ba33a2075618a80a33927b5d49b6943e9f3fcd",
+      "size": 87607926
+    },
+    {
+      "path": "backtest/result/absolute_h20_market_20261121_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "cc5cb9f54624c07b0e98ca9df4627230f6c01121caf14c515894ea4d05e5717f",
+      "size": 59136156
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s1000-pred.pkl",
+      "sha256": "24d4196cff12e9284815054cb40d46dc31ae2f957a70bee3c5c5bafebed04b01",
+      "size": 87607926
+    },
+    {
+      "path": "backtest/result/absolute_h20_market_20261121_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "308fac9dd1472d451f9ac29947f47442363f776b88360fd568043a3175cb8829",
+      "size": 59015461
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s2000-pred.pkl",
+      "sha256": "545c50ece71f536b8c5219da86919c40fc752ba09613f23b31cb3f72298f348a",
+      "size": 87607926
+    },
+    {
+      "path": "backtest/result/absolute_h20_market_20261121_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "b70b3656a09f105fd57a2f267200e1d6988b3a7a9d57f056d8d3db6a98e77d62",
+      "size": 59350514
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s3000-pred.pkl",
+      "sha256": "7fde5902c59b24e2dac73b59c6fe99c4d8c00376daeb7064c120bc33971a7b69",
+      "size": 87607926
+    },
+    {
+      "path": "backtest/result/absolute_h20_market_20261121_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "65d69c62020b78d261eda9fc5005e28fcb0c69b330bca8e3dd2689918a782af8",
+      "size": 59004716
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-return-h20-20261121/data/s4000-pred.pkl",
+      "sha256": "a25998c84164de8768c0ae3427bebe43d7ccb0876d95bb17af571f2840e25007",
+      "size": 87607926
+    },
+    {
+      "path": "backtest/result/absolute_h20_market_20261121_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "2e44b5476c0fa94120b431f05c38756d1a7c1ccdde2a6c9c0353dd8eedc487b7",
+      "size": 59865487
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h5/market-daily.csv",
+      "sha256": "290f4965daff0efb0a902569eac7eb96472019081b5d3bfc867be57f5a9f0c0f",
+      "size": 125323
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/market-daily.csv",
+      "sha256": "cf0a1313c078ee4281b7897dc76acc84866e8d8c7c7967737c2cfc24842a36f3",
+      "size": 125259
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h9/market-daily.csv",
+      "sha256": "ed38e82c84bbc3d1da207812556def18932a0a3df6d7d4b049404e898ce11c5a",
+      "size": 124812
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h20/market-daily.csv",
+      "sha256": "93c5dd582c4e52e862a09d76b202799b34a40c444a958f4d80722fe656b5b3a4",
+      "size": 123307
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/execution-sources.json",
+      "sha256": "67e5b6c04f73f699e63a7499f19f797bdbc4111446c66944f387a3380727958b",
+      "size": 33370
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/frozen-study.json",
+      "sha256": "31be1337f165d7815cd7fbe73f72a3376dd0bee039ae3c17b753f8e7ab9f9cce",
+      "size": 2953
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+      "size": 1607
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/decisions.csv.gz",
+      "sha256": "2baf1e7aba3d40090f0b957ca49c49b18b4937ce163293fc89cde6c7cd29dcde",
+      "size": 4269
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/market-signals.csv.gz",
+      "sha256": "9ff3830f993f492e8d2c90b65adf49b40c0031ead78703b42cabf9bfc2e540ab",
+      "size": 100872
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/market-inputs.json",
+      "sha256": "c45ea860842da7c1c96755cd16ef801dc10d9d63a5ccf27bdd794901391a357d",
+      "size": 1148
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "0a8ae9339b37f427a28ae8d8991bffd1218805b5191d03e3edf5a86eb3fcc3d7",
+      "size": 63811
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "8db514bd7a5c66eb8d48e5d6997c68bb9b886bd822c3a8faf33aa0fef1b4d55b",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1795626732.869955,
+  "deadline": 1795648332.869955,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/absolute-horizon-risk-20261126": {
+      "exp_id": "topk-dropout/absolute-horizon-risk-20261126",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126",
+      "round": 1,
+      "hypothesis": "Shortening the training label horizon can improve downside detection and reduce account drawdown beyond matched static exposure.",
+      "changed_axis": "risk_forecast_horizon",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/frozen-study.json",
+          "sha256": "31be1337f165d7815cd7fbe73f72a3376dd0bee039ae3c17b753f8e7ab9f9cce",
+          "size": 2953
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "absolute-horizon-risk-20261126/topk-dropout/absolute-horizon-risk-20261126/a1",
+          "outcome": "succeeded",
+          "started_at": 1795626736.385382,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-risk-20261126-fQHNa9/run.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/metrics/evaluation.json",
+            "sha256": "231d6c61ebe82932d136a33db40be2e9c962a8622cca08e76c2f7f4fa06e7bda",
+            "size": 84945
+          },
+          "finished_at": 1795627644.8065002,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/metrics/evaluation.json",
+              "sha256": "231d6c61ebe82932d136a33db40be2e9c962a8622cca08e76c2f7f4fa06e7bda",
+              "size": 84945
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/reconciliation.json",
+              "sha256": "7c8bff4df37fec1544f636f24bc6a928893d36331f3deff73f7d6d4ae3d4c3d3",
+              "size": 1850
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "21f30899273d36ffac7f040facf52fbf22c45e69e1b5e242ef6c7469a3acbe34",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/reports/detail.html",
+              "sha256": "3d35e98e14f1b4fc7519b288a5c31189f1c578b3a11c992331722203013d6285",
+              "size": 14260
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+              "sha256": "a56476b5f11f93b8ecdf474d3cf96a0f694a189cae1191c9bfd3a2b8891a187c",
+              "size": 19868
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "研究前指定的 H7 扣费年化为33.53%，最大回撤为30.69%。相近均仓的固定账户分别为28.82%和27.06%。同一行情快照的 H20 动态账户分别为35.06%和30.65%。 五个动态账户的全期最大回撤都从2022-03-02收盘高点持续至2022-04-26收盘低点。其间37个交易日，五种规则每天的目标仓位都是90%。H7在对应信号日的五日平滑市场预测最低仍为0.35%，因而没有触发0%降仓线。 以相同 1507 个日期的未来五日市场收益判断下跌，H7 仓位信号的召回率为27.66%、误报率为21.95%，H20 分别为2.55%和3.24%。召回和误报需并读，账户的最大回撤还取决于持仓个股以及预警发生在哪一天。",
+      "interpretation": "研究早停窗和已观察过的延长段；同均仓事后归因，不授予晋升。账户净值、持仓、信号时点已逐日核验。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/harness-cleanup.json",
+      "sha256": "c9fa0ce982c9d032e1e0cd9dd191fa7629cc0c8ed93f65323d0f6d294868676b",
+      "size": 1091
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795626734.075767,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/absolute-horizon-risk-20261126",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126",
+        "round": 1,
+        "changed_axis": "risk_forecast_horizon",
+        "hypothesis": "Shortening the training label horizon can improve downside detection and reduce account drawdown beyond matched static exposure.",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/configs/frozen-study.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795626736.385385,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/absolute-horizon-risk-20261126",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-risk-20261126-fQHNa9/run.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795627644.8065019,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/absolute-horizon-risk-20261126",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/metrics/evaluation.json",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/metrics/evaluation.json",
+          "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/reconciliation.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795627646.294465,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/absolute-horizon-risk-20261126"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795627650.241257,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/absolute-horizon-risk-20261126"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795627714.717817,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "研究前指定的 H7 扣费年化为33.53%，最大回撤为30.69%。相近均仓的固定账户分别为28.82%和27.06%。同一行情快照的 H20 动态账户分别为35.06%和30.65%。 五个动态账户的全期最大回撤都从2022-03-02收盘高点持续至2022-04-26收盘低点。其间37个交易日，五种规则每天的目标仓位都是90%。H7在对应信号日的五日平滑市场预测最低仍为0.35%，因而没有触发0%降仓线。 以相同 1507 个日期的未来五日市场收益判断下跌，H7 仓位信号的召回率为27.66%、误报率为21.95%，H20 分别为2.55%和3.24%。召回和误报需并读，账户的最大回撤还取决于持仓个股以及预警发生在哪一天。",
+        "interpretation": "研究早停窗和已观察过的延长段；同均仓事后归因，不授予晋升。账户净值、持仓、信号时点已逐日核验。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795627714.796472,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795627715.066398,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795627715.24705,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {},
+  "checksum": "68b403f9ce6b59b458b463fccca5c14b7cbfd7b2655cf7ac157f67befcea0baa"
+}

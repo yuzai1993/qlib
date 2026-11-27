@@ -1,0 +1,97 @@
+{
+  "purpose": "Post-result diagnostic of the large extension difference from two fixed confirmation rules; no retraining or selection.",
+  "full_target_disagreement_days": 24,
+  "extension_disagreement_dates": [
+    "2026-08-13"
+  ],
+  "example_daily_close_books": [
+    {
+      "date": "2026-08-12",
+      "one_day_cap": 0.3,
+      "two_day_cap": 0.3,
+      "one_day_net": 0.0045609602938741,
+      "two_day_net": 0.0045678676492756,
+      "largest_weight_gap_code": "SH688516",
+      "one_day_weight": 0.0298051143471683,
+      "two_day_weight": 0.0288507785632634,
+      "l1_stock_weight_difference": 0.0018525052831108875
+    },
+    {
+      "date": "2026-08-13",
+      "one_day_cap": 0.9,
+      "two_day_cap": 0.3,
+      "one_day_net": -0.0057195082119302,
+      "two_day_net": -0.0057030510036376,
+      "largest_weight_gap_code": "SH688323",
+      "one_day_weight": 0.708649751388939,
+      "two_day_weight": 0.2335679536373423,
+      "l1_stock_weight_difference": 0.6006002890302221
+    },
+    {
+      "date": "2026-08-14",
+      "one_day_cap": 0.9,
+      "two_day_cap": 0.9,
+      "one_day_net": 0.043112755408334195,
+      "two_day_net": 0.0141040932636829,
+      "largest_weight_gap_code": "SH600152",
+      "one_day_weight": 0.1540210048458778,
+      "two_day_weight": 0.6303611683700615,
+      "l1_stock_weight_difference": 0.9528281911826549
+    },
+    {
+      "date": "2026-08-17",
+      "one_day_cap": 0.9,
+      "two_day_cap": 0.9,
+      "one_day_net": 0.047507092193591,
+      "two_day_net": 0.0262080428897704,
+      "largest_weight_gap_code": "SH600152",
+      "one_day_weight": 0.1470851226933126,
+      "two_day_weight": 0.58411781676313,
+      "l1_stock_weight_difference": 0.87564810389626
+    },
+    {
+      "date": "2026-08-18",
+      "one_day_cap": 0.9,
+      "two_day_cap": 0.9,
+      "one_day_net": -0.0005763523646693,
+      "two_day_net": -0.008900343515328101,
+      "largest_weight_gap_code": "SH603778",
+      "one_day_weight": 0.2018830187653208,
+      "two_day_weight": 0.5921145051227099,
+      "l1_stock_weight_difference": 0.7802697780289459
+    },
+    {
+      "date": "2026-08-19",
+      "one_day_cap": 0.9,
+      "two_day_cap": 0.9,
+      "one_day_net": -0.0464998757560678,
+      "two_day_net": -0.0632053873051124,
+      "largest_weight_gap_code": "SH603778",
+      "one_day_weight": 0.1852203250573968,
+      "two_day_weight": 0.5376372587028289,
+      "l1_stock_weight_difference": 0.7056554324556753
+    },
+    {
+      "date": "2026-08-20",
+      "one_day_cap": 0.75,
+      "two_day_cap": 0.75,
+      "one_day_net": 0.0032573392248126,
+      "two_day_net": -0.005279660949870001,
+      "largest_weight_gap_code": "SH603778",
+      "one_day_weight": 0.1412253382533577,
+      "two_day_weight": 0.4084077170666478,
+      "l1_stock_weight_difference": 0.5349787277631827
+    },
+    {
+      "date": "2026-08-21",
+      "one_day_cap": 0.75,
+      "two_day_cap": 0.75,
+      "one_day_net": 0.0027057203653789,
+      "two_day_net": 0.0032854765008592,
+      "largest_weight_gap_code": "SH600333",
+      "one_day_weight": 0.1376322861680807,
+      "two_day_weight": 0.2386236771223276,
+      "l1_stock_weight_difference": 0.40366375599332194
+    }
+  ]
+}

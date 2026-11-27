@@ -4,14 +4,15 @@
   1. 增量爬公告 + 下载四指数官网成分快照
   2. 解析 / 聚合 / 构建历史区间（公告日口径）
   3. 安装 csi300/500/1000/2000 到 qlib instruments
-  4. 用官网当日快照「只校验、不回写」当前在册
+  4. csi300/500/1000 用官网当日快照只读校验；csi2000 用同一份快照补丁当前在册
 
 日期口径（重要）：
-  instruments 区间统一使用**公告日**——公告发出当天即视为成分变更，
+  csi300/500/1000 的 instruments 区间统一使用**公告日**——公告发出当天即视为成分变更，
   以便在指数基金实际调仓（生效日）前提前跟随。官网快照反映的是
   **生效日**口径的「当前在册」，在公告→生效窗口内与本地在册存在
-  预期滞后（调入未生效 / 调出未生效）。因此快照绝不能写回 instruments，
+  预期滞后（调入未生效 / 调出未生效）。这三段快照绝不能写回 instruments，
   否则会抹掉公告日口径的提前量；快照只用于发现真实漂移（漏公告、解析错）。
+  csi2000 没有可用的完整公告链，改为按官网快照日补丁当前在册。
 
 快照 URL（与 crawler.SNAPSHOT_URL_TEMPLATE 一致）：
   csi300  https://.../cons/000300cons.xls
@@ -38,7 +39,9 @@ from . import config as cfg
 from . import crawler
 from . import parser_content, parser_excel, parser_pdf
 from .aggregator import aggregate
+from .announcement_lag import snapshot_lag_evidence
 from .builder import build_all, load_current_snapshot
+from .detail_revisions import correction_fingerprint
 from .hybrid_history import build_hybrid_outputs
 
 QLIB_INSTRUMENTS = Path("~/.qlib/qlib_data/cn_data/instruments").expanduser().resolve()
@@ -76,7 +79,15 @@ def rebuild() -> str:
     logger.info("=== 聚合 ===")
     aggregate()
     logger.info("=== 构建 instruments ===")
-    return build_all()
+    report = build_all()
+    if "构建失败" in report:
+        raise RuntimeError(report)
+    # Only mark inputs consumed after all official outputs have been rebuilt.
+    marker = cfg.CHANGES_DIR / "correction_inputs.sha256"
+    temporary = marker.with_suffix(".tmp")
+    temporary.write_text(correction_fingerprint(), encoding="utf-8")
+    temporary.replace(marker)
+    return report
 
 
 def install_instruments(indices: tuple[str, ...] = INSTALL_INDICES) -> dict[str, Path]:
@@ -188,8 +199,7 @@ def _load_instruments_df(path: Path) -> pd.DataFrame:
     )
 
 
-# 公告日 → 生效日的最大预期窗口。定期调样公告一般提前约 2 周发布，
-# 窗口内快照与公告日口径在册的差异属预期滞后，超窗仍不一致才算真实漂移。
+# 缺少可核验生效信息时的回退窗口。明确日期、条件式公告及历史快照证据优先。
 SNAPSHOT_LAG_DAYS = 25
 
 
@@ -198,14 +208,13 @@ def diff_snapshot(
     snap_date: str,
     snap_set: set[str],
     lag_days: int = SNAPSHOT_LAG_DAYS,
+    announcement_evidence: dict | None = None,
 ) -> dict:
     """官网快照 vs 公告日口径在册的纯比对（不做任何 IO）。
 
     差异分两类：
-    - 预期滞后（pending_*）：公告已调入/调出但尚未生效——差异股票的
-      区间边界落在 snap_date 前 lag_days 天内，快照仍是旧名单，正常。
-    - 真实漂移（unexplained_*）：差异股票近期无任何区间边界，
-      说明漏公告或解析错，需要告警。
+    有公告证据时按生效日期/条件及历史快照判断；否则回退到 lag_days 窗口。
+    已确认到期或曾在快照中生效的变更，不能再以窗口未过为由豁免。
     """
     lag_floor = (pd.Timestamp(snap_date) - pd.Timedelta(days=lag_days)).strftime(
         "%Y-%m-%d"
@@ -219,14 +228,20 @@ def diff_snapshot(
 
     # 公告已调入未生效：活跃区间的 start 落在滞后窗口内
     recent_start = set(df.loc[active_mask & (df["start_date"] >= lag_floor), "symbol"])
-    pending_add = [s for s in only_local if s in recent_start]
-    unexplained_local = [s for s in only_local if s not in recent_start]
 
     # 公告已调出未生效：最近一段区间的 end 落在滞后窗口内
     closed = df.loc[df["end_date"] <= snap_date]
     recent_end = set(closed.loc[closed["end_date"] >= lag_floor, "symbol"])
-    pending_drop = [s for s in only_snap if s in recent_end]
-    unexplained_snap = [s for s in only_snap if s not in recent_end]
+    evidence = announcement_evidence or {}
+
+    def is_pending(symbol, recent):
+        known = evidence.get(symbol)
+        return known["status"] == "pending" if known else symbol in recent
+
+    pending_add = [s for s in only_local if is_pending(s, recent_start)]
+    unexplained_local = [s for s in only_local if s not in pending_add]
+    pending_drop = [s for s in only_snap if is_pending(s, recent_end)]
+    unexplained_snap = [s for s in only_snap if s not in pending_drop]
 
     return {
         "ok": not unexplained_local and not unexplained_snap,
@@ -237,6 +252,7 @@ def diff_snapshot(
         "pending_drop": pending_drop,
         "unexplained_local": unexplained_local,
         "unexplained_snap": unexplained_snap,
+        "announcement_evidence": evidence,
     }
 
 
@@ -256,7 +272,20 @@ def compare_snapshot(index_name: str, snap_date: str, snap_set: set[str]) -> dic
             "unexplained_snap": [],
         }
 
-    result = diff_snapshot(df, snap_date, snap_set)
+    active = df.loc[(df["start_date"] <= snap_date) & (df["end_date"] > snap_date)]
+    local_set = set(active["symbol"])
+    boundaries = {
+        symbol: ("add", active.loc[active["symbol"] == symbol, "start_date"].max())
+        for symbol in local_set - snap_set
+    }
+    closed = df.loc[df["end_date"] <= snap_date]
+    for symbol in snap_set - local_set:
+        ends = closed.loc[closed["symbol"] == symbol, "end_date"]
+        if not ends.empty:
+            boundaries[symbol] = ("remove", ends.max())
+    evidence = snapshot_lag_evidence(index_name, snap_date, boundaries)
+    result = diff_snapshot(df, snap_date, snap_set, announcement_evidence=evidence)
+    result["local_count"] = len(local_set)
     pending_add = result["pending_add"]
     pending_drop = result["pending_drop"]
     if result["ok"] and not pending_add and not pending_drop:
@@ -309,16 +338,20 @@ def archive_snapshots() -> None:
 def update_daily(force_rebuild: bool = True) -> dict:
     """
     每日入口：
-      公告增量 → 重建并安装官方指数 → 拼接并安装 hybrid → 官网快照只读校验
+      公告增量 → 重建并安装官方指数 → 拼接并安装 hybrid → 官网快照校验
 
-    instruments 始终以公告构建结果为准；快照差异只用于告警，不回写。
+    csi300/500/1000 以公告构建结果为准，快照差异只用于告警，不回写。
+    csi2000 由 builder 按官网快照补丁当前在册。
     hybrid 失败不会阻止官方安装和校验，但会记录错误供入口返回非零。
     """
     cfg.ensure_dirs()
     n_new = crawl_incremental()
+    correction_marker = cfg.CHANGES_DIR / "correction_inputs.sha256"
     need_rebuild = (
         force_rebuild
         or n_new > 0
+        or not correction_marker.exists()
+        or correction_marker.read_text() != correction_fingerprint()
         or not all(
             (cfg.CHANGES_DIR / f"{n}_instruments.txt").exists()
             for n in OFFICIAL_INDICES
@@ -328,7 +361,7 @@ def update_daily(force_rebuild: bool = True) -> dict:
         rebuild()
         rebuilt = True
     else:
-        logger.info("跳过重建（无新公告且产物已存在）")
+        logger.info("跳过重建（无新公告、修正输入未变且产物已存在）")
         rebuilt = False
 
     installed = install_instruments(OFFICIAL_INDICES)
@@ -341,7 +374,7 @@ def update_daily(force_rebuild: bool = True) -> dict:
         logger.exception(f"hybrid 指数刷新失败，保留上一次成功安装的文件: {error}")
 
     archive_snapshots()
-    logger.info("=== 官网快照只读校验（不回写 instruments）===")
+    logger.info("=== 官网快照校验（300/500/1000 只读；2000 已由 builder 写入）===")
     snap_check = check_against_official_snapshots(OFFICIAL_INDICES)
 
     members = {

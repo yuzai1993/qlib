@@ -1,0 +1,68 @@
+{
+  "method": "Constant forecast equal to median of mature daily eligible-market H7 returns in the same preceding-year validation signals. Every historical exit predates held-year test start by at least eight clear sessions. Diagnostic only, no choices changed.",
+  "results": {
+    "2022": {
+      "valid_days": 227,
+      "prior_validation_market_h7_median": 0.0073848059728896,
+      "prior_validation_last_exit": "2021-12-21",
+      "test_days": 234,
+      "prior_median_test_mae": 0.03268854101080724,
+      "relative_mae_improvement_over_prior_median": {
+        "top5": 0.019219633486621035,
+        "market_mae": 0.011012184760462729
+      }
+    },
+    "2023": {
+      "valid_days": 226,
+      "prior_validation_market_h7_median": 0.0042822647650636505,
+      "prior_validation_last_exit": "2022-12-20",
+      "test_days": 234,
+      "prior_median_test_mae": 0.018149529844111875,
+      "relative_mae_improvement_over_prior_median": {
+        "top5": 0.0313568569409568,
+        "market_mae": 0.04086895571756144
+      }
+    },
+    "2024": {
+      "valid_days": 226,
+      "prior_validation_market_h7_median": 0.0005601131886762501,
+      "prior_validation_last_exit": "2023-12-19",
+      "test_days": 234,
+      "prior_median_test_mae": 0.04691242568392502,
+      "relative_mae_improvement_over_prior_median": {
+        "top5": -0.0019766951583548575,
+        "market_mae": 0.0040876658380928355
+      }
+    },
+    "2025": {
+      "valid_days": 226,
+      "prior_validation_market_h7_median": -0.0039794333252247,
+      "prior_validation_last_exit": "2024-12-19",
+      "test_days": 235,
+      "prior_median_test_mae": 0.0272172845064483,
+      "relative_mae_improvement_over_prior_median": {
+        "top5": 0.13019305792196212,
+        "market_mae": 0.13549866989981385
+      }
+    },
+    "2026": {
+      "valid_days": 227,
+      "prior_validation_market_h7_median": 0.0146257421186822,
+      "prior_validation_last_exit": "2025-12-19",
+      "test_days": 209,
+      "prior_median_test_mae": 0.037104843566015025,
+      "relative_mae_improvement_over_prior_median": {
+        "top5": 0.09545196608493767,
+        "market_mae": 0.09728754815176721
+      }
+    },
+    "pooled": {
+      "test_days": 1146,
+      "prior_median_test_mae": 0.03230767046631938,
+      "relative_mae_improvement_over_prior_median": {
+        "top5": 0.04946525506507793,
+        "market_mae": 0.05195979742239665
+      }
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "data_version": "2026-11-26",
+  "frozen_history_ends": "2026-11-20",
+  "new_dates": [
+    "2026-11-23",
+    "2026-11-24",
+    "2026-11-25",
+    "2026-11-26"
+  ],
+  "model_inputs": [
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    }
+  ],
+  "prior_files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+      "sha256": "0a18ef1556af5e4cc5339bcc6db6c9d5724eb174170227122a5d8e4f7a572afe",
+      "size": 81628634
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/benchmark-ew.csv",
+      "sha256": "f7284465fcaa5288080df02e42471fcb1d186202fa7e8b67b020ccb4f1d4dc1d",
+      "size": 39538
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/data/market-signals.csv.gz",
+      "sha256": "56be9eb51e2d23e36208da3ee8a422c92eb4cb6ead9b0e17b3e5fc04e1f23602",
+      "size": 41018
+    }
+  ],
+  "version_inputs": [
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "1c1e2eb57d09ff8d54180d13cb84edab2c2b2ea72ebbfdcc34afdd81fe3a6d8c",
+      "size": 63822
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+      "sha256": "93f8e61cbace7445904e8505d048e2068c0e6d7f16e950f68d7b89a836000385",
+      "size": 162812
+    },
+    {
+      "path": "scripts/data_collector/tushare/st_daily.csv",
+      "sha256": "97b912bc172fcd10e1c1eb682f2258655f581b7c3179d5e38e6dac24fd5b80d5",
+      "size": 30332146
+    }
+  ],
+  "historical_reinference_bridge_by_seed": {
+    "42": {
+      "index_only_current": 18,
+      "index_only_frozen": 25,
+      "overlap_rows": 26087,
+      "mae": 7.532568533714011e-06,
+      "spearman": 0.9999985025762662
+    },
+    "1000": {
+      "index_only_current": 18,
+      "index_only_frozen": 25,
+      "overlap_rows": 26087,
+      "mae": 2.0780661177228945e-05,
+      "spearman": 0.9999953107670072
+    },
+    "2000": {
+      "index_only_current": 18,
+      "index_only_frozen": 25,
+      "overlap_rows": 26087,
+      "mae": 1.1097190056447118e-05,
+      "spearman": 0.9999961253625119
+    },
+    "3000": {
+      "index_only_current": 18,
+      "index_only_frozen": 25,
+      "overlap_rows": 26087,
+      "mae": 1.1416644553669553e-05,
+      "spearman": 0.9999973912994128
+    },
+    "4000": {
+      "index_only_current": 18,
+      "index_only_frozen": 25,
+      "overlap_rows": 26087,
+      "mae": 1.5673747862741357e-05,
+      "spearman": 0.9999948290758571
+    }
+  },
+  "eligible_and_top5_overlap": {
+    "2026-11-16": {
+      "historical_n": 4940,
+      "new_n": 4941,
+      "cross_corr": 0.9999989133148625,
+      "top5_overlap": 5
+    },
+    "2026-11-17": {
+      "historical_n": 4941,
+      "new_n": 4941,
+      "cross_corr": 0.9999992618568267,
+      "top5_overlap": 5
+    },
+    "2026-11-18": {
+      "historical_n": 4944,
+      "new_n": 4944,
+      "cross_corr": 0.9999991063069366,
+      "top5_overlap": 5
+    },
+    "2026-11-19": {
+      "historical_n": 4948,
+      "new_n": 4948,
+      "cross_corr": 0.9999993066888506,
+      "top5_overlap": 5
+    },
+    "2026-11-20": {
+      "historical_n": 4952,
+      "new_n": 4952,
+      "cross_corr": 0.9999993969091692,
+      "top5_overlap": 5
+    }
+  },
+  "historical_benchmark_overlap_max_diff": 3.841830253231704e-09,
+  "breadth_overlap_max_diff": 0.00020238818053022745,
+  "new_tail_counts": {
+    "2026-11-23": 4952,
+    "2026-11-24": 4947,
+    "2026-11-25": 4947,
+    "2026-11-26": 4947
+  },
+  "outputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "size": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/tail-eligible.pkl",
+      "sha256": "9bd8009c1e904bf3a0d9e33aae11ad7cfa002588c08313c8ebb594dc1c9f4f75",
+      "size": 483056
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "sha256": "d38e4241b143fc80c98e9c9e166d7ed4cfa3e976d2662b3f631a10f5d007a413",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "sha256": "d81e21005cb12347d652f0acd15f687dd4ec0148a41c4640687d5e544a376133",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "sha256": "d779d49d78faf26aefd9ae20a15e21847ab1f7e6271c7b5fe1c4d36a704cb161",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "sha256": "009d438d41fb9cb087261baf7debf1ef07d2b1c7600c7b55b4ac9450cdb7c05c",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+      "sha256": "28e24567153d1e7ca0c6a3693579c4dafe222f55f2a9f336d712092ed9d56de7",
+      "size": 310582
+    }
+  ],
+  "source": {
+    "sha256": "eb8b32da7fcbba5a8949b274fa33150616adde599186ded98e1c4bb506289cca",
+    "text": "from common import *\nimport pandas as pd,numpy as np, pickle,re,yaml,gc\nfrom qlib.data import D\nimport qlib\nfrom qlib.data.dataset.handler import DataHandlerLP\nfrom backtest.features.technical import Alpha158Technical\nfrom backtest.scripts.evaluate.ensemble_preds import blend_score_series\nfrom backtest.scripts.evaluate.universe_filter import parse_universe_filter,build_keep_mask\nARCH=ROOT/'backtest/experiments/models/training-target/absolute-horizons-20261126'\nOLD=S.parent/'drawdown-20261121'\nBASE=S.parent/'breadth-tiers-20261126'\ndef main():\n data=Path.home()/'.qlib/qlib_data/cn_data'\n qlib.init(provider_uri=str(data),region='cn',kernels=4)\n assert str(D.calendar()[-1].date())=='2026-11-26'\n docs=json.loads((BASE/'docs/input-validation.json').read_text())\n new=S/'data'; cut=pd.Timestamp('2026-11-20')\n spans={c:periods for c,periods in D.list_instruments(D.instruments('all'),as_list=False).items() if re.match('^(SH60|SH68|SZ00|SZ30)',c)}\n a=pd.Timestamp('2026-11-16'); b=pd.Timestamp('2026-11-26')\n if (T/'tail-frame.pkl').is_file():\n  f=pd.read_pickle(T/'tail-frame.pkl')\n else:\n  h=Alpha158Technical(feature_groups=['range'],instruments=spans,start_time=str((a-pd.DateOffset(months=6)).date()),end_time=str(b.date()),fit_start_time='2004-01-02',fit_end_time='2020-07-31',infer_processors=[{'class':'ProcessInf'}],learn_processors=[],label=['Ref($close,-21)/Ref($close,-1)-1'])\n  f=h.fetch(selector=slice(a,b),col_set='feature',data_key=DataHandlerLP.DK_I).astype('float32')\n  assert f.index.is_unique and len(f.columns)==164\n  fm=json.loads((ARCH/'configs/frozen-model.json').read_text())['training_inputs']['features']\n  assert list(f.columns)==json.loads((ROOT/fm['path']).read_text())['spec']['recipe']['columns']\n  del h;gc.collect()\n  f.to_pickle(T/'tail-frame.pkl')\n mask=build_keep_mask(f.index,parse_universe_filter(yaml.safe_load((S/'configs/v2_top5.yaml').read_text())['universe_filter']))\n mask.to_pickle(new/'tail-eligible.pkl')\n checks={};members=[]\n for seed in SEEDS:\n  model=next(m for m in docs if f't5h5es_s{seed}/' in m['path'] and m['path'].endswith('/trained_model'))\n  assert fp(ROOT/model['path'])==model\n  with (ROOT/model['path']).open('rb') as raw:booster=pickle.load(raw).model\n  scores=pd.Series(booster.predict(f.to_numpy(),num_threads=4),index=f.index,name='score')\n  assert np.isfinite(scores).all()\n  members.append(scores)\n  tail=scores.loc[scores.index.get_level_values(0)>cut];tail.to_frame().to_pickle(new/f'v2-s{seed}-tail.pkl')\n  old=pd.read_pickle(OLD/'data'/f'v2-s{seed}-pred.pkl').iloc[:,0];hist=scores.loc[scores.index.get_level_values(0)<=cut]\n  old_period=old.loc[(old.index.get_level_values(0)>=a)&(old.index.get_level_values(0)<=cut)];shared=hist.index.intersection(old_period.index);counts={'index_only_current':len(hist)-len(shared),'index_only_frozen':len(old_period)-len(shared)};old=old_period.loc[shared];hist=hist.loc[shared];checks[str(seed)]={**counts,'overlap_rows':len(hist),'mae':float((old-hist).abs().mean()),'spearman':float(old.corr(hist,method='spearman'))}\n  del old\n ens=blend_score_series(members);selection=ens[mask.reindex(ens.index).fillna(False)].sort_index()\n orig=pd.read_pickle(P/'data/v2-filtered.pkl').iloc[:,0];append=selection.loc[selection.index.get_level_values(0)>cut]\n active=pd.concat([orig,append]).to_frame('score');assert active.index.is_unique and active.index.is_monotonic_increasing\n active.to_pickle(new/'v2-filtered.pkl')\n prior=selection[selection.index.get_level_values(0)<=cut]\n roster={}\n for dt,z in prior.groupby(level=0):\n  lhs=orig.xs(dt);rhs=z.droplevel(0);ix=lhs.index.intersection(rhs.index)\n  tops=lambda series:set(series.nlargest(5).index)\n  roster[str(dt.date())]={'historical_n':len(lhs),'new_n':len(rhs),'cross_corr':float(lhs.loc[ix].corr(rhs.loc[ix],method='spearman')),'top5_overlap':len(tops(lhs)&tops(rhs))}\n del orig,active\n close=D.features(spans,['$close'],start_time='2026-09-01',end_time='2026-11-26')['$close'].unstack('instrument').sort_index()\n old_bench=pd.read_csv(OLD/'data/benchmark-ew.csv',index_col=0,parse_dates=True).bench\n live_bench=close.pct_change(fill_method=None).mean(axis=1)\n benchdiff=(old_bench-live_bench).dropna().abs().max()\n assert benchdiff<1e-5,benchdiff\n bench=pd.concat([old_bench,live_bench.loc[live_bench.index>cut]]).rename('bench');bench.index.name='datetime'\n bench.to_csv(new/'benchmark-ew.csv')\n old_signal=pd.read_csv(S.parent/'market-exposure-20261125/data/market-signals.csv.gz',index_col=0,parse_dates=True)[['breadth20','ew_below_ma60']]\n eligible=mask.unstack('instrument').reindex(index=close.index,columns=close.columns,fill_value=False).fillna(False).astype(bool)\n breadth=(close.gt(close.rolling(20,min_periods=20).mean())&eligible).sum(axis=1)/eligible.sum(axis=1).replace(0,np.nan)\n nav=(1+bench).cumprod();ma=nav.rolling(60,min_periods=60).mean()\n assert np.array_equal((nav<ma).reindex(old_signal.index),old_signal.ew_below_ma60)\n tail_dates=bench.index[bench.index>cut]\n obs=pd.DataFrame({'breadth20':breadth.reindex(tail_dates),'ew_below_ma60':(nav<ma).reindex(tail_dates)})\n out=pd.concat([old_signal,obs]);out['ew_nav']=nav;out['ew_ma60']=ma\n assert len(obs)==4 and obs.notna().all().all() and out.index.is_unique\n out.to_csv(new/'breadth-trend.csv')\n output=[new/p for p in ['v2-filtered.pkl','benchmark-ew.csv','breadth-trend.csv','tail-eligible.pkl']]+list(sorted(new.glob('v2-s*-tail.pkl')))\n receipt={'data_version':'2026-11-26','frozen_history_ends':'2026-11-20','new_dates':list(tail_dates.strftime('%Y-%m-%d')),'model_inputs':[x for x in docs if 't5h5es_s' in x['path'] and x['path'].endswith('trained_model')],'prior_files':[fp(p) for p in [P/'data/v2-filtered.pkl',OLD/'data/benchmark-ew.csv',S.parent/'market-exposure-20261125/data/market-signals.csv.gz']],'version_inputs':[fp(p) for p in [data/'calendars/day.txt', data/'instruments/all.txt',ROOT/'scripts/data_collector/tushare/st_daily.csv']],'historical_reinference_bridge_by_seed':checks,'eligible_and_top5_overlap':roster,'historical_benchmark_overlap_max_diff':float(benchdiff),'breadth_overlap_max_diff':float((breadth-old_signal.breadth20).dropna().abs().max()),'new_tail_counts':{str(i.date()):len(z) for i,z in append.groupby(level=0)},'outputs':[fp(p) for p in output],'source':{'sha256':sha(T/'market.py'),'text':(T/'market.py').read_text()}}\n dump(S/'docs/input-extension.json',receipt)\n print('Verified inputs',len(out),roster,receipt['new_tail_counts'],flush=True)\nif __name__=='__main__': main()\n"
+  }
+}

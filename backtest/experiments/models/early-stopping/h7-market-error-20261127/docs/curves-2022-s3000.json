@@ -1,0 +1,59 @@
+{
+  "horizon": 7,
+  "year": 2022,
+  "seed": 3000,
+  "source": {
+    "path": "backtest/result/h7_es_full200_20261127_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "size": 3531419,
+    "sha256": "f17b8577003eaff7dced11076911725cb547618f95edac2fe02d4723936a11e7"
+  },
+  "source_panel": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/docs/panel-2022.json",
+    "size": 876,
+    "sha256": "392fb92a4b4bb8e0e7eae42ccfecd9e8df41a02f4929bada5d59eade7cac026e"
+  },
+  "data": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/curves/2022-s3000.npz",
+    "size": 521520,
+    "sha256": "cf67880f3568ba71d2458ee6593b853ed8897846e6827b8db824cda734626676"
+  },
+  "iterations": 200,
+  "n_days": 242,
+  "direct_prefix_numeric_max_abs": 0.0,
+  "direct_prefix_probes": 2128,
+  "official_top5_name_and_return_probes": [
+    [
+      "2022-01-04",
+      1
+    ],
+    [
+      "2022-01-04",
+      20
+    ],
+    [
+      "2022-01-04",
+      100
+    ],
+    [
+      "2022-01-04",
+      200
+    ],
+    [
+      "2022-07-07",
+      1
+    ],
+    [
+      "2022-07-07",
+      20
+    ],
+    [
+      "2022-07-07",
+      100
+    ],
+    [
+      "2022-07-07",
+      200
+    ]
+  ],
+  "elapsed": 11.572921125218272
+}

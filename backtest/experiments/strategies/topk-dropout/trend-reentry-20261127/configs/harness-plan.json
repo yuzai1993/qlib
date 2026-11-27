@@ -1,0 +1,62 @@
+{
+  "schema_version": 2,
+  "campaign_id": "trend-reentry-20261127",
+  "anchor_exp_id": "topk-dropout/trend-reentry-20261127",
+  "idea": "Requiring two consecutive market closes back above MA60 before a breadth-led upgrade may limit renewed losses but miss initial rebounds.",
+  "track": "all_a_strategy",
+  "direction": "phase-m-v1-bt",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "allowed_changes": [
+    "reentry_confirmation"
+  ],
+  "selection_rule": "Predeclared primary confirm2. Compare full-window and November net drawdown and cumulative return with parent and matched fixed. A risk improvement requires shallower full-window maximum drawdown than both controls; changes in CAGR, Sharpe, 2026-11 drawdown and four new sessions must be reported without selection. Report 1-day sensitivity either way. Analyze blocked upgrade episodes, when benchmark rebounded while held lower, actual exposures, orders and costs.",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-11-26",
+  "inputs": [
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/prefix-check.json",
+    "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/market-risk-20261121/data/v2-filtered.pkl",
+    "qlib/contrib/strategy/signal_strategy.py",
+    "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-20261125/configs/v2_top5.yaml",
+    "qlib/backtest/exchange.py",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+    "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-tiers-20261126/data/accounts/gold30/report_normal.csv",
+    "qlib/backtest/executor.py",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json"
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 2,
+    "max_no_new_evidence_rounds": 2,
+    "concurrency": 1
+  },
+  "supplemental_budget": "2 new dynamic policies + 1 unchanged gold30 parent + 3 independently matched fixed controls. Up to 3 one-shot matching corrections, 1 technical retry, 0 model fits. One platform entry with six separately identified ledger jobs."
+}

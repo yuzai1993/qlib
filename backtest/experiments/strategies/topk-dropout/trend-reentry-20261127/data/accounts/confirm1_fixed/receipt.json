@@ -1,0 +1,46 @@
+{
+  "name": "confirm1_fixed",
+  "elapsed_seconds": 10.443266153335571,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "confirm1",
+    "target": 0.6396788086484294
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/report_normal.csv",
+      "sha256": "420eb5586bf0ce4144773f525f9e2a56b9c7b89bab5178f82d437a6fab06568e",
+      "size": 286813
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/positions.csv.gz",
+      "sha256": "293c0f47d6e58a2086087d384c7e1a1eabbf58e35f5e731757379842faaee16e",
+      "size": 242711
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/metrics.json",
+      "sha256": "5c93f0ef5a3018b358d5ae088ffe864c7d0378c8fb456b2ba888d6964bbf9617",
+      "size": 13599
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/orders.csv.gz",
+      "sha256": "138fb70b330c433b45cf8169efe75985f9282c89fc00be15ad4438912f574b14",
+      "size": 422765
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/concentration.csv",
+      "sha256": "7efbe23f1f7ff1468896b18f0c37b9a2f322a2427612391538b3dc69cdc1d62d",
+      "size": 135326
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/trend-reentry-20261127/data/accounts/confirm1_fixed/order-overlay.csv",
+      "sha256": "c39fb4a386ca7901ad5eaee60f46b64d6c613b67d428d3db7ec84292c8e47c06",
+      "size": 192828
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-reentry-20261127-hO9Kj1/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

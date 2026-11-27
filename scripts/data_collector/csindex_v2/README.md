@@ -1,6 +1,6 @@
 # 中证规模指数成分股历史重建（csindex_v2）
 
-本文档描述如何从中证指数官网公告（及中证2000 的 Tushare 补充）重建沪深300 / 中证500 / 中证1000 / 中证2000 的历史成分区间，并输出 qlib 可用的 `instruments.txt`。
+本文档描述如何从中证指数官网公告（及中证2000 的官网每日成分快照）重建沪深300 / 中证500 / 中证1000 / 中证2000 的历史成分区间，并输出 qlib 可用的 `instruments.txt`。
 
 代码目录：`scripts/data_collector/csindex_v2/`
 缓存目录：`~/.cache/qlib/csindex_v2/`
@@ -34,7 +34,7 @@
 | **csi300**  | 仅官方公告        | **2005-04-08** | 2005-07-01 生效的全量名单从公告日 2005-06-22 起正推；上市日初始名单由首次调样反推 |
 | **csi500**  | 官方公告为主；2 条人工审核的 Tushare 月末快照补录 | **2015-11-30** | 定期调样使用官方公告；快速纳入缺失事件见 6.6 |
 | **csi1000** | 仅官方公告        | **2015-11-30** | 同上                               |
-| **csi2000** | Tushare 月末差分 | **2023-08-10** | 发布日初始 2000 只名单 + 月度快照差分          |
+| **csi2000** | 官网每日成分快照 | **2023-08-10** | 保留已有历史区间，按快照日补丁当前在册          |
 
 
 ### 为何 csi500/1000 不从上市日开始？
@@ -47,9 +47,9 @@ csi1000 上市初期（2014-10 ~ 2015-06）同样缺少可解析的完整官方�
 `SH601598`、`SH601868` 快速纳入由 Tushare 首次月末快照与前后成员数共同验证，作为
 `manual_fixes.csv` 的审核例外补入；日期只表示**首次可确认的月末快照日**，不声称是精确公告日。
 
-### 为何 csi2000 用 Tushare？
+### 为何 csi2000 用官网每日快照？
 
-中证2000 自发布后，定期调样名单多在指数页「拟生效样本」发布，公告侧经常无可用附件；Tushare `index_weight`（932000.CSI）可提供月末全量快照差分。
+中证2000 自发布后，定期调样名单多在指数页「拟生效样本」发布，公告侧经常无可用附件。日更直接下载 `932000cons.xls`，在已有区间上按快照日切开/纳入当前在册，不再用 Tushare 拉成分。
 
 ---
 
@@ -63,8 +63,8 @@ csi1000 上市初期（2014-10 ~ 2015-06）同样缺少可解析的完整官方�
                   └──────────────┘   └─────────────┬───────────────┘
                                                    │
                   ┌──────────────┐                 ▼
-                  │puller_tushare│ → parsed/tushare_gap_changes.csv
-                  │ (仅 csi2000) │                 │
+                  │ 932000cons   │ → builder 按快照补丁 csi2000 当前在册
+                  │ 官网每日快照 │                 │
                   └──────────────┘                 ▼
                                          ┌─────────────────┐
                                          │   aggregator    │
@@ -88,6 +88,14 @@ csi1000 上市初期（2014-10 ~ 2015-06）同样缺少可解析的完整官方�
    聚合为 `manifest.json`（id、日期、标题、命中关键词）。
 2. **详情 API** `csindex-home/announcement/queryAnnouncementById`
   每条公告写入 `details/{id}.json`（正文 HTML + `enclosureList`）。
+   日更会复查近 90 天的已有公告，不能因 ID 已缓存就跳过。比较正文、标题和附件 URL 的
+   语义指纹；纯 HTML 排版变化不算修订。复查失败会让日更失败。
+   发生修订时，响应存入 `detail_revisions/{id}/{sha256}.json`，原详情与旧附件保持不变。
+   未审核的修订会在重建/安装之前报错，防止新版名单被错误记到旧发布日期。
+   审核记录 `reviewed_revisions.json` 绑定原版/修订版指纹及必须存在的
+   `manual_fixes.csv` 日期修正；新缓存通过随仓库保存的原始详情恢复历史基线。
+   已审核公告的本地缓存也必须匹配原版指纹；污染缓存及官网回退均需重新核实。
+   这不是全历史重新抓取，也不检测附件 URL 不变但文件内容被直接覆盖的情况。
 3. **附件下载**
   - 正式附件（`enclosureList`）→ `files/{YYYYMMDD}_{id}_{文件名}`
   - 正文内嵌 `.xlsx/.xls/.pdf` 链接 → `files/{YYYYMMDD}_{id}_embed_...`
@@ -107,11 +115,21 @@ python -m scripts.data_collector.update_indices_daily
 1. 增量搜索公告（整页无新增即停）→ 详情/附件
 2. 下载四指数官网成分快照（`000300/000905/000852/932000cons.xls`）
 3. 解析构建历史区间后安装到 `~/.qlib/qlib_data/cn_data/instruments/`
-4. **官网快照只读校验，绝不回写 instruments**：区间用公告日口径（公告当天即
-   视为成分变更，抢在指数基金生效日调仓之前）；快照是生效日口径的「当前在册」，
-   公告→生效窗口内（`SNAPSHOT_LAG_DAYS`，默认 25 天）的差异属预期滞后，只记
-   日志；窗口外无法解释的漂移（漏公告/解析错）→ 校验失败并告警
+4. **csi300/500/1000 官网快照只读校验，不回写**：区间用公告日口径；快照是生效日口径，
+   公告→生效窗口内的差异属预期滞后。优先读取最新公告的明确生效日（区分收市后与当日起），
+   “自退市/终止上市/上市日起”等条件式公告不受固定 25 天限制；历史官网快照已经观察到
+   该变更后，不得再作为待生效豁免。快照日期取表内日期，不取归档目录日期。
+   后续有明确日期的公告覆盖同股票旧的条件式证据；无此证据才回退 25 天窗口。
+   `reviewed_revisions.json` 精确匹配的人工增量使用已审核的生效日截止，不能被
+   通用 25 天窗口继续豁免。普通未审核人工记录不获得该例外。
+   结果保留 `announcement_evidence` 和 `local_count`，无依据或到期后的差异仍失败并告警。
+   多份公告重复调入同一股票时，公告日口径名单可暂少于额定数量；保留差异来源，不用快照强行补齐。
+   **csi2000 按官网快照补丁当前在册**，漂移不让日更失败。
 5. 快照另存 `snapshots/daily/YYYYMMDD/` 便于回溯
+
+重建成功后保存 `changes/correction_inputs.sha256`，绑定人工修正和修订审核文件的内容。
+即使使用 `force_rebuild=False`，缺少该记录或修正内容变化也会重建，避免同 ID 公告修订
+因“没有新增公告”而继续安装旧名单。任一官方指数构建失败时，在安装前退出。
 
 ### 3.2 三路解析器
 
@@ -125,19 +143,17 @@ python -m scripts.data_collector.update_indices_daily
 
 只保留目标指数代码：`000300` / `000905` / `000852` / `932000`。
 
-### 3.3 Tushare 补齐（`puller_tushare.py`）
+### 3.3 中证2000 官网快照
 
-- **仅拉取 csi2000**（`PULL_WINDOWS` 已收窄）。
-- 月末 `index_weight` 快照缓存于 `tushare_snapshots/csi2000.parquet`。
-- 相邻月末差分 → add/remove；若窗口内命中已知定期调样日则 `date_precision=exact`，否则 `month`。
+日更下载 `932000cons.xls`。`builder.build_index("csi2000")` 读取已有区间（或已安装 `instruments`），按快照日补丁当前在册后写回。`puller_tushare.py` 不再参与成分日更。
 
 ### 3.4 聚合（`aggregator.py`）
 
 1. 合并 content / excel / pdf / tushare_gap。
-2. **非 csi2000 丢弃自动生成的全部 tushare 记录**；经人工审核的少数例外随后由
-   `manual_fixes.csv` 显式补回，避免把月度粗化事件批量混入官方事件流。
+2. **丢弃自动生成的全部 tushare 成分记录**；经人工审核的少数例外随后由
+   `manual_fixes.csv` 显式补回（来源是 `manual`，不是 tushare）。
 3. 硬去重：同 `(指数, 股票, 方向, 生效日)`，来源优先级 excel > pdf > content > tushare。
-4. 软去重：tushare 与官方同向且生效日相差 ≤45 天则丢 tushare（对 csi2000 仍有意义）。
+4. 软去重：若缓存里仍有 tushare 差分，与公告同向且生效日相差 ≤45 天则丢 tushare。
 5. 应用 `manual_fixes.csv`（add / drop / patch_date），同时传播人工记录的公告日和生效日。
 6. 写出 `all_changes.csv`、`full_lists.csv`、`coverage.txt`。
 
@@ -148,7 +164,7 @@ python -m scripts.data_collector.update_indices_daily
 | ---------------- | ------------------------------------------------------------------------- |
 | csi300           | 锚点 = 2005-07-01 生效的全量名单（full_lists source_id=6773）；公告日模式从 2005-06-22 正推，再反推 2005-04-08 初始 300 只 |
 | csi500 / csi1000 | 以当前官网快照为终点，**反推到 coverage_start**，再正序重建区间（保证终局与快照一致）                      |
-| csi2000          | 锚点 = 发布公告 xlsx 2000 只；公告日模式从 2023-08-10 正推                              |
+| csi2000          | 官网每日快照补丁当前在册；已关闭的历史区间保留                              |
 
 
 `index_starts.py` 自动检测 csi500/1000「无大缺口后的最早定期调样」作为起点，写入 `index_starts.json`。
@@ -191,10 +207,7 @@ python -m scripts.data_collector.csindex_v2.parser_content
 python -m scripts.data_collector.csindex_v2.parser_excel
 python -m scripts.data_collector.csindex_v2.parser_pdf
 
-# 仅当需要刷新 csi2000 差分
-# python -m scripts.data_collector.csindex_v2.puller_tushare
-
-# 聚合 + 构建
+# 聚合 + 构建（csi2000 用已缓存官网快照补丁当前在册）
 python -m scripts.data_collector.csindex_v2.aggregator
 python -m scripts.data_collector.csindex_v2.builder
 python -m scripts.data_collector.csindex_v2.validator
@@ -283,6 +296,26 @@ action,index_name,symbol,type,effective_date,announce_date,note
 
 
 修改后只需重跑 `aggregator` + `builder`。
+
+### 5.1 同 ID 公告换附件：3006227（2026-10-13 修订）
+
+公告《[关于沪深300等指数样本临时调整的公告](https://www.csindex.com.cn/csindex-home/announcement/queryAnnouncementById?id=3006227&lang=cn)》
+的 `publishDate` 保持 2026-09-09，但官网将附件改成了
+[20261013171630-附件：指数样本调整名单.xlsx](https://oss-ch.csindex.com.cn/notice/20261013171630-附件：指数样本调整名单.xlsx)。
+附件 `createAt=2026-10-13`，SHA-256 为
+`213f7d73d5715f584c0ba4b930b578d5b6303ad535afd913e66c7459a95a8383`。
+
+原缓存只读到旧方案：CSI500 纳入富乐德、CSI1000 以汽轮科技替换富乐德。
+其中一部分已由 2026-10-08 公告 3006261 再次确认；不能删除整个旧方案，或把新名单
+追溯到 9 月 9 日。保留原事件，按修订日 **2026-10-13** 增加三条官方来源的变更：
+CSI500 纳入 `SH603083`；CSI1000 调出 `SH603083`、纳入 `SH603680`。
+本地归档的 10 月 16 日官网快照仍为旧名单，下一交易日 10 月 19 日已为新名单，
+故 `effective_date=2026-10-19`；它与用于构建公告日口径的 `announce_date=2026-10-13` 分开保存。
+CSI2000 延续官网快照维护，不额外补人工事件。
+
+这次修正也消除了 CSI500 反推时将 `SH603083` 错误延伸到历史覆盖起点的现象。
+复核时必须同时比较 CSI500、CSI1000 与各自 hybrid 的区间，而非只看当前成员数。
+再次变更附件或正文会产生不同指纹，旧审核记录不会自动放行新修订。
 
 ---
 
@@ -409,7 +442,7 @@ action,index_name,symbol,type,effective_date,announce_date,note
 2. **csi1000：2014-10 ~ 2015-06** 上市初期无完整官方变更链。
 3. **搜索关键词盲区**：标题只写「上证150等」而不含「中证1000/500」的临时调整可能漏爬，需用有证据的成对 manual 修正（见 600090→600223）。
 4. **证券换码**：官网很少发「旧码→新码」专用公告，需靠行情/重组公告 + manual 衔接（见 300114→302132）。
-5. **csi2000**：完全依赖 Tushare 月度粒度，临时调整日可能被贴到月末或最近定期日。
+5. **csi2000**：当前在册按官网快照日切换，快照日之前的历史区间不回放变更，临时调整的精确生效日可能被贴到首次看到该快照的日期。
 6. **反推起点 roster 数量**可能略偏离额定（如 csi500 起始约 502）：来自覆盖起点之前未建模的临时调整残差，正推过程中会被后续调样消化；以终局快照一致为准。
 
 ---
@@ -417,5 +450,6 @@ action,index_name,symbol,type,effective_date,announce_date,note
 ## 9. 设计取舍摘要
 
 - **宁可缩短覆盖区间，也不用 Tushare 填 csi300/500/1000**，保证这三段历史可追溯到官网公告（+ 少量有据可查的 manual）。
+- **csi2000 用官网每日快照补丁当前在册**，不再拉 Tushare 成分，也不因快照漂移让日更失败。
 - **csi500/1000 用「快照反推 + 截断起点」**，避免从残缺早期名单正推导致终局漂移。
 - **区间用公告日**：与「信息可知」时点对齐，便于实盘/研报对齐；`all_changes.csv` 仍保留真实生效日以便审计。若需成交日语义，改 `builder.DATE_MODE = "effective"` 后重建即可。

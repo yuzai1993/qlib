@@ -1,0 +1,281 @@
+{
+  "representative_horizon": 7,
+  "actual_new_fits": 15,
+  "arms": [
+    {
+      "scientific_arm": "absolute_h5",
+      "role": "new target",
+      "result": "completed",
+      "scope": "all-A continuous gross close return",
+      "horizon": 5,
+      "sessions": [
+        {
+          "session": "absolute_h5_market_20261126_s42",
+          "seed": 42
+        },
+        {
+          "session": "absolute_h5_market_20261126_s1000",
+          "seed": 1000
+        },
+        {
+          "session": "absolute_h5_market_20261126_s2000",
+          "seed": 2000
+        },
+        {
+          "session": "absolute_h5_market_20261126_s3000",
+          "seed": 3000
+        },
+        {
+          "session": "absolute_h5_market_20261126_s4000",
+          "seed": 4000
+        }
+      ],
+      "new_fits": 5,
+      "evaluation": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-5.json",
+        "size": 280972,
+        "sha256": "494dc43ac7bc728d95a35c647882c34b14fd1fd73cde4993fc6ed2c74a41c843"
+      },
+      "prediction_receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/predictions-h5.json",
+        "size": 4696,
+        "sha256": "7357704b6d832e9b6b69197b1326084bc4c5c5715be0a91f57a88cfc40d3d844"
+      },
+      "model_sources": [
+        {
+          "path": "backtest/result/absolute_h5_market_20261126_s42/run_01/artifacts_root/artifacts/trained_model",
+          "size": 58624528,
+          "sha256": "e603b86996f39b05b815ac772f7f866f2ebc605f87731cfd0a44758ce1aa39c3"
+        },
+        {
+          "path": "backtest/result/absolute_h5_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 58658552,
+          "sha256": "e6d33a3f99287a23ce0e885ab548cd437c771c9ef8bf84c9584635c989788e84"
+        },
+        {
+          "path": "backtest/result/absolute_h5_market_20261126_s2000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 58552848,
+          "sha256": "5263ef1c6b23af567e59953668892c236d3975034aed5f84d9fcabbe8db1927e"
+        },
+        {
+          "path": "backtest/result/absolute_h5_market_20261126_s3000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 58885324,
+          "sha256": "c0d3a3439236789a709fd8cbae6d6b98be4e14c7f5a99b43465c91ff6177b1a7"
+        },
+        {
+          "path": "backtest/result/absolute_h5_market_20261126_s4000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 58638962,
+          "sha256": "95ed0e7fc8362108afdbbbe3d010296dfdf64839e366bf895ec54c8a94fff569"
+        }
+      ],
+      "selection": "frozen, all five seeds included"
+    },
+    {
+      "scientific_arm": "absolute_h7",
+      "role": "new target",
+      "result": "completed",
+      "scope": "all-A continuous gross close return",
+      "horizon": 7,
+      "sessions": [
+        {
+          "session": "absolute_h7_market_20261126_s42",
+          "seed": 42
+        },
+        {
+          "session": "absolute_h7_market_20261126_s1000",
+          "seed": 1000
+        },
+        {
+          "session": "absolute_h7_market_20261126_s2000",
+          "seed": 2000
+        },
+        {
+          "session": "absolute_h7_market_20261126_s3000",
+          "seed": 3000
+        },
+        {
+          "session": "absolute_h7_market_20261126_s4000",
+          "seed": 4000
+        }
+      ],
+      "new_fits": 5,
+      "evaluation": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-7.json",
+        "size": 279464,
+        "sha256": "f8d8936ed90666b83627f9389394b0cbae4cbd72c88af305123a5a187d32ecae"
+      },
+      "prediction_receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/predictions-h7.json",
+        "size": 4696,
+        "sha256": "5ace00abc1e078cd5f277060f519114dd45efd2b8b179ea25e1be5b106be7447"
+      },
+      "model_sources": [
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s42/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59311938,
+          "sha256": "9316aec58e09613c553940bc9786c19bfe45af77fd03fca60d8245281c6519f2"
+        },
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 61984184,
+          "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+        },
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s2000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 61699464,
+          "sha256": "db480c380e8315f29da6a61edcec9248b0b32d6286e9d7caf6771446ee5201a7"
+        },
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s3000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 61860596,
+          "sha256": "17035ac38cd3a4e9e1be57a6554b7650b86301b537ec7ca83c9e682666713f4b"
+        },
+        {
+          "path": "backtest/result/absolute_h7_market_20261126_s4000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 61900576,
+          "sha256": "6a1bc60079ac32cea68f34bbc294b1dcf2765214517a018cf2e879e1dcbbc436"
+        }
+      ],
+      "selection": "frozen, all five seeds included"
+    },
+    {
+      "scientific_arm": "absolute_h9",
+      "role": "new target",
+      "result": "completed",
+      "scope": "all-A continuous gross close return",
+      "horizon": 9,
+      "sessions": [
+        {
+          "session": "absolute_h9_market_20261126_s42",
+          "seed": 42
+        },
+        {
+          "session": "absolute_h9_market_20261126_s1000",
+          "seed": 1000
+        },
+        {
+          "session": "absolute_h9_market_20261126_s2000",
+          "seed": 2000
+        },
+        {
+          "session": "absolute_h9_market_20261126_s3000",
+          "seed": 3000
+        },
+        {
+          "session": "absolute_h9_market_20261126_s4000",
+          "seed": 4000
+        }
+      ],
+      "new_fits": 5,
+      "evaluation": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-9.json",
+        "size": 280146,
+        "sha256": "26fdb13d434ce25b435b92b57b424ff1764f36f6005b280dc9a787920d016ecb"
+      },
+      "prediction_receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/predictions-h9.json",
+        "size": 4696,
+        "sha256": "1dcd4592d56704881230e25728942ba06f58e0e9142f21cbe08836e537d2c5d7"
+      },
+      "model_sources": [
+        {
+          "path": "backtest/result/absolute_h9_market_20261126_s42/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59373360,
+          "sha256": "ab4959095891526b2633ac195a03e626c5dc678f7f2664ad83ebeda43d6b0863"
+        },
+        {
+          "path": "backtest/result/absolute_h9_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 58631792,
+          "sha256": "fb93d239ba440a0fa76596acac76ac1cb06548588163198f45030afbade88ad7"
+        },
+        {
+          "path": "backtest/result/absolute_h9_market_20261126_s2000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59691032,
+          "sha256": "cb438bf6adb837ef17bb5c1496c5425531435204c000e5b2c5d749d6e760e847"
+        },
+        {
+          "path": "backtest/result/absolute_h9_market_20261126_s3000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 60146611,
+          "sha256": "36ed27225b2ef767d1c801e6b73d7ffd30d39866a6175c185606198b6a1a45ff"
+        },
+        {
+          "path": "backtest/result/absolute_h9_market_20261126_s4000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59069564,
+          "sha256": "951215e0221d2f897e55fbf1131617ea883536d0b8bd18bd189603f3b2fc2ff5"
+        }
+      ],
+      "selection": "frozen, all five seeds included"
+    },
+    {
+      "scientific_arm": "absolute_h20",
+      "role": "historical control",
+      "result": "completed",
+      "scope": "all-A continuous gross close return",
+      "horizon": 20,
+      "sessions": [
+        {
+          "session": "absolute_h20_market_20261121_s42",
+          "seed": 42
+        },
+        {
+          "session": "absolute_h20_market_20261121_s1000",
+          "seed": 1000
+        },
+        {
+          "session": "absolute_h20_market_20261121_s2000",
+          "seed": 2000
+        },
+        {
+          "session": "absolute_h20_market_20261121_s3000",
+          "seed": 3000
+        },
+        {
+          "session": "absolute_h20_market_20261121_s4000",
+          "seed": 4000
+        }
+      ],
+      "new_fits": 0,
+      "evaluation": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/metrics/evaluation-20.json",
+        "size": 279692,
+        "sha256": "4745d59a7727e4bb033f8041ac0bfabd90dd251ddb0d097af54f4563a7ea3b9b"
+      },
+      "prediction_receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/predictions-h20.json",
+        "size": 4709,
+        "sha256": "93a4ca6c9464d4a87d7134ac811b584b9159bbab4b30c2e38fe41138ca1f1ec7"
+      },
+      "model_sources": [
+        {
+          "path": "backtest/result/absolute_h20_market_20261121_s42/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59136156,
+          "sha256": "cc5cb9f54624c07b0e98ca9df4627230f6c01121caf14c515894ea4d05e5717f"
+        },
+        {
+          "path": "backtest/result/absolute_h20_market_20261121_s1000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59015461,
+          "sha256": "308fac9dd1472d451f9ac29947f47442363f776b88360fd568043a3175cb8829"
+        },
+        {
+          "path": "backtest/result/absolute_h20_market_20261121_s2000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59350514,
+          "sha256": "b70b3656a09f105fd57a2f267200e1d6988b3a7a9d57f056d8d3db6a98e77d62"
+        },
+        {
+          "path": "backtest/result/absolute_h20_market_20261121_s3000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59004716,
+          "sha256": "65d69c62020b78d261eda9fc5005e28fcb0c69b330bca8e3dd2689918a782af8"
+        },
+        {
+          "path": "backtest/result/absolute_h20_market_20261121_s4000/run_01/artifacts_root/artifacts/trained_model",
+          "size": 59865487,
+          "sha256": "2e44b5476c0fa94120b431f05c38756d1a7c1ccdde2a6c9c0353dd8eedc487b7"
+        }
+      ],
+      "selection": "frozen, all five seeds included"
+    }
+  ],
+  "unconditional_baseline": "training target sample mean per horizon",
+  "selection": "All-A historical selection 2020-08-03~2026-07-31 (early stopping), descriptive extension 2026-08-03~2026-11-20. Exit within each relevant endpoint. No tuning or promotion. Official metrics use current market sources with data_version=2026-11-25.",
+  "conclusion": "在各自成熟标签上，历史窗口裸预测方向的最高平衡准确率为 H7（54.01%），延长窗口为 H5（52.98%）。这两个点估计对应不同长度的标签；相同日期与统一 H5 目标另列。 在统一股票排序主格中，H5、H7、H9、H20 的扣费算术年化依次为 1.35%、8.94%、8.45%、21.45%，当前 v5 为 34.13%。"
+}

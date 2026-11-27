@@ -6,10 +6,10 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "backtest/scripts"))
+sys.path.insert(0, str(ROOT))
 
-import phase_s_protocol as protocol  # noqa: E402
-import register_strategy_stability as register  # noqa: E402
+import backtest.scripts.maintenance.phase_s_protocol as protocol  # noqa: E402
+import backtest.scripts.register.register_strategy_stability as register  # noqa: E402
 
 
 def _manifest(tmp_path: Path, model_ref: str):
@@ -48,6 +48,9 @@ def _result(model_ref: str, pred_sha: str):
                 "full_period": {
                     "annualized_return": 0.1,
                     "sharpe_ratio": 1.0,
+                    "alpha": 0.05,
+                    "beta": 0.8,
+                    "benchmark_cumulative_return": 0.2,
                     "calmar_ratio": 0.5,
                     "annualized_volatility": 0.2,
                     "max_drawdown": -0.2,

@@ -1,0 +1,35 @@
+{
+  "name": "h9",
+  "elapsed_seconds": 10.314674854278564,
+  "inputs": {
+    "policy": "h9",
+    "signal": {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/decisions.csv.gz",
+      "sha256": "2baf1e7aba3d40090f0b957ca49c49b18b4937ce163293fc89cde6c7cd29dcde",
+      "size": 4269
+    },
+    "timing": "previous close"
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/accounts/h9/report_normal.csv",
+      "sha256": "b850a8742cfd341124d5f6094fbc2061197b18518c8f83a9f5a0d68851974bdd",
+      "size": 286825
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/accounts/h9/positions.csv.gz",
+      "sha256": "01a3f48ac16dceecffe9b30816ef0ba6c6c22afe23af50d79dcabd35223542f1",
+      "size": 239668
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/absolute-horizon-risk-20261126/data/accounts/h9/metrics.json",
+      "sha256": "360c797f668c158d0a384bd22e14450d0453756a91cbaee44c60423dcb71db8a",
+      "size": 12431
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-risk-20261126-fQHNa9/account_adapter.py",
+    "sha256": "29f0e0b5d86711ea9e2898aae424e4083b78b6da91c0d4420d7be57f641bbc58",
+    "size": 5028
+  }
+}

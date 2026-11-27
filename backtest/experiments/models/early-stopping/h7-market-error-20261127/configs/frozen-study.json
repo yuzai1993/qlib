@@ -1,0 +1,188 @@
+{
+  "hypothesis": "Changing only training-prefix selection from validation Top5 H5 net annual return to eligible-market H7 MAE should reduce blocked test-market H7 MAE; direction accuracy and stock ranking may trade off. Both five-seed arms replay exactly the same full 200-tree paths, windows, patience50 and market universe.",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "kind": "regression",
+  "horizon": 7,
+  "input_sources": {
+    "training_label": {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/data/h7/training-label.pkl",
+      "size": 64792274,
+      "sha256": "50f58354d0db7dd493b96dcfca8d685593a363d241986d66b600ab652bb3f3ca"
+    },
+    "target_receipt": {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/target-h7.json",
+      "size": 2189,
+      "sha256": "f67a0410678b2cfb606c795e8c45d48f4016cf1ef593de4922d4ae6a74063931"
+    },
+    "training_receipt": {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/training-inputs.json",
+      "size": 127123,
+      "sha256": "cb513b101aaae99ead2ec4dba4640ad0fc7bc714fab7ea565ae337f98904d329"
+    },
+    "feature_manifest": {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "sha256": "84e3efc14caac86b0978fa5387e89614896113f3276657c107f2dfc7d3feab6b",
+      "size": 11178449
+    },
+    "weight_csv": {
+      "path": "backtest/configs/regime-adapt/day_weights_m0_v1.csv",
+      "size": 65715,
+      "sha256": "c729e0655081653b8829fbf341fa103742bf908f66ef9103cc2b0ad779df3fa6"
+    },
+    "calendar": {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "size": 63822,
+      "sha256": "1c1e2eb57d09ff8d54180d13cb84edab2c2b2ea72ebbfdcc34afdd81fe3a6d8c"
+    },
+    "instruments": {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+      "size": 162812,
+      "sha256": "93f8e61cbace7445904e8505d048e2068c0e6d7f16e950f68d7b89a836000385"
+    },
+    "st": {
+      "path": "scripts/data_collector/tushare/st_daily.csv",
+      "size": 30332146,
+      "sha256": "97b912bc172fcd10e1c1eb682f2258655f581b7c3179d5e38e6dac24fd5b80d5"
+    },
+    "baseline_manifest": {
+      "path": "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+      "size": 9535,
+      "sha256": "45bdf3c225c399c61f6a79bb50deb31ea68d9e12deb50931d088feb001136583"
+    }
+  },
+  "historical_boosters": {
+    "42": {
+      "path": "backtest/result/absolute_h7_market_20261126_s42/run_01/artifacts_root/artifacts/trained_model",
+      "model": {
+        "path": "backtest/result/absolute_h7_market_20261126_s42/run_01/artifacts_root/artifacts/trained_model",
+        "size": 59311938,
+        "sha256": "9316aec58e09613c553940bc9786c19bfe45af77fd03fca60d8245281c6519f2"
+      },
+      "receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s42-a1.json",
+        "size": 9114,
+        "sha256": "5b52e4611432021d50ff3134f7bea9b7eb105126c6ee6c8057c9e3681c2e4e87"
+      },
+      "trees_saved": 46,
+      "historical_best": 46,
+      "fit_trace_rounds": 96
+    },
+    "1000": {
+      "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "model": {
+        "path": "backtest/result/absolute_h7_market_20261126_s1000/run_01/artifacts_root/artifacts/trained_model",
+        "size": 61984184,
+        "sha256": "20d101c94e47b79b7d369eccafe4ad3586fa3a18abe94b88bfec4947e0464b25"
+      },
+      "receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s1000-a1.json",
+        "size": 16249,
+        "sha256": "0e465d7202bda619d22db307524ce2348722651532524123b87322a3e9560b22"
+      },
+      "trees_saved": 200,
+      "historical_best": 200,
+      "fit_trace_rounds": 200
+    },
+    "2000": {
+      "path": "backtest/result/absolute_h7_market_20261126_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "model": {
+        "path": "backtest/result/absolute_h7_market_20261126_s2000/run_01/artifacts_root/artifacts/trained_model",
+        "size": 61699464,
+        "sha256": "db480c380e8315f29da6a61edcec9248b0b32d6286e9d7caf6771446ee5201a7"
+      },
+      "receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s2000-a1.json",
+        "size": 16276,
+        "sha256": "8698b4ab2651d27dfc2a62e6e99d8b3dd18514d052c6a183a95161b5a884658e"
+      },
+      "trees_saved": 184,
+      "historical_best": 184,
+      "fit_trace_rounds": 200
+    },
+    "3000": {
+      "path": "backtest/result/absolute_h7_market_20261126_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "model": {
+        "path": "backtest/result/absolute_h7_market_20261126_s3000/run_01/artifacts_root/artifacts/trained_model",
+        "size": 61860596,
+        "sha256": "17035ac38cd3a4e9e1be57a6554b7650b86301b537ec7ca83c9e682666713f4b"
+      },
+      "receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s3000-a1.json",
+        "size": 16376,
+        "sha256": "601710ceb8bb1e952f8be72acfa93483e083ff5e344107497f24d6cfc3ea0d9c"
+      },
+      "trees_saved": 195,
+      "historical_best": 195,
+      "fit_trace_rounds": 200
+    },
+    "4000": {
+      "path": "backtest/result/absolute_h7_market_20261126_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "model": {
+        "path": "backtest/result/absolute_h7_market_20261126_s4000/run_01/artifacts_root/artifacts/trained_model",
+        "size": 61900576,
+        "sha256": "6a1bc60079ac32cea68f34bbc294b1dcf2765214517a018cf2e879e1dcbbc436"
+      },
+      "receipt": {
+        "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/h7-s4000-a1.json",
+        "size": 16266,
+        "sha256": "06f75c67e76b2f581828b536c4d5143ff1467d177b3116978b53851ca519e879"
+      },
+      "trees_saved": 194,
+      "historical_best": 194,
+      "fit_trace_rounds": 200
+    }
+  },
+  "training": {
+    "features": "same ordered archived train matrix bytes",
+    "rows": 5393050,
+    "parameters": {
+      "colsample_bytree": 0.8879,
+      "learning_rate": 0.2,
+      "subsample": 0.8789,
+      "lambda_l1": 205.6999,
+      "lambda_l2": 580.9768,
+      "max_depth": 8,
+      "num_leaves": 210,
+      "num_threads": 8,
+      "num_boost_round": 200,
+      "early_stopping_rounds": 50
+    },
+    "target_affine": {
+      "mean": 0.007287045940756798,
+      "std": 0.08632128685712814
+    },
+    "target": "previously frozen H7 training rows and exact labels. Close(t+8)/close(t+1)−1; one global training-only affine; no cross-sectional transform."
+  },
+  "folds": {
+    "path": "backtest/experiments/models/early-stopping/h7-market-error-20261127/configs/folds.json",
+    "size": 2029,
+    "sha256": "a33dcadb92cdcc398bb24bb8f179504937fe2147c73e473a5efe498ffcccf3c0"
+  },
+  "pipeline": "Each tree path fitted once to fixed 2004–2020 H7 data (seed1000 verified existing complete path). Each seed and fold independently chooses prefix, same 200 cap, patience50, keep first strictly best, strict common validation date set. Daily Top5 net H5 uses official ST/IPO/amount/next-day tradable rules; market H7 MAE uses current s5 signal-day universe incl trading60, means of all forecastable eligible names vs all eligible mature prices independently. Both objectives evaluated across same historical signal dates. Validation MAE is unweighted mean across dates. Full prefixes verified directly against saved LightGBM numeric predictions and original-prefix trees; check failure propagates.",
+  "window_semantics": "2022–2026 blocked tests; validation/test H7 and H5 outcomes must mature by own reporting endpoint. Addition 11/23–11/26 four observed dates, none H5/H7 mature by snapshot. Older data used in prior research, descriptive retrospective walk-forward, no promotion.",
+  "outcomes": "Compare pooled and per-test-fold H7 MAE, bias, RMSE, direction balanced accuracy, matched-date errors, as well as H5 direction, true account in separate strategy archive, official stock ensemble Top3/H5 and RankIC in common rolling window. Use v5 as stock baseline control; original v5 used full historical early stopping and is contextual.",
+  "representative_arm": "market_mae",
+  "budget": {
+    "new_fits": 4,
+    "reused_full_models": 1,
+    "new_scientific_arms": 1,
+    "paired_control_arms": 1,
+    "folds": 5,
+    "max_hours": 8
+  },
+  "data_version": "2026-11-26",
+  "temporary_root": "/private/tmp/qlib-h7-mae-20261127.kXp18u",
+  "runtime": {
+    "python": "3.12.13 | packaged by Anaconda, Inc. | (main, Mar 19 2026, 20:12:32) [Clang 20.1.8 ]",
+    "platform": "macOS-15.3-arm64-arm-64bit",
+    "lightgbm": "4.6.0",
+    "pandas": "2.3.3",
+    "numpy": "2.4.3"
+  }
+}

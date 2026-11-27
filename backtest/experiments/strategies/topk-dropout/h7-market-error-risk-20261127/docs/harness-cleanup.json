@@ -1,0 +1,22 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "Direct Qlib accounts; all fits in the separate model study. Platform retention dry-run has no deletions and no errors. Temp ownership, compiled source archives, extension and completed validation verified.",
+  "mlruns_changed": [],
+  "ownership": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/temporary-ownership.json",
+    "sha256": "f3da1a8d2bda5bb11533c4bf7f7b1730d1b4e85e35ac9f2036112aaae06ec2cc",
+    "size": 8305
+  },
+  "validation": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/validation.json",
+    "sha256": "7e8d4b5ccdd1f0f35e419678a9e7ede1206de9ca0b096531ca6aeff91f3149fe",
+    "size": 1066
+  },
+  "dryrun": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/result-cleanup.json",
+    "sha256": "09eae89d1812c2f5e316f947c7bc711b4e9f6ca13eac1e210d7811a8c2f8b3b3",
+    "size": 52669
+  }
+}

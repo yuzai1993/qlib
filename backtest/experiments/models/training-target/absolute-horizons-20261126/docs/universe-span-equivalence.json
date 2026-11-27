@@ -1,0 +1,16 @@
+{
+  "input": {
+    "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+    "size": 162812,
+    "sha256": "caf83d50172ffd87f2bfbd9947cf2bbb13a31dea9e9be61517c9fe0da97b0faa"
+  },
+  "original_panel": {
+    "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/docs/inference-2020.json",
+    "size": 11657,
+    "sha256": "e8a8edae3a00954364818bf591d4316116a5e185622be069b2c580cefb897b87"
+  },
+  "observed_n": 396247,
+  "expected_n": 396247,
+  "ordered_index_matches": true,
+  "rule": "Official D.list_instruments(all) keeps existing per-instrument trading spans, subset static regex identical to unbounded NameDFilter. First complete original 2020 index matches predicted stock lifetimes before later years use static-equivalent span dict."
+}

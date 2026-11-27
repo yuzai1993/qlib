@@ -1,0 +1,107 @@
+{
+  "old90": {
+    "filled_amount_vs_position_max": 8.731149137020111e-11,
+    "cash_from_fills_yuan": 1.5366822481155396e-08,
+    "fees_from_fills_yuan": 6.621121428906918e-10,
+    "turnover_from_fills_yuan": 4.773028194904327e-07,
+    "net_NAV_yuan": 3.995373845100403e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9596,
+    "positive_fills": 9596,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/receipt.json",
+      "sha256": "ee0909ebb2c7e9ede23646d7bdac6f950375544f8edafb196781ac8297f2f3d0",
+      "size": 1889
+    },
+    "archive_bridge": {
+      "quote_version_previous": "2026-11-24",
+      "quote_version_current": "2026-11-27",
+      "sessions": 1528,
+      "max_abs_daily_net_diff": 2.847990580000237e-08,
+      "CAGR_archived": 0.30617689279256943,
+      "CAGR_new": 0.3061768925912489,
+      "MDD_archived": -0.19547187487111772,
+      "MDD_new": -0.19547187386488163,
+      "CAGR_diff": -2.0132051581356336e-10,
+      "MDD_diff": 1.006236094447388e-09
+    }
+  },
+  "new100": {
+    "filled_amount_vs_position_max": 1.1641532182693481e-10,
+    "cash_from_fills_yuan": 8.381903171539307e-09,
+    "fees_from_fills_yuan": 9.008545021060854e-10,
+    "turnover_from_fills_yuan": 8.493661880493164e-07,
+    "net_NAV_yuan": 4.777684807777405e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9347,
+    "positive_fills": 9347,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/receipt.json",
+      "sha256": "424dda6a81b749bc709ab05ffbfb9e317b8bf4b9df6f91a9488d411ec2a31f11",
+      "size": 1896
+    },
+    "full_cap_execution": {
+      "above_90_sessions": 990,
+      "venue": "Qlib daily closing fills, fees and trade lots",
+      "min_cash": 1150.3283259876407,
+      "max_weight": 0.999620391184563,
+      "min_normal_budget_over_execution_nav": 0.9992383943411202,
+      "empirical_normal_exposure_passed": true
+    }
+  },
+  "old90_fixed": {
+    "filled_amount_vs_position_max": 1.1641532182693481e-10,
+    "cash_from_fills_yuan": 3.958120942115784e-09,
+    "fees_from_fills_yuan": 6.08451955486089e-10,
+    "turnover_from_fills_yuan": 4.1909515857696533e-07,
+    "net_NAV_yuan": 3.4552067518234253e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9819,
+    "positive_fills": 9819,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/receipt.json",
+      "sha256": "549613e44edec8e83a9c415a852cd91adaae8e34b704a8999a39485aadc0de01",
+      "size": 1967
+    }
+  },
+  "new100_fixed": {
+    "filled_amount_vs_position_max": 1.1641532182693481e-10,
+    "cash_from_fills_yuan": 4.773028194904327e-09,
+    "fees_from_fills_yuan": 6.36873664916493e-10,
+    "turnover_from_fills_yuan": 5.061738193035126e-07,
+    "net_NAV_yuan": 4.153698682785034e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9834,
+    "positive_fills": 9834,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/receipt.json",
+      "sha256": "ace4c422d7bd3f990070fc5f44d5378bc26550050f48c55534aaca126af8edbd",
+      "size": 1977
+    }
+  },
+  "always100": {
+    "filled_amount_vs_position_max": 5.820766091346741e-11,
+    "cash_from_fills_yuan": 7.716153049841523e-09,
+    "fees_from_fills_yuan": 8.931237971410155e-10,
+    "turnover_from_fills_yuan": 6.444752216339111e-07,
+    "net_NAV_yuan": 5.19677996635437e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9430,
+    "positive_fills": 9430,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/receipt.json",
+      "sha256": "a23a01cc134763bed0330ce7e5e2c83e913a63261fb589320b8d6dce5d7ded4b",
+      "size": 1889
+    }
+  }
+}

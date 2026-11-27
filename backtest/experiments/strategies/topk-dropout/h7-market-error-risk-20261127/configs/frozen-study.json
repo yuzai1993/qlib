@@ -1,0 +1,57 @@
+{
+  "date": "2026-11-27",
+  "data_version": "2026-11-26",
+  "signal_start": "2022-01-04",
+  "end": "2026-11-26",
+  "parent": "early-stopping/h7-market-error-20261127",
+  "baseline": "baseline/phase-m-v1-bt-v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "selection_rule": "The prespecified primary comparison is candidate_mae_matched vs control_top5_zero. A reduction in maximum drawdown versus both the control and its own exposure-matched static comparator, and higher common-H5 recall at equal false-positive rate on forward folds, supports the joint hypothesis. Report tradeoffs; no promotion.",
+  "arms": {
+    "control_top5_zero": "Top5-H5 early stopping; MA5 forecast strictly below 0 triggers 45%, otherwise 90%.",
+    "candidate_mae_zero": "Daily equal-weight H7 market return MAE early stopping; same zero threshold.",
+    "candidate_mae_matched": "MAE early stopping; freeze an annual cutoff on the previous calendar year to match the prior-year control zero rule false-positive rate (actual equal-weight H5 return >=0). Strictly below threshold alerts; target the same number of validation false positives, choose attainable closest, ties favor fewer false positives. Raw inputs MA5, min_periods=5 for calibration/test; throw away first four validation dates; can use embargo forecasts to warm test MA5. Threshold uses no forward data."
+  },
+  "secondary": "Descriptive held-fold H5 ROC interpolated TPR at an identical 10% FPR on each fold (no threshold taken from this diagnostic into any account). Also uncalibrated zero FPR and recall, dollar returns after fees, actual average exposure and paired fixed account. OOS labels limited to exits inside the relevant evaluation slice; note overlapping observations. Report H7 own label in supplemental diagnostics.",
+  "windows": {
+    "forward": [
+      "2022-01-04",
+      "2026-11-26"
+    ],
+    "last_observed": [
+      "2022-01-04",
+      "2026-11-20"
+    ],
+    "extension": [
+      "2026-08-03",
+      "2026-11-26"
+    ],
+    "november": [
+      "2026-11-06",
+      "2026-11-20"
+    ],
+    "four_added": [
+      "2026-11-23",
+      "2026-11-26"
+    ]
+  },
+  "bank_windows": {
+    "november": [
+      "2026-11-06",
+      "2026-11-20"
+    ],
+    "four_added": [
+      "2026-11-23",
+      "2026-11-26"
+    ]
+  },
+  "execution": "One continuous account per policy over five forward folds, historical v2 Top5/drop1/hold1/F100, 1m, original fees/limitations, signal from most recent prior close, first target=.9. Each dynamic account paired with ex-post mean actual-exposure cap, tolerance .005 and at most one correction using only exposure.",
+  "cost": "3 dynamic, 3 fixed, max 3 static exposure corrections and 1 technical retry; no new model fits in strategy track.",
+  "prior_status": "Five annual folds are time-ordered and do not use testing labels for selection; fixed v2 stock signal has historical ES exposure, earlier research also observed most of account history. Latest 4 dates occurred before this run; too short for new H5/H7 matured labels or a forward proof."
+}

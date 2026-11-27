@@ -1,0 +1,70 @@
+{
+  "period_convention": "Peak closing NAV excluded, trough closing NAV included for returns, executed caps and benchmark. Matched signal is previous close.",
+  "accounts": {
+    "h20": {
+      "peak": "2022-03-02",
+      "trough": "2022-04-26",
+      "return_sessions_after_peak": 37,
+      "drawdown": -0.30651865398065037,
+      "normal_cap_executions": 37,
+      "defensive_executions": 0,
+      "market_benchmark_return": -0.25048331835899396,
+      "h7_smooth_min_on_corresponding_signals": 0.00345703081642324,
+      "h7_smooth_max_on_corresponding_signals": 0.014308590227436422,
+      "mature_h7_by_trough": 30,
+      "negative_h7_by_trough": 23
+    },
+    "h5": {
+      "peak": "2022-03-02",
+      "trough": "2022-04-26",
+      "return_sessions_after_peak": 37,
+      "drawdown": -0.30651865398065037,
+      "normal_cap_executions": 37,
+      "defensive_executions": 0,
+      "market_benchmark_return": -0.25048331835899396,
+      "h7_smooth_min_on_corresponding_signals": 0.00345703081642324,
+      "h7_smooth_max_on_corresponding_signals": 0.014308590227436422,
+      "mature_h7_by_trough": 30,
+      "negative_h7_by_trough": 23
+    },
+    "h7": {
+      "peak": "2022-03-02",
+      "trough": "2022-04-26",
+      "return_sessions_after_peak": 37,
+      "drawdown": -0.30693423150027255,
+      "normal_cap_executions": 37,
+      "defensive_executions": 0,
+      "market_benchmark_return": -0.25048331835899396,
+      "h7_smooth_min_on_corresponding_signals": 0.00345703081642324,
+      "h7_smooth_max_on_corresponding_signals": 0.014308590227436422,
+      "mature_h7_by_trough": 30,
+      "negative_h7_by_trough": 23
+    },
+    "h9": {
+      "peak": "2022-03-02",
+      "trough": "2022-04-26",
+      "return_sessions_after_peak": 37,
+      "drawdown": -0.30670641624110606,
+      "normal_cap_executions": 37,
+      "defensive_executions": 0,
+      "market_benchmark_return": -0.25048331835899396,
+      "h7_smooth_min_on_corresponding_signals": 0.00345703081642324,
+      "h7_smooth_max_on_corresponding_signals": 0.014308590227436422,
+      "mature_h7_by_trough": 30,
+      "negative_h7_by_trough": 23
+    },
+    "vote": {
+      "peak": "2022-03-02",
+      "trough": "2022-04-26",
+      "return_sessions_after_peak": 37,
+      "drawdown": -0.30670641624110606,
+      "normal_cap_executions": 37,
+      "defensive_executions": 0,
+      "market_benchmark_return": -0.25048331835899396,
+      "h7_smooth_min_on_corresponding_signals": 0.00345703081642324,
+      "h7_smooth_max_on_corresponding_signals": 0.014308590227436422,
+      "mature_h7_by_trough": 30,
+      "negative_h7_by_trough": 23
+    }
+  }
+}

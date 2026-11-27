@@ -1,0 +1,97 @@
+{
+  "windows": {
+    "full": [
+      "2020-08-03",
+      "2026-11-20"
+    ],
+    "extension": [
+      "2026-08-03",
+      "2026-11-20"
+    ]
+  },
+  "outcomes": "Same mature common signal dates and H5 equal-weight market returns as the account study; not independent daily trials.",
+  "results": {
+    "full": {
+      "signal_days": 1528,
+      "all_agree_fraction": 0.775523560209424,
+      "vote_differs_from_h7": 212,
+      "vote_counts": [
+        {
+          "negative_votes": 0,
+          "signal_days": 1147,
+          "matured_days": 1126,
+          "down_days": 503,
+          "fraction_down": 0.4467140319715808
+        },
+        {
+          "negative_votes": 1,
+          "signal_days": 218,
+          "matured_days": 218,
+          "down_days": 119,
+          "fraction_down": 0.5458715596330275
+        },
+        {
+          "negative_votes": 2,
+          "signal_days": 125,
+          "matured_days": 125,
+          "down_days": 64,
+          "fraction_down": 0.512
+        },
+        {
+          "negative_votes": 3,
+          "signal_days": 38,
+          "matured_days": 38,
+          "down_days": 19,
+          "fraction_down": 0.5
+        }
+      ],
+      "alerts_overlap": {
+        "both": 57,
+        "only_vote": 106,
+        "only_trend": 547,
+        "neither": 818
+      }
+    },
+    "extension": {
+      "signal_days": 74,
+      "all_agree_fraction": 0.7972972972972973,
+      "vote_differs_from_h7": 3,
+      "vote_counts": [
+        {
+          "negative_votes": 0,
+          "signal_days": 56,
+          "matured_days": 35,
+          "down_days": 22,
+          "fraction_down": 0.6285714285714286
+        },
+        {
+          "negative_votes": 1,
+          "signal_days": 3,
+          "matured_days": 3,
+          "down_days": 3,
+          "fraction_down": 1.0
+        },
+        {
+          "negative_votes": 2,
+          "signal_days": 12,
+          "matured_days": 12,
+          "down_days": 8,
+          "fraction_down": 0.6666666666666666
+        },
+        {
+          "negative_votes": 3,
+          "signal_days": 3,
+          "matured_days": 3,
+          "down_days": 0,
+          "fraction_down": 0.0
+        }
+      ],
+      "alerts_overlap": {
+        "both": 4,
+        "only_vote": 11,
+        "only_trend": 32,
+        "neither": 27
+      }
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "defense382",
+  "elapsed_seconds": 10.258392810821533,
+  "inputs": {
+    "policy": "defense382",
+    "signal_date": "prior close",
+    "initial_cap": 1.0
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382/report_normal.csv",
+      "sha256": "75f3beb1e028080a48e2407b7f49974a6437240efc595cf75d04fcd46965b8b5",
+      "size": 287260
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382/positions.csv.gz",
+      "sha256": "c15ac491946beeac074a9e214cb350176bb221b37a7963320dc1c19fc0a155b5",
+      "size": 237376
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382/metrics.json",
+      "sha256": "ceab2d97dc58e13857dcfc93056512fbeedd4ffcbf09b67fef5f529b39a30d30",
+      "size": 13595
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382/orders.csv.gz",
+      "sha256": "37c0826f03f2dee5278c7a32f58a9aaf7e5187412f1049874bfd97d6aa982027",
+      "size": 372037
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382/concentration.csv",
+      "sha256": "e89564ba585bfa553d252d27ff057345c4186621f211cb4fcd9e1764208fd19d",
+      "size": 135538
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/accounts/defense382/order-overlay.csv",
+      "sha256": "8b9f91e6eef8f2ebd957d6f20a653ccfbe151ac42b2d582d6711d45ec3197d3b",
+      "size": 171008
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-defense382-20261127-OdRTM6/account_adapter.py",
+    "sha256": "754deb3e64c04fa3d489d80fed7ad8c971a845b738817a78ec42541fac7dd111",
+    "size": 5082
+  }
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "kind": "strategy",
+  "track": "all_a",
+  "exp_id": "topk-dropout/breadth-recovery3-exposure-20261127",
+  "title": "三日恢复二档仓位：100%/0%、100%/38.2%、100%/50% 与 90%/45%",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "inventory_kind": "asset_snapshot",
+  "role": "experiment",
+  "changed_axes": [],
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/frozen-study.json",
+      "sha256": "3352b5f1945cbf1f497bb874dcead35bcd10b23b30486b804a02b058a17a460b"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/harness-plan.json",
+      "sha256": "fa8643215fa34cd95fbee01e510b3d3b0c09370016700ebd663d63fc29192218"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/configs/inputs.json",
+      "sha256": "a396091c4a907a65529018a4ae56e4ad167189b6aa5d7d0aa4a34ec4d351d724"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/detail.html",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/overview.html",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/reports/detail.html",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/reports/overview-with-cash.html",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/records/ac99248f99da7822720e0d6cdc95636abfb2a3524a939e1f61a781dcf9077af9.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/records/279064e5239cea36aa1e2f94813c9146bf84a552bff562192bfafda1e3931736.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/records/7631d7e860f9cce5f96c6061ce6aa230c199b0d7f13a8dd8ebda32556ff3fa50.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/account-comparison.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/always100/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/new100_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/accounts/old90_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/comparison.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/metrics/pairs.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/metrics/comparison.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense0/metrics/comparison.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-state.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/internal-jobs.jsonl",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/interpretation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reconciliation.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/signal-bridge.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/analysis-sources.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/browser-check.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/closing-events/cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/closing-events/close.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/execution.log.gz",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/result-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/temporary-ownership.json",
+    "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/docs/validation.json"
+  ],
+  "records_directory": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/records",
+  "metrics_source": {
+    "path": "supplements/defense0/metrics/evaluation.json",
+    "sha256": "f2f377ea3acd88fddb0a22455a4251ca8731448b2feb81c01b49500229554b26"
+  },
+  "analysis": {
+    "conclusion": "本次最优方案为趋势＋市场广度、恢复3天、正常仓位100%／防守仓位38.2%。在本轮四个二档动态仓位账户中，100%/38.2%的扣费夏普最高（1.327）、最大回撤最浅（19.29%），扣费复合年化32.92%。该方案使用历史v2五种子Top5选股，在执行层账户中按前一收盘信号调仓。",
+    "review_status": "draft",
+    "updated_at": "2026-11-28"
+  }
+}

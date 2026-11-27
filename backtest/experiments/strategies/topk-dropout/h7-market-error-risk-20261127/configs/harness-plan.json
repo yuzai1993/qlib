@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "campaign_id": "h7-market-error-risk-20261127",
+  "idea": "Validate changing only H7 early-stopping objective on forward-fold risk decisions and compare annual validation-matched false-alarm rates.",
+  "anchor_exp_id": "topk-dropout/h7-market-error-risk-20261127",
+  "track": "all_a_strategy",
+  "direction": "phase-m-v1-bt",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "allowed_changes": [
+    "market_risk_score_and_frozen_calibration"
+  ],
+  "selection_rule": "The prespecified primary comparison is candidate_mae_matched vs control_top5_zero. A reduction in maximum drawdown versus both the control and its own exposure-matched static comparator, and higher common-H5 recall at equal false-positive rate on forward folds, supports the joint hypothesis. Report tradeoffs; no promotion.",
+  "data_version": "2026-11-26",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "inputs": [
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/execution-sources.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/v2_top5.yaml",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/metrics/fold-calibration.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/scored-signals.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/decisions.csv.gz",
+    "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/tail-eligible.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2022-market.csv",
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2023-market.csv",
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2024-market.csv",
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2025-market.csv",
+    "backtest/experiments/models/early-stopping/h7-market-error-20261127/data/fold-2026-market.csv"
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 4,
+    "max_no_new_evidence_rounds": 2,
+    "concurrency": 1
+  }
+}

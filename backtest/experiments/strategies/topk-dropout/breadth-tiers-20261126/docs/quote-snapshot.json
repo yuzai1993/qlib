@@ -1,0 +1,15 @@
+{
+  "data_version": "2026-11-25",
+  "end": "2026-11-20",
+  "rows": 7304549,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "hash_algorithm": "SHA256(pandas uint64 hash per indexed row, sorted columns, native row order)",
+  "sha256": "cf19f60b6245e34a0920fa8facc822a41ccdddddab5aea7a6730aecb660f46d6"
+}

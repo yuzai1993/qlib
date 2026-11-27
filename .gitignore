@@ -14,6 +14,7 @@ dist/
 *.hd5
 *.csv
 !scripts/data_collector/csindex_v2/manual_fixes.csv
+!backtest/configs/regime-adapt/*.csv
 
 .env
 **/jq_credentials.env
@@ -56,8 +57,23 @@ tags
 .idea/
 .cursor/
 .aider*
+.worktrees/
 
 logs/
 
 backtest/result/
+backtest/datasets/regime-adapt-cache/shared-v1/
+backtest/experiments/.registry.jsonl.lock
+backtest/experiments/.harness-campaigns.lock
+backtest/experiments/**/docs/.harness-state.json.lock
+# Permanent CSV evidence moved with its experiment must remain versioned.
+!backtest/experiments/strategies/topk-dropout/bt-v5-300k-risk/variants/bt-v5-300k/data/bench_ew_all.csv
+!backtest/experiments/strategies/topk-dropout/bt-v5-300k-risk/variants/bt-v5-300k/data/portfolio_daily.csv
+!backtest/experiments/strategies/topk-dropout/bt-v5-300k-risk/variants/bt-v5-300k-risk1/data/bench_ew_all.csv
+!backtest/experiments/strategies/topk-dropout/bt-v5-300k-risk/variants/bt-v5-300k-risk1/data/portfolio_daily.csv
+!backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv
+!backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv
+backtest/diagnostics/.write.lock
 live_trading/data/
+live_trading/.locks/
+live_trading/.scheduler/

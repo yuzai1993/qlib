@@ -85,6 +85,12 @@ def _dict(value: Any) -> dict:
     return value if isinstance(value, dict) else {}
 
 
+def _baseline_version_matches(record: dict, declared: str, target: str) -> bool:
+    """Allow all-A strategy display aliases without rewriting frozen identities."""
+    scope = {"kind": record["kind"], "track": record["track"]}
+    return strategy_display_version(declared, **scope) == strategy_display_version(target, **scope)
+
+
 def _number(value: Any) -> float | None:
     if isinstance(value, bool):
         return None
@@ -451,13 +457,18 @@ class ResearchCatalog:
             target = comparison_records.get(ref)
             valid_target = bool(target and target["kind"] == record["kind"] and target["track"] == record["track"])
             version = declared["version"].strip() if declared is not None else target["version"] if valid_target else ""
-            if target and (not valid_target or version and target["version"] and version != target["version"]):
+            if target and (not valid_target or version and target["version"]
+                           and not _baseline_version_matches(record, version, target["version"])):
                 version = ""
                 if declared is not None or record["kind"] == "model":
                     label = "模型" if record["kind"] == "model" else "策略"
                     warning = f"{label}历史对照版本与引用不符：{record['id']}"
                     record["warnings"].append(warning)
                     warnings.append(warning)
+            elif valid_target and version and target["version"]:
+                # The API keeps the authenticated source version; display fields
+                # provide sN labels while registry IDs and raw versions stay vN.
+                version = target["version"]
             record["comparison_baseline"] = {
                 "ref": ref, "version": version, "initial": bool(declared and declared.get("initial"))
             }
@@ -668,7 +679,7 @@ class ResearchCatalog:
             baseline = None
         elif (not baseline or baseline["id"] == record["id"]
               or baseline["kind"] != record["kind"] or baseline["track"] != record["track"]
-              or expected_version and expected_version != baseline["version"]
+              or expected_version and not _baseline_version_matches(record, expected_version, baseline["version"])
               or baseline.get("status") in {"failed", "invalid", "error", "registry_invalid"}
               or baseline.get("source_status") != "available"):
             baseline = None

@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "kind": "strategy",
+  "track": "all_a",
+  "exp_id": "topk-dropout/equal-slot-exposure-20261128",
+  "title": "等槽位总仓位分配：100%/38.2%，实盘费率",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "inventory_kind": "asset_snapshot",
+  "role": "experiment",
+  "changed_axes": [
+    "allocation_rule"
+  ],
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "change_summary": "在冻结的趋势＋广度 100%/38.2% 与三日恢复下，把费用改成当前实盘，并把研究 overlay 缩放换成等槽位目标权重。",
+  "comparison_baseline": {
+    "ref": "baseline/phase-m-v1-bt-v5",
+    "version": "s5"
+  },
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/reports/detail.html"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/metrics/comparison.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/account-comparison.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/concentration.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/order-overlay.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/orders.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/positions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/receipt.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/report_normal.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/metrics/pairs.json"
+  ],
+  "analysis": {
+    "conclusion": "等槽位全期扣费年化 29.71%，夏普 1.288，最大回撤 19.89%，实际均仓 77.72%；单票权重大于净值 40% 的交易日占比 0.00%，最大一只占股票仓大于 50% 的交易日占比 0.00%。 同一套实盘费率下的 overlay 全期扣费年化 35.30%，夏普 1.402，最大回撤 18.92%，实际均仓 77.78%；单票权重大于净值 40% 的交易日占比 9.60%，最大一只占股票仓大于 50% 的交易日占比 25.65%。",
+    "limitations": "旧研究 32.92%/19.29% 使用 0.00021/0.00071 费率，不能与本轮数字混比。本轮不搜索阈值，不晋升。资金仍为 100 万，最低佣金对约 24 万实盘账户的影响未在本轮量化。",
+    "review_status": "draft",
+    "updated_at": "2026-11-28"
+  },
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/frozen-study.json",
+      "sha256": "dc7b7284db8b6aea5f4357247354dc41d386962c06ea88ef4e34b2b3ff6f7107",
+      "size": 2810
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/harness-plan.json",
+      "sha256": "e02fb4b5cd41c0cd64bb8b77e68c65081c348c879ca646d4e2e47bb784661e7e",
+      "size": 3776
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/inputs.json",
+      "sha256": "4f0c3cb718e102b693a56820961f2f5af876034b7c716b20da44aff386629761",
+      "size": 699
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/v2_top5_live_fee.yaml",
+      "sha256": "fdf055b02cbb0463eadfb9dd823aa27904d56e51f450e3609b60fddd6fcd3379",
+      "size": 1622
+    }
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/records/c680db05c4d07d1f2725e136fc2225736dcea89e2a7da13995cceacf22b39056.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/closing-events/cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/closing-events/close.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/frozen-inputs.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/harness-state.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/internal-jobs.jsonl",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/interpretation.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/reconciliation.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/result-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/temporary-ownership.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/validation.json"
+  ],
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "b636c2e0120f63701be5aa36e8732476dcd9c3ab47f04e29a4571ba877fb21d6"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/records"
+}

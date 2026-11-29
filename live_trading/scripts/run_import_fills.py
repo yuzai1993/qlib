@@ -21,6 +21,7 @@ from live_trading.modules.fees import fees_from_config
 from live_trading.modules.fill_importer import FillImporter, LiveRecorder
 from live_trading.modules.live_config import load_live_config
 from live_trading.modules.signal_schema import SchemaError
+from live_trading.modules.strategy_lock import StrategyLockError, strategy_lock
 from live_trading.scripts.next_trade_date import next_open_date
 
 logger = logging.getLogger("live_trading.import")
@@ -73,6 +74,15 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
     config = load_live_config(CONFIGS_DIR / f"{args.config}.yaml", PROJECT_ROOT)
+    try:
+        with strategy_lock(config["live"]["strategy_id"], PROJECT_ROOT / "live_trading/.locks"):
+            _import_locked(config, business_date, today, now)
+    except StrategyLockError as exc:
+        logger.error("%s", exc)
+        raise SystemExit(75) from exc
+
+
+def _import_locked(config, business_date, today, now):
     recorder = LiveRecorder(
         str(PROJECT_ROOT / config["storage"]["db_path"]),
         fees=fees_from_config(config),

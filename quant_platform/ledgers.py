@@ -4,13 +4,15 @@ from __future__ import annotations
 
 import hashlib
 import inspect
+import json
+import math
 import sqlite3
 from dataclasses import dataclass
 from pathlib import Path
 from types import MappingProxyType
 
 import yaml
-from fastapi import HTTPException, Request
+from fastapi import HTTPException, Query, Request
 
 from live_trading.modules.signal_schema import SchemaError
 from live_trading.modules.monitor_store import MonitorStore
@@ -77,6 +79,30 @@ class _OptionalMonitorStore:
         return read
 
 
+def _same_day_benchmark_close(conn, signal_date):
+    if not conn.execute(
+        "SELECT 1 FROM sqlite_master WHERE type='table' AND name='daily_snapshot'"
+    ).fetchone():
+        return None
+    columns = {row[1] for row in conn.execute("PRAGMA table_info(daily_snapshot)")}
+    if "benchmark_close" not in columns:
+        return None
+    row = conn.execute(
+        "SELECT benchmark_close FROM daily_snapshot WHERE date=? LIMIT 1",
+        (signal_date,),
+    ).fetchone()
+    if row is None:
+        return None
+    raw = row["benchmark_close"]
+    try:
+        value = float(raw)
+    except (TypeError, ValueError):
+        return None
+    if not math.isfinite(value) or value <= 0:
+        return None
+    return value
+
+
 @dataclass(frozen=True)
 class Ledger:
     id: str
@@ -85,6 +111,74 @@ class Ledger:
     db_path: Path
     endpoints: dict
     router: object
+
+    def exposure(self, limit=60):
+        """Read optional exposure audit without creating or migrating any table."""
+        conn = sqlite3.connect(self.db_path.as_uri() + "?mode=ro", uri=True)
+        conn.row_factory = sqlite3.Row
+        try:
+            conn.execute("PRAGMA query_only=ON")
+            if not conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_exposure_decisions'"
+            ).fetchone():
+                return [], None
+            rows = conn.execute(
+                "SELECT * FROM market_exposure_decisions WHERE strategy_id=? ORDER BY signal_date DESC LIMIT ?",
+                (self.strategy_id, limit),
+            ).fetchall()
+            decisions = []
+            for row in rows:
+                decision = dict(row)
+                audit = json.loads(decision.pop("audit_json", "{}"))
+                decision["raw_weak_window"] = json.loads(decision["raw_weak_window"])
+                for key in (
+                    "ew_nav", "ew_ma60", "above_count", "close_count", "previous_close_count",
+                    "close_coverage_ratio", "allocation_id", "breadth_threshold", "override_reason",
+                ):
+                    decision[key] = audit.get(key)
+                decision["benchmark_close"] = _same_day_benchmark_close(conn, decision["signal_date"])
+                decisions.append(decision)
+            execution = self._exposure_execution(conn, decisions[0]) if decisions else None
+            return decisions, execution
+        finally:
+            conn.close()
+
+    def _exposure_execution(self, conn, decision):
+        trade_date = decision["trade_date"]
+        # Prefer an actual, trusted broker snapshot from the target execution
+        # date. An unmatched snapshot is useful context but never a same-day fill.
+        broker = conn.execute(
+            """SELECT a.batch_id,a.trade_date AS date,a.market_value,a.total_asset AS total_value,a.ts
+               FROM broker_account_snapshot a
+               JOIN broker_snapshot_imports i ON i.batch_id=a.batch_id
+               LEFT JOIN batches b ON b.batch_id=a.batch_id
+               WHERE i.ordering_trusted=1 AND i.is_fresh=1
+                 AND COALESCE(i.evidence_strategy_id,b.strategy_id,'')=?
+               ORDER BY (a.trade_date=?) DESC,a.trade_date DESC,i.import_sequence DESC LIMIT 1""",
+            (self.strategy_id, trade_date),
+        ).fetchone()
+        source = "broker_account_snapshot"
+        row = broker
+        if row is None:
+            if not conn.execute(
+                "SELECT 1 FROM sqlite_master WHERE type='table' AND name='daily_snapshot'"
+            ).fetchone():
+                return None
+            row = conn.execute(
+                "SELECT date,market_value,total_value FROM daily_snapshot "
+                "ORDER BY (date=?) DESC,date DESC LIMIT 1", (trade_date,),
+            ).fetchone()
+            source = "daily_snapshot"
+        if row is None:
+            return None
+        result = dict(row)
+        value, total = result["market_value"], result["total_value"]
+        result["actual_exposure"] = (
+            value / total if value is not None and total is not None
+            and math.isfinite(value) and math.isfinite(total) and value >= 0 and total > 0 else None
+        )
+        result.update(source=source, aligned=result["date"] == trade_date)
+        return result
 
     def readable(self):
         if not self.db_path.is_file():
@@ -209,6 +303,23 @@ class LedgerCatalog:
         for route in template.routes:
             endpoint = self._endpoint(route.path, route.endpoint)
             app.add_api_route("/api" + route.path, endpoint, methods=route.methods)
+
+        @app.get("/api/exposure/latest")
+        def exposure_latest(request: Request):
+            rows, execution = self._read_exposure(request, 1)
+            return {"decision": rows[0] if rows else None, "execution": execution}
+
+        @app.get("/api/exposure/history")
+        def exposure_history(request: Request, limit: int = Query(60, ge=1, le=366)):
+            rows, _ = self._read_exposure(request, limit)
+            return rows
+
+    def _read_exposure(self, request, limit):
+        ledger = self.resolve(request)
+        try:
+            return ledger.exposure(limit)
+        except (SchemaError, sqlite3.Error, OSError, ValueError, TypeError):
+            raise HTTPException(status_code=503, detail=UNAVAILABLE) from None
 
     def _endpoint(self, path, template):
         def selected_endpoint(_ledger_request: Request, **kwargs):

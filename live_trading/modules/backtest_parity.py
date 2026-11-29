@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from live_trading.modules.execution_profile import get_execution_profile
+from live_trading.modules.live_config import _EXPOSURE_REQUIRED_KEYS
 
 
 class ParityError(ValueError):
@@ -179,7 +180,9 @@ def _channel_comparisons(live: dict, backtest: dict) -> list:
         # signal_price_type 不在 live 配置里，必须由 profile 推出来，
         # 否则改了 execution_session 忘改 parity 配置就查不出来。
         ("live.signal_price_type",
-         get_execution_profile(session).signal_price_type,
+         ("CLOSE_AUCTION_TOPK_EXPOSURE_V1"
+          if _optional(live, "strategy.execution_policy") == "post_sell_exposure_v1"
+          else get_execution_profile(session).signal_price_type),
          _get(backtest, "parity.signal_price_type")),
     ]
     bound = _SESSION_DEAL_PRICE.get(session)
@@ -188,6 +191,23 @@ def _channel_comparisons(live: dict, backtest: dict) -> list:
             f"exchange.deal_price bound to {session}", bound,
             _get(backtest, "backtest.exchange_kwargs.deal_price"),
         ))
+    return comparisons
+
+
+def _exposure_comparisons(live, backtest):
+    left, right = live.get("exposure_control"), backtest.get("exposure_control")
+    required = _optional(live, "strategy.execution_policy") == "post_sell_exposure_v1"
+    if left is None and right is None and not required:
+        return []
+    for side, section in (("live", left), ("backtest", right)):
+        if not isinstance(section, dict) or set(section) != set(_EXPOSURE_REQUIRED_KEYS):
+            raise ParityError(f"{side} exposure_control requires every policy field")
+    comparisons = [(f"exposure_control.{key}", left[key], right[key]) for key in _EXPOSURE_REQUIRED_KEYS]
+    for side, config, path in (("live", live, "handler.filter_pipe"),
+                               ("backtest", backtest, "data.handler.instruments.filter_pipe")):
+        pipe = _optional(config, path)
+        rule = pipe[0].get("name_rule_re") if isinstance(pipe, list) and pipe and isinstance(pipe[0], dict) else None
+        comparisons.append((f"exposure_control.name_rule_re matches {side} handler", config["exposure_control"]["name_rule_re"], rule))
     return comparisons
 
 
@@ -283,12 +303,21 @@ def validate_backtest_parity(live: dict, backtest: dict) -> None:
     comparisons = _common_comparisons(
         live, backtest, opening_account, buy_cost, sell_cost
     )
+    if _optional(backtest, "parity.account_scope") == "diagnostic":
+        if _optional(live, "strategy.execution_policy") != "post_sell_exposure_v1":
+            raise ParityError("diagnostic account scope requires exposure policy")
+        comparisons = [row for row in comparisons if row[0] != "backtest.account"]
+        comparisons.extend([
+            ("parity.live_opening_account", opening_account, _get(backtest, "parity.live_opening_account")),
+            ("backtest.account frozen diagnostic", 1000000, _get(backtest, "backtest.account")),
+        ])
     for group in (
         _model_comparisons,
         _strategy_comparisons,
         _universe_comparisons,
         _channel_comparisons,
         _deviation_comparisons,
+        _exposure_comparisons,
     ):
         comparisons.extend(group(live, backtest))
 

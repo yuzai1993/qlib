@@ -1,0 +1,53 @@
+{
+  "name": "slots_fixed",
+  "elapsed_seconds": 9.996968984603882,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "slots",
+    "allocation": "equal_slot",
+    "target": 0.777215407232171,
+    "initial_cap": 0.777215407232171
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/report_normal.csv",
+      "sha256": "7d5209d5e3279a9fc7463b4fcd74210516e4a8ff1edc522705e22c4b12cb451e",
+      "size": 288003
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/positions.csv.gz",
+      "sha256": "910f04e081d51a1a66f58d9921467c1e0a38b808d86ed88776246a9a61e73c8d",
+      "size": 213599
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/metrics.json",
+      "sha256": "3ad96368c9008f4cf222dc645d99f58e2ae53c901897a7751fa7a05233edd584",
+      "size": 13826
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/orders.csv.gz",
+      "sha256": "0394a5c63f6a5c74468eaf63dbc8610a89cc63059daf44c2ac07ef09c7daf0f3",
+      "size": 308498
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/concentration.csv",
+      "sha256": "25e5ffad2076b74c26308eeb16042fba60dbdca1404a8557b6552ad9134054d6",
+      "size": 165668
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/order-overlay.csv",
+      "sha256": "68d7b2bc129b81c81bb939de772baf0bd913f64ae353b65743b8f1da0933e467",
+      "size": 272662
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-equal-slot-20261128/account_adapter.py",
+    "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+    "size": 12459
+  },
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0
+  }
+}

@@ -31,12 +31,12 @@ def test_launch_agent_runs_existing_pipeline_in_gui_session_at_production_time()
     assert agent["ProgramArguments"] == [
         "/usr/bin/caffeinate", "-i", "/bin/bash",
         "/Users/yuxianqi/Project/qlib/live_trading/run_scheduler_launchd.sh",
-        "alla_v2_top5d1f100_postclose_real_active",
+        "alla_v2_top5d1f100_tb382_postclose_real_active",
     ]
     assert agent["StandardOutPath"].endswith("_scheduler.stdout.log")
     assert agent["StandardErrorPath"].endswith("_scheduler.stderr.log")
-    assert "alla_v2_top5d1f100_postclose_real_active" in agent["StandardOutPath"]
-    assert "alla_v2_top5d1f100_postclose_real_active" in agent["StandardErrorPath"]
+    assert "alla_v2_top5d1f100_tb382_postclose_real_active" in agent["StandardOutPath"]
+    assert "alla_v2_top5d1f100_tb382_postclose_real_active" in agent["StandardErrorPath"]
 
 
 @pytest.mark.parametrize("stamp,should_run", [
@@ -115,6 +115,8 @@ def test_stage_commands_use_pinned_date_instead_of_current_wall_clock(tmp_path, 
         "import json, os, sys\n"
         "with open(os.environ['COMMAND_TRACE'], 'a') as out:\n"
         "    out.write(json.dumps(sys.argv[1:]) + '\\n')\n"
+        "if sys.argv[1].endswith('with_strategy_lock.py'):\n"
+        "    os.execv(sys.executable, [sys.executable] + sys.argv[1:])\n"
         "if sys.argv[1].endswith('next_trade_date.py'):\n"
         "    print('2026-09-15')\n"
     )
@@ -133,6 +135,14 @@ def test_stage_commands_use_pinned_date_instead_of_current_wall_clock(tmp_path, 
     script.write_text((ROOT / relative).read_text().replace(
         "/opt/anaconda3/envs/qlib/bin/python", str(fake_python),
     ))
+    if wrapper == "publish":
+        for dependency in ("scripts/with_strategy_lock.py", "modules/strategy_lock.py"):
+            destination = root / "live_trading" / dependency
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / "live_trading" / dependency, destination)
+        configs = root / "live_trading/configs"
+        configs.mkdir()
+        (configs / "paper.yaml").write_text("live:\n  strategy_id: paper\n")
     args = ["report", "paper"] if wrapper == "monitor" else (["paper"] if wrapper == "publish" else [])
     env = dict(os.environ, HOME=str(home), PATH=str(bin_dir) + ":/usr/bin:/bin",
                COMMAND_TRACE=str(trace))

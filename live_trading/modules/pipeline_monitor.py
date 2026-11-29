@@ -15,6 +15,49 @@ CRIT = "CRIT"
 _REJECT_STATUS = {"REJECTED", "ERROR"}
 _TRADED_STATUS = {"FILLED", "PARTIAL"}
 
+
+def check_exposure(decision, previous=None, snapshot=None, fills=()):
+    """Reconcile an audited decision with same-trade-date broker evidence."""
+    if not decision:
+        return []
+    findings = []
+    if previous and previous["regime"] != decision["regime"]:
+        findings.append(Finding("EXPOSURE_REGIME_CHANGE", "INFO",
+                                f"仓位档位 {previous['regime']} → {decision['regime']}；目标 {decision['target_exposure']:.1%}"))
+    if any(decision.get(key) is not None and abs(decision[key]) < threshold
+           for key, threshold in (("breadth_margin", .005), ("trend_margin", .002))):
+        findings.append(Finding("EXPOSURE_THRESHOLD_NEAR", "INFO", "仓位信号临界：广度或净值/均线接近冻结阈值"))
+    audit = decision.get("audit") or {}
+    if audit.get("universe_warning"):
+        findings.append(Finding("EXPOSURE_UNIVERSE_MISMATCH", WARN, audit["universe_warning"]))
+    if decision.get("mode") == "override":
+        findings.append(Finding("EXPOSURE_OVERRIDE", WARN, f"人工仓位覆盖：{audit.get('override_reason', '无记录')}"))
+    if not snapshot or snapshot.get("trade_date") != decision["trade_date"]:
+        return findings
+    total, market = snapshot.get("total_asset"), snapshot.get("market_value")
+    if not isinstance(total, (int, float)) or not math.isfinite(total) or total <= 0:
+        return findings
+    if isinstance(market, (int, float)) and math.isfinite(market) and decision.get("mode") != "shadow":
+        actual = market / total
+        if actual > decision["target_exposure"] + .10:
+            findings.append(Finding("EXPOSURE_ABOVE_CAP", WARN,
+                                    f"实际股票仓位 {actual:.1%} 高于目标 {decision['target_exposure']:.1%} 超过10个百分点"))
+        if previous and previous["regime"] == "DEFENSIVE" and decision["regime"] == "NORMAL" and actual < .85:
+            findings.append(Finding("EXPOSURE_RESTORE_SHORTFALL", WARN,
+                                    f"恢复正常档后实际股票仓位仅 {actual:.1%}，低于85%"))
+    for fill in fills:
+        if (fill.get("mode") != "LIVE" or fill.get("side") != "BUY"
+                or fill.get("planned_price_type") != "CLOSE_AUCTION_TOPK_EXPOSURE_V1"):
+            continue
+        price = float(fill.get("avg_price") or 0)
+        gross = float(fill.get("filled_qty") or 0) * price
+        weight = float(fill.get("planned_target_weight") or 0)
+        lot = 200 if str(fill.get("stock_code", "")).startswith("688") else 100
+        if gross > weight * total * 1.02 + lot * price:
+            findings.append(Finding("EXPOSURE_FILL_EXCESS", CRIT,
+                                    f"{fill.get('stock_code')} 买入成交额 {gross:.2f} 超出目标权重 {weight:.2%} 的快照限额"))
+    return findings
+
 DEFAULT_THRESHOLDS = {
     "daily_loss": -0.03,
     "consecutive_loss_days": 5,

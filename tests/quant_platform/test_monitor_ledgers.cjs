@@ -129,10 +129,20 @@ function defaultData(url) {
     if (url.pathname === '/api/predictions/summary') return {date: url.searchParams.get('date'), count: 0, top: [], bottom: []};
     if (url.pathname === '/api/predictions') return {data: [], total: 0};
     if (url.pathname === '/api/research') return {records: [], metric_definitions: {model: []}, sources: {}};
+    if (url.pathname === '/api/exposure/research-series') return {
+        source: 'research_gold_defense382', policy_id: 'trend_breadth_r3_100_382_v1',
+        start: '2020-08-03', end: '2020-08-04', base_date: '2020-08-03', base_close: 4000,
+        benchmark: 'SH000985', benchmark_name: '中证全指', breadth_threshold: 0.4,
+        dates: ['2020-08-03', '2020-08-04'],
+        target_exposure: [1, 0.382], breadth20: [0.5, 0.3],
+        ew_nav: [1.2, 1.1], ew_ma60: [1.1, 1.15], benchmark_nav: [1, 1.1],
+    };
+    if (url.pathname === '/api/exposure/latest') return {decision: null, execution: null};
+    if (url.pathname === '/api/exposure/history') return [];
     return [];
 }
 
-async function monitorPage({search = '', remembered = null, hash = '#dashboard', respond = defaultData} = {}) {
+async function monitorPage({search = '', remembered = null, hash = '#dashboard', respond = defaultData, echarts = null} = {}) {
     const document = pageDocument(), requests = [], storage = new Map(remembered ? [['qlib.monitor.ledger', remembered]] : []);
     const listeners = {}, location = new URL('http://localhost/' + search + hash);
     const history = {state: {workspace: 'preserve'}, replaceState(state, _title, url) {
@@ -155,6 +165,7 @@ async function monitorPage({search = '', remembered = null, hash = '#dashboard',
         }
     };
     context.window.localStorage = context.localStorage;
+    if (echarts) { context.window.echarts = echarts; context.echarts = echarts; }
     Object.defineProperty(context, 'predSearch', {get: () => context.window.predSearch});
     for (const name of ['monitor.js', 'platform.js']) {
         vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../../quant_platform/static/js', name), 'utf8'), context);
@@ -163,7 +174,7 @@ async function monitorPage({search = '', remembered = null, hash = '#dashboard',
     const get = selector => {const el = document.querySelector(selector); assert.ok(el, `Missing rendered ${selector}`); return el;};
     const switchLedger = async ledger => {const select = get('#monitor-ledger'); select.value = ledger; await select.onchange({target: select}); await flush();};
     const navigate = async page => {location.hash = '#' + page; await listeners.hashchange(); await flush();};
-    return {document, get, requests, storage, location, history, flush, switchLedger, navigate};
+    return {document, get, requests, storage, location, history, flush, switchLedger, navigate, context};
 }
 
 test('URL ledger outranks memory; monitor requests use that ledger and an empty snapshot retains cash', async () => {
@@ -275,4 +286,124 @@ test('prediction switch resets dates and filter and cannot reuse delayed instrum
     await page.get('#pred-search-btn').click(); await page.flush();
     assert.equal(page.requests.some(url => url.pathname === '/api/predictions/daily-mean' && url.searchParams.get('instruments') === 'SH600000'), false);
     assert.ok(page.requests.filter(url => url.pathname.startsWith('/api/predictions') && url.searchParams.get('ledger') === 'ledger-b').length >= 6);
+});
+
+const exposureDecision = {
+    signal_date: '2026-11-30', trade_date: '2026-12-01', regime: 'DEFENSIVE', mode: 'enforce',
+    target_exposure: 0.382, raw_weak_window: [true, false, false],
+    policy_id: 'trend_breadth_r3_100_382_v1', allocation_id: 'equal_slot_new_proportional_kept_v1',
+    ew_nav: 0.97, ew_ma60: 1, ew_nav_to_ma60: 0.97, trend_margin: -0.03,
+    breadth20: 0.07, above_count: 70, eligible_count: 1000, breadth_margin: -0.33,
+    breadth_threshold: 0.4, data_calendar_last: '2026-11-30', close_coverage_ratio: 0.9998,
+};
+
+test('exposure is a separate monitor route with empty state and survives refresh', async () => {
+    const respond = url => url.pathname === '/api/exposure/latest' ? {decision: null, execution: null}
+        : url.pathname === '/api/exposure/history' ? [] : defaultData(url);
+    const page = await monitorPage({hash: '#exposure', respond});
+    assert.match(page.get('#monitor-nav').textContent, /仓位信号/);
+    assert.match(page.get('#content').textContent, /仓位信号[\s\S]*暂无仓位信号/);
+    assert.ok(page.get('#exposure-chart-target'));
+    assert.ok(page.get('#exposure-chart-breadth'));
+    assert.ok(page.get('#exposure-chart-trend'));
+    assert.equal(page.get('#monitor-ledger-control').hidden, false);
+    assert.equal(page.requests.filter(url => url.pathname.startsWith('/api/predictions')).length, 0);
+    const refreshed = await monitorPage({hash: page.location.hash, respond});
+    assert.match(refreshed.get('#content').textContent, /暂无仓位信号/);
+});
+
+test('exposure empty ledger still renders research chart mounts', async () => {
+    const page = await monitorPage({hash: '#exposure'});
+    assert.match(page.get('#content').textContent, /暂无仓位信号/);
+    assert.ok(page.get('#exposure-chart-target'));
+    assert.ok(page.get('#exposure-chart-breadth'));
+    assert.ok(page.get('#exposure-chart-trend'));
+    assert.equal(page.requests.some(url => url.pathname === '/api/exposure/research-series'), true);
+    assert.equal(page.requests.some(url => url.pathname === '/api/exposure/history' && url.searchParams.get('limit') === '366'), true);
+});
+
+test('exposure page shows source metrics, mismatched execution date and regime changes', async () => {
+    const page = await monitorPage({hash: '#exposure', respond: url => {
+        if (url.pathname === '/api/exposure/latest') return {decision: exposureDecision,
+            execution: {date: '2026-11-27', actual_exposure: 0.95, aligned: false, source: 'daily_snapshot'}};
+        if (url.pathname === '/api/exposure/history') return [exposureDecision,
+            {...exposureDecision, signal_date: '2026-11-27', regime: 'NORMAL', target_exposure: 1}];
+        return defaultData(url);
+    }});
+    const text = page.get('#content').textContent;
+    for (const expected of ['防守', '38.20%', '7.00%', '40.00%', '-3.00%', '2026-12-01', '日期未对齐', '账本估值']) {
+        assert.ok(text.includes(expected), `missing ${expected}`);
+    }
+    assert.equal(page.document.querySelectorAll('[data-regime-change="true"]').length, 1);
+    assert.equal(page.document.querySelectorAll('[data-weak-close]').length, 3);
+    assert.ok(page.requests.filter(url => url.pathname.startsWith('/api/exposure')).every(url => url.searchParams.get('ledger') === 'ledger-a'));
+    assert.equal(page.requests.some(url => url.pathname === '/api/exposure/research-series'), true);
+    assert.equal(page.requests.some(url => url.pathname === '/api/exposure/history' && url.searchParams.get('limit') === '366'), true);
+});
+
+test('exposure unknown indicators show no record and audit strings are escaped', async () => {
+    const page = await monitorPage({hash: '#exposure', respond: url => {
+        if (url.pathname === '/api/exposure/latest') return {decision: {...exposureDecision,
+            ew_nav: null, above_count: null, allocation_id: '<img src=x onerror=alert(1)>'}, execution: null};
+        if (url.pathname === '/api/exposure/history') return [];
+        return defaultData(url);
+    }});
+    assert.match(page.get('#content').textContent, /无记录/);
+    assert.equal(page.document.querySelectorAll('img').length, 0);
+});
+
+test('exposure protocol buys display their target total weights and execution-time sizing', async () => {
+    const page = await monitorPage({hash: '#batches', respond: url => url.pathname === '/api/batches/same-batch'
+        ? {fills: [], orders: [{client_order_id: 'exposure', stock_code: '600000.SH', side: 'BUY',
+            quantity: 0, target_value: 0, target_weight: 0.0764, price_type: 'CLOSE_AUCTION_TOPK_EXPOSURE_V1'}]}
+        : defaultData(url)});
+    await page.get('[data-batch="same-batch"]').click(); await page.flush();
+    assert.match(page.get('#content').textContent, /执行时计算/);
+    assert.match(page.get('#content').textContent, /目标权重 7\.64%/);
+});
+
+test('exposure charts keep all three echarts instances alive after drawing', async () => {
+    const created = [];
+    let connectCalls = 0;
+    const fakeEcharts = {
+        init(el) {
+            const chart = {
+                _el: el,
+                disposed: 0,
+                dispose() { this.disposed += 1; },
+                resize() {},
+                setOption(option) { this.option = option; },
+            };
+            created.push(chart);
+            return chart;
+        },
+        connect(group) { if (group === 'exposure-charts') connectCalls += 1; },
+    };
+    const page = await monitorPage({hash: '#exposure', echarts: fakeEcharts, respond: url => {
+        if (url.pathname === '/api/exposure/latest') return {decision: exposureDecision, execution: null};
+        if (url.pathname === '/api/exposure/history') return [
+            {...exposureDecision, signal_date: '2026-11-27', benchmark_close: 4100},
+        ];
+        return defaultData(url);
+    }});
+    assert.equal(created.length, 3, 'echarts.init called once per chart container');
+    assert.equal(created.filter(c => c.disposed > 0).length, 0,
+        'no chart disposed during draw (replace must not be called per-chart)');
+    const chartManager = page.context.window.PlatformMonitor._chartManager;
+    assert.ok(chartManager, 'chartManager exposed for test inspection');
+    assert.equal(chartManager.current(), created[2], 'chartManager.current() is the last (trend) chart');
+    assert.equal(created.every(c => c.group === 'exposure-charts'), true,
+        'each chart is assigned to the shared dataZoom group');
+    assert.equal(connectCalls, 1, 'echarts.connect called once for the group');
+    const seriesNames = created.map(chart => [...(chart.option?.series || [])].map(s => s.name));
+    assert.deepEqual(seriesNames[0], ['研究对照', '中证全指']);
+    assert.deepEqual(seriesNames[1], ['研究对照', '中证全指', '广度阈值']);
+    assert.deepEqual(seriesNames[2], ['研究对照', '中证全指', '60日均线']);
+    assert.equal(seriesNames.flat().includes('实盘账本'), false);
+    assert.equal(seriesNames.flat().includes('实盘中证全指'), false);
+    const html = page.get('#content').outerHTML;
+    const targetChartPos = html.indexOf('exposure-chart-target');
+    const decisionPanelPos = html.indexOf('决策与恢复窗口');
+    assert.ok(targetChartPos > -1 && decisionPanelPos > -1, 'both chart and decision panel rendered');
+    assert.ok(targetChartPos < decisionPanelPos, 'chart panels precede the 决策与恢复窗口 panel per spec');
 });

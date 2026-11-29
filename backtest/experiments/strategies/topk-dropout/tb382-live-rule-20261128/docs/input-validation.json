@@ -1,0 +1,94 @@
+{
+  "verified": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "sha256": "d38e4241b143fc80c98e9c9e166d7ed4cfa3e976d2662b3f631a10f5d007a413",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "sha256": "d81e21005cb12347d652f0acd15f687dd4ec0148a41c4640687d5e544a376133",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "sha256": "d779d49d78faf26aefd9ae20a15e21847ab1f7e6271c7b5fe1c4d36a704cb161",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "sha256": "009d438d41fb9cb087261baf7debf1ef07d2b1c7600c7b55b4ac9450cdb7c05c",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+      "sha256": "28e24567153d1e7ca0c6a3693579c4dafe222f55f2a9f336d712092ed9d56de7",
+      "size": 310582
+    }
+  ],
+  "prediction_start": "2020-08-03",
+  "prediction_end": "2026-11-26",
+  "rows": 6816077,
+  "first_execution_no_prior_score": "2020-08-03 remains cash, matching historical account convention",
+  "last_execution_uses": "2026-11-26 score for 2026-11-27 execution"
+}

@@ -7,6 +7,7 @@ import plistlib
 import shutil
 import sqlite3
 import subprocess
+import sys
 from pathlib import Path
 
 from live_trading.scripts.batch_status import find_active_batch_id
@@ -429,7 +430,7 @@ def test_monitor_launch_agent_owns_loopback_service():
         "--project-root", "/Users/yuxianqi/Project/qlib",
         "--research-root", "/Users/yuxianqi/Project/qlib",
         "--live-config",
-        "alla_v2_top5d1f100_postclose_real_active",
+        "alla_v2_top5d1f100_tb382_postclose_real_active",
         "--data-root", "/Users/yuxianqi/Project/qlib/backtest/diagnostics",
         "--port", "8090",
     ]
@@ -447,6 +448,17 @@ def _write_executable(path: Path, text: str) -> None:
     path.chmod(0o755)
 
 
+def _install_strategy_lock_fixture(live_dir, config_id, strategy_id="test-strategy"):
+    """Copy real lock runtime into the isolated wrapper fixture."""
+    for relative in ("modules/strategy_lock.py", "scripts/with_strategy_lock.py"):
+        target = live_dir / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(REPO_ROOT / "live_trading" / relative, target)
+    configs = live_dir / "configs"
+    configs.mkdir(exist_ok=True)
+    (configs / (config_id + ".yaml")).write_text(f"live:\n  strategy_id: {strategy_id}\n")
+
+
 def _run_postclose_fixture(
     tmp_path,
     *,
@@ -454,6 +466,7 @@ def _run_postclose_fixture(
     postmarket_status=0,
     update_status=0,
     stock_names_status=0,
+    research_extension_status=0,
     report_status=0,
     publish_lock=False,
 ):
@@ -464,6 +477,7 @@ def _run_postclose_fixture(
     assert source.exists(), "run_postclose_cron.sh must exist"
     wrapper = live_dir / source.name
     shutil.copy2(source, wrapper)
+    _install_strategy_lock_fixture(live_dir, "csi1000_b6m_b2s_postclose")
     if publish_lock:
         (
             live_dir / ".locks" /
@@ -496,6 +510,11 @@ def _run_postclose_fixture(
     _write_executable(
         fake_python,
         "#!/usr/bin/env bash\n"
+        f'if [[ "$1" == */with_strategy_lock.py ]]; then exec "{sys.executable}" "$@"; fi\n'
+        'if [[ "$1" == */append_exposure_research.py ]]; then\n'
+        "  printf 'research_extension\\n' >> \"$POSTCLOSE_TEST_TRACE\"\n"
+        "  exit \"${FAKE_RESEARCH_EXT_STATUS:-0}\"\n"
+        "fi\n"
         "[[ \"$STOCK_NAMES_ENV_TEST\" == \"loaded\" ]] || exit 9\n"
         "printf 'stock_names\\n' >> \"$POSTCLOSE_TEST_TRACE\"\n"
         "exit \"${FAKE_STOCK_NAMES_STATUS:-0}\"\n",
@@ -516,6 +535,7 @@ def _run_postclose_fixture(
         "FAKE_POSTMARKET_STATUS": str(postmarket_status),
         "FAKE_UPDATE_STATUS": str(update_status),
         "FAKE_STOCK_NAMES_STATUS": str(stock_names_status),
+        "FAKE_RESEARCH_EXT_STATUS": str(research_extension_status),
         "FAKE_REPORT_STATUS": str(report_status),
     })
     result = subprocess.run(
@@ -542,7 +562,8 @@ def test_postclose_continues_to_update_after_import_failure(tmp_path):
 
     assert result.returncode != 0
     assert trace == [
-        "import", "postmarket", "update", "stock_names", "report",
+        "import", "postmarket", "update", "stock_names",
+        "research_extension", "report",
     ]
 
 
@@ -551,6 +572,7 @@ def test_postclose_skips_report_when_update_fails(tmp_path):
 
     assert result.returncode != 0
     assert trace == ["import", "postmarket", "update", "stock_names"]
+    assert "research_extension skipped: market data update failed" in log
     assert "report skipped: market data update failed" in log
 
 
@@ -560,11 +582,12 @@ def test_postclose_success_is_serial_and_zero(tmp_path):
     assert result.returncode == 0
     assert result.stderr == ""
     assert trace == [
-        "import", "postmarket", "update", "stock_names", "report",
+        "import", "postmarket", "update", "stock_names",
+        "research_extension", "report",
     ]
     assert (
         "postclose summary: import=0 postmarket=0 update=0 "
-        "stock_names=0 report=0"
+        "stock_names=0 research_extension=0 report=0"
     ) in log
 
 
@@ -575,9 +598,31 @@ def test_postclose_name_refresh_failure_does_not_skip_report(tmp_path):
 
     assert result.returncode != 0
     assert trace == [
-        "import", "postmarket", "update", "stock_names", "report",
+        "import", "postmarket", "update", "stock_names",
+        "research_extension", "report",
     ]
-    assert "stock_names=3 report=0" in log
+    assert "stock_names=3 research_extension=0 report=0" in log
+
+
+def test_postclose_skips_research_extension_when_update_fails(tmp_path):
+    result, trace, log = _run_postclose_fixture(tmp_path, update_status=1)
+
+    assert result.returncode != 0
+    assert "research_extension" not in trace
+    assert "research_extension skipped: market data update failed" in log
+
+
+def test_postclose_report_runs_after_research_extension_failure(tmp_path):
+    result, trace, log = _run_postclose_fixture(
+        tmp_path, research_extension_status=1,
+    )
+
+    assert result.returncode != 0
+    assert trace == [
+        "import", "postmarket", "update", "stock_names",
+        "research_extension", "report",
+    ]
+    assert "research_extension=1 report=0" in log
 
 
 def test_postclose_refuses_active_publish(tmp_path):
@@ -669,6 +714,7 @@ def test_paused_publish_cron_only_requests_an_audit_preview(tmp_path):
     scripts_dir.mkdir(parents=True)
     wrapper = live_dir / "run_publish_cron.sh"
     shutil.copy2(REPO_ROOT / "live_trading" / wrapper.name, wrapper)
+    _install_strategy_lock_fixture(live_dir, "main")
     trace = tmp_path / "publish-args.json"
     _write_executable(
         scripts_dir / "set_execution_state.py",
@@ -718,6 +764,7 @@ def test_publish_cron_fails_closed_for_an_unknown_execution_state(tmp_path):
     scripts_dir.mkdir(parents=True)
     wrapper = live_dir / "run_publish_cron.sh"
     shutil.copy2(REPO_ROOT / "live_trading" / wrapper.name, wrapper)
+    _install_strategy_lock_fixture(live_dir, "main")
     trace = tmp_path / "unexpected-publish.txt"
     _write_executable(
         scripts_dir / "set_execution_state.py",
@@ -781,6 +828,7 @@ def test_paused_publish_cron_rejects_unsafe_strategy_id_from_helper(tmp_path):
     scripts_dir.mkdir(parents=True)
     wrapper = live_dir / "run_publish_cron.sh"
     shutil.copy2(REPO_ROOT / "live_trading" / wrapper.name, wrapper)
+    _install_strategy_lock_fixture(live_dir, "main")
     trace = tmp_path / "unexpected-publish.txt"
     _write_executable(
         scripts_dir / "set_execution_state.py",
@@ -894,7 +942,7 @@ def test_publish_wrappers_preserve_explicit_confirmation_across_env_unset(
 def test_wrappers_are_configurable_and_default_to_real_system():
     for name in WRAPPERS + ["run_scheduler_cron.sh", "run_web_service.sh"]:
         text = (REPO_ROOT / "live_trading" / name).read_text(encoding="utf-8")
-        assert "alla_v2_top5d1f100_postclose_real_active" in text
+        assert "alla_v2_top5d1f100_tb382_postclose_real_active" in text
         assert ":-alla_v4_ladder_k1h5_postclose_real" not in text
         assert "LIVE_CONFIG_ID" in text
         assert "QLIB_LIVE_CONFIG_ID" in text
@@ -935,7 +983,7 @@ def test_crontab_uses_one_durable_scheduler_entry():
 
     assert commands == [
         "30 22 * * 1-5 /Users/yuxianqi/Project/qlib/live_trading/"
-        "run_scheduler_cron.sh alla_v2_top5d1f100_postclose_real_active"
+        "run_scheduler_cron.sh alla_v2_top5d1f100_tb382_postclose_real_active"
     ]
     assert "run_publish_catchup_cron.sh" not in text
 

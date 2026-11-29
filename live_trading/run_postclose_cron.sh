@@ -12,7 +12,15 @@ PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 export QLIB_LIVE_BUSINESS_DATE="${QLIB_LIVE_BUSINESS_DATE:-$(date +%Y-%m-%d)}"
 
 PYTHON="${QLIB_LIVE_PYTHON:-/opt/anaconda3/envs/qlib/bin/python}"
-CONFIG_ID="${1:-${LIVE_CONFIG_ID:-${QLIB_LIVE_CONFIG_ID:-alla_v2_top5d1f100_postclose_real_active}}}"
+CONFIG_ID="${1:-${LIVE_CONFIG_ID:-${QLIB_LIVE_CONFIG_ID:-alla_v2_top5d1f100_tb382_postclose_real_active}}}"
+
+# Keep one inherited kernel lock throughout the pipeline, including nested import.
+# --verify performs an actual flock/inode check; an environment flag is not proof.
+if [[ -z "${QLIB_STRATEGY_LOCK_FD:-}" ]]; then
+    exec "$PYTHON" "${SCRIPT_DIR}/scripts/with_strategy_lock.py" \
+        --config "$CONFIG_ID" -- bash "$0" "$@"
+fi
+"$PYTHON" "${SCRIPT_DIR}/scripts/with_strategy_lock.py" --config "$CONFIG_ID" --verify || exit $?
 
 mkdir -p "${SCRIPT_DIR}/logs"
 LOG_FILE="${SCRIPT_DIR}/logs/${CONFIG_ID}_postclose_cron.log"
@@ -76,13 +84,18 @@ run_stage stock_names \
 stock_names_status=$?
 
 if [[ "$update_status" -eq 0 ]]; then
+    run_stage research_extension \
+        "$PYTHON" "${SCRIPT_DIR}/scripts/append_exposure_research.py" \
+        --config "$CONFIG_ID"
+    research_extension_status=$?
     run_stage report \
         "${SCRIPT_DIR}/run_monitor_cron.sh" report "$CONFIG_ID"
     report_status=$?
 else
+    echo "research_extension skipped: market data update failed"
     echo "report skipped: market data update failed"
 fi
 
 # Keep the explicit values in the summary for incident diagnosis.
-echo "postclose summary: import=${import_status} postmarket=${postmarket_status} update=${update_status} stock_names=${stock_names_status} report=${report_status:-SKIPPED}"
+echo "postclose summary: import=${import_status} postmarket=${postmarket_status} update=${update_status} stock_names=${stock_names_status} research_extension=${research_extension_status:-SKIPPED} report=${report_status:-SKIPPED}"
 exit "$OVERALL_STATUS"

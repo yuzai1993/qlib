@@ -1,0 +1,448 @@
+{
+  "schema_version": 2,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/harness-state.json",
+  "plan": {
+    "schema_version": 2,
+    "campaign_id": "tb382-live-rule-20261128",
+    "anchor_exp_id": "topk-dropout/tb382-live-rule-20261128",
+    "idea": "Frozen live rule 5.3 assigns cap/5 to new stocks and rescales retained holdings proportionally, with band 0.05 and minimum adjustment 3000 yuan. Under live fees and one million initial cash, describe net returns, risk, exposure, concentration and cost against one actual-exposure-matched fixed account and fixed 100%. No threshold search, no model fitting, no promotion.",
+    "track": "all_a_strategy",
+    "direction": "phase-m-v1-bt",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128",
+    "baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "allowed_changes": [
+      "live_allocation_rule"
+    ],
+    "selection_rule": "historical_selection_window; descriptive frozen-rule diagnostic, no tuning or promotion",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "data_version": "2026-11-27",
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/frozen-study.json",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/inputs.json",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/live-rule.yaml",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/decisions.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/input-validation.json",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-validation.json",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+      "scripts/data_collector/tushare/st_daily.csv",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "qlib/contrib/strategy/market_exposure.py",
+      "qlib/backtest/exchange.py",
+      "backtest/scripts/evaluate/run_exposure_parity_backtest.py",
+      "backtest/scripts/evaluate/market_exposure_signals.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 3,
+      "max_no_new_evidence_rounds": 1,
+      "concurrency": 1
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/harness-plan.json",
+    "sha256": "57d1d9ce9849955eb0490d3a791e2fa768f29e5cf79106984dcaab14fad406d1",
+    "size": 4103
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/frozen-study.json",
+      "sha256": "420e6410215a4a85c66c93422366af21e30ea6ac7084c54df9125d9b3cd0ce01",
+      "size": 2178
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/inputs.json",
+      "sha256": "d43c20a530143cd8211ab01e7defa7dfa0137c81d5804d3d9048dc5938eb9664",
+      "size": 633
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/live-rule.yaml",
+      "sha256": "11953127d964204ae03f209875f03cbb5674988c8928dcd15a75d1301799018f",
+      "size": 2135
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+      "sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+      "size": 58346
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/decisions.csv.gz",
+      "sha256": "8b7247c0b58c17e57217a8e49e0574b88b0b7fa5f62b80fe804dcc8aa04e1b2f",
+      "size": 4062
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/input-validation.json",
+      "sha256": "365df595259c95dea9d7dc9ec514de42c30c421588be531bb92d3e79d8a19469",
+      "size": 4197
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-validation.json",
+      "sha256": "cb97bb7dade9a2c6ff26172b2b734ee7346a4066553090f95ab4ac407cff694f",
+      "size": 1611
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "dea4602a23a57a944be36a3d94d9b7d1dcca382f6b053b557244380e99a94003",
+      "size": 63833
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+      "sha256": "cfb9ea5f044e324e7071c4959a7598451bd20dd316c6c3f43aa2df96beb745e8",
+      "size": 162812
+    },
+    {
+      "path": "scripts/data_collector/tushare/st_daily.csv",
+      "sha256": "71fefb715471d2dd8b71002b9cb9efe71c1e699236651659ff0d6df842ab2fd0",
+      "size": 30339746
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "9cad67f88ab7ca6552878676c08320583ac26c866dfc6cf0dd6be7400543ae48",
+      "size": 44792
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "size": 8092
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    },
+    {
+      "path": "backtest/scripts/evaluate/run_exposure_parity_backtest.py",
+      "sha256": "fb08e00979e192dfd2883fc085e4a7668f2497603964bea0a0e106ac494c807a",
+      "size": 8996
+    },
+    {
+      "path": "backtest/scripts/evaluate/market_exposure_signals.py",
+      "sha256": "93fe22e33fd6c0b9fde9dffce699a9b37913a1bc37199e793ec1cbffa2991cc8",
+      "size": 3048
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "size": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "sha256": "d38e4241b143fc80c98e9c9e166d7ed4cfa3e976d2662b3f631a10f5d007a413",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "sha256": "d81e21005cb12347d652f0acd15f687dd4ec0148a41c4640687d5e544a376133",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "sha256": "d779d49d78faf26aefd9ae20a15e21847ab1f7e6271c7b5fe1c4d36a704cb161",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "sha256": "009d438d41fb9cb087261baf7debf1ef07d2b1c7600c7b55b4ac9450cdb7c05c",
+      "size": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+      "sha256": "28e24567153d1e7ca0c6a3693579c4dafe222f55f2a9f336d712092ed9d56de7",
+      "size": 310582
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "14f3bddb4e5b5257a0869e0140224d25d1c1e52671d748314e0b43a4fe30a90a",
+      "size": 12415
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "d10dcea7e23d905c1fcfd25c841d368e3e1662fa3489dbd43dc8754129c4fcba",
+      "size": 64550
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "0fd45a20651eede9ad4f9de8ffb83eb03025f7df4347e90e8e53cfd621b8db39",
+      "size": 69317
+    }
+  ],
+  "baseline_sha256": "8db514bd7a5c66eb8d48e5d6997c68bb9b886bd822c3a8faf33aa0fef1b4d55b",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1795878745.0552661,
+  "deadline": 1795889545.0552661,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/tb382-live-rule-20261128": {
+      "exp_id": "topk-dropout/tb382-live-rule-20261128",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128",
+      "round": 1,
+      "hypothesis": "Frozen live rule 5.3 assigns cap/5 to new stocks and rescales retained holdings proportionally, with band 0.05 and minimum adjustment 3000 yuan. Under live fees and one million initial cash, describe net returns, risk, exposure, concentration and cost against one actual-exposure-matched fixed account and fixed 100%. No threshold search, no model fitting, no promotion.",
+      "changed_axis": "live_allocation_rule",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/frozen-study.json",
+          "sha256": "420e6410215a4a85c66c93422366af21e30ea6ac7084c54df9125d9b3cd0ce01",
+          "size": 2178
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/live-rule.yaml",
+          "sha256": "11953127d964204ae03f209875f03cbb5674988c8928dcd15a75d1301799018f",
+          "size": 2135
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "tb382-live-rule-20261128/topk-dropout/tb382-live-rule-20261128/a1",
+          "outcome": "failed",
+          "started_at": 1795878747.00366,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/private/tmp/qlib-exposure-20261128-5mZ5rg/research/run_study.py"
+          ],
+          "finished_at": 1795879074.582083,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/dynamic-failure.json",
+              "sha256": "0bc5f2efb70b94d2f5aa353e97981f03209a7bd21c25e1c52390f88ec0611bae",
+              "size": 2001
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/technical-repair-blocked.json",
+              "sha256": "52bd495d07a18b675e4fd05761b97a7d43463c6e6ef35cf0f9aeec79ec24ba9f",
+              "size": 1400
+            }
+          ],
+          "reason": "Historical suspended holding has no execution close; first account stopped. Source repair passed unit tests, but frozen-input drift blocks a technical rerun. No full-period metrics.",
+          "registered": {
+            "event_sha256": "3fec8f15a1f508132f87928e419895861e4d864d5ae5796809bfe252e841cfc8",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/reports/detail.html",
+              "sha256": "100c031783e9fbf5ae5270c7738072a1986ff4ffedacb6163359f1d65b29fb08",
+              "size": 1966
+            },
+            {
+              "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+              "sha256": "bd2f0a71356e951d1960347150b1194e04606028ba149b3588c1d0b58fcc149b",
+              "size": 21471
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "No full-period account result. Initial run failed on a suspended held stock with no execution close. 50 quick tests passed after safe blocking repair; strict historical breadth test still exceeds tolerance on one day, although all trend and exposure states match.",
+      "interpretation": "Technical failure and frozen-source drift; not a rejected investment hypothesis. Keep original input contract, first failure and repair evidence. No threshold changes or promotion.",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "execution_blocked"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/harness-cleanup.json",
+      "sha256": "79c59913d2e2ea908f5c41b36fde410b0c0ecad05d87c4baa58ca5b5cf607ca1",
+      "size": 611
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1795878745.696801,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/tb382-live-rule-20261128",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128",
+        "round": 1,
+        "changed_axis": "live_allocation_rule",
+        "hypothesis": "Frozen live rule 5.3 assigns cap/5 to new stocks and rescales retained holdings proportionally, with band 0.05 and minimum adjustment 3000 yuan. Under live fees and one million initial cash, describe net returns, risk, exposure, concentration and cost against one actual-exposure-matched fixed account and fixed 100%. No threshold search, no model fitting, no promotion.",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/frozen-study.json",
+          "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/live-rule.yaml"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1795878747.003662,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/tb382-live-rule-20261128",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/private/tmp/qlib-exposure-20261128-5mZ5rg/research/run_study.py"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1795879074.5820851,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/tb382-live-rule-20261128",
+        "outcome": "failed",
+        "reason": "Historical suspended holding has no execution close; first account stopped. Source repair passed unit tests, but frozen-input drift blocks a technical rerun. No full-period metrics.",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/dynamic-failure.json",
+          "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/technical-repair-blocked.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1795879209.4399529,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/tb382-live-rule-20261128"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1795879209.595375,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/tb382-live-rule-20261128"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1795879209.8030741,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "No full-period account result. Initial run failed on a suspended held stock with no execution close. 50 quick tests passed after safe blocking repair; strict historical breadth test still exceeds tolerance on one day, although all trend and exposure states match.",
+        "interpretation": "Technical failure and frozen-source drift; not a rejected investment hypothesis. Keep original input contract, first failure and repair evidence. No threshold changes or promotion.",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1795879209.846252,
+      "event": {
+        "type": "stop",
+        "reason": "execution_blocked"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1795879342.834667,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1795879343.0033238,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "jobs": {},
+  "checksum": "2f331df4576d073570c437757f53b2b17ac9c46243ac3cc07d7d49fbad4f9a8f"
+}

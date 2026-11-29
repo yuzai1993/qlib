@@ -6,21 +6,27 @@
 }(typeof globalThis === 'undefined' ? null : globalThis, function () {
     'use strict';
     function createChartManager(resizeTarget) {
-        let activeChart = null;
+        let activeCharts = [];
         resizeTarget.addEventListener('resize', () => {
-            if (activeChart) activeChart.resize();
+            activeCharts.forEach(chart => chart.resize());
         });
         return {
             replace(chart) {
-                if (activeChart && activeChart !== chart) activeChart.dispose();
-                activeChart = chart || null;
-                return activeChart;
+                return this.replaceAll(chart ? [chart] : []);
+            },
+            replaceAll(charts) {
+                const next = [...charts].filter(Boolean);
+                activeCharts.forEach(chart => {
+                    if (!next.includes(chart)) chart.dispose();
+                });
+                activeCharts = next;
+                return activeCharts[activeCharts.length - 1] || null;
             },
             clear() {
-                if (activeChart) activeChart.dispose();
-                activeChart = null;
+                activeCharts.forEach(chart => chart.dispose());
+                activeCharts = [];
             },
-            current() { return activeChart; },
+            current() { return activeCharts[activeCharts.length - 1] || null; },
         };
     }
     function createNavigationTracker() {

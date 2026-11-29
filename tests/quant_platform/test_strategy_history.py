@@ -6,6 +6,7 @@ from pathlib import Path
 import pytest
 
 from quant_platform.research import ResearchCatalog
+from tests.quant_platform.catalog_contract import assert_current_registry_contract
 from tests.quant_platform.test_strategy_groups import setup_group
 
 
@@ -59,13 +60,24 @@ def test_history_keeps_different_member_historical_baselines_separate_from_group
     assert group['strategy_history']['baseline']['scope'] == 'group_control'
 
 
-def test_real_history_covers_all_eight_rows_and_preserves_registry_and_versions():
+def test_real_history_keeps_original_groups_and_preserves_registry_and_versions():
     root = Path(__file__).resolve().parents[2]
     registry = root / 'backtest/experiments/registry.jsonl'
     before = registry.read_bytes()
     snapshot = ResearchCatalog(root).snapshot()
+    assert_current_registry_contract(root, snapshot)
     history = {r['id']: r for r in snapshot['experiment_records'] if r['kind'] == 'strategy'}
-    assert len(history) == 8
+    assert {
+        'baseline/phase-m-v1-bt-v1',
+        'regime-adapt/m0h20es-all-ladder-k5h5-bt',
+        'regime-adapt/m0h20rankices-all-ladder-k3h5-e20260830-bt',
+        'strategy-group/v2-top25-force100',
+        'strategy-group/v2-top5-300k-risk',
+        'strategy-group/v2-top5-hold-force100',
+        'strategy-group/v4-cohort-force100-refill',
+        'strategy-group/v4-topk-drop-grid',
+    } <= history.keys()
+    assert all('strategy_history' in record for record in history.values())
     top5 = history['strategy-group/v2-top5-hold-force100']
     assert [p['display_version'] for p in top5.get('strategy_history', {}).get('promotions', [])] == ['s2', 's3', 's5']
     assert top5['strategy_history']['baseline']['display_version'] == 's2'
@@ -75,7 +87,7 @@ def test_real_history_covers_all_eight_rows_and_preserves_registry_and_versions(
     assert first['promotions'][0]['label'] == 'Top5换1·持1'
     assert history['regime-adapt/m0h20es-all-ladder-k5h5-bt']['strategy_history']['baseline']['display_version'] == 's2'
     assert history['regime-adapt/m0h20rankices-all-ladder-k3h5-e20260830-bt']['strategy_history']['baseline']['display_version'] == 's4'
-    assert len(snapshot['benchmarks']) == 9
+    assert {r['version'] for r in snapshot['benchmarks'] if r['kind'] == 'strategy'} == {'v1', 'v2', 'v3', 'v4', 'v5'}
     assert next(r for r in snapshot['benchmarks'] if r['kind'] == 'strategy' and r['current'])['version'] == 'v5'
     assert registry.read_bytes() == before
     assert all('strategy_history' not in r for r in [*snapshot['records'], *snapshot['benchmarks']])

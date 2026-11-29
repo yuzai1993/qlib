@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from quant_platform.research import ResearchCatalog
+from tests.quant_platform.catalog_contract import assert_current_registry_contract
 from tests.quant_platform.test_historical_baseline_sources import archived_baseline
 
 
@@ -91,12 +92,12 @@ def test_output_marker_requires_a_real_matching_benchmark(tmp_path, ref, version
 def test_real_benchmark_v1_is_restored_and_study_marks_its_output():
     root = Path(__file__).resolve().parents[2]
     snapshot = ResearchCatalog(root).snapshot()
-    assert len(snapshot["records"]) == 23
+    assert_current_registry_contract(root, snapshot)
     v1 = next(r for r in snapshot["benchmarks"] if r["id"] == "regime-adapt/m0-h20-label-v4")
     assert v1["version"] == "v1" and v1["metrics"]["net_ann"] == .2933431911523481
     assert "499" in v1["model_profile"]["early_stopping"]
     assert not v1["current"]
-    assert {r["version"] for r in snapshot["benchmarks"] if r["kind"] == "model"} == {"v1", "v2", "v3", "v4"}
+    assert {r["version"] for r in snapshot["benchmarks"] if r["kind"] == "model"} == {"v1", "v2", "v3", "v4", "v5"}
     study = next(r for r in snapshot["records"] if r["id"] == "regime-adapt/m0-label-k123-h2345")
     assert study["benchmark_outputs"] == [{"ref": v1["id"], "version": "v1", "available": True}]
     assert study["core_results"]["records"][-1]["metrics"]["net_ann"] == .2969937650578606

@@ -4,7 +4,7 @@
 const content = document.getElementById('content');
 const chartManager = MonitorRuntime.createChartManager(window);
 const navigationTracker = window.PlatformNavigation;
-const monitorPages = ['dashboard', 'batches', 'predictions'];
+const monitorPages = ['dashboard', 'batches', 'predictions', 'exposure'];
 const ledgerStorageKey = 'qlib.monitor.ledger';
 const ledgerSelect = document.getElementById('monitor-ledger');
 const ledgerControl = document.getElementById('monitor-ledger-control');
@@ -262,8 +262,10 @@ async function toggleBatchDetail(batchId, token) {
                         ? ` ${fmtNum(f.filled_qty)}@${f.avg_price?.toFixed(2) ?? '—'}`
                         : '');
             }
-            const deferredBuy = o.side === 'BUY' && o.price_type === 'CLOSE_AUCTION_TOPK_CASH_V1';
-            const targetAmt = deferredBuy ? '按可用现金分配' : (o.side === 'BUY' ? fmtMoney(o.target_value) : '—');
+            const exposureBuy = o.side === 'BUY' && o.price_type === 'CLOSE_AUCTION_TOPK_EXPOSURE_V1';
+            const deferredBuy = o.side === 'BUY' && (exposureBuy || o.price_type === 'CLOSE_AUCTION_TOPK_CASH_V1');
+            const targetAmt = exposureBuy ? `目标权重 ${validNumber(o.target_weight) ? fmtPct(o.target_weight) : '无记录'}`
+                : deferredBuy ? '按可用现金分配' : (o.side === 'BUY' ? fmtMoney(o.target_value) : '—');
             const quantity = deferredBuy ? '执行时计算' : fmtNum(o.quantity);
             html += `<tr>
                 <td>${esc(o.client_order_id)}</td>
@@ -648,11 +650,205 @@ window.predSearch = async function (page, token = predToken) {
 };
 
 
+/* ---------- 仓位信号：只展示账本审计，不在浏览器计算信号 ---------- */
+
+const exposureValue = (value, format = fmtPct) => validNumber(value) ? format(value) : '无记录';
+const exposureText = value => value == null || value === '' ? '无记录' : esc(value);
+const exposureRegime = value => ({NORMAL: '正常', DEFENSIVE: '防守'}[value] || exposureText(value));
+const exposureField = (label, value) => `<div class="detail-item"><small>${label}</small>${value}</div>`;
+
+async function renderExposure(token) {
+    const [latest, history, research] = await Promise.all([
+        api('/exposure/latest'),
+        api('/exposure/history?limit=366'),
+        api('/exposure/research-series').catch(error => ({error: error.message})),
+    ]);
+    if (!navigationTracker.isCurrent(token)) return;
+    let html = '<h2>仓位信号</h2>';
+    const decision = latest?.decision;
+    const chartPanels = '<div class="panel"><h3>目标仓位</h3><div class="chart" id="exposure-chart-target" style="height:300px"></div></div>'
+        + '<div class="panel"><h3>20日市场广度</h3><div class="chart" id="exposure-chart-breadth" style="height:300px"></div></div>'
+        + '<div class="panel"><h3>全A等权净值</h3><div class="chart" id="exposure-chart-trend" style="height:300px"></div></div>';
+    if (!decision) {
+        html += '<div class="empty">当前账本暂无仓位信号。旧协议账本或尚未发布的策略可能没有记录。</div>';
+        html += chartPanels;
+    } else {
+    const d = decision, execution = latest.execution;
+    const critical = (validNumber(d.breadth_margin) && Math.abs(d.breadth_margin) < 0.005)
+        || (validNumber(d.trend_margin) && Math.abs(d.trend_margin) < 0.002);
+    html += `<div class="card-grid">
+        <div class="card"><div class="card-label">目标股票仓位 · ${exposureRegime(d.regime)}</div>
+            <div class="card-value">${exposureValue(d.target_exposure)}</div><div class="card-sub">模式 ${exposureText(d.mode)}</div></div>
+        <div class="card"><div class="card-label">20日市场广度</div><div class="card-value">${exposureValue(d.breadth20)}</div>
+            <div class="card-sub">广度阈值 ${exposureValue(d.breadth_threshold)}</div></div>
+        <div class="card"><div class="card-label">等权净值 / 60日均线</div><div class="card-value">${exposureValue(d.ew_nav_to_ma60, fmtNav)}</div>
+            <div class="card-sub">趋势余量 ${exposureValue(d.trend_margin)}</div></div>
+        <div class="card"><div class="card-label">收盘数据覆盖率</div><div class="card-value">${exposureValue(d.close_coverage_ratio)}</div>
+            <div class="card-sub">行情日历 ${exposureText(d.data_calendar_last)}</div></div></div>`;
+    if (critical) html += '<div class="notice warning">临界：指标接近趋势或广度阈值，数据修订可能改变档位判断。</div>';
+    html += chartPanels;
+    html += `<div class="panel"><h3>决策与恢复窗口</h3><div class="detail-grid">
+        ${exposureField('信号日', exposureText(d.signal_date))}
+        ${exposureField('执行日', exposureText(d.trade_date))}
+        ${exposureField('信号规则', exposureText(d.policy_id))}
+        ${exposureField('仓位分配规则', exposureText(d.allocation_id))}</div>
+        <p class="subtitle">最近3个收盘，按旧 → 新排列；任一弱市维持防守，连续3个非弱市恢复正常。</p>
+        <div class="exposure-window">${Array.from({length: 3}, (_, index) => {
+            const weak = Array.isArray(d.raw_weak_window) ? d.raw_weak_window[index] : null;
+            return `<span data-weak-close="${index}" class="badge ${weak === true ? 'badge-warn' : weak === false ? 'badge-ok' : 'badge-neutral'}">${weak === true ? '弱市' : weak === false ? '非弱市' : '无记录'}</span>`;
+        }).join(' <span aria-hidden="true">→</span> ')}</div>
+        ${d.override_reason ? `<div class="notice warning">人工覆盖原因：${exposureText(d.override_reason)}</div>` : ''}</div>`;
+    html += `<div class="detail-grid"><div class="panel"><h3>趋势指标</h3><div class="detail-grid">
+        ${exposureField('全A等权净值', exposureValue(d.ew_nav, fmtNav))}
+        ${exposureField('60日均线', exposureValue(d.ew_ma60, fmtNav))}
+        ${exposureField('净值 / 均线', exposureValue(d.ew_nav_to_ma60, fmtNav))}
+        ${exposureField('趋势余量', exposureValue(d.trend_margin))}</div></div>
+        <div class="panel"><h3>广度指标</h3><div class="detail-grid">
+        ${exposureField('收盘高于20日均线', exposureValue(d.above_count, fmtNum))}
+        ${exposureField('合格股票数', exposureValue(d.eligible_count, fmtNum))}
+        ${exposureField('广度 / 阈值', `${exposureValue(d.breadth20)} / ${exposureValue(d.breadth_threshold)}`)}
+        ${exposureField('广度余量', exposureValue(d.breadth_margin))}</div></div></div>`;
+    html += `<div class="panel"><h3>数据与执行对照</h3><div class="detail-grid">
+        ${exposureField('有效收盘数 / 前一交易日', `${exposureValue(d.close_count, fmtNum)} / ${exposureValue(d.previous_close_count, fmtNum)}`)}
+        ${exposureField('行情日历最后日期', exposureText(d.data_calendar_last))}`;
+    if (execution) {
+        const broker = execution.source === 'broker_account_snapshot';
+        html += exposureField(broker ? '券商快照实际股票仓位' : '账本估值股票仓位', exposureValue(execution.actual_exposure));
+        html += exposureField('对照目标仓位', exposureValue(d.target_exposure));
+        html += exposureField('快照日期', exposureText(execution.date));
+        html += exposureField('快照来源', broker ? `券商快照 · ${exposureText(execution.batch_id)}` : '账本估值快照');
+        html += '</div>';
+        if (!execution.aligned) html += `<div class="notice warning">日期未对齐：快照为 ${exposureText(execution.date)}，目标用于 ${exposureText(d.trade_date)}。该快照不能证明目标执行日的成交结果。</div>`;
+        else if (!broker) html += '<div class="notice">当前展示账本估值，尚无对应日期的可用券商快照。</div>';
+    } else html += '</div><div class="notice">执行快照无记录，暂不能核对实际股票仓位。</div>';
+    html += '</div><h3>最近仓位信号</h3>';
+    if (!history?.length) html += '<div class="empty">历史无记录</div>';
+    else {
+        html += '<div class="table-wrap"><table><thead><tr><th>信号日</th><th>执行日</th><th>模式</th><th>档位</th><th>目标仓位</th><th>广度</th><th>趋势余量</th></tr></thead><tbody>';
+        history.forEach((row, index) => {
+            const changed = history[index + 1] && row.regime !== history[index + 1].regime;
+            html += `<tr${changed ? ' class="current-row" data-regime-change="true"' : ''}>
+                <td>${exposureText(row.signal_date)}</td><td>${exposureText(row.trade_date)}</td><td>${exposureText(row.mode)}</td>
+                <td>${exposureRegime(row.regime)}${changed ? ' <span class="badge badge-teal">切换</span>' : ''}</td>
+                <td>${exposureValue(row.target_exposure)}</td><td>${exposureValue(row.breadth20)}</td><td>${exposureValue(row.trend_margin)}</td></tr>`;
+        });
+        html += '</tbody></table></div>';
+    }
+    }
+    content.innerHTML = html;
+    drawExposureCharts(research);
+}
+
+function mapByDate(dates, values) {
+    const table = new Map();
+    (dates || []).forEach((date, index) => table.set(date, values[index] ?? null));
+    return table;
+}
+
+function alignSeries(axis, table) {
+    return axis.map(date => {
+        if (!table.has(date)) return null;
+        const value = table.get(date);
+        return validNumber(value) ? Number(value) : null;
+    });
+}
+
+function exposureStartValue(axis) {
+    if (!axis.length) return null;
+    const end = axis.at(-1);
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(end);
+    if (!m) return axis[0];
+    const year = Number(m[1]) - 2;
+    const month = m[2];
+    const day = (m[3] === '29' && month === '02') ? '28' : m[3];
+    const start = `${String(year).padStart(4, '0')}-${month}-${day}`;
+    return axis.find(date => date >= start) || axis[0];
+}
+
+function exposureResearchError() {
+    chartManager.clear();
+    for (const id of ['exposure-chart-target', 'exposure-chart-breadth', 'exposure-chart-trend']) {
+        const el = document.getElementById(id);
+        if (el) el.innerHTML = '<div class="empty">研究对照曲线暂不可用</div>';
+    }
+}
+
+function buildExposureSeries(research, axis, leftKey) {
+    const researchTable = mapByDate(research.dates, research[leftKey]);
+    const benchmarkTable = mapByDate(research.dates, research.benchmark_nav);
+    const benchmarkName = research.benchmark_name || '中证全指';
+    return [
+        {name: '研究对照', type: 'line', connectNulls: false, showSymbol: false,
+            lineStyle: {width: 2}, data: alignSeries(axis, researchTable)},
+        {name: benchmarkName, type: 'line', yAxisIndex: 1, connectNulls: false,
+            showSymbol: false, lineStyle: {width: 1.5, type: 'dashed'},
+            data: alignSeries(axis, benchmarkTable)},
+    ];
+}
+
+function drawExposureChart(el, axis, series, extraSeries) {
+    const allSeries = extraSeries ? [...series, ...extraSeries] : series;
+    if (!window.echarts) {
+        const leftSeries = allSeries.filter(s => s.yAxisIndex !== 1)
+            .map(s => ({name: s.name, data: s.data}));
+        window.PlatformHelpers.lineChart(el, axis, leftSeries);
+        const notice = document.createElement('div');
+        notice.className = 'notice';
+        notice.textContent = '中证全指需要 ECharts';
+        el.append(notice);
+        return null;
+    }
+    const chart = echarts.init(el);
+    const startValue = exposureStartValue(axis);
+    chart.setOption({
+        backgroundColor: 'transparent',
+        tooltip: {trigger: 'axis', valueFormatter: v => v == null ? '—' : Number(v).toFixed(4)},
+        legend: {data: allSeries.map(s => s.name), top: 0},
+        grid: {left: 60, right: 60, top: 36, bottom: 50},
+        xAxis: {type: 'category', data: axis},
+        yAxis: [{type: 'value', scale: true, axisLabel: {formatter: v => Number(v).toFixed(2)}},
+            {type: 'value', scale: true, axisLabel: {formatter: v => Number(v).toFixed(2)}}],
+        dataZoom: [{type: 'inside', startValue, endValue: axis.at(-1)},
+            {type: 'slider', startValue, endValue: axis.at(-1)}],
+        series: allSeries,
+    });
+    return chart;
+}
+
+function drawExposureCharts(research) {
+    if (!research || research.error || !Array.isArray(research.dates) || !research.dates.length) {
+        return exposureResearchError();
+    }
+    const axis = [...(research.dates || [])];
+    if (!axis.length) return exposureResearchError();
+    chartManager.clear();
+    const targetEl = document.getElementById('exposure-chart-target');
+    const breadthEl = document.getElementById('exposure-chart-breadth');
+    const trendEl = document.getElementById('exposure-chart-trend');
+    const threshold = validNumber(research.breadth_threshold) ? Number(research.breadth_threshold) : 0.4;
+    const thresholdSeries = {name: '广度阈值', type: 'line', connectNulls: false, showSymbol: false,
+        lineStyle: {width: 1, type: 'dashed'}, data: axis.map(() => threshold)};
+    const charts = [];
+    if (targetEl) charts.push(drawExposureChart(targetEl, axis, buildExposureSeries(research, axis, 'target_exposure')));
+    if (breadthEl) charts.push(drawExposureChart(breadthEl, axis, buildExposureSeries(research, axis, 'breadth20'), [thresholdSeries]));
+    if (trendEl) {
+        const ma60Series = {name: '60日均线', type: 'line', connectNulls: false, showSymbol: false,
+            lineStyle: {width: 1.5, type: 'dashed'},
+            data: alignSeries(axis, mapByDate(research.dates, research.ew_ma60))};
+        charts.push(drawExposureChart(trendEl, axis, buildExposureSeries(research, axis, 'ew_nav'), [ma60Series]));
+    }
+    const liveCharts = charts.filter(Boolean);
+    liveCharts.forEach(chart => { chart.group = 'exposure-charts'; });
+    chartManager.replaceAll(liveCharts);
+    if (window.echarts && liveCharts.length) echarts.connect('exposure-charts');
+}
+
 window.PlatformMonitor = {
-    pages: {dashboard: monitorPage(renderDashboard), batches: monitorPage(renderBatches), predictions: monitorPage(renderPredictions)},
+    pages: {dashboard: monitorPage(renderDashboard), batches: monitorPage(renderBatches), predictions: monitorPage(renderPredictions), exposure: monitorPage(renderExposure)},
     clear() {
         chartManager.clear();
         ledgerControl.hidden = !monitorPages.includes(navigationTracker.currentPage());
     },
+    _chartManager: chartManager,
 };
 })();

@@ -2,6 +2,20 @@
 
 本说明用于 `alla_v2_top5d1f100_postclose_real`：v2 五种子模型，Topk5/drop1/hold1/跌出前100强卖，risk=1.0。QMT 与 relay 必须一起更新。当前版本为 QMT `2026-11-20-postclose-evidence-v1`、relay `2026-11-23-cleared-remark-v1`，能力包含 `snapshot-v1,topk-cash-v1,day-close-v1`；部署后须核对实际响应版本，不能以磁盘源码代替运行版本。
 
+### 仓位控制 relay 开发版本（2026-11-28）
+
+仓库 `clipboard_auto.py` 的新版本为 `2026-11-28-topk-exposure-v1`，同时接受旧 `CLOSE_AUCTION_TOPK_CASH_V1` 和新 `CLOSE_AUCTION_TOPK_EXPOSURE_V1`。此处记录代码能力，**不代表 Windows 已部署或调度已切换**；部署验收记录须另行保存。新版本仍使用现有 QMT `snapshot-v1` / `topk-cash-v1` 能力，新增预算逻辑只在外部 relay；本次无需改变 QMT 内置订单接口。
+
+新协议每笔订单共享 `max_positions` 与 `exposure_cap`，`cash_risk_degree` 为 0。新买和 `exposure_topup` 加仓订单的 `quantity`、`target_value` 均为 0，携带 `target_weight`（该股目标**总**权重）；`exposure_trim` 卖单携带最终减仓股数。不要手工把权重订单改成金额、把减仓改成全卖，或让文件桥 `qmt_signal_bridge.py` 执行新价型；文件桥保持拒绝。
+
+时段不变：14:55:00 开始卖出，14:57:05 等全部卖单终态后计算买入，14:59:00 停止新增买入。relay 请求买单股票及**全部实际持仓**的报价；持仓市值为股数乘新鲜 `last`，不用券商缓存的市值字段。单股需求为 `target_weight × (可用现金 + 实时持仓市值) − 当前持仓市值`。所有买单按现金及总仓位剩余额度同比例缩减，另留 `0.0006 × 总资产 + 2 × 5 × 候选笔数` 的费用缓冲。减仓未成交仍占用额度，加仓必须仍有持仓；缺失、过期或未来报价阻止买入。每笔尚未送达 QMT 的冻结买单还会核对当前仓位额度与已预留的未成交买单。
+
+新协议仍保存原 `cash_plan`、快照、数量、限价及请求号。重启用保存快照确定性重算计划，任何不一致都拒绝继续；已提交请求只重发原请求。不得删 state、换编号或人为修改计划恢复执行。
+
+部署顺序：先更新 Windows 实际任务 Actions 指向目录中的 `clipboard_auto.py`，保留其 `output/state` 和全部执行证据；核对源码 SHA-256 和新 `RELAY_SOURCE_VERSION`，离线加载新旧价型 fixture。SSH 不能做剪贴板往返，不得用 `auto --check` 绑定尚未替换的周一批次。2026-11-28 已把任务目录更新为 `2026-11-28-topk-exposure-v1`，并把 11-30 未认领的 `_001` 换成新协议 `_002`。
+
+回退切回旧 Mac YAML 后仍使用兼容双协议的新 relay，沿用最新账本和已有 journal；旧协议靠每日换股逐渐回满。不得人工补仓或自动一次性拉满。
+
 2026-11-09 外部 relay 修复版为 `2026-11-09-quote-retry-v1`，更新 `clipboard_auto.py` 和 `clipboard_relay.py`；本次无需修改 QMT 编辑器源码。操作者提供的计划任务 Action 已确认实际运行目录为 `D:\qmt_bridge\strategy\bt_v5_clipboard_20261030`，下文独立目录安装示例不是这台机器的当前路径。更新必须以任务的 `Actions` 为准。
 
 ### Windows SSH 管理与通信恢复（2026-11-18）

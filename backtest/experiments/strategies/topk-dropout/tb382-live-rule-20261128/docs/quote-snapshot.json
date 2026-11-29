@@ -1,0 +1,22 @@
+{
+  "rows": 7330686,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "sha256": "eeaa190f2741d5d5558a7dd46924fc9131e0e12af7b247f912a32baece49ac42",
+  "data_version": "2026-11-27",
+  "fees": {
+    "freq": "day",
+    "deal_price": "close",
+    "limit_threshold": "market_cn",
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "basis": "Five direct Qlib accounts, zero fits, no new MLflow files, platform result dry-run had no deletion candidates. Task-only temporary directory removed after source snapshot.",
+  "validation": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/validation.json",
+    "sha256": "5ccbb1ba32b713d22e25f8305672ac7502e17a68f7575ca63b8bf660972bc48b",
+    "size": 1152
+  },
+  "dry_run": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/result-cleanup.json",
+    "sha256": "09eae89d1812c2f5e316f947c7bc711b4e9f6ca13eac1e210d7811a8c2f8b3b3",
+    "size": 52669
+  },
+  "temporary_ownership": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/temporary-ownership.json",
+    "sha256": "35d4510ae4c568ccd30982b38eb06b190aa139f0608b86cd68ef78143b39cb4a",
+    "size": 2278
+  }
+}

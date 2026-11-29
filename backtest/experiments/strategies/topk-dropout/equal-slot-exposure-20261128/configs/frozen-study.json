@@ -1,0 +1,73 @@
+{
+  "data_version": "2026-11-27",
+  "score_version": "2026-11-26",
+  "period": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "axis": "allocation_rule",
+  "policy": {
+    "normal": 1.0,
+    "defensive": 0.382,
+    "breadth_threshold": 0.4,
+    "recovery_closes": 3,
+    "rebalance_band": 0.0,
+    "min_trade_value": 0.0
+  },
+  "arms": {
+    "slots": {
+      "allocation": "equal_slot",
+      "normal": 1.0,
+      "defensive": 0.382
+    },
+    "overlay": {
+      "allocation": "research_overlay",
+      "normal": 1.0,
+      "defensive": 0.382
+    }
+  },
+  "primary": "slots",
+  "initial_cash": 1000000,
+  "fees": {
+    "source": "live_trading/configs/alla_v2_top5d1f100_postclose_real_active.yaml",
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "note": "Current production fees. Not s5 research fees 0.00021/0.00071. User 2026-11-28 required live-fee alignment for this verification."
+  },
+  "base_stock_selection": "Exact v2/s5 signal/top5/drop1/hold1/f100; base strategy risk_degree=0.90 is used only for the overlay parent sizing path. Equal-slot discards that cash sizing and assigns cap/N to each new name.",
+  "formula": "Weak = EW market NAV below 60-session MA AND share of eligible stocks above their own MA20 strictly below 40%. Any weak close cuts the target at the next close. Restore after three consecutive non-weak closes. Initialize in normal mode.",
+  "question": "Under frozen 100%/38.2% trend-breadth recovery-3 and live production fees, does equal-slot target-weight allocation reduce single-name concentration versus the research overlay, and how do net CAGR/Sharpe/drawdown change?",
+  "selection": "Report slots vs overlay vs each independently matched constant-exposure account vs constant 100%. Compare full-window net CAGR, Sharpe, max drawdown, actual mean exposure, and concentration (share of days with max weight > 40% of NAV; share of days where the largest name is > 50% of stock book). Descriptive historical evidence only; no threshold search or promotion.",
+  "bank_windows": {
+    "prior_full": [
+      "2020-08-03",
+      "2026-11-20"
+    ],
+    "november_old": [
+      "2026-11-06",
+      "2026-11-20"
+    ],
+    "new4": [
+      "2026-11-23",
+      "2026-11-26"
+    ],
+    "summer": [
+      "2026-05-12",
+      "2026-07-20"
+    ],
+    "autumn": [
+      "2026-08-18",
+      "2026-11-20"
+    ]
+  },
+  "budget": "One scientific allocation candidate (equal-slot) plus the research overlay rerun on the same live fees, two exposure-matched fixed accounts and one constant-100 account. Maximum one matching correction per dynamic account to within 0.005 actual mean exposure. Zero fits. 3 hours, 1 concurrent account.",
+  "temporary_root": "/private/tmp/qlib-equal-slot-20261128"
+}

@@ -1,5 +1,7 @@
 # 全A Top5 生产实盘
 
+2026-11-28 23:57 已把 Mac 生产调度切到 `alla_v2_top5d1f100_tb382_postclose_real_active`（与 Top5 共用策略 ID 和账本，100%/38.2% 动态仓位，等槽新买+老仓等比）。周一 11-30 竞价批次已换成新协议 `_002`。旧 `alla_v2_top5d1f100_postclose_real_active` 仅作回退，不得双调度。Windows relay 运行版本须为 `2026-11-28-topk-exposure-v1`。验收与操作见 [仓位控制验收与切换](TB382_EXPOSURE_CUTOVER.md)。量化平台「仓位信号」页只读账本。
+
 2026-10-30已切换Mac生产调度到 `alla_v2_top5d1f100_postclose_real_active`：历史v2五种子模型、Topk5/drop1/hold1/跌出前100强卖、risk=1.0。实际策略ID为 `alla_v2_top5d1f100_postclose_real`，独立账本为 `live_trading/data/alla_v2_top5d1f100_postclose_real.db`，共享根为 `/Volumes/qmt_bridge`。交接现金244607元、空仓，原30万元资本与旧账本历史保留。
 
 现网复用 `com.yuxianqi.qlib-live-scheduler`，工作日20:00运行原有 postclose→publish→evening 流程，含回执导入、行情更新、日报及Server酱告警。安装不会立即运行。首次定时触发为10月30日20:00，生成下一开市日11月2日的信号；已经发布的1030新版002批次不重复生成。
@@ -14,13 +16,13 @@ Top5买单的“按可用现金分配”表示：卖单全部终态后，由Wind
 
 ```bash
 launchctl print gui/$(id -u)/com.yuxianqi.qlib-live-scheduler
-bash live_trading/run_import_cron.sh alla_v2_top5d1f100_postclose_real_active
-bash live_trading/run_monitor_cron.sh report alla_v2_top5d1f100_postclose_real_active
+bash live_trading/run_import_cron.sh alla_v2_top5d1f100_tb382_postclose_real_active
+bash live_trading/run_monitor_cron.sh report alla_v2_top5d1f100_tb382_postclose_real_active
 # 仅在查明阶段缺失、确认没有并发任务后人工恢复：
-bash live_trading/run_scheduler_cron.sh alla_v2_top5d1f100_postclose_real_active
+bash live_trading/run_scheduler_cron.sh alla_v2_top5d1f100_tb382_postclose_real_active
 ```
 
-部署与验证记录：`live_trading/logs/bt_v5_services_enabled_20261030.json`。原plist和本机环境文件的私有备份路径记录在其中。新版调度日志为 `live_trading/logs/alla_v2_top5d1f100_postclose_real_active_scheduler.{stdout,stderr}.log`。详细交接见 [BT v5切换记录](BT_V5_CUTOVER.md)。
+部署与验证记录：`live_trading/logs/exposure_control_20261128/`、`live_trading/logs/bt_v5_services_enabled_20261030.json`。调度日志为 `live_trading/logs/alla_v2_top5d1f100_tb382_postclose_real_active_scheduler.{stdout,stderr}.log`。详细交接见 [仓位控制验收与切换](TB382_EXPOSURE_CUTOVER.md) 与 [BT v5切换记录](BT_V5_CUTOVER.md)。
 
 当前 Top5 的 parity 配置在 `backtest/experiments/_shared/deployment-parity/alla_v2_top5d1f100_parity.yaml`。2026-10-31 整理后，保留的 parity 配置统一归入 `backtest/experiments/`，`backtest/configs/` 不再维护 parity；旧阶梯 K1 对照档位于 `backtest/experiments/_shared/deployment-parity/alla_v4_ladder_k1h5_parity.yaml`；CSI300、阶梯 K3 与两套 CSI1000 的对应 parity 已删除，相关 live 配置和账本仅作历史查阅，不能直接恢复发布。
 
@@ -187,7 +189,7 @@ postclose → publish → evening 的固定顺序补齐尚无回执的阶段；�
 `run_monitor_cron.sh report alla_v4_ladder_k1h5_postclose_real`。
 
 `run_postclose_cron.sh` 即使遇到导入、postmarket 或股票名称刷新告警也会继续后续步骤；
-行情更新失败时跳过日报。股票名称刷新到本地 SQLite，Web 页面只读本地数据。
+行情更新失败时跳过研究曲线续更和日报。股票名称刷新到本地 SQLite，Web 页面只读本地数据。
 该脚本在整个流水线期间持有 `.locks/<config>_postclose.lock`，并与发布任务双向锁检查；
 任一方向发现并发都失败关闭。
 

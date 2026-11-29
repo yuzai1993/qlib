@@ -8,6 +8,27 @@ import re
 import yaml
 
 from live_trading.modules.execution_profile import get_execution_profile
+from qlib.contrib.strategy.market_exposure import ALLOCATION_ID
+
+
+_POST_SELL_POLICIES = {"post_sell_cash_v1", "post_sell_exposure_v1"}
+_EXPOSURE_MODES = {"shadow", "enforce"}
+_EXPOSURE_REQUIRED_KEYS = (
+    "mode",
+    "policy_id",
+    "allocation_id",
+    "name_rule_re",
+    "trend_window",
+    "breadth_window",
+    "breadth_threshold",
+    "recovery_closes",
+    "normal_exposure",
+    "defensive_exposure",
+    "rebalance_band",
+    "min_trade_value",
+    "lookback_sessions",
+    "on_signal_failure",
+)
 
 
 _BASELINE_KEYS = {
@@ -73,6 +94,85 @@ def _validate_optional_environment_triad(live: dict) -> None:
         )
     if environment == "REAL" and live.get("default_mode") != "LIVE":
         raise ValueError("REAL broker_environment requires default_mode=LIVE")
+
+
+def _positive_int(value, name: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int) or value <= 0:
+        raise ValueError(f"exposure_control.{name} must be a positive integer")
+    return value
+
+
+def _finite_number(value, name: str):
+    if isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value):
+        raise ValueError(f"exposure_control.{name} must be a finite number")
+    return float(value)
+
+
+def _validate_exposure_control(config: dict, *, policy: str, risk_degree) -> None:
+    control = config.get("exposure_control")
+    if control is None:
+        if policy == "post_sell_exposure_v1":
+            raise ValueError("post_sell_exposure_v1 requires exposure_control")
+        return
+    if not isinstance(control, dict):
+        raise ValueError("exposure_control must be a mapping")
+    missing = [key for key in _EXPOSURE_REQUIRED_KEYS if key not in control]
+    extra = [key for key in control if key not in _EXPOSURE_REQUIRED_KEYS]
+    if missing:
+        raise ValueError(f"exposure_control missing keys: {', '.join(missing)}")
+    if extra:
+        raise ValueError(f"exposure_control unknown keys: {', '.join(extra)}")
+
+    mode = control["mode"]
+    if mode not in _EXPOSURE_MODES:
+        raise ValueError("exposure_control.mode must be shadow or enforce")
+    if policy == "post_sell_exposure_v1" and mode != "enforce":
+        raise ValueError("post_sell_exposure_v1 requires exposure_control.mode=enforce")
+    if mode == "shadow" and policy != "post_sell_cash_v1":
+        raise ValueError("exposure_control.mode=shadow requires post_sell_cash_v1")
+    if mode == "enforce" and policy != "post_sell_exposure_v1":
+        raise ValueError("exposure_control.mode=enforce requires post_sell_exposure_v1")
+
+    if not isinstance(control["policy_id"], str) or not control["policy_id"].strip():
+        raise ValueError("exposure_control.policy_id must be a non-empty string")
+    if control["allocation_id"] != ALLOCATION_ID:
+        raise ValueError(
+            f"exposure_control.allocation_id must be {ALLOCATION_ID}"
+        )
+    name_rule_re = control["name_rule_re"]
+    if not isinstance(name_rule_re, str) or not name_rule_re:
+        raise ValueError("exposure_control.name_rule_re must be a non-empty string")
+    try:
+        re.compile(name_rule_re)
+    except re.error as exc:
+        raise ValueError("exposure_control.name_rule_re is not a valid regex") from exc
+
+    _positive_int(control["trend_window"], "trend_window")
+    _positive_int(control["breadth_window"], "breadth_window")
+    _positive_int(control["recovery_closes"], "recovery_closes")
+    lookback = _positive_int(control["lookback_sessions"], "lookback_sessions")
+    if lookback < control["trend_window"] + control["recovery_closes"]:
+        raise ValueError(
+            "exposure_control.lookback_sessions must cover trend_window + recovery_closes"
+        )
+
+    threshold = _finite_number(control["breadth_threshold"], "breadth_threshold")
+    if not 0 < threshold < 1:
+        raise ValueError("exposure_control.breadth_threshold must be in (0, 1)")
+    normal = _finite_number(control["normal_exposure"], "normal_exposure")
+    defensive = _finite_number(control["defensive_exposure"], "defensive_exposure")
+    if not 0 <= defensive < normal <= 1:
+        raise ValueError("exposure_control requires 0 <= defensive_exposure < normal_exposure <= 1")
+    if float(risk_degree) != normal:
+        raise ValueError("strategy.risk_degree must equal exposure_control.normal_exposure")
+    band = _finite_number(control["rebalance_band"], "rebalance_band")
+    if not 0 <= band < 1:
+        raise ValueError("exposure_control.rebalance_band must be in [0, 1)")
+    min_trade = _finite_number(control["min_trade_value"], "min_trade_value")
+    if min_trade < 0:
+        raise ValueError("exposure_control.min_trade_value must be >= 0")
+    if control["on_signal_failure"] != "block":
+        raise ValueError("exposure_control.on_signal_failure must be block")
 
 
 def _validate_trading_config(config: dict) -> None:
@@ -178,24 +278,27 @@ def _validate_trading_config(config: dict) -> None:
         topk = strategy.get("topk")
         policy = strategy.get("execution_policy")
         if policy is not None:
-            if policy != "post_sell_cash_v1":
+            if policy not in _POST_SELL_POLICIES:
                 raise ValueError("unsupported strategy.execution_policy")
             if strategy.get("class") != "TopkDropoutStrategy" or profile.name != "CLOSE_AUCTION":
-                raise ValueError("post_sell_cash_v1 requires TopkDropoutStrategy and CLOSE_AUCTION")
+                raise ValueError(f"{policy} requires TopkDropoutStrategy and CLOSE_AUCTION")
             if isinstance(topk, bool) or not isinstance(topk, int) or topk <= 0:
-                raise ValueError("post_sell_cash_v1 requires positive integer topk")
+                raise ValueError(f"{policy} requires positive integer topk")
             maximum = strategy.get("max_positions")
             if isinstance(maximum, bool) or not isinstance(maximum, int) or maximum != topk:
                 raise ValueError("strategy.max_positions must equal topk")
             risk = strategy.get("risk_degree")
             if isinstance(risk, bool) or not isinstance(risk, (int, float)) or not 0 < risk <= 1:
-                raise ValueError("post_sell_cash_v1 risk_degree must be in (0, 1]")
+                raise ValueError(f"{policy} risk_degree must be in (0, 1]")
             if strategy.get("initial_buy_count") is not None:
-                raise ValueError("post_sell_cash_v1 requires initial_buy_count=None")
+                raise ValueError(f"{policy} requires initial_buy_count=None")
             if strategy.get("only_tradable") is not False or strategy.get("forbid_all_trade_at_limit") is not False:
-                raise ValueError("post_sell_cash_v1 requires the supported top/bottom tradability policy")
+                raise ValueError(f"{policy} requires the supported top/bottom tradability policy")
+            _validate_exposure_control(config, policy=policy, risk_degree=risk)
         elif strategy.get("max_positions") is not None:
             raise ValueError("strategy.max_positions requires execution_policy")
+        elif config.get("exposure_control") is not None:
+            raise ValueError("exposure_control requires strategy.execution_policy")
         force_rank = strategy.get("force_sell_rank")
         if force_rank is not None and (isinstance(force_rank, bool) or not isinstance(force_rank, int) or force_rank <= 0):
             raise ValueError("strategy.force_sell_rank must be a positive integer or None")

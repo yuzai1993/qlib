@@ -1,0 +1,29 @@
+{
+  "status": "implemented_and_unit_tested_but_relaunch_blocked",
+  "reason": "The frozen first attempt stopped on an absent execution close for a suspended holding. Correct live semantics block buys after already executed sells; absent prior closes block the entire publication day.",
+  "old_strategy_sha256": "9cad67f88ab7ca6552878676c08320583ac26c866dfc6cf0dd6be7400543ae48",
+  "repaired_strategy": {
+    "path": "qlib/contrib/strategy/signal_strategy.py",
+    "sha256": "5979c2277b42cc1978dba963e09d70ad7ec96f3439e89aad4c538a2ef226fcb4",
+    "size": 46007
+  },
+  "tests": {
+    "command": "/opt/anaconda3/envs/qlib/bin/python -m pytest tests/test_exposure_controlled_strategy.py tests/live_trading/test_market_exposure_loader.py tests/backtest/test_topk_dropout_selection.py -q -m not-slow",
+    "passed": 50,
+    "slow_deselected": 1,
+    "red_green": [
+      "test_missing_prior_close_fails_closed",
+      "test_missing_execution_quote_blocks_buys_after_other_sells"
+    ]
+  },
+  "retry_check": {
+    "exit_code": 2,
+    "stdout": "",
+    "stderr": "harness: input/policy drift: qlib/contrib/strategy/signal_strategy.py\n"
+  },
+  "contract_amended": false,
+  "research_retried": false,
+  "budget_reset": false,
+  "new_model_fits": 0,
+  "capability_gap": "The formal harness has no amend-inputs operation. Source repair fails its frozen input check, so no second scientific run was launched."
+}

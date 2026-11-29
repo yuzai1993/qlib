@@ -1,0 +1,50 @@
+{
+  "data_version": "2026-11-27",
+  "golden_decision_days": 1532,
+  "decision_mismatches": 0,
+  "trend_mismatches": 0,
+  "breadth_max_abs_difference": 0.0010762278214856424,
+  "breadth_required_tolerance": 0.001,
+  "breadth_tolerance_passed": false,
+  "worst_day": "2020-10-14",
+  "historical_revision_diagnosis": {
+    "date": "2020-10-14",
+    "historical_eligible": 3352,
+    "current_eligible": 3353,
+    "additional_current_eligible": [
+      "SH603278"
+    ],
+    "historical_above": 2040,
+    "current_above": 2037,
+    "current_prices_on_historical_pool_above": 2037
+  },
+  "temporary_market_frames": [
+    {
+      "path": "/private/tmp/qlib-exposure-20261128-5mZ5rg/research/closes.pkl",
+      "sha256": "5f926373c0c8a07056467fee40849592aba9b809f01502857979ede8ffb87491",
+      "size": 34849131
+    },
+    {
+      "path": "/private/tmp/qlib-exposure-20261128-5mZ5rg/research/eligible.pkl",
+      "sha256": "5f37d94cd0c9c9c4eb9d388b50ac04fa45bc51f684cdc147addab3ca25fc3df2",
+      "size": 9029299
+    }
+  ],
+  "market_sources": [
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/calendars/day.txt",
+      "sha256": "dea4602a23a57a944be36a3d94d9b7d1dcca382f6b053b557244380e99a94003",
+      "size": 63833
+    },
+    {
+      "path": "/Users/yuxianqi/.qlib/qlib_data/cn_data/instruments/all.txt",
+      "sha256": "cfb9ea5f044e324e7071c4959a7598451bd20dd316c6c3f43aa2df96beb745e8",
+      "size": 162812
+    },
+    {
+      "path": "scripts/data_collector/tushare/st_daily.csv",
+      "sha256": "71fefb715471d2dd8b71002b9cb9efe71c1e699236651659ff0d6df842ab2fd0",
+      "size": 30339746
+    }
+  ]
+}

@@ -12,6 +12,44 @@ from live_trading.modules.backtest_parity import (
 from live_trading.modules.live_config import load_live_config
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+def _exposure_configs():
+    live = load_live_config(REPO_ROOT / "live_trading/configs/alla_v2_top5d1f100_tb382_postclose_real_active.yaml", REPO_ROOT)
+    backtest = yaml.safe_load((REPO_ROOT / live["parity"]["backtest_config"]).read_text())
+    return live, backtest
+
+
+def test_exposure_parity_checks_frozen_contract_and_distinct_diagnostic_capital():
+    live, backtest = _exposure_configs()
+    assert backtest["backtest"]["account"] == 1000000
+    assert live["account"]["opening_cash"] == 300000
+    validate_backtest_parity(live, backtest)
+    backtest["parity"]["live_opening_account"] = 1
+    with pytest.raises(ParityError, match="live_opening_account"):
+        validate_backtest_parity(live, backtest)
+
+
+@pytest.mark.parametrize("key", ["mode", "policy_id", "allocation_id", "name_rule_re", "trend_window",
+    "breadth_window", "breadth_threshold", "recovery_closes", "normal_exposure", "defensive_exposure",
+    "rebalance_band", "min_trade_value", "lookback_sessions", "on_signal_failure"])
+@pytest.mark.parametrize("side", ["live", "backtest", "both"])
+def test_exposure_parity_requires_every_control_key(key, side):
+    live, backtest = _exposure_configs()
+    if side in ("live", "both"):
+        del live["exposure_control"][key]
+    if side in ("backtest", "both"):
+        del backtest["exposure_control"][key]
+    with pytest.raises(ParityError, match="exposure_control"):
+        validate_backtest_parity(live, backtest)
+
+
+def test_exposure_name_rule_must_match_model_universe():
+    live, backtest = _exposure_configs()
+    live["exposure_control"]["name_rule_re"] = "SH"
+    backtest["exposure_control"]["name_rule_re"] = "SH"
+    with pytest.raises(ParityError, match="name_rule_re"):
+        validate_backtest_parity(live, backtest)
 TOP5_LIVE_PATH = (
     REPO_ROOT / "live_trading/configs/alla_v2_top5d1f100_postclose_real_active.yaml"
 )

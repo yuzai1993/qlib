@@ -1,0 +1,33 @@
+{
+  "scientific_candidates": 1,
+  "dynamic_arms": 2,
+  "matched_fixed": 2,
+  "constant_full_reference": 1,
+  "account_jobs": 5,
+  "sessions_per_account": 1532,
+  "model_fits": 0,
+  "matching_corrections": 0,
+  "max_matched_actual_weight_difference": 0.004282314136269116,
+  "max_cash_NAV_fees_turnover_error_yuan": 7.948838174343109e-07,
+  "common_score_end": "2026-11-26",
+  "quote_snapshot": "2026-11-27",
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "account": 1000000
+  },
+  "registered": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/records/c680db05c4d07d1f2725e136fc2225736dcea89e2a7da13995cceacf22b39056.json",
+    "sha256": "c680db05c4d07d1f2725e136fc2225736dcea89e2a7da13995cceacf22b39056",
+    "size": 3476
+  },
+  "checks": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/reconciliation.json",
+    "sha256": "7407b5414ce883cdde6688868a198ed72fb8892f7c714007271605bdeb6b9a96",
+    "size": 3518
+  },
+  "verified_frozen_inputs": true,
+  "new_or_changed_mlflow_files": [],
+  "result_delete_candidates": []
+}

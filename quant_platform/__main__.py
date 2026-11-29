@@ -9,7 +9,7 @@ from pathlib import Path
 def build_parser():
     parser = argparse.ArgumentParser(description="量化研究平台（实盘监控、离线实验、分析档案统一服务）")
     parser.add_argument("--project-root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--live-config", default="alla_v2_top5d1f100_postclose_real_active")
+    parser.add_argument("--live-config", default="alla_v2_top5d1f100_tb382_postclose_real_active")
     parser.add_argument("--research-root", type=Path, help="研究源目录，默认使用 --project-root")
     parser.add_argument("--data-root", type=Path, help="分析目录集合，默认使用研究源的 backtest/diagnostics")
     parser.add_argument("--port", type=int, default=8090)

@@ -13,6 +13,7 @@ import math
 import os
 import re
 import sqlite3
+from dataclasses import asdict
 from datetime import datetime
 from contextlib import contextmanager
 from pathlib import Path
@@ -27,6 +28,7 @@ from live_trading.modules.execution_state import (
 from live_trading.modules.signal_schema import (
     FillEvent,
     GUARDED_TOPK_PRICE_TYPE,
+    EXPOSURE_TOPK_PRICE_TYPE,
     SchemaError,
     TERMINAL_FILL_STATUS,
     VALID_ACCOUNT_ENVIRONMENTS,
@@ -64,9 +66,11 @@ class LiveRecorder:
         opening_cash: float | None = None,
         opening_value_adjustment: float | None = None,
         read_only: bool = False,
+        strategy_id: str | None = None,
     ):
         self.db_path = Path(db_path)
         self.read_only = read_only
+        self.strategy_id = strategy_id or self.db_path.stem
         if self.read_only:
             if not self.db_path.is_file():
                 raise SchemaError(
@@ -287,6 +291,26 @@ class LiveRecorder:
                     priority INTEGER,
                     reason TEXT,
                     PRIMARY KEY (batch_id, client_order_id)
+                );
+
+                CREATE TABLE IF NOT EXISTS market_exposure_decisions (
+                    strategy_id TEXT NOT NULL,
+                    signal_date TEXT NOT NULL,
+                    trade_date TEXT NOT NULL,
+                    mode TEXT NOT NULL,
+                    policy_id TEXT NOT NULL,
+                    regime TEXT NOT NULL,
+                    target_exposure REAL NOT NULL,
+                    raw_weak_window TEXT NOT NULL,
+                    breadth20 REAL,
+                    ew_nav_to_ma60 REAL,
+                    eligible_count INTEGER,
+                    breadth_margin REAL,
+                    trend_margin REAL,
+                    data_calendar_last TEXT,
+                    audit_json TEXT NOT NULL DEFAULT '{}',
+                    computed_at TEXT NOT NULL,
+                    PRIMARY KEY (strategy_id, signal_date)
                 );
 
                 CREATE TABLE IF NOT EXISTS stock_names (
@@ -568,7 +592,8 @@ class LiveRecorder:
             self._backfill_broker_snapshot_imports(conn)
             self._migrate_composite_keys(conn)
             order_cols = {r["name"] for r in conn.execute("PRAGMA table_info(signal_orders)")}
-            for name, kind in (("max_positions", "INTEGER"), ("cash_risk_degree", "REAL")):
+            for name, kind in (("max_positions", "INTEGER"), ("cash_risk_degree", "REAL"),
+                               ("exposure_cap", "REAL"), ("target_weight", "REAL")):
                 if name not in order_cols:
                     conn.execute(f"ALTER TABLE signal_orders ADD COLUMN {name} {kind} NOT NULL DEFAULT 0")
 
@@ -997,6 +1022,60 @@ class LiveRecorder:
 
     # ---------- signal_orders（发布时写入，回执前可看执行计划）----------
 
+    def save_exposure_decision(self, decision, *, trade_date, mode, policy_id,
+                               data_calendar_last, strategy_id=None) -> None:
+        values = asdict(decision)
+        audit = values.pop("audit", {})
+        values.update(strategy_id=strategy_id or self.strategy_id, trade_date=trade_date,
+                      mode=mode, policy_id=policy_id, data_calendar_last=data_calendar_last)
+        values["raw_weak_window"] = json.dumps(values["raw_weak_window"], separators=(",", ":"))
+        values["audit_json"] = json.dumps(audit, sort_keys=True, allow_nan=False, separators=(",", ":"))
+        with self._conn() as conn:
+            conn.execute("BEGIN IMMEDIATE")
+            old = conn.execute(
+                "SELECT * FROM market_exposure_decisions WHERE strategy_id=? AND signal_date=?",
+                (values["strategy_id"], values["signal_date"]),
+            ).fetchone()
+            if old is not None:
+                if any(old[key] != value for key, value in values.items()):
+                    raise SchemaError("market exposure decision conflict; refusing revised inputs")
+                return
+            values["computed_at"] = datetime.now().astimezone().isoformat(timespec="seconds")
+            columns = ",".join(values)
+            marks = ",".join("?" for _ in values)
+            conn.execute(f"INSERT INTO market_exposure_decisions ({columns}) VALUES ({marks})", tuple(values.values()))
+
+    def get_exposure_decision(self, signal_date, *, strategy_id=None):
+        with self._conn() as conn:
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_exposure_decisions'").fetchone() is None:
+                return None
+            row = conn.execute(
+                "SELECT * FROM market_exposure_decisions WHERE strategy_id=? AND signal_date=?",
+                (strategy_id or self.strategy_id, signal_date),
+            ).fetchone()
+        if row is None:
+            return None
+        result = dict(row)
+        result["raw_weak_window"] = json.loads(result["raw_weak_window"])
+        result["audit"] = json.loads(result.pop("audit_json"))
+        return result
+
+    def list_exposure_decisions(self, *, strategy_id=None, limit=60):
+        with self._conn() as conn:
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='market_exposure_decisions'").fetchone() is None:
+                return []
+            rows = conn.execute(
+                "SELECT * FROM market_exposure_decisions WHERE strategy_id=? ORDER BY signal_date DESC LIMIT ?",
+                (strategy_id or self.strategy_id, limit),
+            ).fetchall()
+        result = []
+        for row in rows:
+            value = dict(row)
+            value["raw_weak_window"] = json.loads(value["raw_weak_window"])
+            value["audit"] = json.loads(value.pop("audit_json"))
+            result.append(value)
+        return result
+
     def record_orders(self, batch_id: str, orders: list) -> None:
         """写入批次执行计划。orders 为 SignalOrder 或同名字段 dict。
 
@@ -1020,6 +1099,8 @@ class LiveRecorder:
                 get("reason"),
                 int(get("max_positions", 0) or 0),
                 float(get("cash_risk_degree", 0.0) or 0.0),
+                float(get("exposure_cap", 0.0) or 0.0),
+                float(get("target_weight", 0.0) or 0.0),
             ))
         with self._conn() as conn:
             durable = conn.execute(
@@ -1035,8 +1116,8 @@ class LiveRecorder:
                 """INSERT INTO signal_orders
                    (client_order_id, batch_id, stock_code, instrument_qlib,
                     side, quantity, max_quantity, target_value, price_type, limit_price,
-                    priority, reason, max_positions, cash_risk_degree)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    priority, reason, max_positions, cash_risk_degree, exposure_cap, target_weight)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 rows,
             )
 
@@ -1074,6 +1155,8 @@ class LiveRecorder:
                 get("reason"),
                 int(get("max_positions", 0) or 0),
                 float(get("cash_risk_degree", 0.0) or 0.0),
+                float(get("exposure_cap", 0.0) or 0.0),
+                float(get("target_weight", 0.0) or 0.0),
             ))
         rows.sort(key=lambda row: row[1])
         return order_checksum, rows
@@ -1103,7 +1186,7 @@ class LiveRecorder:
             """SELECT batch_id, client_order_id, stock_code,
                       instrument_qlib, side, quantity, max_quantity,
                       target_value, price_type, limit_price, priority, reason,
-                      max_positions, cash_risk_degree
+                      max_positions, cash_risk_degree, exposure_cap, target_weight
                FROM signal_orders WHERE batch_id=?
                ORDER BY client_order_id""",
             (header.batch_id,),
@@ -1192,8 +1275,8 @@ class LiveRecorder:
                 """INSERT INTO signal_orders
                    (batch_id, client_order_id, stock_code, instrument_qlib,
                     side, quantity, max_quantity, target_value, price_type, limit_price,
-                    priority, reason, max_positions, cash_risk_degree)
-                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+                    priority, reason, max_positions, cash_risk_degree, exposure_cap, target_weight)
+                   VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
                 rows,
             )
             if probe_transition is not None:
@@ -1656,8 +1739,18 @@ class LiveRecorder:
                     f"planned {order['quantity']!r}"
                 )
             if fill.side == "BUY":
+                exposure = order["price_type"] == EXPOSURE_TOPK_PRICE_TYPE
                 guarded = order["price_type"] == GUARDED_TOPK_PRICE_TYPE
-                if guarded:
+                if exposure:
+                    cap, weight = order["exposure_cap"], order["target_weight"]
+                    if (order["quantity"] != 0 or order["target_value"] != 0
+                            or type(order["max_positions"]) is not int or order["max_positions"] <= 0
+                            or order["cash_risk_degree"] != 0
+                            or not math.isfinite(cap) or not 0 < cap <= 1
+                            or not math.isfinite(weight) or not 0 < weight <= cap
+                            or order["reason"] not in {"topk_dropout", "exposure_topup"}):
+                        raise SchemaError("invalid persisted exposure BUY contract")
+                elif guarded:
                     maximum = order["max_positions"]
                     risk = order["cash_risk_degree"]
                     if (
@@ -1685,7 +1778,7 @@ class LiveRecorder:
                 # Guarded plans intentionally defer their monetary allocation to
                 # the broker's post-sale cash. Its immutable allocation is in the
                 # execution journal, not the zero target_value in this plan.
-                if not guarded and fill_gross > float(order["target_value"]) + allowance:
+                if not (guarded or exposure) and fill_gross > float(order["target_value"]) + allowance:
                     raise SchemaError(
                         f"BUY fill gross {fill_gross:.6f} exceeds target_value "
                         f"{order['target_value']:.6f}"
@@ -2405,8 +2498,11 @@ class LiveRecorder:
             return []
         marks = ",".join("?" for _ in trade_dates)
         with self._conn() as conn:
+            order_columns = {row["name"] for row in conn.execute("PRAGMA table_info(signal_orders)")}
+            target_weight = "o.target_weight" if "target_weight" in order_columns else "NULL"
             rows = conn.execute(
-                f"""SELECT f.*, o.price_type AS planned_price_type
+                f"""SELECT f.*, o.price_type AS planned_price_type,
+                           {target_weight} AS planned_target_weight
                     FROM fills f JOIN batches b ON f.batch_id = b.batch_id
                     LEFT JOIN signal_orders o ON o.batch_id = f.batch_id
                         AND o.client_order_id = f.client_order_id

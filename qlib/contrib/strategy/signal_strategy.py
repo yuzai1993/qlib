@@ -2,6 +2,7 @@
 # Licensed under the MIT License.
 import os
 import copy
+import math
 import warnings
 import numpy as np
 import pandas as pd
@@ -35,6 +36,7 @@ from qlib.contrib.strategy.cohort_ladder import (
     select_ladder_buys,
     select_ladder_refills,
 )
+from qlib.contrib.strategy.market_exposure import Holding, min_lot, plan_exposure_rebalance
 
 
 class BaseSignalStrategy(BaseStrategy, ABC):
@@ -387,6 +389,234 @@ class TopkDropoutStrategy(BaseSignalStrategy):
             )
             buy_order_list.append(buy_order)
         return TradeDecisionWO(sell_order_list + buy_order_list, self)
+
+
+class ExposureControlledTopkStrategy(TopkDropoutStrategy):
+    """Topk selection with prior-close proportional trims and sell-then-buy caps.
+
+    ``exposure_caps`` is indexed by signal day, never execution day. Qlib stores
+    adjusted amounts; the shared live allocator receives real shares and raw
+    prior closes. Buys use execution-day prices and the actual simulated sell
+    proceeds, including inventory whose sale failed.
+    """
+
+    def __init__(
+        self, *, exposure_caps: pd.Series, max_positions: int,
+        rebalance_band: float, min_trade_value: float, normal_exposure: float = 1.0,
+        **topk_kwargs,
+    ):
+        super().__init__(**topk_kwargs)
+        if max_positions != self.topk or isinstance(max_positions, bool) or max_positions <= 0:
+            raise ValueError("max_positions must equal topk")
+        if self.only_tradable or self.method_buy != "top" or self.method_sell != "bottom":
+            raise ValueError("exposure strategy requires deterministic TopkDropout selection")
+        if self.initial_buy_count is not None or self.forbid_all_trade_at_limit:
+            raise ValueError("exposure strategy requires unstaged directional-limit execution")
+        if not math.isfinite(rebalance_band) or not 0 <= rebalance_band <= 1:
+            raise ValueError("invalid rebalance_band")
+        if not math.isfinite(min_trade_value) or min_trade_value < 0:
+            raise ValueError("invalid min_trade_value")
+        caps = exposure_caps.copy()
+        caps.index = pd.DatetimeIndex(caps.index).normalize()
+        if not caps.index.is_unique or not caps.index.is_monotonic_increasing:
+            raise ValueError("exposure caps require sorted unique signal dates")
+        if not np.isfinite(caps.to_numpy(dtype=float)).all() or not caps.between(0, 1, inclusive="right").all():
+            raise ValueError("exposure caps must be finite and in (0, 1]")
+        if not math.isfinite(normal_exposure) or not 0 < normal_exposure <= 1:
+            raise ValueError("invalid normal_exposure")
+        self.exposure_caps = caps
+        self.max_positions = max_positions
+        self.rebalance_band = rebalance_band
+        self.min_trade_value = min_trade_value
+        self.normal_exposure = normal_exposure
+        self.exposure_audit = []
+        self.exposure_fills = []
+
+    def post_exe_step(self, execute_result):
+        super().post_exe_step(execute_result)
+        for order, value, cost, price in execute_result or []:
+            self.exposure_fills.append({
+                "datetime": str(pd.Timestamp(order.start_time).date()),
+                "instrument": order.stock_id,
+                "side": "buy" if order.direction == Order.BUY else "sell",
+                "amount": float(order.amount), "deal_amount": float(order.deal_amount),
+                "trade_value": float(value), "trade_cost": float(cost), "trade_price": float(price),
+            })
+
+    @staticmethod
+    def _positive(value, label):
+        if value is None or not math.isfinite(float(value)) or float(value) <= 0:
+            raise ValueError(f"invalid {label}")
+        return float(value)
+
+    def _blocked_decision(self, signal_day, trade_day, cap, reason, sells=()):
+        """A missing quote blocks the affected live phase, never values it at zero.
+
+        Qlib still marks the account with its established suspended-price policy;
+        these marks are not accepted as fresh prices for any buy allocation.
+        """
+        self.exposure_audit.append({
+            "signal_date": str(signal_day.date()), "trade_date": str(trade_day.date()),
+            "cap": cap, "nav": None, "kept_weight": None, "kept_target_weight": None,
+            "action": "BLOCKED", "blocked_reason": reason,
+            "trim_count": 0, "topup_count": 0, "sell_count": len(sells), "buy_count": 0,
+            "headroom": 0.0, "execution_nav": None, "held_value": None,
+            "requested_buy_value": 0.0, "buy_scale": 0.0,
+        })
+        return TradeDecisionWO(list(sells), self)
+
+    def generate_trade_decision(self, execute_result=None):
+        step = self.trade_calendar.get_trade_step()
+        start, end = self.trade_calendar.get_step_time(step)
+        prior_start, prior_end = self.trade_calendar.get_step_time(step, shift=1)
+        signal_day = pd.Timestamp(prior_start).normalize()
+        trade_day = pd.Timestamp(start).normalize()
+        if signal_day >= trade_day:
+            raise ValueError("exposure signal date must precede trade date")
+        if step == 0:
+            self.exposure_audit = []
+            self.exposure_fills = []
+            cap = self.normal_exposure
+        else:
+            if signal_day not in self.exposure_caps.index:
+                raise ValueError(f"missing exposure cap for {signal_day.date()}")
+            cap = float(self.exposure_caps.loc[signal_day])
+        score = self.signal.get_signal(start_time=prior_start, end_time=prior_end)
+        if isinstance(score, pd.DataFrame):
+            score = score.iloc[:, 0]
+        if score is None or stable_rank_scores(score).empty:
+            if step != 0 or self.trade_position.get_stock_list():
+                raise ValueError("missing finite prediction scores for exposure execution")
+            # Historical score artifacts often start on the first evaluated
+            # day. With no earlier score an empty account waits one session.
+            self.exposure_audit.append({
+                "signal_date": str(signal_day.date()), "trade_date": str(trade_day.date()),
+                "cap": cap, "nav": self.trade_position.get_cash(),
+                "kept_weight": 0.0, "kept_target_weight": cap, "action": "HOLD",
+                "trim_count": 0, "topup_count": 0, "sell_count": 0, "buy_count": 0,
+                "headroom": 0.0, "execution_nav": self.trade_position.get_cash(),
+                "held_value": 0.0, "requested_buy_value": 0.0, "buy_scale": 0.0,
+            })
+            return TradeDecisionWO([], self)
+        current = copy.deepcopy(self.trade_position)
+        names = sorted(current.get_stock_list())
+        # Fix valuation and real-share conversion before executing any sale.
+        prior = {}
+        for code in names:
+            try:
+                price = self._positive(self.trade_exchange.get_close(
+                    stock_id=code, start_time=prior_start, end_time=prior_end,
+                ), f"prior close for {code}")
+                factor = self._positive(self.trade_exchange.get_factor(
+                    stock_id=code, start_time=prior_start, end_time=prior_end,
+                ), f"prior factor for {code}")
+            except ValueError as error:
+                return self._blocked_decision(signal_day, trade_day, cap, str(error))
+            prior[code] = (price, factor)
+        nav = current.get_cash() + sum(current.get_stock_amount(c) * prior[c][0] for c in names)
+        nav = self._positive(nav, "prior NAV")
+        # Planning happens at the prior close. Tomorrow's limit/suspension is
+        # unknowable to the publisher and may not substitute another dropout.
+        sellable = [c for c in names if current.get_stock_count(
+            c, bar=self.trade_calendar.get_freq(),
+        ) >= self.hold_thresh]
+        selection = self._select_instruments(score, names, sellable=sellable)
+        exits = [c for c in selection.sell if c in sellable or self._is_force_sell(c, score)]
+        new_buys = list(selection.buy[:max(len(exits) + self.topk - len(names), 0)])
+        if len(names) > self.topk:
+            new_buys = []
+        prior_shares = {c: int(round(current.get_stock_amount(c) * prior[c][1])) for c in names}
+        kept = [Holding(c, prior_shares[c], prior[c][0] / prior[c][1], c in sellable)
+                for c in names if c not in exits]
+        # Freeze all quantities/weights BEFORE any execution. A failed full
+        # exit affects only the later buy slots and cap, not other trim sizes.
+        plan = plan_exposure_rebalance(
+            kept=kept, new_buys=new_buys, nav=nav, cap=cap, max_positions=self.max_positions,
+            band=self.rebalance_band, min_trade_value=self.min_trade_value,
+        )
+        sells, buys = [], []
+        share_rounding_residual = {}
+
+        def sell(code, shares):
+            if not self.trade_exchange.is_stock_tradable(
+                stock_id=code, start_time=start, end_time=end, direction=OrderDir.SELL,
+            ):
+                return
+            factor = self.trade_exchange.get_factor(stock_id=code, start_time=start, end_time=end)
+            if factor is None or not math.isfinite(float(factor)) or factor <= 0:
+                return
+            available = int(round(current.get_stock_amount(code) * factor))
+            if shares <= 0 or shares > available:
+                return
+            if shares != available and (shares % 100 or shares < min_lot(code)):
+                return
+            actual_amount = current.get_stock_amount(code)
+            if shares == available:
+                # Qlib's split/dividend adjustment can represent 10 real
+                # shares as 10.1. Once the frozen quantity equals the integer
+                # execution holding, clear only this bounded (<0.5 share)
+                # representation residual so it cannot occupy a slot forever.
+                share_rounding_residual[code] = actual_amount * factor - shares
+                amount = actual_amount
+            else:
+                amount = min(shares / factor, actual_amount)
+            order = Order(stock_id=code, amount=amount, start_time=start, end_time=end, direction=Order.SELL)
+            if self.trade_exchange.check_order(order):
+                sells.append(order)
+                self.trade_exchange.deal_order(order, position=current)
+
+        for code in sorted(exits):
+            sell(code, prior_shares[code])
+        for code, shares in sorted(plan.trims.items()):
+            sell(code, shares)
+        held = sorted(current.get_stock_list())
+        held_value = {}
+        for code in held:
+            try:
+                price = self._positive(self.trade_exchange.get_close(
+                    stock_id=code, start_time=start, end_time=end,
+                ), f"execution close for {code}")
+            except ValueError as error:
+                return self._blocked_decision(signal_day, trade_day, cap, str(error), sells)
+            held_value[code] = current.get_stock_amount(code) * price
+        cash = current.get_cash()
+        total = cash + sum(held_value.values())
+        weights = {c: w for c, w in plan.topup_weights.items() if c in held}
+        if len(names) > self.topk:
+            weights = {}
+        new_buys = cap_buy_to_free_slots(new_buys, held_count=len(held), topk=self.max_positions)
+        weights.update({c: plan.new_buy_weight for c in new_buys if c not in held})
+        wants = {c: max(0.0, weights[c] * total - held_value.get(c, 0.0)) for c in sorted(weights)}
+        fee_buffer = 0.0006 * total + 2 * 5.0 * len(wants)
+        headroom = max(0.0, cap * total - sum(held_value.values()) - fee_buffer)
+        requested = sum(wants.values())
+        scale = min(1.0, min(cash, headroom) / requested) if requested > 0 else 0.0
+        for code, want in wants.items():
+            if not self.trade_exchange.is_stock_tradable(
+                stock_id=code, start_time=start, end_time=end, direction=OrderDir.BUY,
+            ):
+                continue
+            price = self._positive(self.trade_exchange.get_deal_price(
+                stock_id=code, start_time=start, end_time=end, direction=OrderDir.BUY,
+            ), f"buy price for {code}")
+            factor = self._positive(self.trade_exchange.get_factor(
+                stock_id=code, start_time=start, end_time=end,
+            ), f"buy factor for {code}")
+            amount = self.trade_exchange.round_amount_by_trade_unit(want * scale / price, factor)
+            if amount * factor + 1e-6 < min_lot(code):
+                continue
+            buys.append(Order(stock_id=code, amount=amount, start_time=start, end_time=end, direction=Order.BUY))
+        self.exposure_audit.append({
+            "signal_date": str(signal_day.date()), "trade_date": str(trade_day.date()),
+            "cap": cap, "nav": nav, "kept_weight": plan.kept_weight,
+            "kept_target_weight": plan.kept_target_weight, "action": plan.action,
+            "trim_count": len(plan.trims), "topup_count": len(plan.topup_weights),
+            "sell_count": len(sells), "buy_count": len(buys), "headroom": headroom,
+            "execution_nav": total, "held_value": sum(held_value.values()),
+            "requested_buy_value": requested, "buy_scale": scale,
+            "integer_share_residuals": share_rounding_residual,
+        })
+        return TradeDecisionWO(sells + buys, self)
 
 
 class DailyTopkStrategy(TopkDropoutStrategy):

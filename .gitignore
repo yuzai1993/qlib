@@ -15,6 +15,7 @@ dist/
 *.csv
 !scripts/data_collector/csindex_v2/manual_fixes.csv
 !backtest/configs/regime-adapt/*.csv
+!tests/live_trading/fixtures/market_exposure/*.csv
 
 .env
 **/jq_credentials.env

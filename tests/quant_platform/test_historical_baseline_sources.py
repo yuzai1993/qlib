@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from quant_platform.research import ResearchCatalog
+from tests.quant_platform.catalog_contract import assert_current_registry_contract
 from tests.quant_platform.test_directory_catalog import manifest
 from tests.quant_platform.test_research import catalog, model_doc, row, strategy_doc
 
@@ -64,13 +65,15 @@ def test_invalid_historical_source_keeps_control_empty_without_changing_selected
     assert snapshot["warnings"]
 
 
-def test_real_current_model_is_v2_and_v1_only_remains_a_historical_reference():
+def test_real_current_model_matches_registry_v5_and_v1_remains_historical():
     root = Path(__file__).resolve().parents[2]
-    records = {r["id"]: r for r in ResearchCatalog(root).snapshot()["records"]}
-    assert len(records) == 23
+    snapshot = ResearchCatalog(root).snapshot()
+    assert_current_registry_contract(root, snapshot)
+    records = {r["id"]: r for r in snapshot["records"]}
     assert "regime-adapt/m0-h20-label-v4" not in records
     v2 = records["regime-adapt/m0-h20-t5h5-es-v1"]
-    assert v2["current"] and not records["regime-adapt/m0-h20-rankices-v1"]["current"]
+    assert not v2["current"] and not records["regime-adapt/m0-h20-rankices-v1"]["current"]
+    assert records["training-target/h20-quantile10-p50-v5"]["current"]
     assert v2["core_results"]["records"][0]["metrics"]["net_ann"] == .2933431911523481
     assert records["baseline/phase-m-v1-bt-v1"]["model_summary"]["version"] == "v1"
     assert records["baseline/phase-m-v1-bt-v5"]["current"]

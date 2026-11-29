@@ -4,6 +4,7 @@ from pathlib import Path
 import hashlib
 
 from quant_platform.research import ResearchCatalog
+from tests.quant_platform.catalog_contract import assert_current_registry_contract
 from backtest.scripts.maintenance.research_layout import resolve_research_path
 
 
@@ -27,12 +28,14 @@ def test_v2_top5_drop1_hold1_is_listed_once_and_remains_a_benchmark():
 
 def test_retained_strategy_reports_and_current_model_and_bt_are_unchanged():
     c = ResearchCatalog(ROOT)
-    records = {r["id"]: r for r in c.snapshot()["records"]}
-    assert len(records) == 23
+    snapshot = c.snapshot()
+    assert_current_registry_contract(ROOT, snapshot)
+    records = {r["id"]: r for r in snapshot["records"]}
     assert "regime-adapt/m0h20es-all-top5d1-bt" not in records
     retained = records["baseline/phase-m-v1-bt-v2"]
     assert all(c.resource(r["id"]).is_file() for r in retained["resources"] if r["kind"] == "report")
-    assert records["regime-adapt/m0-h20-t5h5-es-v1"]["current"]
+    assert not records["regime-adapt/m0-h20-t5h5-es-v1"]["current"]
+    assert records["training-target/h20-quantile10-p50-v5"]["current"]
     assert records["baseline/phase-m-v1-bt-v5"]["current"]
     # The equivalent F100 candidate now shares the historical BT v5 source.
     assert "regime-adapt/m0h20es-all-top5d1f100-bt" not in records

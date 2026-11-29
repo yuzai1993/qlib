@@ -6,8 +6,43 @@ from pathlib import Path
 import pytest
 
 from quant_platform.research import ResearchCatalog
+from tests.quant_platform.catalog_contract import assert_current_registry_contract
 from tests.quant_platform.test_strategy_columns import setup
 from tests.quant_platform.test_strategy_groups import setup_group
+
+
+@pytest.mark.parametrize('kind,declared,accepted', [
+    ('strategy', 's5', True), ('strategy', 'v5', True),
+    ('strategy', 's4', False), ('strategy', 's5 draft', False),
+    ('model', 's5', False), ('model', 'v5', True),
+])
+def test_historical_baseline_version_accepts_only_matching_strategy_alias(tmp_path, kind, declared, accepted):
+    from tests.quant_platform.test_directory_catalog import manifest
+    from tests.quant_platform.test_research import catalog, model_doc, row, strategy_doc
+    version_field = 'bt_version' if kind == 'strategy' else 'baseline_version'
+    baseline = row('control/v5', kind, **{version_field: 'v5'})
+    trial = row('trial/candidate', kind, baseline_ref=baseline['exp_id'], **{version_field: ''})
+    document = strategy_doc if kind == 'strategy' else model_doc
+    c = catalog(tmp_path, [baseline, trial], [document(), document()])
+    manifest(tmp_path, baseline['exp_id'], kind=kind)
+    manifest(tmp_path, trial['exp_id'], kind=kind,
+             comparison_baseline={'ref': baseline['exp_id'], 'version': declared})
+    before_registry = c.registry.read_bytes()
+    before_source = (tmp_path / baseline['eval_output']).read_bytes()
+    snapshot = c.snapshot()
+    record = next(r for r in snapshot['records'] if r['id'] == trial['exp_id'])
+    control = record['core_results']['records'][0]
+    metric = 'annualized_return' if kind == 'strategy' else 'net_ann'
+    if accepted:
+        assert not record['warnings']
+        assert control['metrics'][metric] == (.26 if kind == 'strategy' else .31)
+        assert record['comparison_baseline']['version'] == 'v5'
+        assert next(r for r in snapshot['records'] if r['id'] == baseline['exp_id'])['version'] == 'v5'
+    else:
+        assert any('历史对照版本与引用不符' in warning for warning in record['warnings'])
+        assert control['metrics'][metric] is None
+    assert c.registry.read_bytes() == before_registry
+    assert (tmp_path / baseline['eval_output']).read_bytes() == before_source
 
 
 def test_catalog_adds_strategy_display_version_without_changing_model_or_raw_version(tmp_path):
@@ -21,6 +56,14 @@ def test_catalog_adds_strategy_display_version_without_changing_model_or_raw_ver
     assert benchmark['model_summary']['version'] == 'v2'
     assert next(r for r in snapshot['benchmarks'] if r['kind'] == 'model' and r['version'] == 'v2').get('display_version', 'v2') == 'v2'
     assert c.registry.read_bytes() == before_registry and source.read_bytes() == before_source
+
+
+@pytest.mark.parametrize('kind,track', [('strategy', 'csi1000'), ('model', 'all_a')])
+def test_strategy_alias_never_changes_other_version_namespaces(kind, track):
+    from quant_platform.research import _baseline_version_matches
+    record = {'kind': kind, 'track': track}
+    assert not _baseline_version_matches(record, 's5', 'v5')
+    assert _baseline_version_matches(record, 'v5', 'v5')
 
 
 def test_group_baseline_and_core_rows_gain_display_versions_without_rewriting_them(tmp_path):
@@ -52,10 +95,11 @@ def test_real_current_strategy_and_benchmark_metrics_keep_their_original_version
     registry = root / 'backtest/experiments/registry.jsonl'
     before = hashlib.sha256(registry.read_bytes()).hexdigest()
     snapshot = ResearchCatalog(root).snapshot()
-    assert len(snapshot['benchmarks']) == 9
+    assert_current_registry_contract(root, snapshot)
     current_model = next(r for r in snapshot['benchmarks'] if r['kind'] == 'model' and r['current'])
     current_strategy = next(r for r in snapshot['benchmarks'] if r['kind'] == 'strategy' and r['current'])
-    assert current_model['version'] == 'v2'
+    assert current_model['id'] == 'training-target/h20-quantile10-p50-v5'
+    assert current_model['version'] == 'v5'
     assert current_strategy['version'] == 'v5' and current_strategy.get('display_version') == 's5'
     assert current_strategy['id'] == 'baseline/phase-m-v1-bt-v5'
     assert current_strategy['model_summary']['version'] == 'v2'

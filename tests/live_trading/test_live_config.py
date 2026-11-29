@@ -757,3 +757,137 @@ def test_after_hours_configs_declare_the_adaptive_submission_start(name):
         config = yaml.safe_load(handle)
     assert config["live"]["execution_session"] == "AFTER_HOURS_FIXED_PRICE"
     assert config["live"]["submit_after"] == "15:00:05"
+
+
+def _post_sell_config(*, policy="post_sell_cash_v1", exposure=None, **strategy_overrides):
+    config = _strategy_config()
+    config["strategy"] = {
+        "class": "TopkDropoutStrategy",
+        "topk": 5,
+        "n_drop": 1,
+        "hold_thresh": 1,
+        "initial_buy_count": None,
+        "force_sell_rank": 100,
+        "risk_degree": 1.0,
+        "only_tradable": False,
+        "forbid_all_trade_at_limit": False,
+        "execution_policy": policy,
+        "max_positions": 5,
+    }
+    config["strategy"].update(strategy_overrides)
+    if exposure is not None:
+        config["exposure_control"] = exposure
+    return config
+
+
+def _frozen_exposure(**overrides):
+    control = {
+        "mode": "enforce",
+        "policy_id": "trend_breadth_r3_100_382_v1",
+        "allocation_id": "equal_slot_new_proportional_kept_v1",
+        "name_rule_re": "^(SH60|SH68|SZ00|SZ30)",
+        "trend_window": 60,
+        "breadth_window": 20,
+        "breadth_threshold": 0.40,
+        "recovery_closes": 3,
+        "normal_exposure": 1.0,
+        "defensive_exposure": 0.382,
+        "rebalance_band": 0.05,
+        "min_trade_value": 3000.0,
+        "lookback_sessions": 130,
+        "on_signal_failure": "block",
+    }
+    control.update(overrides)
+    return control
+
+
+def test_current_top5_live_config_still_loads_without_exposure_control():
+    path = (
+        REPO_ROOT / "live_trading" / "configs"
+        / "alla_v2_top5d1f100_postclose_real_active.yaml"
+    )
+    cfg = load_live_config(path, project_root=REPO_ROOT)
+    assert cfg["strategy"]["execution_policy"] == "post_sell_cash_v1"
+    assert "exposure_control" not in cfg
+
+
+def test_exposure_enforce_config_loads(tmp_path):
+    path = _write_strategy_config(
+        tmp_path,
+        _post_sell_config(policy="post_sell_exposure_v1", exposure=_frozen_exposure()),
+    )
+    cfg = load_live_config(path, project_root=tmp_path)
+    assert cfg["exposure_control"]["mode"] == "enforce"
+    assert cfg["exposure_control"]["allocation_id"] == (
+        "equal_slot_new_proportional_kept_v1"
+    )
+
+
+def test_exposure_shadow_requires_cash_policy(tmp_path):
+    path = _write_strategy_config(
+        tmp_path,
+        _post_sell_config(
+            policy="post_sell_cash_v1",
+            exposure=_frozen_exposure(mode="shadow"),
+        ),
+    )
+    cfg = load_live_config(path, project_root=tmp_path)
+    assert cfg["exposure_control"]["mode"] == "shadow"
+
+
+@pytest.mark.parametrize(
+    "config,message",
+    [
+        (
+            _post_sell_config(policy="post_sell_exposure_v1"),
+            "requires exposure_control",
+        ),
+        (
+            _post_sell_config(
+                policy="post_sell_exposure_v1",
+                exposure=_frozen_exposure(mode="shadow"),
+            ),
+            "mode=enforce",
+        ),
+        (
+            _post_sell_config(
+                policy="post_sell_cash_v1",
+                exposure=_frozen_exposure(mode="enforce"),
+            ),
+            "post_sell_exposure_v1",
+        ),
+        (
+            _post_sell_config(
+                policy="post_sell_exposure_v1",
+                exposure=_frozen_exposure(allocation_id="overlay"),
+            ),
+            "allocation_id",
+        ),
+        (
+            _post_sell_config(
+                policy="post_sell_exposure_v1",
+                risk_degree=0.9,
+                exposure=_frozen_exposure(),
+            ),
+            "risk_degree",
+        ),
+        (
+            _post_sell_config(
+                policy="post_sell_exposure_v1",
+                exposure=_frozen_exposure(on_signal_failure="reuse_last"),
+            ),
+            "on_signal_failure",
+        ),
+        (
+            _post_sell_config(
+                policy="post_sell_exposure_v1",
+                exposure={k: v for k, v in _frozen_exposure().items() if k != "rebalance_band"},
+            ),
+            "missing keys",
+        ),
+    ],
+)
+def test_exposure_control_rejects_invalid_combinations(tmp_path, config, message):
+    path = _write_strategy_config(tmp_path, config)
+    with pytest.raises(ValueError, match=message):
+        load_live_config(path, project_root=tmp_path)

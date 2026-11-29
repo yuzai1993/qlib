@@ -21,6 +21,7 @@ import os
 import sys
 from datetime import datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
@@ -36,8 +37,12 @@ from live_trading.modules.execution_state import (
 )
 from live_trading.modules.fill_importer import LiveRecorder
 from live_trading.modules.live_config import load_live_config
+from live_trading.modules.market_exposure_live import (
+    resolve_live_exposure, exposure_audit_payload, write_exposure_audit, annotate_filter_audit,
+)
 from live_trading.modules.order_planner import OrderPlanner
 from live_trading.modules.signal_publisher import SignalPublisher
+from live_trading.modules.strategy_lock import strategy_lock, StrategyLockError
 from live_trading.modules.signal_schema import (
     BatchHeader,
     compute_checksum,
@@ -78,7 +83,7 @@ def get_price_instruments(scores, current_positions: dict, topk: int) -> list:
     return sorted(set(candidates) | set(current_positions))
 
 
-def publish_recorded_plan(recorder, publisher, header, orders):
+def publish_recorded_plan(recorder, publisher, header, orders, *, before_exposure=None):
     """Validate, durably record, then make a batch visible to QMT."""
     order_lines = [order.to_json_line() for order in orders]
     validated_header = dataclasses.replace(
@@ -89,7 +94,116 @@ def publish_recorded_plan(recorder, publisher, header, orders):
     validate_batch(validated_header, orders)
     publisher.ensure_publishable(validated_header, orders)
     recorder.record_publish_plan(validated_header, orders)
-    return publisher.publish(validated_header, orders)
+    if before_exposure is None:
+        return publisher.publish(validated_header, orders)
+    return publisher.publish(validated_header, orders, before_exposure=before_exposure)
+
+
+# The Windows relay task starts at 14:54:54 and binds the first batch it sees
+# for the day into a journal; a later swap is rejected as "batch changed".
+REPLACE_DEADLINE = "14:50:00"
+SHANGHAI = ZoneInfo("Asia/Shanghai")
+
+
+def write_replacement_audit(destination, payload) -> None:
+    """First write wins so a retry cannot rewrite who replaced what and why."""
+    destination = Path(destination)
+    if destination.exists():
+        return
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    temporary = destination.with_name(f".{destination.name}.{os.getpid()}.tmp")
+    try:
+        with temporary.open("w", encoding="utf-8") as stream:
+            json.dump(payload, stream, ensure_ascii=False, indent=2, sort_keys=True)
+            stream.write("\n")
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, destination)
+    finally:
+        temporary.unlink(missing_ok=True)
+
+
+def ensure_replaceable_batch(
+    recorder, bridge_root, *, source_batch_id: str, batch_id: str,
+    strategy_id: str, trade_date: str, now: datetime, reason,
+) -> bool:
+    """Fail closed unless the source batch is a wholly unclaimed same-session plan.
+
+    Returns True when the swap already happened (an exact retry after the
+    source was archived and superseded by this replacement).
+    """
+    if not isinstance(reason, str) or not reason.strip():
+        raise SystemExit("--replace-unclaimed requires --replace-reason")
+    validate_identifier(source_batch_id, "replace-unclaimed batch_id")
+    if source_batch_id == batch_id:
+        raise SystemExit("--replace-unclaimed must name a different batch; use another --seq")
+    deadline = datetime.fromisoformat(f"{trade_date}T{REPLACE_DEADLINE}+08:00")
+    if now >= deadline:
+        raise SystemExit(
+            f"refusing replacement at {now.isoformat()}: the relay may already have "
+            f"bound {source_batch_id}; deadline {deadline.isoformat()}"
+        )
+    source = recorder.get_batch(source_batch_id)
+    if source is None:
+        raise SystemExit(f"unknown source batch {source_batch_id}")
+    if source["trade_date"] != trade_date:
+        raise SystemExit(f"source batch trade_date {source['trade_date']} != {trade_date}")
+    if (source.get("strategy_id") or strategy_id) != strategy_id:
+        raise SystemExit("source batch belongs to another strategy")
+    if (source.get("mode") or "LIVE") != "LIVE":
+        raise SystemExit("only LIVE batches can be replaced by the publisher")
+    if recorder.get_fills(source_batch_id):
+        raise SystemExit(f"source batch {source_batch_id} already has fill receipts")
+    superseded_by = source.get("superseded_by")
+    if superseded_by and superseded_by != batch_id:
+        raise SystemExit(f"source batch already superseded by {superseded_by}")
+
+    root = Path(bridge_root)
+    names = [f"signal_{source_batch_id}.jsonl", f"signal_{source_batch_id}.done"]
+    for directory in ("processing", "archive"):
+        claimed = [name for name in names if (root / directory / name).exists()]
+        if claimed:
+            raise SystemExit(f"source batch already claimed: {directory}/{claimed}")
+    for receipt in (f"fills_{source_batch_id}.jsonl", f"fills_{source_batch_id}.done"):
+        for directory in ("archive", "outbox", "outbound"):
+            if (root / directory / receipt).exists():
+                raise SystemExit(f"source batch already produced receipts: {directory}/{receipt}")
+
+    visible = all((root / "inbox" / name).is_file() for name in names)
+    archived = all((root / "archive" / "superseded" / name).is_file() for name in names)
+    if visible == archived:
+        raise SystemExit(
+            "source batch must be exactly one complete pair in inbox/ or archive/superseded/"
+        )
+    if archived and superseded_by != batch_id:
+        raise SystemExit("archived source batch is not linked to this replacement")
+    if visible and superseded_by:
+        raise SystemExit("visible source batch is already superseded in the ledger")
+
+    prefix = f"signal_{trade_date.replace('-', '')}_{strategy_id}_"
+    allowed = set(names) | {f"signal_{batch_id}.jsonl", f"signal_{batch_id}.done"}
+    inbox = root / "inbox"
+    if inbox.is_dir():
+        unexpected = sorted(
+            path.name for path in inbox.iterdir()
+            if path.name.startswith(prefix) and path.name not in allowed
+        )
+        if unexpected:
+            raise SystemExit(f"unexpected same-session artifacts in inbox: {unexpected}")
+    return archived
+
+
+def archive_and_supersede(recorder, bridge_root, source_batch_id: str, batch_id: str):
+    """Hide the source pair (done marker first), then link it in the ledger."""
+    root = Path(bridge_root)
+    inbox = root / "inbox"
+    archive = root / "archive" / "superseded"
+    archive.mkdir(parents=True, exist_ok=True)
+    for suffix in (".done", ".jsonl"):
+        source = inbox / f"signal_{source_batch_id}{suffix}"
+        if source.exists():
+            os.replace(source, archive / source.name)
+    recorder.supersede_batch(source_batch_id, batch_id)
 
 
 def ensure_prior_live_batches_terminal(
@@ -141,6 +255,7 @@ def write_audit_preview(
     orders: list,
     generated_at: str | None = None,
     netting_estimate: list | None = None,
+    exposure: dict | None = None,
 ) -> None:
     """Atomically write an evidence-only plan without creating a batch or inbox file."""
     rendered_orders = [json.loads(order.to_json_line()) for order in orders]
@@ -159,6 +274,8 @@ def write_audit_preview(
     }
     if netting_estimate:
         payload["netting_estimate"] = netting_estimate
+    if exposure is not None:
+        payload["exposure"] = exposure
     destination = Path(destination)
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_name(f".{destination.name}.{os.getpid()}.tmp")
@@ -180,6 +297,9 @@ def parse_args():
     p.add_argument("--trade-date", required=True, help="planned execution date YYYY-MM-DD")
     p.add_argument("--seq", type=int, default=1, help="batch seq of the day")
     p.add_argument("--dry-run", action="store_true", help="print orders, do not write files")
+    p.add_argument("--exposure-override", type=float, default=None,
+                   help="use a frozen exposure level only when market signal computation fails")
+    p.add_argument("--override-reason", default=None, help="required reason for exposure override")
     p.add_argument(
         "--reuse-predictions",
         action="store_true",
@@ -189,6 +309,11 @@ def parse_args():
         "--audit-preview", type=Path, default=None,
         help="atomically write an evidence-only proposed plan (implies --dry-run)",
     )
+    p.add_argument(
+        "--replace-unclaimed", default=None, metavar="BATCH_ID",
+        help="archive this unclaimed same-session batch and supersede it with the new one",
+    )
+    p.add_argument("--replace-reason", default=None, help="required reason for --replace-unclaimed")
     return p.parse_args()
 
 
@@ -284,7 +409,7 @@ def get_prev_close(config, instruments: list, signal_date: str) -> dict:
     return result
 
 
-def build_order_planner(config: dict, execution_profile=None) -> OrderPlanner:
+def build_order_planner(config: dict, execution_profile=None, *, exposure_cap=None) -> OrderPlanner:
     """Bind generic strategy orders to the selected broker profile."""
     live_cfg = config["live"]
     profile = execution_profile or get_execution_profile(
@@ -298,6 +423,7 @@ def build_order_planner(config: dict, execution_profile=None) -> OrderPlanner:
         "execution_policy": config.get("strategy", {}).get("execution_policy"),
         "max_positions": config.get("strategy", {}).get("max_positions", 0),
         "cash_risk_degree": config.get("strategy", {}).get("risk_degree", 0.0),
+        "exposure_cap": exposure_cap or 0.0,
     })
 
 
@@ -393,12 +519,23 @@ def main():
     if live_cfg.get("kind", "STRATEGY") != "STRATEGY":
         raise SystemExit("generic signal publisher only supports STRATEGY configs")
     strategy_id = validate_identifier(live_cfg["strategy_id"], "strategy_id")
+    try:
+        with strategy_lock(strategy_id, PROJECT_ROOT / "live_trading" / ".locks"):
+            return _publish(args, config, strategy_id)
+    except StrategyLockError as exc:
+        logger.error("%s", exc)
+        raise SystemExit(75) from exc
+
+
+def _publish(args, config, strategy_id):
+    live_cfg = config["live"]
     parity_path = validate_configured_backtest(config, PROJECT_ROOT)
     logger.info("Live/Backtest parity gate passed: %s", parity_path)
     execution_profile = get_execution_profile(live_cfg["execution_session"])
 
     trade_date = args.trade_date
     batch_id = f"{trade_date.replace('-', '')}_{strategy_id}_{args.seq:03d}"
+    preview_only = args.dry_run or args.audit_preview is not None
 
     recorder = LiveRecorder(
         str(PROJECT_ROOT / config["storage"]["db_path"]),
@@ -407,13 +544,24 @@ def main():
         opening_value_adjustment=config.get("account", {}).get(
             "opening_value_adjustment"
         ),
+        read_only=preview_only,
+        strategy_id=strategy_id,
     )
+
+    replace_source = getattr(args, "replace_unclaimed", None)
+    if replace_source is not None:
+        ensure_replaceable_batch(
+            recorder, live_cfg["bridge_root"], source_batch_id=replace_source,
+            batch_id=batch_id, strategy_id=strategy_id, trade_date=trade_date,
+            now=datetime.now(SHANGHAI), reason=getattr(args, "replace_reason", None),
+        )
+        logger.info("replacement preflight passed: %s -> %s", replace_source, batch_id)
 
     # Reconciliation helpers remain available to operators and monitors, but
     # do not block publication; QMT controls whether to consume the batch.
 
     # 1. 预测分数
-    preview_only = args.dry_run or args.audit_preview is not None
+    filter_stats = None
     reuse_predictions = bool(getattr(args, "reuse_predictions", False))
     if reuse_predictions:
         signal_date, trade_dates = resolve_publish_calendar(config, trade_date)
@@ -453,6 +601,23 @@ def main():
         if not preview_only:
             saved = recorder.save_predictions(signal_date, scores)
             logger.info("saved %d prediction scores for %s", saved, signal_date)
+
+    exposure = resolve_live_exposure(
+        config, signal_date, PROJECT_ROOT,
+        override=getattr(args, "exposure_override", None),
+        reason=getattr(args, "override_reason", None),
+    )
+    exposure_payload = None
+    exposure_cap = None
+    if exposure is not None:
+        previous = recorder.get_exposure_decision(signal_date) if reuse_predictions else None
+        exposure = annotate_filter_audit(exposure, filter_stats, previous=previous)
+        if exposure.audit.get("universe_warning"):
+            logger.warning(exposure.audit["universe_warning"])
+        exposure_payload = exposure_audit_payload(exposure, config=config, trade_date=trade_date)
+        logger.info("market exposure: %s", json.dumps(exposure_payload, ensure_ascii=False, allow_nan=False))
+        if config["exposure_control"]["mode"] == "enforce":
+            exposure_cap = exposure.target_exposure
 
     # 2. 当前 live 持仓（QMT code → qlib instrument）
     qmt_positions = recorder.get_positions()
@@ -508,6 +673,7 @@ def main():
     else:
         from live_trading.modules.order_manager import OrderManager
 
+        exposure_kwargs = {} if exposure_cap is None else {"exposure_cap": exposure_cap}
         intents = OrderManager(config).generate_orders(
             scores,
             current_positions,
@@ -516,12 +682,14 @@ def main():
             total_value,
             signal_date=signal_date,
             trade_dates=trade_dates,
+            **exposure_kwargs,
         )
     if not intents:
         logger.info("no orders planned for %s; publishing terminal empty batch", trade_date)
 
     # 5. 订单行
-    planner = build_order_planner(config, execution_profile)
+    planner = (build_order_planner(config, execution_profile) if exposure_cap is None
+               else build_order_planner(config, execution_profile, exposure_cap=exposure_cap))
     orders = planner.plan(
         intents, prev_close, batch_id, trade_date, batch_seq=args.seq,
     )
@@ -534,6 +702,7 @@ def main():
             trade_date=trade_date,
             current_positions=current_positions,
             orders=orders,
+            exposure=exposure_payload,
             # 抵销是阶梯独有的：TopkDropout 的买卖不会落在同一只票上
             netting_estimate=(
                 netting_preview(
@@ -546,10 +715,13 @@ def main():
         logger.info("wrote audit preview to %s", args.audit_preview)
 
     if preview_only:
+        if exposure_payload is not None:
+            print("[dry-run] exposure " + json.dumps(exposure_payload, ensure_ascii=False, allow_nan=False))
         print(f"[dry-run] batch {batch_id} ({len(orders)} orders):")
         for o in orders:
             target = (
-                f"target_value={o.target_value:.2f}"
+                (f"target_weight={o.target_weight:.2%}" if getattr(o, "target_weight", 0)
+                 else f"target_value={o.target_value:.2f}")
                 if o.side == "BUY"
                 else f"quantity={o.quantity}"
             )
@@ -571,7 +743,46 @@ def main():
         checksum="",     # publisher 填充
     )
     publisher = SignalPublisher(live_cfg["bridge_root"])
-    path = publish_recorded_plan(recorder, publisher, header, orders)
+    if exposure is not None:
+        # Persist evidence before any batch becomes visible. Revisions fail closed.
+        validate_batch(dataclasses.replace(header, order_count=len(orders), checksum=compute_checksum(
+            [order.to_json_line() for order in orders])), orders)
+        recorder.save_exposure_decision(
+            exposure, trade_date=trade_date, mode=exposure_payload["mode"],
+            policy_id=exposure_payload["policy_id"],
+            data_calendar_last=exposure_payload.get("data_calendar_last"),
+        )
+        write_exposure_audit(
+            PROJECT_ROOT / "live_trading" / "logs" / strategy_id / "exposure" / f"{signal_date}.json",
+            exposure_payload,
+        )
+    before_exposure = None
+    if replace_source is not None:
+        # Re-check immediately before the swap; the model run can take minutes.
+        ensure_replaceable_batch(
+            recorder, live_cfg["bridge_root"], source_batch_id=replace_source,
+            batch_id=batch_id, strategy_id=strategy_id, trade_date=trade_date,
+            now=datetime.now(SHANGHAI), reason=args.replace_reason,
+        )
+        write_replacement_audit(
+            PROJECT_ROOT / "live_trading" / "logs" / strategy_id / "replacements"
+            / f"{batch_id}.json",
+            dict(source_batch_id=replace_source, replacement_batch_id=batch_id,
+                 trade_date=trade_date, signal_date=signal_date,
+                 reason=args.replace_reason.strip(), order_count=len(orders),
+                 recorded_at=datetime.now(SHANGHAI).isoformat(timespec="seconds")),
+        )
+
+        def before_exposure():
+            archive_and_supersede(recorder, live_cfg["bridge_root"], replace_source, batch_id)
+
+    path = publish_recorded_plan(
+        recorder, publisher, header, orders, before_exposure=before_exposure,
+    )
+    if replace_source is not None:
+        # Exact-byte retries skip before_exposure; make the swap converge anyway.
+        archive_and_supersede(recorder, live_cfg["bridge_root"], replace_source, batch_id)
+        logger.info("superseded %s with %s", replace_source, batch_id)
     logger.info("published %d orders to %s", len(orders), path)
 
 

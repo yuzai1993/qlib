@@ -1,0 +1,56 @@
+{
+  "development_state": "implemented_and_unit_tested",
+  "full_historical_account_acceptance": false,
+  "first_attempt_outcome": "failed",
+  "first_attempt_account_count": 1,
+  "first_attempt_completed_accounts": 0,
+  "new_model_fits": 0,
+  "technical_relaunches": 0,
+  "tests": {
+    "command": "/opt/anaconda3/envs/qlib/bin/python -m pytest tests/test_exposure_controlled_strategy.py tests/live_trading/test_market_exposure_loader.py tests/backtest/test_topk_dropout_selection.py -q -m \"not slow\"",
+    "passed": 55,
+    "deselected": 1
+  },
+  "fixes": [
+    "Missing prior holding close/factor blocks the full publication day; missing execution held close blocks buys but retains completed sells.",
+    "Freeze Mac exits/new buys/trims/topup weights before any execution; next-day tradability cannot substitute another dropout or change other trim sizes.",
+    "SELL real-share quantities remain frozen through execution factor changes; illegal odd partial orders are skipped.",
+    "Only when the frozen whole-exit quantity equals the integer execution holding, clear the at-most-half-share Qlib representation residual to avoid permanent ghost positions. Residuals are audited."
+  ],
+  "verified_sources": [
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "size": 47077
+    },
+    {
+      "path": "backtest/scripts/evaluate/market_exposure_signals.py",
+      "sha256": "93fe22e33fd6c0b9fde9dffce699a9b37913a1bc37199e793ec1cbffa2991cc8",
+      "size": 3048
+    },
+    {
+      "path": "backtest/scripts/evaluate/run_exposure_parity_backtest.py",
+      "sha256": "fb08e00979e192dfd2883fc085e4a7668f2497603964bea0a0e106ac494c807a",
+      "size": 8996
+    },
+    {
+      "path": "tests/test_exposure_controlled_strategy.py",
+      "sha256": "4319d09aca45fcfab400e93becde2804fdca474887b834fb3fda57fa13ccc795",
+      "size": 10829
+    },
+    {
+      "path": "tests/live_trading/test_market_exposure_loader.py",
+      "sha256": "7a1ac4554b2a45b2af23608ed9e815e4cef7bc5416775fa763518e513dd8ee9b",
+      "size": 4053
+    }
+  ],
+  "strict_loader_gate": {
+    "passed": false,
+    "details": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-validation.json"
+  },
+  "G1": {
+    "passed": false,
+    "reason": "Initial implementation failed a historical suspended-price day and subsequent review found paired-execution mismatches. Repairs have unit/regression evidence only; formal harness refuses source drift, so the required three complete accounts have not run."
+  },
+  "recovery": "Preserve original a1 contract, failure and cumulative cost. A formally auditable input-contract amendment or explicitly authorized linked continuation carrying elapsed time/attempt costs is required before the repaired source can pass a fresh launch check. Do not silently edit state fingerprints, relax loader tolerance, or relaunch under a reset budget."
+}

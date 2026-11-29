@@ -1,0 +1,52 @@
+{
+  "name": "overlay",
+  "elapsed_seconds": 10.435960054397583,
+  "inputs": {
+    "policy": "overlay",
+    "allocation": "research_overlay",
+    "signal_date": "prior close",
+    "initial_cap": 1.0
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/report_normal.csv",
+      "sha256": "c58e558bcb95b5aa81ce6b97c3728aa93f01b36ee908e9a962e098810275930f",
+      "size": 287306
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/positions.csv.gz",
+      "sha256": "ede43d3abed7f04e51f6c208fbed8e3dc8df0dcf8257e711654b0cd70a79390a",
+      "size": 237365
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/metrics.json",
+      "sha256": "144fbfa716784719ffbda94bdf57f4e6cf5fa062bfeaf3b2e1fc3412316087ea",
+      "size": 13869
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/orders.csv.gz",
+      "sha256": "3e0bf5665fa02c5cb943dd5349c04daeaf9d1aba9e44e9592453052b12a5c63a",
+      "size": 368990
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/concentration.csv",
+      "sha256": "774791a7bff0ec5ac3325282a0c9623f49b2a79458cc65e8eefd8818b7e97a95",
+      "size": 165112
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/order-overlay.csv",
+      "sha256": "a6f2476e9bd9120e6cbfcfa4f0c85a622f1be3adf6cd8ad3207fc3fdb869579b",
+      "size": 196949
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-equal-slot-20261128/account_adapter.py",
+    "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+    "size": 12459
+  },
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0
+  }
+}

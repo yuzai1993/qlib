@@ -1,0 +1,47 @@
+{
+  "exp_id": "topk-dropout/tb382-live-rule-20261128",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-28",
+  "state": "failed",
+  "display_name": "实盘等槽新买与老仓等比：趋势广度100%/38.2%（诊断待重跑）",
+  "hypothesis": "Frozen live rule 5.3 assigns cap/5 to new stocks and rescales retained holdings proportionally, with band 0.05 and minimum adjustment 3000 yuan. Under live fees and one million initial cash, describe net returns, risk, exposure, concentration and cost against one actual-exposure-matched fixed account and fixed 100%. No threshold search, no model fitting, no promotion.",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-27",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "train_pool": "all",
+  "test_pools": [
+    "all"
+  ],
+  "evaluation_mode": "historical_selection_window",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/live-rule.yaml",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/harness-plan.json"
+  ],
+  "conclusion": "首个动态账户遇停牌持仓 SZ300069 当日收盘缺失而终止，未产出全期指标。已修正为实盘缺价失败关闭语义并通过单元测试；正式 harness 因冻结源码漂移拒绝重试，未绕过。G1 未通过。行情重算趋势及仓位决策1532日完全一致，历史广度最大差0.001076超过原0.001门槛，保留原fixture及严格慢测。",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "harness": {
+    "campaign_id": "tb382-live-rule-20261128",
+    "attempt_id": "tb382-live-rule-20261128/topk-dropout/tb382-live-rule-20261128/a1"
+  },
+  "failure_evidence": [
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/dynamic-failure.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/technical-repair-blocked.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-validation.json"
+  ]
+}

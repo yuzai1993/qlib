@@ -1,0 +1,71 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "kind": "strategy",
+  "track": "all_a",
+  "exp_id": "topk-dropout/tb382-live-rule-20261128",
+  "title": "实盘等槽新买与老仓等比：趋势广度100%/38.2%（诊断待重跑）",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "inventory_kind": "asset_snapshot",
+  "analysis": {
+    "conclusion": "首个动态账户遇停牌持仓 SZ300069 当日收盘缺失而终止，未产出全期指标。已修正为实盘缺价失败关闭语义并通过单元测试；正式 harness 因冻结源码漂移拒绝重试，未绕过。G1 未通过。行情重算趋势及仓位决策1532日完全一致，历史广度最大差0.001076超过原0.001门槛，保留原fixture及严格慢测。",
+    "limitations": "无完整账户结果；不得引用overlay或留下均分29.71%为本实盘规则预期。 a1实现未通过验收；独立评审随后发现并修复计划/成交阶段混用及因子变动卖量问题，修复仅完成回归验证。",
+    "review_status": "draft",
+    "updated_at": "2026-11-28"
+  },
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/reports/detail.html"
+  ],
+  "role": "experiment",
+  "changed_axes": [],
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/frozen-study.json",
+      "sha256": "420e6410215a4a85c66c93422366af21e30ea6ac7084c54df9125d9b3cd0ce01",
+      "size": 2178
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/harness-plan.json",
+      "sha256": "57d1d9ce9849955eb0490d3a791e2fa768f29e5cf79106984dcaab14fad406d1",
+      "size": 4103
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/inputs.json",
+      "sha256": "d43c20a530143cd8211ab01e7defa7dfa0137c81d5804d3d9048dc5938eb9664",
+      "size": 633
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/configs/live-rule.yaml",
+      "sha256": "11953127d964204ae03f209875f03cbb5674988c8928dcd15a75d1301799018f",
+      "size": 2135
+    }
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/records/9879a6768d6447af79a9ca9ad008bf2db86ba7cda9ed98117373c943ec9c23c5.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/decisions.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/development-validation.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/dynamic-failure.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/harness-state.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/initial-strategy-source.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/input-validation.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/internal-jobs.jsonl",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-diagnosis.log.gz",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-slow.log.gz",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/loader-validation.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/result-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/study.log.gz",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/technical-repair-blocked.json"
+  ],
+  "records_directory": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/records"
+}

@@ -19,6 +19,9 @@ from live_trading.modules.execution_profile import get_execution_profile
 from live_trading.modules.signal_schema import (
     SignalOrder,
     GUARDED_TOPK_PRICE_TYPE,
+    EXPOSURE_TOPK_PRICE_TYPE,
+    SchemaError,
+    validate_order,
     make_client_order_id,
 )
 
@@ -39,22 +42,33 @@ class OrderPlanner:
         self.execution_profile = get_execution_profile(
             config.get("execution_session", "CLOSE_AUCTION"),
         )
+        self.guarded_cash = config.get("execution_policy") == "post_sell_cash_v1"
+        self.guarded_exposure = config.get("execution_policy") == "post_sell_exposure_v1"
         configured_price_type = config.get(
             "signal_price_type", self.execution_profile.signal_price_type,
         )
-        if configured_price_type != self.execution_profile.signal_price_type:
+        valid_price_types = {self.execution_profile.signal_price_type}
+        if self.guarded_exposure:
+            valid_price_types.add(EXPOSURE_TOPK_PRICE_TYPE)
+        if configured_price_type not in valid_price_types:
             raise PlanError(
                 "signal_price_type must match execution_session profile: "
                 f"{self.execution_profile.signal_price_type}"
             )
         self.signal_price_type = self.execution_profile.signal_price_type
-        self.guarded_cash = config.get("execution_policy") == "post_sell_cash_v1"
         self.max_positions = config.get("max_positions", 0)
         self.cash_risk_degree = config.get("cash_risk_degree", 0.0)
-        if self.guarded_cash:
+        self.exposure_cap = config.get("exposure_cap", 0.0)
+        if self.guarded_cash or self.guarded_exposure:
             if self.execution_profile.name != "CLOSE_AUCTION":
                 raise PlanError("guarded cash policy requires CLOSE_AUCTION")
-            self.signal_price_type = GUARDED_TOPK_PRICE_TYPE
+            self.signal_price_type = EXPOSURE_TOPK_PRICE_TYPE if self.guarded_exposure else GUARDED_TOPK_PRICE_TYPE
+        if self.guarded_exposure:
+            if (isinstance(self.exposure_cap, bool) or not isinstance(self.exposure_cap, (int, float))
+                    or not math.isfinite(self.exposure_cap) or not 0 < self.exposure_cap <= 1):
+                raise PlanError("exposure_cap must be in (0, 1]")
+            if isinstance(self.max_positions, bool) or not isinstance(self.max_positions, int) or self.max_positions <= 0:
+                raise PlanError("max_positions must be a positive integer")
 
     def plan(
         self,
@@ -75,6 +89,10 @@ class OrderPlanner:
             batch_id: 批次 ID
             trade_date: 计划执行日 YYYY-MM-DD
         """
+        if self.guarded_exposure:
+            symbols = [intent["instrument"] for intent in intents]
+            if len(symbols) != len(set(symbols)):
+                raise PlanError("exposure contract forbids duplicate or paired symbols")
         merged = self._merge_intents(intents)
 
         sells = [i for i in merged if i["direction"] == "SELL"]
@@ -89,7 +107,7 @@ class OrderPlanner:
             for intent in intent_list:
                 inst = intent["instrument"]
                 if side == "SELL":
-                    if intent.get("shares_are_final") or self.guarded_cash:
+                    if intent.get("shares_are_final") or self.guarded_cash or self.guarded_exposure:
                         # The producer already sized this against the actual
                         # position; an odd lot here is a deliberate full exit,
                         # and rounding it down would strand the remainder.
@@ -110,7 +128,7 @@ class OrderPlanner:
                 else:
                     quantity = 0
                     target_value = 0.0 if self.guarded_cash else float(intent["target_value"])
-                    if not self.guarded_cash and (not math.isfinite(target_value) or target_value <= 0):
+                    if not (self.guarded_cash or self.guarded_exposure) and (not math.isfinite(target_value) or target_value <= 0):
                         raise PlanError(
                             f"BUY target_value must be positive and finite: "
                             f"{target_value!r}"
@@ -130,9 +148,16 @@ class OrderPlanner:
                     priority=priority,
                     instrument_qlib=inst,
                     reason=intent.get("reason", reason),
-                    max_positions=self.max_positions if self.guarded_cash else 0,
+                    max_positions=self.max_positions if (self.guarded_cash or self.guarded_exposure) else 0,
                     cash_risk_degree=self.cash_risk_degree if self.guarded_cash else 0.0,
+                    exposure_cap=self.exposure_cap if self.guarded_exposure else 0.0,
+                    target_weight=intent.get("target_weight", 0.0) if self.guarded_exposure and side == "BUY" else 0.0,
                 ))
+                if self.guarded_exposure:
+                    try:
+                        validate_order(orders[-1])
+                    except SchemaError as exc:
+                        raise PlanError(str(exc)) from exc
                 seq += 1
 
         if len(orders) > self.max_orders_per_day:

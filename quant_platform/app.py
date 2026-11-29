@@ -36,6 +36,9 @@ MONITOR_PATHS = {
     "predictions/summary",
     "predictions/daily-mean",
     "predictions/instruments",
+    "exposure/latest",
+    "exposure/history",
+    "exposure/research-series",
 }
 MAX_REQUEST_BYTES = 2 * 1024 * 1024
 MAX_MONITOR_BYTES = 8 * 1024 * 1024
@@ -48,7 +51,9 @@ def _monitor_path(path: str) -> bool:
 
 
 def create_app(
-    research_root: Path, data_root: Path | None = None, *, live_config: dict | None = None, project_root: Path | None = None
+    research_root: Path, data_root: Path | None = None, *, live_config: dict | None = None,
+    project_root: Path | None = None, exposure_research_root: Path | None = None,
+    exposure_research_extension: Path | None = None,
 ) -> FastAPI:
     research_root = Path(research_root).resolve()
     store = AnalysisStore(data_root, research_root)
@@ -59,6 +64,25 @@ def create_app(
     monitor_slots = asyncio.Semaphore(6)
     ledgers = LedgerCatalog(Path(project_root or Path(__file__).resolve().parents[1]), live_config)
     ledgers.install_routes(app)
+
+    from .exposure_research import ResearchSeriesError, load_research_series
+
+    platform_root = Path(project_root or Path(__file__).resolve().parents[1])
+    research_root_for_exposure = Path(exposure_research_root) if exposure_research_root is not None else (
+        platform_root / "tests/live_trading/fixtures/market_exposure"
+    )
+    extension_for_exposure = Path(exposure_research_extension) if exposure_research_extension is not None else (
+        platform_root / "live_trading/data/market_exposure_research_extension.csv"
+    )
+
+    @app.get("/api/exposure/research-series")
+    def exposure_research_series():
+        try:
+            return load_research_series(
+                research_root_for_exposure, extension_path=extension_for_exposure,
+            )
+        except ResearchSeriesError as exc:
+            return JSONResponse({"detail": str(exc)}, status_code=503)
 
     async def bounded_monitor(request, call_next):
         if len(request.url.query) > 4096:

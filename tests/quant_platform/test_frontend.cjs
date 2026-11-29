@@ -172,3 +172,25 @@ test('archive response closes its own unchanged detail and refreshes the analysi
     assert.equal(element('detail-dialog').open,false);
     assert.ok(element('analysis-list').innerHTML.includes('暂无匹配的分析'));
 });
+
+test('chart manager replaceAll resizes every chart and disposes the previous set', () => {
+    const resizeHandlers = [];
+    const c = R.createChartManager({addEventListener(name, handler) {
+        assert.equal(name, 'resize'); resizeHandlers.push(handler);
+    }});
+    const chart = () => ({disposed: 0, resized: 0, dispose() { this.disposed += 1; }, resize() { this.resized += 1; }});
+    const a = chart(), b = chart(), d = chart();
+    c.replaceAll([a, b]);
+    resizeHandlers[0]();
+    assert.equal(a.resized, 1);
+    assert.equal(b.resized, 1);
+    c.replaceAll([d]);
+    assert.equal(a.disposed, 1);
+    assert.equal(b.disposed, 1);
+    resizeHandlers[0]();
+    assert.equal(d.resized, 1);
+    assert.equal(c.current(), d);
+    c.clear();
+    assert.equal(d.disposed, 1);
+    assert.equal(c.current(), null);
+});

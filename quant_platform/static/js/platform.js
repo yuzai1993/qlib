@@ -357,14 +357,14 @@
     }
     async function navigate(page){
         if(page==='research')page='model-experiments';
-        if(!['dashboard','batches','predictions','model-experiments','strategy-experiments','analyses'].includes(page))page='dashboard';
+        if(!['dashboard','batches','predictions','exposure','model-experiments','strategy-experiments','analyses'].includes(page))page='dashboard';
         const isResearch=['model-experiments','strategy-experiments'].includes(page);
         if(isResearch){
             const kind=page==='strategy-experiments'?'strategy':'model';
             if(kind!==state.kind){state.kind=kind;state.metricFocus='';state.status='';state.experimentType='';state.strategyModel='';state.query='';}
         }
         state.page=page;const token=tracker.begin(page);window.PlatformMonitor.clear();if(dialog.open)dialog.close();
-        const isMonitor=['dashboard','batches','predictions'].includes(page);
+        const isMonitor=['dashboard','batches','predictions','exposure'].includes(page);
         document.getElementById('refresh').hidden=isMonitor;
         document.getElementById('module-name').textContent=isMonitor?'实盘监控':isResearch?(state.kind==='model'?'模型实验':'策略实验'):'分析档案';
         document.querySelectorAll('nav [data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page||(a.parentElement.tagName==='NAV'&&a.dataset.page==='dashboard'&&isMonitor)));
@@ -374,7 +374,7 @@
             if(isMonitor){
                 await window.PlatformMonitor.pages[page](token);
                 if(current(token)){
-                    const titles={dashboard:'概览',batches:'批次与成交',predictions:'预测信号'};
+                    const titles={dashboard:'概览',batches:'批次与成交',predictions:'预测信号',exposure:'仓位信号'};
                     const heading=content.querySelector('h2');
                     if(heading){
                         const wrapper=document.createElement('div');wrapper.className='page-head';heading.before(wrapper);

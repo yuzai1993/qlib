@@ -1,0 +1,87 @@
+{
+  "slots": {
+    "filled_amount_vs_position_max": 5.820766091346741e-11,
+    "cash_from_fills_yuan": 6.6356733441352844e-09,
+    "fees_from_fills_yuan": 6.756408765795641e-10,
+    "turnover_from_fills_yuan": 4.521571099758148e-07,
+    "net_NAV_yuan": 3.1851232051849365e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 8015,
+    "positive_fills": 8015,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/receipt.json",
+      "sha256": "bd3bb79fdaf33b35375888e7f58b733a4af228a33577fa258835b6dda0ca57d5",
+      "size": 1967
+    }
+  },
+  "slots_fixed": {
+    "filled_amount_vs_position_max": 7.275957614183426e-11,
+    "cash_from_fills_yuan": 2.9103830456733704e-09,
+    "fees_from_fills_yuan": 6.855316314613447e-10,
+    "turnover_from_fills_yuan": 5.438923835754395e-07,
+    "net_NAV_yuan": 3.8929283618927e-07,
+    "cash_plus_stocks_yuan": 9.313225746154785e-10,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 7850,
+    "positive_fills": 7850,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots_fixed/receipt.json",
+      "sha256": "32c73cfbc18c403c7038b312792dfdb1cf6156d3b8e3e9583e6603a5a10b8b00",
+      "size": 2044
+    }
+  },
+  "overlay": {
+    "filled_amount_vs_position_max": 2.3283064365386963e-10,
+    "cash_from_fills_yuan": 5.122274160385132e-09,
+    "fees_from_fills_yuan": 9.006271284306422e-10,
+    "turnover_from_fills_yuan": 7.948838174343109e-07,
+    "net_NAV_yuan": 5.206093192100525e-07,
+    "cash_plus_stocks_yuan": 2.7939677238464355e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9235,
+    "positive_fills": 9235,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay/receipt.json",
+      "sha256": "f56fb607ca77bf05596290009eb5adc215cbfdb83ebb1f2c7da05af712c0c9fc",
+      "size": 1989
+    }
+  },
+  "overlay_fixed": {
+    "filled_amount_vs_position_max": 1.1641532182693481e-10,
+    "cash_from_fills_yuan": 5.0640664994716644e-09,
+    "fees_from_fills_yuan": 6.4369487517979e-10,
+    "turnover_from_fills_yuan": 5.206093192100525e-07,
+    "net_NAV_yuan": 4.4796615839004517e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 9833,
+    "positive_fills": 9833,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/receipt.json",
+      "sha256": "f68ec069ca746d7efa5b9d403ff6db1c62c4d4310631389bdd40a2785f287868",
+      "size": 2069
+    }
+  },
+  "always100": {
+    "filled_amount_vs_position_max": 2.3283064365386963e-10,
+    "cash_from_fills_yuan": 6.6356733441352844e-09,
+    "fees_from_fills_yuan": 9.22000253922306e-10,
+    "turnover_from_fills_yuan": 7.562339305877686e-07,
+    "net_NAV_yuan": 6.463378667831421e-07,
+    "cash_plus_stocks_yuan": 1.862645149230957e-09,
+    "prior_close_verified": true,
+    "sessions": 1532,
+    "submitted_orders": 8294,
+    "positive_fills": 8294,
+    "receipt": {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/always100/receipt.json",
+      "sha256": "b6b8b06bfa326f7a67884c2b0d7e81e118fe7713dc45dac004fbaa1f1e5e623e",
+      "size": 1980
+    }
+  }
+}

@@ -1,13 +1,16 @@
 """Monitor selection must isolate complete ledgers without changing their contents."""
 
 import hashlib
+import json
 import sqlite3
+from pathlib import Path
 
 import pytest
 import yaml
 from fastapi.testclient import TestClient
 
 from quant_platform.app import create_app
+from quant_platform.exposure_research import load_research_series
 
 
 def ledger_fixture(root, name, cash, *, pending=1, snapshot=True):
@@ -58,11 +61,16 @@ def ledger_fixture(root, name, cash, *, pending=1, snapshot=True):
     return config
 
 
-def client_for(root, config=None):
+def client_for(root, config=None, exposure_research_root=None, exposure_research_extension=None):
     research = root / "research"
     research.mkdir(exist_ok=True)
+    kwargs = {"live_config": config, "project_root": root}
+    if exposure_research_root is not None:
+        kwargs["exposure_research_root"] = exposure_research_root
+    if exposure_research_extension is not None:
+        kwargs["exposure_research_extension"] = exposure_research_extension
     return TestClient(
-        create_app(research, root / "archive", live_config=config, project_root=root),
+        create_app(research, root / "archive", **kwargs),
         base_url="http://127.0.0.1:8090",
     )
 
@@ -293,3 +301,204 @@ def test_catalog_rejects_schema_missing_columns_needed_to_order_monitor_queries(
         assert client.get("/api/ledgers").json() == {"ledgers": [], "default_ledger": None}
         assert client.get("/api/health").json()["monitor_status"] == "unavailable"
         assert client.get("/api/batches/shared-batch").status_code == 503
+
+
+def exposure_fixture(root, config, *, day="2026-10-29", trade_day="2026-10-30", regime="DEFENSIVE"):
+    db = root / config["storage"]["db_path"]
+    audit = {"ew_nav": 0.97, "ew_ma60": 1.0, "above_count": 70,
+             "close_count": 5000, "previous_close_count": 5001,
+             "close_coverage_ratio": 5000 / 5001,
+             "allocation_id": "equal_slot_new_proportional_kept_v1", "breadth_threshold": 0.4}
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            "INSERT INTO market_exposure_decisions "
+            "(strategy_id,signal_date,trade_date,mode,policy_id,regime,target_exposure,raw_weak_window,"
+            "breadth20,ew_nav_to_ma60,eligible_count,breadth_margin,trend_margin,data_calendar_last,audit_json,computed_at) "
+            "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (config["live"]["strategy_id"], day, trade_day, "enforce", "trend_breadth_r3_100_382_v1",
+             regime, 0.382 if regime == "DEFENSIVE" else 1.0, "[true,false,false]", 0.07, 0.97,
+             1000, -0.33, -0.03, day, json.dumps(audit), day + "T20:00:00+08:00"),
+        )
+    conn.close()
+
+
+def test_exposure_api_reads_decisions_audit_and_date_matched_broker_snapshot_without_writes(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 61800)
+    exposure_fixture(tmp_path, config)
+    exposure_fixture(tmp_path, config, day="2026-10-28", trade_day="2026-10-29", regime="NORMAL")
+    db = tmp_path / config["storage"]["db_path"]
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO broker_account_snapshot (batch_id,trade_date,total_asset,market_value,ts) "
+                     "VALUES ('shared-batch','2026-10-30',100000,38200,'2026-10-30T17:00:00+08:00')")
+        conn.execute("INSERT INTO broker_snapshot_imports "
+                     "(batch_id,trade_date,import_sequence,imported_at,ordering_trusted,is_fresh,evidence_strategy_id) "
+                     "VALUES ('shared-batch','2026-10-30',1,'2026-10-30T17:00:00',1,1,'current')")
+    conn.close()
+    before = file_state(tmp_path / "live_trading")
+    with client_for(tmp_path, config) as client:
+        response = client.get("/api/exposure/latest")
+        assert response.status_code == 200, response.text
+        latest = response.json()
+        assert latest["decision"]["regime"] == "DEFENSIVE"
+        assert latest["decision"]["raw_weak_window"] == [True, False, False]
+        assert latest["decision"]["ew_nav"] == 0.97
+        assert latest["decision"]["above_count"] == 70
+        assert latest["decision"]["allocation_id"] == "equal_slot_new_proportional_kept_v1"
+        assert "audit_json" not in latest["decision"]
+        assert latest["execution"]["actual_exposure"] == 0.382
+        assert latest["execution"]["source"] == "broker_account_snapshot"
+        assert latest["execution"]["aligned"] is True
+        assert latest["execution"]["batch_id"] == "shared-batch"
+        rows = client.get("/api/exposure/history", params={"limit": 1}).json()
+        assert [row["signal_date"] for row in rows] == ["2026-10-29"]
+        assert client.get("/api/exposure/history", params={"limit": 10000}).status_code == 422
+        assert client.post("/api/exposure/latest").status_code in {403, 405}
+    assert file_state(tmp_path / "live_trading") == before
+
+
+def test_exposure_api_handles_old_ledger_and_isolates_selected_strategy(tmp_path):
+    current = ledger_fixture(tmp_path, "current", 123)
+    old = ledger_fixture(tmp_path, "old", 456)
+    exposure_fixture(tmp_path, current)
+    with sqlite3.connect(tmp_path / old["storage"]["db_path"]) as conn:
+        conn.execute("DROP TABLE market_exposure_decisions")
+    conn.close()
+    before = file_state(tmp_path / "live_trading")
+    with client_for(tmp_path, current) as client:
+        ids = {row["strategy_id"]: row["id"] for row in client.get("/api/ledgers").json()["ledgers"]}
+        assert client.get("/api/exposure/history", params={"ledger": ids["old"]}).json() == []
+        assert client.get("/api/exposure/latest", params={"ledger": ids["old"]}).json() == {"decision": None, "execution": None}
+        latest = client.get("/api/exposure/latest", params={"ledger": ids["current"]}).json()
+        assert latest["decision"]["strategy_id"] == "current"
+        assert latest["execution"]["source"] == "daily_snapshot"
+        assert latest["execution"]["aligned"] is False
+        assert latest["execution"]["date"] == "2026-10-29"
+        assert client.get("/api/exposure/latest", params={"ledger": "../private"}).status_code == 404
+    assert file_state(tmp_path / "live_trading") == before
+
+
+def test_exposure_missing_audit_indicators_are_not_invented(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 123)
+    exposure_fixture(tmp_path, config)
+    with sqlite3.connect(tmp_path / config["storage"]["db_path"]) as conn:
+        conn.execute("UPDATE market_exposure_decisions SET audit_json='{}',breadth20=NULL,mode='override'")
+    conn.close()
+    with client_for(tmp_path, config) as client:
+        decision = client.get("/api/exposure/latest").json()["decision"]
+        assert decision["breadth20"] is None
+        assert decision["ew_nav"] is None
+        assert decision["above_count"] is None
+        assert decision["close_coverage_ratio"] is None
+
+
+def test_exposure_history_attaches_same_day_benchmark_close_only(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 100000)
+    exposure_fixture(tmp_path, config, day="2026-10-29", trade_day="2026-10-30")
+    db = tmp_path / config["storage"]["db_path"]
+    with sqlite3.connect(db) as conn:
+        conn.execute("UPDATE daily_snapshot SET date='2026-10-28', benchmark_close=5000 WHERE date='2026-10-29'")
+        conn.execute(
+            "INSERT INTO daily_snapshot "
+            "(date,cash,market_value,total_value,position_count,benchmark_close) "
+            "VALUES ('2026-10-29',1,0,1,0,4952.5)"
+        )
+    conn.close()
+    with client_for(tmp_path, config) as client:
+        latest = client.get("/api/exposure/latest").json()["decision"]
+        assert latest["signal_date"] == "2026-10-29"
+        assert latest["benchmark_close"] == 4952.5
+        rows = client.get("/api/exposure/history", params={"limit": 1}).json()
+        assert rows[0]["benchmark_close"] == 4952.5
+
+
+def test_exposure_history_does_not_borrow_mismatched_benchmark_close(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 100000)
+    exposure_fixture(tmp_path, config, day="2026-10-29", trade_day="2026-10-30")
+    db = tmp_path / config["storage"]["db_path"]
+    with sqlite3.connect(db) as conn:
+        conn.execute("UPDATE daily_snapshot SET date='2026-10-28', benchmark_close=5000")
+    conn.close()
+    with client_for(tmp_path, config) as client:
+        decision = client.get("/api/exposure/latest").json()["decision"]
+        assert decision["benchmark_close"] is None
+
+
+def test_exposure_latest_nulls_non_numeric_same_day_benchmark_close(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 100000)
+    exposure_fixture(tmp_path, config, day="2026-10-29", trade_day="2026-10-30", regime="DEFENSIVE")
+    db = tmp_path / config["storage"]["db_path"]
+    with sqlite3.connect(db) as conn:
+        conn.execute(
+            "UPDATE daily_snapshot SET benchmark_close=? WHERE date=?",
+            ("not-a-number", "2026-10-29"),
+        )
+    conn.close()
+    with client_for(tmp_path, config) as client:
+        response = client.get("/api/exposure/latest")
+        assert response.status_code == 200, response.text
+        decision = response.json()["decision"]
+        assert decision["benchmark_close"] is None
+        assert decision["regime"] == "DEFENSIVE"
+        assert decision["signal_date"] == "2026-10-29"
+
+
+GOLD_ROOT = Path("/Users/yuxianqi/Project/qlib/tests/live_trading/fixtures/market_exposure")
+
+
+def test_research_series_api_is_ledger_independent_and_read_only(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 123)
+    old = ledger_fixture(tmp_path, "old", 456)
+    with sqlite3.connect(tmp_path / old["storage"]["db_path"]) as conn:
+        conn.execute("DROP TABLE market_exposure_decisions")
+    conn.close()
+    before = file_state(tmp_path / "live_trading")
+    with client_for(tmp_path, config, exposure_research_root=GOLD_ROOT) as client:
+        response = client.get("/api/exposure/research-series")
+        assert response.status_code == 200, response.text
+        payload = response.json()
+        expected = load_research_series(GOLD_ROOT)
+        assert payload["dates"] == expected["dates"]
+        assert payload["dates"][-1] == "2026-11-26"
+        assert len(payload["dates"]) == 1532
+        assert payload["benchmark_nav"][0] == 1.0
+        assert payload["target_exposure"] == expected["target_exposure"]
+        ids = {row["strategy_id"]: row["id"] for row in client.get("/api/ledgers").json()["ledgers"]}
+        again = client.get("/api/exposure/research-series", params={"ledger": ids["old"]})
+        assert again.status_code == 200
+        assert again.json()["dates"] == payload["dates"]
+        assert client.get("/api/exposure/latest", params={"ledger": ids["old"]}).json() == {
+            "decision": None, "execution": None,
+        }
+        assert client.post("/api/exposure/research-series").status_code in {403, 405}
+    assert file_state(tmp_path / "live_trading") == before
+
+
+def test_research_series_api_appends_sidecar_when_present(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 123)
+    sidecar = tmp_path / "ext.csv"
+    sidecar.write_text(
+        "datetime,breadth20,ew_below_ma60,ew_nav,ew_ma60,target_exposure,close\n"
+        "2026-11-27,0.35,True,2.5,2.4,0.382,4700\n"
+    )
+    with client_for(
+        tmp_path, config, exposure_research_root=GOLD_ROOT,
+        exposure_research_extension=sidecar,
+    ) as client:
+        payload = client.get("/api/exposure/research-series").json()
+        assert payload["dates"][-1] == "2026-11-27"
+        assert len(payload["dates"]) == 1533
+        assert payload["benchmark_nav"][0] == 1.0
+
+
+def test_research_series_sha_failure_is_503(tmp_path):
+    config = ledger_fixture(tmp_path, "current", 123)
+    broken = tmp_path / "broken-research"
+    broken.mkdir()
+    research = tmp_path / "research"
+    research.mkdir()
+    app = create_app(research, tmp_path / "archive", live_config=config,
+                     project_root=tmp_path, exposure_research_root=broken)
+    with TestClient(app, base_url="http://127.0.0.1:8090") as client:
+        response = client.get("/api/exposure/research-series")
+        assert response.status_code == 503
+        assert "detail" in response.json()

@@ -13,7 +13,9 @@ from qmt_clipboard import MAX_REQUEST_CHARS, PROTOCOL, SHANGHAI, TERMINAL, _iden
 from clipboard_settlement import confirmed_fill_prices, reconcile_day_orders
 
 GUARDED_TOPK_PRICE_TYPE = "CLOSE_AUCTION_TOPK_CASH_V1"
-RELAY_SOURCE_VERSION = "2026-11-23-cleared-remark-v1"
+EXPOSURE_TOPK_PRICE_TYPE = "CLOSE_AUCTION_TOPK_EXPOSURE_V1"
+GUARDED_PRICE_TYPES = (GUARDED_TOPK_PRICE_TYPE, EXPOSURE_TOPK_PRICE_TYPE)
+RELAY_SOURCE_VERSION = "2026-11-28-topk-exposure-v1"
 
 
 class QuoteUnavailable(ValueError):
@@ -79,8 +81,25 @@ def load_batch(path, strategy, today):
     orders = [json.loads(line) for line in lines[1:]]
     if type(header.get("order_count")) is not int or header["order_count"] != len(orders) or len(orders) > 40:
         raise ValueError("batch order count mismatch or exceeds 40")
-    guarded = any(o.get("price_type") == GUARDED_TOPK_PRICE_TYPE for o in orders)
-    if guarded:
+    exposure = any(o.get("price_type") == EXPOSURE_TOPK_PRICE_TYPE for o in orders)
+    guarded = exposure or any(o.get("price_type") == GUARDED_TOPK_PRICE_TYPE for o in orders)
+    if exposure:
+        maximum, cap = orders[0].get("max_positions"), orders[0].get("exposure_cap")
+        if type(maximum) is not int or not 0 < maximum <= 40 or not 0 < finite(cap, "exposure cap") <= 1:
+            raise ValueError("invalid guarded exposure contract")
+        for order in orders:
+            if (order.get("price_type") != EXPOSURE_TOPK_PRICE_TYPE
+                    or type(order.get("max_positions")) is not int or order["max_positions"] != maximum
+                    or finite(order.get("exposure_cap"), "exposure cap") != cap
+                    or finite(order.get("cash_risk_degree", 0), "cash risk degree") != 0):
+                raise ValueError("all orders must share one guarded exposure contract")
+            weight = finite(order.get("target_weight", 0), "target weight")
+            if order.get("side") == "BUY":
+                if not 0 < weight <= cap or order.get("reason") not in ("topk_dropout", "exposure_topup"):
+                    raise ValueError("invalid exposure BUY target weight/reason")
+            elif weight != 0 or order.get("reason") not in ("topk_dropout", "force_sell", "exposure_trim"):
+                raise ValueError("invalid exposure SELL target weight/reason")
+    elif guarded:
         maximum, risk = orders[0].get("max_positions"), orders[0].get("cash_risk_degree")
         if type(maximum) is not int or not 0 < maximum <= 40 or not 0 < finite(risk, "cash risk degree") <= 1:
             raise ValueError("invalid guarded cash contract")
@@ -89,10 +108,13 @@ def load_batch(path, strategy, today):
                or type(o.get("max_positions")) is not int
                or type(o.get("cash_risk_degree")) not in (int, float) for o in orders):
             raise ValueError("all orders must share one guarded cash contract")
-        if len({o.get("stock_code") for o in orders}) != len(orders):
-            raise ValueError("guarded contract forbids duplicate or paired symbols")
     elif any(o.get("max_positions", 0) != 0 or o.get("cash_risk_degree", 0) != 0 for o in orders):
         raise ValueError("cash contract requires guarded price_type")
+    if guarded and len({o.get("stock_code") for o in orders}) != len(orders):
+        raise ValueError("guarded contract forbids duplicate or paired symbols")
+    if not exposure and any(finite(o.get("exposure_cap", 0), "exposure cap") != 0
+                            or finite(o.get("target_weight", 0), "target weight") != 0 for o in orders):
+        raise ValueError("exposure fields require exposure price_type")
     seen = set()
     for order in orders:
         identifier = _identifier(order.get("client_order_id"), "client_order_id")
@@ -105,7 +127,8 @@ def load_batch(path, strategy, today):
             or order.get("side") not in ("BUY", "SELL")
             or not isinstance(order.get("stock_code"), str)
             or not re.match(r"^(60\d{4}\.SH|68\d{4}\.SH|00\d{4}\.SZ|30\d{4}\.SZ)$", order["stock_code"])
-            or order.get("price_type") != (GUARDED_TOPK_PRICE_TYPE if guarded else "CLOSE_AUCTION_LIMIT")
+            or order.get("price_type") != (EXPOSURE_TOPK_PRICE_TYPE if exposure else
+                                           GUARDED_TOPK_PRICE_TYPE if guarded else "CLOSE_AUCTION_LIMIT")
             or finite(order.get("limit_price"), "limit_price") != 0
         ):
             raise ValueError("unsupported order instrument/type/price")
@@ -120,7 +143,8 @@ def load_batch(path, strategy, today):
             order["side"] == "SELL" and (qty <= 0 or target != 0 or cap != 0)
         ):
             raise ValueError("invalid side quantity/target/cap")
-    return dict(header=header, orders=sorted(orders, key=lambda o: o["priority"]))
+    sort_key = (lambda o: (o["priority"], o["client_order_id"])) if exposure else (lambda o: o["priority"])
+    return dict(header=header, orders=sorted(orders, key=sort_key))
 
 
 def prepare_orders(orders, snapshot, now):
@@ -238,6 +262,24 @@ def guarded_snapshot(snapshot):
     return held
 
 
+def exposure_held_values(snapshot, observed_at):
+    """Value every actual holding from fresh ticks, never broker market_value."""
+    held = guarded_snapshot(snapshot)
+    positions = {p["stock_code"]: p for p in snapshot["positions"]}
+    values = {}
+    for code in sorted(held):
+        quote = snapshot.get("quotes", {}).get(code)
+        evidence = quote_evidence(quote, observed_at)
+        if evidence["status"] != "FRESH":
+            raise QuoteUnavailable("held quote not fresh: %s (%s)" % (code, evidence["status"]))
+        try:
+            last = finite(quote.get("last"), "held last price", minimum=0.000001)
+        except ValueError as exc:
+            raise QuoteUnavailable("held quote unavailable: " + code) from exc
+        values[code] = positions[code]["shares"] * last
+    return values
+
+
 class AutoRelay:
     """One strategy/day; persisted requests are never rebound to a new QMT session."""
 
@@ -256,7 +298,11 @@ class AutoRelay:
 
     def guarded(self):
         return bool(self.journal and self.journal["batch"]["orders"]
-                    and self.journal["batch"]["orders"][0]["price_type"] == GUARDED_TOPK_PRICE_TYPE)
+                    and self.journal["batch"]["orders"][0]["price_type"] in GUARDED_PRICE_TYPES)
+
+    def exposure(self):
+        return bool(self.journal and self.journal["batch"]["orders"]
+                    and self.journal["batch"]["orders"][0]["price_type"] == EXPOSURE_TOPK_PRICE_TYPE)
 
     def has_requests(self):
         return any(p["request"] or p.get("requests") for p in self.journal["phases"].values())
@@ -352,9 +398,10 @@ class AutoRelay:
         if any(not p["acknowledged"] for p in self.journal["phases"].values()):
             raise RuntimeError("pending trade in journal; use auto to resume the original request")
         self.call(self.request("poll"))
-        response = self.call(
-            self.request("snapshot", symbols=sorted({o["stock_code"] for o in self.journal["batch"]["orders"]}))
-        )
+        symbols = sorted({o["stock_code"] for o in self.journal["batch"]["orders"]})
+        response = self.call(self.request("snapshot", symbols=symbols))
+        if self.exposure():
+            response, symbols = self.complete_exposure_quotes(response, symbols)
         if response.get("query_error"):
             raise RuntimeError(response["query_error"])
         if self.guarded():
@@ -376,13 +423,15 @@ class AutoRelay:
             qmt_system_time=response.get("ts"),
             quote_diagnostics={code: quote_evidence(response["snapshot"].get("quotes", {}).get(code),
                                                     self.now().astimezone(SHANGHAI))
-                               for code in sorted({o["stock_code"] for o in self.journal["batch"]["orders"]})},
+                               for code in symbols},
         )
         if self.guarded():
             contract = self.journal["batch"]["orders"][0]
             result.update(max_positions=contract["max_positions"], cash_risk_degree=contract["cash_risk_degree"],
                           working_orders=response["snapshot"]["working_orders"], held_names=len(held),
                           reconciled_prior_orders=reconciled)
+            if self.exposure():
+                result.update(exposure_cap=contract["exposure_cap"], price_type=EXPOSURE_TOPK_PRICE_TYPE)
         return result
 
     def reconciled_prior_order(self, active, account_id):
@@ -523,8 +572,28 @@ class AutoRelay:
             remarks.add(active["remark"])
         return reconciled
 
+    def complete_exposure_quotes(self, observation, symbols):
+        """A snapshot discovers all holdings; query the union before exposure sizing."""
+        if observation.get("query_error"):
+            raise RuntimeError(observation["query_error"])
+        held = guarded_snapshot(observation.get("snapshot"))
+        requested = set(symbols)
+        if not held.issubset(requested):
+            requested.update(held)
+            observation = self.call(self.request("snapshot", symbols=sorted(requested)))
+            if observation.get("query_error"):
+                raise RuntimeError(observation["query_error"])
+            if not guarded_snapshot(observation.get("snapshot")).issubset(requested):
+                raise RuntimeError("holdings changed while requesting exposure quotes; retry observation")
+        return observation, sorted(requested)
+
     def guarded_observation(self, symbols, allow_sells=False):
+        if self.exposure():
+            previous = (self.journal.get("latest") or {}).get("snapshot") or {}
+            symbols = sorted(set(symbols) | {p["stock_code"] for p in previous.get("positions", []) if p["shares"]})
         observation = self.call(self.request("snapshot", symbols=symbols))
+        if self.exposure():
+            observation, symbols = self.complete_exposure_quotes(observation, symbols)
         if observation.get("query_error"):
             raise RuntimeError(observation["query_error"])
         guarded_snapshot(observation.get("snapshot"))
@@ -677,6 +746,51 @@ class AutoRelay:
                          skipped=[], acknowledged=False, attempted=False) for o in prepared]
         return dict(request=None, requests=children, cash_plan=plan, skipped=skipped, acknowledged=not children)
 
+    def exposure_plan(self, orders, observation, observed_at):
+        snapshot = observation["snapshot"]
+        held_value = exposure_held_values(snapshot, observed_at)
+        held = set(held_value)
+        contract = self.journal["batch"]["orders"][0]
+        cap = contract["exposure_cap"]
+        cash = finite(snapshot["account"]["available_cash"], "available cash")
+        total = cash + sum(held_value.values())
+        slots = max(0, contract["max_positions"] - len(held))
+        orders = sorted(orders, key=lambda o: (o["priority"], o["client_order_id"]))
+        new = [o for o in orders if o["reason"] != "exposure_topup" and o["stock_code"] not in held][:slots]
+        topups = [o for o in orders if o["reason"] == "exposure_topup" and o["stock_code"] in held]
+        candidates = sorted(new + topups, key=lambda o: o["client_order_id"])
+        want = {o["client_order_id"]: max(0.0, o["target_weight"] * total - held_value.get(o["stock_code"], 0.0))
+                for o in candidates}
+        fee_buffer = 0.0006 * total + 2 * 5.0 * len(want)
+        headroom = max(0.0, cap * total - sum(held_value.values()) - fee_buffer)
+        requested = sum(want.values())
+        scale = min(1.0, min(cash, headroom) / requested) if requested else 0.0
+        allocations = {cid: amount * scale for cid, amount in want.items()}
+        prepared, skipped = [], []
+        for order in sorted(orders, key=lambda o: o["client_order_id"]):
+            allocation = allocations.get(order["client_order_id"])
+            if allocation is None:
+                skipped.append(unsubmitted(order, "no executable exposure position slot or topup holding"))
+                continue
+            local = dict(snapshot, account=dict(snapshot["account"], available_cash=allocation))
+            try:
+                ready, rejected = prepare_orders([dict(order, target_value=allocation)], local, observed_at)
+                prepared.extend(ready)
+                skipped.extend(rejected)
+            except (ValueError, KeyError, TypeError, OverflowError) as exc:
+                skipped.append(unsubmitted(order, "exposure quote/sizing unavailable: " + str(exc)))
+        plan = dict(cash=cash, exposure_cap=cap, total=total, held_value=held_value, held=sorted(held),
+                    requested=requested, fee_buffer=fee_buffer, headroom=headroom, allocations=allocations,
+                    candidates=[o["client_order_id"] for o in candidates], reserved=[o["id"] for o in prepared],
+                    prepared=prepared, snapshot=snapshot, observed_at=observed_at.isoformat())
+        children = [dict(request=self.request("trade", orders=[o], expires_at=self.day + "T14:59:00+08:00"),
+                         skipped=[], acknowledged=False, attempted=False) for o in prepared]
+        return dict(request=None, requests=children, cash_plan=plan, skipped=skipped, acknowledged=not children)
+
+    def buy_plan(self, orders, observation, observed_at):
+        planner = self.exposure_plan if self.exposure() else self.guarded_plan
+        return planner(orders, observation, observed_at)
+
     def validate_guarded_plan(self, phase):
         """Recompute every frozen ceiling from saved evidence before a resume can trade."""
         plan = phase.get("cash_plan")
@@ -687,7 +801,7 @@ class AutoRelay:
         snapshot = plan["snapshot"]
         held = guarded_snapshot(snapshot)
         orders = [o for o in self.journal["batch"]["orders"] if o["side"] == "BUY"]
-        reference = self.guarded_plan(orders, {"snapshot": snapshot}, dt.datetime.fromisoformat(plan["observed_at"]))
+        reference = self.buy_plan(orders, {"snapshot": snapshot}, dt.datetime.fromisoformat(plan["observed_at"]))
         if reference["cash_plan"] != plan:
             raise ValueError("guarded frozen cash plan changed or exceeds its ceilings")
         children = phase.get("requests", [])
@@ -734,7 +848,7 @@ class AutoRelay:
                 observed_at = self.now().astimezone(SHANGHAI)
                 if observed_at.strftime("%H:%M:%S") >= "14:59:00":
                     return observed
-                phases["BUY"] = self.guarded_plan(buys, observed, observed_at)
+                phases["BUY"] = self.buy_plan(buys, observed, observed_at)
             else:
                 phases["BUY"] = dict(request=None, skipped=[], acknowledged=True)
             self.save()  # Freeze ALL budgets, quantities, prices and original request IDs before the first BUY.
@@ -766,10 +880,37 @@ class AutoRelay:
                 reason = ""
                 if current.strftime("%H:%M:%S") >= "14:59:00":
                     reason = "submission window missed"
+                elif self.exposure() and next(o for o in orders if o["client_order_id"] == order["id"])["reason"] == "exposure_topup":
+                    if order["symbol"] not in held:
+                        reason = "exposure topup holding no longer exists"
+                    elif len(held | reserved_names) > ceiling:
+                        reason = "guarded residual positions/reservations exceed position slot"
                 elif order["symbol"] in held or len(held | set(buy["cash_plan"]["held"]) | reserved_names) > ceiling:
                     reason = "guarded residual positions/reservations exceed position slot"
-                elif buy_cost(order) > cash + 1e-9:
+                if not reason and buy_cost(order) > cash + 1e-9:
                     reason = "fresh cash below frozen guarded order cost"
+                if not reason and self.exposure():
+                    values = exposure_held_values(observed["snapshot"], current)
+                    held_total = sum(values.values())
+                    known = {o["id"]: o for o in self.journal["latest"]["orders"]}
+                    pending_value = 0.0
+                    for reserved in buy["requests"]:
+                        pending = reserved["request"]["orders"][0]
+                        if reserved is child or not reserved["attempted"] or reserved["skipped"]:
+                            continue
+                        evidence = known.get(pending["id"], {})
+                        if evidence.get("status") not in TERMINAL:
+                            pending_value += max(0, pending["quantity"] - evidence.get("filled_quantity", 0)) * pending["price"]
+                    account = observed["snapshot"]["account"]
+                    # Our pending buys can move available cash into frozen cash.
+                    # Include only that evidenced reservation in NAV, then count
+                    # its unfilled stock value once against the exposure ceiling.
+                    own_frozen = min(account["frozen_cash"], pending_value)
+                    total = account["available_cash"] + held_total + own_frozen
+                    fee_buffer = 0.0006 * total + 10.0 * len(buy["cash_plan"]["candidates"])
+                    headroom = max(0.0, orders[0]["exposure_cap"] * total - held_total - fee_buffer)
+                    if pending_value + order["quantity"] * order["price"] > headroom + 1e-9:
+                        reason = "fresh exposure headroom below frozen guarded order value"
                 if reason:
                     original = next(o for o in orders if o["client_order_id"] == order["id"])
                     child["skipped"].append(unsubmitted(original, reason, "EXPIRED" if "window" in reason else "SKIPPED"))

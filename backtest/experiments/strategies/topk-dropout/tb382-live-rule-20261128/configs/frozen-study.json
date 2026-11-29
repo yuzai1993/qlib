@@ -1,0 +1,55 @@
+{
+  "data_version": "2026-11-27",
+  "score_version": "2026-11-26",
+  "period": [
+    "2020-08-03",
+    "2026-11-27"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "allocation_id": "equal_slot_new_proportional_kept_v1",
+  "exposure_control": {
+    "mode": "enforce",
+    "policy_id": "trend_breadth_r3_100_382_v1",
+    "allocation_id": "equal_slot_new_proportional_kept_v1",
+    "name_rule_re": "^(SH60|SH68|SZ00|SZ30)",
+    "trend_window": 60,
+    "breadth_window": 20,
+    "breadth_threshold": 0.4,
+    "recovery_closes": 3,
+    "normal_exposure": 1.0,
+    "defensive_exposure": 0.382,
+    "rebalance_band": 0.05,
+    "min_trade_value": 3000.0,
+    "lookback_sessions": 130,
+    "on_signal_failure": "block"
+  },
+  "initial_cash": 1000000,
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5
+  },
+  "hypothesis": "Frozen live rule 5.3 assigns cap/5 to new stocks and rescales retained holdings proportionally, with band 0.05 and minimum adjustment 3000 yuan. Under live fees and one million initial cash, describe net returns, risk, exposure, concentration and cost against one actual-exposure-matched fixed account and fixed 100%. No threshold search, no model fitting, no promotion.",
+  "accounts": [
+    "dynamic",
+    "fixed_matched",
+    "always100"
+  ],
+  "matching": "Set fixed cap to dynamic actual mean exposure; at most one correction using exposure only, target absolute gap <= 0.005. Retain unmatched result if still outside tolerance.",
+  "max_account_runs": 4,
+  "new_fits": 0,
+  "evaluation_mode": "historical_selection_window",
+  "limitations": [
+    "Daily close proxy differs from pre-auction fresh quotes and limit-price execution.",
+    "Historical v2 predictions retain original generation versions; all accounts use identical scores and current quotes.",
+    "Historical loader breadth tolerance has one documented data-revision breach; 1532 trend states and decisions match exactly.",
+    "Previous equal-slot account 29.71% used equal kept weights/band0/min_trade0 and ended 2026-11-26; it is not the live rule."
+  ],
+  "temporary_root": "/private/tmp/qlib-exposure-20261128-5mZ5rg/research"
+}

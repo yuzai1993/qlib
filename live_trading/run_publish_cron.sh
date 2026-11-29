@@ -6,8 +6,8 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
-PYTHON="/opt/anaconda3/envs/qlib/bin/python"
-CONFIG_ID="${1:-${LIVE_CONFIG_ID:-${QLIB_LIVE_CONFIG_ID:-alla_v2_top5d1f100_postclose_real_active}}}"
+PYTHON="${QLIB_LIVE_PYTHON:-/opt/anaconda3/envs/qlib/bin/python}"
+CONFIG_ID="${1:-${LIVE_CONFIG_ID:-${QLIB_LIVE_CONFIG_ID:-alla_v2_top5d1f100_tb382_postclose_real_active}}}"
 
 if [[ ! "$CONFIG_ID" =~ ^[A-Za-z0-9_-]+$ ]]; then
     printf 'invalid config identifier: %q\n' "$CONFIG_ID" >&2
@@ -67,7 +67,8 @@ mkdir -p "$MPLCONFIGDIR"
 {
     echo "===== $(date '+%Y-%m-%d %H:%M:%S') publish config=${CONFIG_ID} trade_date=${TRADE_DATE} ====="
     cd "$PROJECT_ROOT"
-    caffeinate -i "$PYTHON" live_trading/scripts/run_publish_signals.py \
+    caffeinate -i "$PYTHON" live_trading/scripts/with_strategy_lock.py --config "$CONFIG_ID" -- \
+        "$PYTHON" live_trading/scripts/run_publish_signals.py \
         --config "$CONFIG_ID" \
         --trade-date "$TRADE_DATE"
 } >>"$LOG_FILE" 2>&1

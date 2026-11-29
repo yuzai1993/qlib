@@ -494,6 +494,123 @@ def test_audit_preview_estimates_netting_for_overlapping_names():
     assert row["estimate"] is True
 
 
+_REPLACE_DAY = "2026-11-30"
+_REPLACE_SOURCE = "20261130_main_001"
+_REPLACE_TARGET = "20261130_main_002"
+_BEFORE_DEADLINE = publish.datetime(2026, 11, 30, 9, 0, tzinfo=publish.SHANGHAI)
+
+
+def _batch(batch_id, client_suffix, price_type="CLOSE_AUCTION_LIMIT"):
+    from live_trading.modules.signal_schema import BatchHeader, SignalOrder
+
+    header = BatchHeader(
+        batch_id=batch_id, strategy_id="main", trade_date=_REPLACE_DAY,
+        signal_date="2026-11-27", account_id="QMT_MANAGED", account_type="STOCK",
+        account_environment="REAL", mode="LIVE",
+        created_at="2026-11-27T20:00:00+08:00", order_count=1, checksum="",
+    )
+    order = SignalOrder(
+        batch_id=batch_id, client_order_id=f"20261130{client_suffix}",
+        stock_code="600033.SH", side="BUY", quantity=0, target_value=10000.0,
+        price_type=price_type, limit_price=0.0, priority=20,
+        instrument_qlib="SH600033", reason="topk_dropout",
+    )
+    return header, [order]
+
+
+def _published_source(tmp_path):
+    from live_trading.modules.signal_publisher import SignalPublisher
+
+    root = tmp_path / "bridge"
+    root.mkdir()
+    recorder = LiveRecorder(str(tmp_path / "live.db"))
+    header, orders = _batch(_REPLACE_SOURCE, "001001B")
+    publish.publish_recorded_plan(recorder, SignalPublisher(root), header, orders)
+    return root, recorder
+
+
+def _preflight(recorder, root, *, now=_BEFORE_DEADLINE, reason="frozen exposure cutover"):
+    return publish.ensure_replaceable_batch(
+        recorder, root, source_batch_id=_REPLACE_SOURCE, batch_id=_REPLACE_TARGET,
+        strategy_id="main", trade_date=_REPLACE_DAY, now=now, reason=reason,
+    )
+
+
+def test_replace_unclaimed_swaps_source_before_replacement_becomes_visible(tmp_path):
+    from live_trading.modules.signal_publisher import SignalPublisher
+
+    root, recorder = _published_source(tmp_path)
+    assert _preflight(recorder, root) is False
+    seen = {}
+
+    def before_exposure():
+        publish.archive_and_supersede(recorder, root, _REPLACE_SOURCE, _REPLACE_TARGET)
+        seen["inbox"] = sorted(p.name for p in (root / "inbox").iterdir())
+
+    header, orders = _batch(_REPLACE_TARGET, "002001B")
+    publish.publish_recorded_plan(
+        recorder, SignalPublisher(root), header, orders, before_exposure=before_exposure,
+    )
+
+    # The relay refuses two same-day batches, so the source must vanish first.
+    assert seen["inbox"] == []
+    assert sorted(p.name for p in (root / "inbox").iterdir()) == [
+        f"signal_{_REPLACE_TARGET}.done", f"signal_{_REPLACE_TARGET}.jsonl",
+    ]
+    assert (root / "archive" / "superseded" / f"signal_{_REPLACE_SOURCE}.jsonl").is_file()
+    assert recorder.get_batch(_REPLACE_SOURCE)["superseded_by"] == _REPLACE_TARGET
+    # A retry after the swap converges instead of failing.
+    assert _preflight(recorder, root) is True
+    publish.archive_and_supersede(recorder, root, _REPLACE_SOURCE, _REPLACE_TARGET)
+    assert recorder.get_batch(_REPLACE_SOURCE)["superseded_by"] == _REPLACE_TARGET
+
+
+def test_replace_unclaimed_requires_reason(tmp_path):
+    root, recorder = _published_source(tmp_path)
+    with pytest.raises(SystemExit, match="replace-reason"):
+        _preflight(recorder, root, reason=" ")
+
+
+def test_replace_unclaimed_refuses_after_relay_may_have_bound_the_batch(tmp_path):
+    root, recorder = _published_source(tmp_path)
+    late = publish.datetime(2026, 11, 30, 14, 50, tzinfo=publish.SHANGHAI)
+    with pytest.raises(SystemExit, match="deadline"):
+        _preflight(recorder, root, now=late)
+
+
+def test_replace_unclaimed_refuses_source_with_receipts(tmp_path, monkeypatch):
+    root, recorder = _published_source(tmp_path)
+    monkeypatch.setattr(recorder, "get_fills", lambda batch_id: [{"batch_id": batch_id}])
+    with pytest.raises(SystemExit, match="fill receipts"):
+        _preflight(recorder, root)
+
+
+@pytest.mark.parametrize("directory", ["processing", "archive"])
+def test_replace_unclaimed_refuses_claimed_source(tmp_path, directory):
+    root, recorder = _published_source(tmp_path)
+    (root / directory).mkdir(exist_ok=True)
+    (root / directory / f"signal_{_REPLACE_SOURCE}.done").write_text("x")
+    with pytest.raises(SystemExit, match="claimed"):
+        _preflight(recorder, root)
+
+
+def test_replace_unclaimed_refuses_unexpected_same_session_batch(tmp_path):
+    root, recorder = _published_source(tmp_path)
+    (root / "inbox" / "signal_20261130_main_003.done").write_text("x")
+    with pytest.raises(SystemExit, match="unexpected same-session"):
+        _preflight(recorder, root)
+
+
+def test_replace_unclaimed_refuses_same_batch_id(tmp_path):
+    root, recorder = _published_source(tmp_path)
+    with pytest.raises(SystemExit, match="different batch"):
+        publish.ensure_replaceable_batch(
+            recorder, root, source_batch_id=_REPLACE_SOURCE, batch_id=_REPLACE_SOURCE,
+            strategy_id="main", trade_date=_REPLACE_DAY, now=_BEFORE_DEADLINE,
+            reason="x",
+        )
+
+
 def test_netting_preview_skips_buys_without_a_matching_sell():
     rows = publish.netting_preview(
         orders=[

@@ -1,0 +1,62 @@
+{
+  "exp_id": "topk-dropout/equal-slot-exposure-20261128",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128",
+  "kind": "strategy",
+  "track": "all_a",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "report_kind": "phase_m_v1_bt",
+  "date": "2026-11-28",
+  "state": "completed",
+  "display_name": "等槽位总仓位分配：100%/38.2%，实盘费率",
+  "hypothesis": "Keep the frozen 100%/38.2% trend-breadth three-close recovery rule, v2 Top5 selection and 1,000,000 account. Use current live trading fees (open 9.54e-05, close 0.0005954, min 5) for every account. Replace research overlay sizing (cash-funded new buys then uniform rescale) with equal-slot target weights (each new name cap/N; remaining names share the rest, band=0). Expect lower single-name concentration; net CAGR and drawdown may change. No threshold search or promotion.",
+  "baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-11-27",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "test_pools": [
+    "all"
+  ],
+  "train_pool": "all",
+  "evaluation_mode": "historical_selection_window",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/frozen-study.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/inputs.json",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/v2_top5_live_fee.yaml",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/harness-plan.json"
+  ],
+  "conclusion": "本轮在冻结的趋势＋广度 100%/38.2%、三日恢复、v2 Top5 选股和 100 万账户下，把交易费用改成当前实盘（买 9.54e-05、卖 0.0005954、最低 5 元），并比较等槽位与研究 overlay 两种分配。 等槽位全期扣费年化 29.71%，夏普 1.288，最大回撤 19.89%，实际均仓 77.72%；单票权重大于净值 40% 的交易日占比 0.00%，最大一只占股票仓大于 50% 的交易日占比 0.00%。 同一套实盘费率下的 overlay 全期扣费年化 35.30%，夏普 1.402，最大回撤 18.92%，实际均仓 77.78%；单票权重大于净值 40% 的交易日占比 9.60%，最大一只占股票仓大于 50% 的交易日占比 25.65%。",
+  "eval_protocol": "等槽位 vs 研究 overlay，冻结 100%/38.2% 三日恢复，费用对齐当前生产。",
+  "diagnostic_only": true,
+  "cleanup_retention_eligible": false,
+  "harness": {
+    "campaign_id": "equal-slot-exposure-20261128",
+    "attempt_id": "equal-slot-exposure-20261128/topk-dropout/equal-slot-exposure-20261128/a1"
+  },
+  "execution_audit": {
+    "accounts": [
+      "slots",
+      "slots_fixed",
+      "overlay",
+      "overlay_fixed",
+      "always100"
+    ],
+    "scientific_candidates": 1,
+    "new_fits": 0,
+    "fees": {
+      "open_cost": 9.54e-05,
+      "close_cost": 0.0005954,
+      "min_cost": 5.0
+    },
+    "ledger": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/internal-jobs.jsonl"
+  }
+}

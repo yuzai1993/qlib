@@ -1,0 +1,53 @@
+{
+  "name": "overlay_fixed",
+  "elapsed_seconds": 10.869702100753784,
+  "inputs": {
+    "policy": "fixed",
+    "paired": "overlay",
+    "allocation": "research_overlay",
+    "target": 0.7778373595936333,
+    "initial_cap": 0.7778373595936333
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/report_normal.csv",
+      "sha256": "9a83d3ad3cef73e1b89c6a098d1850d19d501b230915157915a82096976bafcf",
+      "size": 287452
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/positions.csv.gz",
+      "sha256": "39909d20fb34b84e7c42b376bf3b9368642cfd4502b16ac4afc847dad61a65e9",
+      "size": 242375
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/metrics.json",
+      "sha256": "758bd15ae8bd70e43cc9d292c0e0ce875da03cad5d94b1663252902c15b3500d",
+      "size": 13876
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/orders.csv.gz",
+      "sha256": "bdebc68e9e42562b025d98b1a882a12f00b10416d8756e7ab1c10b56ca139518",
+      "size": 425232
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/concentration.csv",
+      "sha256": "13c3a7660f1713f19f24c9dc670581645b3fb2770885d18e46a5c0b97244d52d",
+      "size": 165179
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/overlay_fixed/order-overlay.csv",
+      "sha256": "3f3cb6b979df19581e3b457af406778ea6828f393a4fafbe7e058451c25c0b3c",
+      "size": 218991
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-equal-slot-20261128/account_adapter.py",
+    "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+    "size": 12459
+  },
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0
+  }
+}

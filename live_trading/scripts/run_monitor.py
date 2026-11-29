@@ -42,6 +42,7 @@ from live_trading.modules.pipeline_monitor import (
     DEFAULT_THRESHOLDS,
     Finding,
     check_account,
+    check_exposure,
     check_broker_reconcile,
     check_evening,
     check_fill_ratio,
@@ -118,6 +119,18 @@ def fetch_benchmark_close(benchmark: str, date: str):
 # ---------- stage 实现 ----------
 
 def run_evening(date, recorder, config) -> list:
+    findings = _run_evening_publication(date, recorder, config)
+    if config.get("exposure_control"):
+        rows = recorder.list_exposure_decisions(strategy_id=config["live"]["strategy_id"])
+        rows = [row for row in rows if row["signal_date"] <= date]
+        if rows and rows[0]["signal_date"] == date:
+            findings += check_exposure(rows[0], rows[1] if len(rows) > 1 else None)
+        else:
+            findings.append(Finding("EXPOSURE_SIGNAL_MISSING", "CRIT", f"{date} 仓位决策缺失；检查发布失败日志"))
+    return findings
+
+
+def _run_evening_publication(date, recorder, config) -> list:
     """检查今晚是否已为 Tushare 解析出的下一开市日发布批次。"""
     next_day = next_open_date(date)
     strategy_id = validate_identifier(config["live"]["strategy_id"], "strategy_id")
@@ -614,10 +627,21 @@ def run_report(date, calendar, recorder, store, config, notifier) -> list:
             "请按日期补齐历史基准与后续快照，避免收益链断裂"))
     findings += check_account(store.get_snapshots(end=date), _thresholds(config))
 
+    exposure, exposure_snapshot = None, None
+    if config.get("exposure_control"):
+        rows = recorder.list_exposure_decisions(strategy_id=config["live"]["strategy_id"])
+        rows = [row for row in rows if row["trade_date"] <= date]
+        if rows:
+            exposure = rows[0]
+            exposure_snapshot = recorder.get_broker_account_snapshot(date)
+            findings += check_exposure(exposure, rows[1] if len(rows) > 1 else None,
+                                       exposure_snapshot, fills)
+
     if config.get("monitor", {}).get("notify", {}).get("daily_report", True):
         title = f"[实盘日报] {date}"
         body = _daily_report_md(date, daily_row, fills, findings, corp_applied,
-                                fill_ratios=today_ratios)
+                                fill_ratios=today_ratios, exposure=exposure,
+                                exposure_snapshot=exposure_snapshot)
         ok = notifier.send(title, body)
         logger.info("daily report sent=%s", ok)
     return findings
@@ -643,7 +667,7 @@ def _fmt_ratio(value) -> str:
 
 
 def _daily_report_md(date, snap, fills, findings, corp_applied=None,
-                     fill_ratios=None) -> str:
+                     fill_ratios=None, exposure=None, exposure_snapshot=None) -> str:
     traded = [f for f in fills if f["mode"] == "LIVE"
               and f["status"] in {"FILLED", "PARTIAL"}]
     account_details = [
@@ -668,6 +692,21 @@ def _daily_report_md(date, snap, fills, findings, corp_applied=None,
         lines.append(
             f"**加权成交率** 买 {_fmt_ratio(fill_ratios.get('BUY'))}"
             f"　卖 {_fmt_ratio(fill_ratios.get('SELL'))}"
+        )
+    if exposure:
+        def exposure_number(key, fmt):
+            value = exposure.get(key)
+            return format(value, fmt) if value is not None else "无记录"
+        actual = "无同日券商快照"
+        if (exposure_snapshot and exposure_snapshot.get("trade_date") == exposure["trade_date"]
+                and (exposure_snapshot.get("total_asset") or 0) > 0
+                and exposure_snapshot.get("market_value") is not None):
+            actual = f"{exposure_snapshot['market_value'] / exposure_snapshot['total_asset']:.1%}"
+        lines.append(
+            f"\n**仓位信号** {exposure['signal_date']} → {exposure['trade_date']} "
+            f"{exposure['regime']} ({exposure['mode']})；目标 {exposure['target_exposure']:.1%}；实际 {actual}\n"
+            f"广度 {exposure_number('breadth20', '.1%')}，距阈值 {exposure_number('breadth_margin', '+.3%')}；"
+            f"净值/60日均线 {exposure_number('ew_nav_to_ma60', '.4f')}，余量 {exposure_number('trend_margin', '+.3%')}"
         )
     if traded:
         for f in traded:

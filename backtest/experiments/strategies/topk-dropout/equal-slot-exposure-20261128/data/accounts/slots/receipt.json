@@ -1,0 +1,52 @@
+{
+  "name": "slots",
+  "elapsed_seconds": 10.141856908798218,
+  "inputs": {
+    "policy": "slots",
+    "allocation": "equal_slot",
+    "signal_date": "prior close",
+    "initial_cap": 1.0
+  },
+  "files": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8",
+      "size": 287863
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/positions.csv.gz",
+      "sha256": "17d388471de6ec0cd47fdb7a0c349a6ec5bb0f5253872cc0907966062a786d7f",
+      "size": 217544
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/metrics.json",
+      "sha256": "e2bc52e4289c657200306f9c17a37e53e0f264382a96dc83aedc389a67b7c802",
+      "size": 13827
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/orders.csv.gz",
+      "sha256": "4877aa6f7a558b1a28aee90fc469d205431aec3b91889de655c54edb75d2e588",
+      "size": 317371
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/concentration.csv",
+      "sha256": "f0a4863c9ff7f4a2e4ce3cff1b03898014dc88705e968f1215889c7a41f7f2e9",
+      "size": 166185
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/order-overlay.csv",
+      "sha256": "9daeef1d00e4a1297f03c5f9a47f82288c97998f07d45b7e65923efacdfc3ecc",
+      "size": 233530
+    }
+  ],
+  "adapter": {
+    "path": "/private/tmp/qlib-equal-slot-20261128/account_adapter.py",
+    "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+    "size": 12459
+  },
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0
+  }
+}

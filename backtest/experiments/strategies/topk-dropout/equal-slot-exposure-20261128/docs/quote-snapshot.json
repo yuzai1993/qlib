@@ -1,0 +1,19 @@
+{
+  "rows": 7325462,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "data_version": "2026-11-27",
+  "method": "SHA256 of pandas uint64 row hashes with index, columns sorted",
+  "sha256": "8c7712f6c18e942b9cb9561655cd2040e70317bee25530559207057c5e873b80",
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0
+  }
+}

@@ -12,7 +12,7 @@ from quant_platform import __main__ as cli
 def test_cli_defaults_to_original_project_and_research_diagnostics_archive():
     args = cli.build_parser().parse_args([])
     assert args.project_root == Path(__file__).resolve().parents[2]
-    assert args.live_config == "alla_v2_top5d1f100_postclose_real_active"
+    assert args.live_config == "alla_v2_top5d1f100_tb382_postclose_real_active"
     assert args.data_root is None
     assert args.port == 8090
     assert not hasattr(args, "monitor_url")
@@ -37,7 +37,7 @@ def test_main_uses_project_root_for_research_unless_explicitly_overridden(
     project = tmp_path / "custom-project" if custom_project else default_project
     configs = project / "live_trading/configs"
     configs.mkdir(parents=True)
-    (configs / "alla_v2_top5d1f100_postclose_real_active.yaml").write_text(
+    (configs / "alla_v2_top5d1f100_tb382_postclose_real_active.yaml").write_text(
         "live: {}\n", encoding="utf-8"
     )
     research = tmp_path / "research" if explicit_research else project

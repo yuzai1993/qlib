@@ -1,0 +1,17 @@
+{
+  "copied_at": "2026-11-28",
+  "files": {
+    "breadth_trend_20261126.csv": {
+      "source": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf"
+    },
+    "decisions_defense382.csv": {
+      "source": "backtest/experiments/strategies/topk-dropout/breadth-recovery3-exposure-20261127/supplements/defense382/data/decisions.csv.gz",
+      "sha256": "3ff11169ffe4da506713c2eb5324dab709a04f987e0eacf81cfb50f18a6be792"
+    },
+    "sh000985_20261126.csv": {
+      "source": "tushare pro.index_daily ts_code=000985.CSI start_date=20200803 end_date=20261126",
+      "sha256": "0624e4699eb83f04f7ac98b822e06292ce92ffd2ab3f02d60b96a6946d25f1f3"
+    }
+  }
+}

@@ -7,6 +7,7 @@ from pathlib import Path
 import pytest
 
 from quant_platform.research import ResearchCatalog
+from tests.quant_platform.catalog_contract import assert_current_registry_contract
 from backtest.scripts.maintenance.research_layout import resolve_research_path
 from tests.quant_platform.test_directory_catalog import manifest
 from tests.quant_platform.test_research import catalog, model_doc, row
@@ -116,7 +117,9 @@ def test_merged_source_receipt_preserves_group_without_restoring_deleted_entity(
 def test_real_label_study_uses_v3_h20_and_preserves_historical_grid():
     root = Path(__file__).resolve().parents[2]
     c = ResearchCatalog(root)
-    records = {r["id"]: r for r in c.snapshot()["records"]}
+    snapshot = c.snapshot()
+    assert_current_registry_contract(root, snapshot)
+    records = {r["id"]: r for r in snapshot["records"]}
     result = records["regime-adapt/m0-label-k123-h2345"]
     assert result["experiment_type"] == "training_target"
     assert result["directory"] == "backtest/experiments/models/training-target/horizon-comparison"
@@ -130,5 +133,6 @@ def test_real_label_study_uses_v3_h20_and_preserves_historical_grid():
                       if resource["kind"] == "metrics" and resource["available"]}
     assert {resolve_research_path(r["source"], root) for r in group["records"]} <= resource_paths
     assert result["metrics"]["net_ann"] == .2933431911523481
-    assert records["regime-adapt/m0-h20-t5h5-es-v1"]["current"]
+    assert not records["regime-adapt/m0-h20-t5h5-es-v1"]["current"]
+    assert records["training-target/h20-quantile10-p50-v5"]["current"]
     assert not records["regime-adapt/m0-h20-rankices-v1"]["current"]

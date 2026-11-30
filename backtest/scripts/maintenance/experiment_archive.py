@@ -19,7 +19,7 @@ KINDS = {"model": "models", "strategy": "strategies"}
 EXPERIMENT_TYPES = {
     "training_target": "训练目标", "early_stopping": "早停方法", "model_structure": "模型结构",
     "features": "特征", "evaluation_method": "评估方法", "strategy_backtest": "策略回测",
-    "style_experts": "风格专家",
+    "market_exposure": "仓位控制", "style_experts": "风格专家",
     "uncategorized": "未分类",
 }
 INVENTORY_FIELDS = ("configs", "reports", "docs", "notes", "data", "metrics", "shared_assets", "records",
@@ -516,13 +516,15 @@ def ensure_archive_directory_alias(repo_root: Path, exp_id: str, kind: str, *, a
 def classify_experiment(row: dict) -> dict:
     """Classify historical research identity without changing phase or direction."""
     report = str(row.get("report_kind") or "")
-    kind = "strategy" if row.get("phase") == "S" or report.startswith("phase_m_v1_b") else "model"
-    all_a = row.get("phase_m_protocol") == "v1" or report.startswith("phase_m_v1_b")
+    exposure = report.startswith("market_exposure")
+    kind = "strategy" if row.get("phase") == "S" or report.startswith("phase_m_v1_b") or exposure else "model"
+    all_a = row.get("phase_m_protocol") == "v1" or report.startswith("phase_m_v1_b") or exposure
     if kind == "model" and (report == "eval_protocol_diag" or str(row.get("exp_id", "")).startswith("diag/")):
         source = " ".join(str(row.get(key, "")) for key in ("eval_protocol", "baseline_ref", "hypothesis"))
         all_a = all_a or any(marker in source.lower() for marker in ("全a", "all_a", "all-a", "phase-m-v1"))
-    activity = "execution_backtest" if kind == "strategy" and report.startswith("phase_m_v1_b") else (
-        "strategy_research" if kind == "strategy" else "evaluation_diagnostic" if report == "eval_protocol_diag" else "model_research")
+    activity = "market_exposure" if exposure else (
+        "execution_backtest" if kind == "strategy" and report.startswith("phase_m_v1_b") else (
+        "strategy_research" if kind == "strategy" else "evaluation_diagnostic" if report == "eval_protocol_diag" else "model_research"))
     return {"kind": kind, "track": "all_a" if all_a else "csi1000", "activity": activity,
             "role": "baseline" if str(row.get("exp_id", "")).startswith("baseline/") else "experiment",
             "changed_axes": row.get("changed_axes", [])}
@@ -544,6 +546,9 @@ def ensure_experiment_metadata(repo_root: Path, row: dict, *, atomic_writer=None
     metadata = {**existing, **classification, "schema_version": 2, "entity_type": "experiment", "exp_id": exp_id,
                 "title": existing.get("title") or row.get("display_name") or row.get("arm") or exp_id,
                 "inventory_kind": "asset_snapshot", "registry_authority": "backtest/experiments/registry.jsonl"}
+    declared_type = row.get("experiment_type") or existing.get("experiment_type")
+    if declared_type in EXPERIMENT_TYPES:
+        metadata["experiment_type"] = declared_type
     logical = root / f"backtest/experiments/{KINDS[classification['kind']]}/{exp_id}"
     if directory != logical:
         metadata["archive_path"] = directory.relative_to(root).as_posix()

@@ -1,0 +1,76 @@
+{
+  "policy": {
+    "recovery_closes": 3,
+    "breadth_threshold": 0.5,
+    "id": "r3_t050"
+  },
+  "s6_policy": {
+    "recovery_closes": 3,
+    "breadth_threshold": 0.4,
+    "id": "r3_t040"
+  },
+  "v2_full_e2": {
+    "n_days": 1532,
+    "annualized_return": 0.29079536566970177,
+    "annualized_return_arith": 0.27546358064773957,
+    "sharpe_ratio": 1.3731946189692192,
+    "alpha": 0.23525265633981965,
+    "beta": 0.5264298655056731,
+    "calmar_ratio": 1.5889267689269877,
+    "annualized_volatility": 0.20060053894947152,
+    "max_drawdown": -0.183013699156241,
+    "annualized_one_way_turnover": 57.21949514922554,
+    "cumulative_return": 3.778968102721352,
+    "benchmark_annualized_return": 0.04974337597295264,
+    "benchmark_annualized_return_arith": 0.07638420033273471,
+    "benchmark_cumulative_return": 0.34647253572725667
+  },
+  "v2_full_s6": {
+    "n_days": 1532,
+    "annualized_return": 0.2971299601154158,
+    "annualized_return_arith": 0.28461655702991706,
+    "sharpe_ratio": 1.2880608340570012,
+    "alpha": 0.2388240255347993,
+    "beta": 0.599502758288741,
+    "calmar_ratio": 1.4940683780893462,
+    "annualized_volatility": 0.22096515126033384,
+    "max_drawdown": -0.19887306663661097,
+    "annualized_one_way_turnover": 62.222761802558374,
+    "cumulative_return": 3.9245077978544503,
+    "benchmark_annualized_return": 0.04974336316132555,
+    "benchmark_annualized_return_arith": 0.07638418816592414,
+    "benchmark_cumulative_return": 0.3464724350254198
+  },
+  "v2_overlap_e2": {
+    "n_days": 1454,
+    "annualized_return": 0.3086712064900201,
+    "annualized_return_arith": 0.2887249148875173,
+    "sharpe_ratio": 1.457574355470341,
+    "alpha": 0.23332644235027855,
+    "beta": 0.5188848810192525,
+    "calmar_ratio": 1.6866016473800598,
+    "annualized_volatility": 0.19808589098999985,
+    "max_drawdown": -0.18301369915623233,
+    "annualized_one_way_turnover": 57.35300938315622,
+    "cumulative_return": 3.780644636125417,
+    "benchmark_annualized_return": 0.08255078101609525,
+    "benchmark_annualized_return_arith": 0.10676447621371964,
+    "benchmark_cumulative_return": 0.586175300889032
+  },
+  "v2_overlap_s6": {
+    "n_days": 1454,
+    "annualized_return": 0.2930198397889603,
+    "annualized_return_arith": 0.2796925722632677,
+    "sharpe_ratio": 1.3154721572988193,
+    "alpha": 0.2171327507093453,
+    "beta": 0.5859610832904973,
+    "calmar_ratio": 1.4734013244959878,
+    "annualized_volatility": 0.21261762988400024,
+    "max_drawdown": -0.1988730666366102,
+    "annualized_one_way_turnover": 62.29222212970243,
+    "cumulative_return": 3.4575454204961478,
+    "benchmark_annualized_return": 0.08255076884853518,
+    "benchmark_annualized_return_arith": 0.10676446497541141,
+    "benchmark_cumulative_return": 0.5861751972004845
+  }
+}

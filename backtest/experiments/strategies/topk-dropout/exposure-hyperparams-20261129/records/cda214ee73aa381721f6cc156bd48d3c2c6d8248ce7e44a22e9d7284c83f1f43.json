@@ -1,0 +1,40 @@
+{
+  "exp_id": "topk-dropout/exposure-hyperparams-20261129",
+  "direction": "market-exposure",
+  "phase": "S",
+  "date": "2026-11-29",
+  "state": "completed",
+  "report_kind": "market_exposure",
+  "display_name": "仓位控制超参：恢复天数 × 广度阈值",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "baseline_ref": "baseline/market-exposure-tb382",
+  "experiment_type": "market_exposure",
+  "hypothesis": "更短恢复窗口或不同广度阈值，能否在不损失召回的前提下提高次日下跌 F1。",
+  "eval_protocol": "label=next_session_csi985_negative | predicted=defensive | gold 2020-08-03~2026-11-26 | grid recovery×threshold",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/evaluation.json",
+  "metrics": {
+    "recall": 0.3989431968295905,
+    "precision": 0.483974358974359,
+    "f1": 0.4373642288196959,
+    "accuracy": 0.4924885695623775,
+    "defensive_rate": 0.4075767472240366,
+    "n": 1531
+  },
+  "evaluation_mode": "historical_selection_window",
+  "conclusion": "网格 recovery∈{1,2,3} × 广度阈值∈{0.30,0.35,0.38,0.40,0.45,0.50}。对照 r3/t0.40：F1=0.411 召回=0.353。最优 r3_t050：F1=0.437 召回=0.399。已超越对照并晋升仓位控制 benchmark。",
+  "note": "最高 F1；召回不得低于对照 0.5 个百分点；并列看召回、精确率、更低防守日占比",
+  "detail_report": "backtest/experiments/reports/market_exposure_report.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/configs/winner.yaml"
+  ],
+  "promoted": true,
+  "winner_id": "r3_t050"
+}

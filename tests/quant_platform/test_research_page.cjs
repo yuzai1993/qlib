@@ -89,7 +89,8 @@ function fakeDocument() {
     const root = new Element('body');
     root.innerHTML = '<button id="refresh"></button><span id="module-name"></span>' +
         '<nav><a data-page="model-experiments" href="#model-experiments">模型实验</a>' +
-        '<a data-page="strategy-experiments" href="#strategy-experiments">策略实验</a></nav><nav id="monitor-nav"></nav>' +
+        '<a data-page="strategy-experiments" href="#strategy-experiments">策略实验</a>' +
+        '<a data-page="exposure-experiments" href="#exposure-experiments">仓位实验</a></nav><nav id="monitor-nav"></nav>' +
         '<main id="content"></main><div id="toast"></div><dialog id="detail-dialog">' +
         '<h2 id="dialog-title"></h2><button id="dialog-close"></button><div id="dialog-body"></div></dialog>';
     return {
@@ -121,13 +122,19 @@ function fixtureCatalog() {
                 resources: [{id: 'report-trial', name: 'trial.html', kind: 'report', available: true}]},
             {...base, id: 'strategy/v1', name: '策略一', kind: 'strategy', version: 'v1', is_baseline: true,
                 promoted_version: 'v1', comparison_key: 'strategy', metrics: {annualized_return: .27},
-                years: {'2026': {annualized_return: .08}}, regimes: {F: {annualized_return: .16}}}
+                years: {'2026': {annualized_return: .08}}, regimes: {F: {annualized_return: .16}}},
+            {...base, id: 'exposure/e1', name: '仓位一', kind: 'strategy', version: 'e1', is_baseline: true,
+                current_exposure: true, experiment_type: 'market_exposure', experiment_type_label: '仓位控制',
+                promoted_version: 'e1', comparison_key: 'market_exposure:next_session_csi985_negative',
+                metrics: {recall: .353, precision: .492, f1: .411, accuracy: .5, defensive_rate: .353}}
         ],
         metric_definitions: {
             model: [{key: 'net_ann', label: '扣费净年化', format: 'pct'}, {key: 'net_sharpe', label: '扣费夏普', format: 'number'},
                 {key: 'rank_ic_mean', label: '全局 RankIC', format: 'rankic'}],
             strategy: [{key: 'annualized_return', label: '扣费累乘年化', format: 'pct'},
-                {key: 'annualized_return_arith', label: '算术年化（审计）', format: 'pct'}]
+                {key: 'annualized_return_arith', label: '算术年化（审计）', format: 'pct'}],
+            exposure: [{key: 'recall', label: '召回率', format: 'pct'}, {key: 'precision', label: '精确率', format: 'pct'},
+                {key: 'f1', label: 'F1', format: 'number'}]
         },
         sources: {root: '/research', registry: '/research/registry.jsonl'}, warnings: []
     };
@@ -1497,10 +1504,17 @@ test('sidebar exposes direct model and strategy routes while the old research li
     const html = fs.readFileSync(path.join(__dirname, '../../quant_platform/static/index.html'), 'utf8');
     assert.match(html, /href="#model-experiments" data-page="model-experiments"/);
     assert.match(html, /href="#strategy-experiments" data-page="strategy-experiments"/);
+    assert.match(html, /href="#exposure-experiments" data-page="exposure-experiments"/);
     assert.doesNotMatch(html, /data-page="research"/);
     const strategy = await researchPage('#strategy-experiments');
     assert.equal(strategy.get('#module-name').textContent, '策略实验');
     assert.match(strategy.get('#research-core').querySelector('[data-detail="strategy/v1"]').getAttribute('title'), /策略一/);
+    assert.doesNotMatch(strategy.get('#research-table').textContent, /仓位一/);
+    const exposure = await researchPage('#exposure-experiments');
+    assert.equal(exposure.get('#module-name').textContent, '仓位实验');
+    assert.match(exposure.get('#research-core').textContent, /仓位一/);
+    assert.match(exposure.get('#research-core').textContent, /召回率/);
+    assert.doesNotMatch(exposure.get('#research-core').textContent, /策略一/);
     const legacy = await researchPage('#research');
     assert.equal(legacy.get('#module-name').textContent, '模型实验');
     assert.equal(legacy.get('#research-core').querySelectorAll('tbody tr').length, 2);

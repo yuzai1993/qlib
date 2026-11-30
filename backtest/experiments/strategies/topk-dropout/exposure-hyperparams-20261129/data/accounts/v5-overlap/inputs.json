@@ -1,0 +1,37 @@
+{
+  "config": {
+    "path": "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/configs/winner.yaml",
+    "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+    "size": 3296
+  },
+  "predictions": {
+    "path": "/Users/yuxianqi/Project/qlib/backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+    "size": 83046157
+  },
+  "signals": {
+    "path": "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+    "sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+    "size": 58346
+  },
+  "policy": {
+    "recovery_closes": 3,
+    "breadth_threshold": 0.5
+  },
+  "full_period": {
+    "n_days": 1454,
+    "annualized_return": 0.19386306541833198,
+    "annualized_return_arith": 0.19529694234387676,
+    "sharpe_ratio": 1.0269917467776173,
+    "alpha": 0.1408200232418355,
+    "beta": 0.51025323247959,
+    "calmar_ratio": 0.9587061154996591,
+    "annualized_volatility": 0.19016408160694398,
+    "max_drawdown": -0.20221323540561154,
+    "annualized_one_way_turnover": 57.57283503378739,
+    "cumulative_return": 1.8026409847754108,
+    "benchmark_annualized_return": 0.08255078101608948,
+    "benchmark_annualized_return_arith": 0.10676447621372061,
+    "benchmark_cumulative_return": 0.5861753008889836
+  }
+}

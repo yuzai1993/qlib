@@ -1,0 +1,49 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "baseline/market-exposure-e2",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "baseline",
+  "title": "仓位控制 e2 · r3_t050",
+  "experiment_type": "market_exposure",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "phase": "S",
+  "direction": "market-exposure",
+  "strategy_summary": {
+    "name": "r3_t050 下跌判断",
+    "description": "恢复 3 日、广度阈值 0.5。"
+  },
+  "analysis": {
+    "conclusion": "超参最优 r3_t050 的下跌 F1 超过实盘 TB382，晋升为仓位控制对照。",
+    "evidence": [
+      "metrics/decline-detection.json"
+    ],
+    "limitations": "未切换实盘 YAML。执行层 s6 是否替换另看出 v2 回测。",
+    "review_status": "draft",
+    "updated_at": "2026-11-29"
+  },
+  "activity": "market_exposure",
+  "changed_axes": [],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+      "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2"
+    }
+  ],
+  "reports": [],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records/e5a66650ae899e5ce8106cee514a03c6ecaa6e1bcf592debf7a38fafc61a5e5b.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json"
+  ],
+  "docs": [],
+  "metrics_source": {
+    "path": "metrics/decline-detection.json",
+    "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records"
+}

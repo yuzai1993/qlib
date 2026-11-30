@@ -50,6 +50,7 @@ POLICIES = (
 HUBS = {
     "all_a_model": "backtest/experiments/reports/phase_m_v1_report.html",
     "all_a_strategy": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+    "all_a_exposure": "backtest/experiments/reports/market_exposure_report.html",
 }
 OUTCOMES = {"succeeded", "failed", "interrupted", "invalid", "cancelled"}
 COMPOSITE_SOURCE = "multihorizon_seed_groups_v1"
@@ -171,6 +172,11 @@ def _baseline(root, track):
             selected = (
                 row.get("phase_m_protocol") == "v1"
                 and row.get("current_baseline") is True
+            )
+        elif track == "all_a_exposure":
+            selected = (
+                row.get("report_kind") == "market_exposure_baseline"
+                and row.get("current_exposure") is True
             )
         else:
             selected = (
@@ -668,25 +674,31 @@ def _evaluation(root, state, raw, variant):
         else:
             _require(doc["seeds"] == SEEDS, "evaluation requires all five seeds")
             _require(
-                doc["model_ref"] == state["baseline_model_ref"],
-                "strategy evaluation model_ref mismatch",
-            )
-            _require(
                 doc["evaluation_mode"] == "historical_selection_window",
-                "strategy evaluation mode mismatch",
+                "evaluation mode mismatch",
             )
-            cell = doc["ensemble"]["full_period"]
-            values = [
-                cell[key]
-                for key in (
-                    "annualized_return",
-                    "sharpe_ratio",
-                    "max_drawdown",
-                    "alpha",
-                    "beta",
-                    "benchmark_cumulative_return",
+            if state["plan"]["track"] == "all_a_exposure":
+                cell = dict(doc.get("decline_detection") or doc)
+                if "n_days" not in cell and "n" in cell:
+                    cell["n_days"] = cell["n"]
+                values = [cell[key] for key in ("recall", "precision", "f1", "accuracy")]
+            else:
+                _require(
+                    doc["model_ref"] == state["baseline_model_ref"],
+                    "strategy evaluation model_ref mismatch",
                 )
-            ]
+                cell = doc["ensemble"]["full_period"]
+                values = [
+                    cell[key]
+                    for key in (
+                        "annualized_return",
+                        "sharpe_ratio",
+                        "max_drawdown",
+                        "alpha",
+                        "beta",
+                        "benchmark_cumulative_return",
+                    )
+                ]
         _require(
             all(type(v) in (int, float) and math.isfinite(v) for v in values),
             "official evaluation metrics must be finite",
@@ -728,6 +740,7 @@ def _registry_receipt(root, state, variant, attempt):
             for key in (
                 "current_baseline",
                 "current_bt",
+                "current_exposure",
                 "current",
                 "is_current_baseline",
             )
@@ -763,6 +776,11 @@ def _registry_receipt(root, state, variant, attempt):
         _require(
             row.get("phase_m_protocol") == "v1",
             "model registration requires phase_m_protocol=v1",
+        )
+    elif state["plan"]["track"] == "all_a_exposure":
+        _require(
+            row.get("report_kind") == "market_exposure",
+            "exposure registration requires report_kind=market_exposure",
         )
     else:
         _require(

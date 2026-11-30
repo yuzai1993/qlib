@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "policy": {
+    "recovery_closes": 3,
+    "breadth_threshold": 0.5,
+    "id": "r3_t050"
+  },
+  "s6_policy": {
+    "recovery_closes": 3,
+    "breadth_threshold": 0.4,
+    "id": "r3_t040"
+  },
+  "windows": {
+    "full": [
+      "2020-08-03",
+      "2026-11-26"
+    ],
+    "overlap": [
+      "2020-08-03",
+      "2026-07-31"
+    ]
+  },
+  "execution_s6_kept": true,
+  "reason": "全窗 CAGR 未超过 s6，不替换执行层对照；仓位控制对照已按下跌 F1 晋升为 e2。",
+  "v2_full_e2": {
+    "n_days": 1532,
+    "annualized_return": 0.29079536566970177,
+    "sharpe_ratio": 1.3731946189692192,
+    "max_drawdown": -0.183013699156241,
+    "calmar_ratio": 1.5889267689269877,
+    "alpha": 0.23525265633981965,
+    "beta": 0.5264298655056731
+  },
+  "v2_full_s6": {
+    "n_days": 1532,
+    "annualized_return": 0.2971299601154158,
+    "sharpe_ratio": 1.2880608340570012,
+    "max_drawdown": -0.19887306663661097,
+    "calmar_ratio": 1.4940683780893462,
+    "alpha": 0.2388240255347993,
+    "beta": 0.599502758288741
+  },
+  "v2_overlap_e2": {
+    "n_days": 1454,
+    "annualized_return": 0.3086712064900201,
+    "sharpe_ratio": 1.457574355470341,
+    "max_drawdown": -0.18301369915623233,
+    "calmar_ratio": 1.6866016473800598,
+    "alpha": 0.23332644235027855,
+    "beta": 0.5188848810192525
+  },
+  "v2_overlap_s6": {
+    "n_days": 1454,
+    "annualized_return": 0.2930198397889603,
+    "sharpe_ratio": 1.3154721572988193,
+    "max_drawdown": -0.1988730666366102,
+    "calmar_ratio": 1.4734013244959878,
+    "alpha": 0.2171327507093453,
+    "beta": 0.5859610832904973
+  },
+  "v5_overlap_e2": {
+    "n_days": 1454,
+    "annualized_return": 0.19386306541833198,
+    "sharpe_ratio": 1.0269917467776173,
+    "max_drawdown": -0.20221323540561154,
+    "calmar_ratio": 0.9587061154996591,
+    "alpha": 0.1408200232418355,
+    "beta": 0.51025323247959
+  }
+}

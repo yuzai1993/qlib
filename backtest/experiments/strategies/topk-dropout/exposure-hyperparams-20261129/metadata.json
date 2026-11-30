@@ -1,0 +1,59 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "topk-dropout/exposure-hyperparams-20261129",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "experiment",
+  "title": "仓位控制超参：恢复天数 × 广度阈值",
+  "experiment_type": "market_exposure",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "phase": "S",
+  "direction": "market-exposure",
+  "analysis": {
+    "conclusion": "网格最优 r3/t0.50：下跌 F1 0.437、召回 0.399，超过实盘 TB382（0.411/0.353），已晋升仓位控制 e2。同一规则在 v2 全窗 CAGR 29.08%、夏普 1.373、回撤 18.30%，对比 s6 的 29.71%/1.288/19.89%；全窗 CAGR 未超过 s6，执行层对照仍为 s6。重叠窗 2020-08-03~2026-07-31：v2 CAGR 30.87%、夏普 1.458；v5 CAGR 19.39%、夏普 1.027。",
+    "evidence": [
+      "metrics/grid.json",
+      "metrics/evaluation.json",
+      "metrics/model-comparison.json",
+      "data/accounts/v2-full/metrics.json",
+      "data/accounts/v5-overlap/metrics.json"
+    ],
+    "limitations": "标签为次日中证全指收益<0；防守仓位档位不进入下跌 F1。未改动实盘 YAML。v5 预测只到 2026-07-31，与 v2 的模型对比使用重叠窗。",
+    "review_status": "draft",
+    "updated_at": "2026-11-29"
+  },
+  "activity": "market_exposure",
+  "changed_axes": [],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/configs/winner.yaml",
+      "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2"
+    }
+  ],
+  "reports": [],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/records/cda214ee73aa381721f6cc156bd48d3c2c6d8248ce7e44a22e9d7284c83f1f43.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/decline-detection.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/grid.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/model-comparison.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/v2-comparison.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/data/accounts/v2-full/metrics.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/data/accounts/v5-overlap/metrics.json"
+  ],
+  "docs": [],
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/records"
+}

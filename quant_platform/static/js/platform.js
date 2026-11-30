@@ -26,7 +26,7 @@
     function download(name,text,type='text/csv;charset=utf-8'){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
     const pageHead=(eyebrow,title,subtitle,actions='')=>`<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h2>${title}</h2><div class="subtitle">${subtitle}</div></div><div class="page-actions">${actions}</div></div>`;
     const trackLabel=track=>track==='csi1000'?'CSI1000':track==='all_a'?'全A':track;
-    const metricContext=(kind,track)=>!track?'暂无股票范围':track==='csi1000'?(kind==='model'?'CSI1000 · IC / RankIC · B6-M':'CSI1000 · 扣费绝对收益 / 邻域 P25 · B4-S'):(kind==='model'?(state.module==='records'?'持有期与指标口径见各实验详情':'固定 top3 × h5 · 算术年化'):'执行层复合收益 · CAGR');
+    const metricContext=(kind,track)=>!track?'暂无股票范围':track==='csi1000'?(kind==='model'?'CSI1000 · IC / RankIC · B6-M':'CSI1000 · 扣费绝对收益 / 邻域 P25 · B4-S'):(kind==='model'?(state.module==='records'?'持有期与指标口径见各实验详情':'固定 top3 × h5 · 算术年化'):kind==='exposure'?'次日中证全指下跌召回 / 精确率 / F1':'执行层复合收益 · CAGR');
     function metricDefinitions(view=state.view){return R.metricDefinitions(R.definitionsForTrack(state.catalog,state.kind,state.track),state.kind,view);}
     const historyRecords=()=>Array.isArray(state.catalog.experiment_records)?state.catalog.experiment_records:state.catalog.records||[];
     const scopedRecords=()=>R.recordsForTrack(historyRecords(),state.kind,state.track);
@@ -57,7 +57,8 @@
         const all=scopedRecords(),history=state.module==='records',isModel=state.kind==='model',tracks=R.availableTracks(researchRecords(),state.kind),types=isModel?R.experimentTypes(all):[],models=isModel?[]:R.strategyModels(all);
         if(!isModel||state.experimentType&&!types.some(type=>type.key===state.experimentType))state.experimentType='';
         if(isModel||state.strategyModel&&!models.some(model=>model.ref===state.strategyModel))state.strategyModel='';
-        content.innerHTML=pageHead(isModel?'RESEARCH / MODELS':'RESEARCH / STRATEGIES',isModel?'模型实验':'策略实验','查看基线版本表现与实验记录。','<button id="export-csv">↓ 导出 CSV</button>')+
+        const isExposure=state.kind==='exposure';
+        content.innerHTML=pageHead(isModel?'RESEARCH / MODELS':isExposure?'RESEARCH / EXPOSURE':'RESEARCH / STRATEGIES',isModel?'模型实验':isExposure?'仓位实验':'策略实验',isExposure?'观察次日下跌判断的召回率、精确率、F1 与准确率。':'查看基线版本表现与实验记录。','<button id="export-csv">↓ 导出 CSV</button>')+
         `
         <div class="research-intro"><div class="page-actions"><label for="research-track">股票范围</label><select id="research-track" aria-label="股票范围"${tracks.length?'':' disabled'}>${tracks.map(key=>`<option value="${esc(key)}"${state.track===key?' selected':''}>${esc(trackLabel(key))}</option>`).join('')}</select></div><div class="segmented" aria-label="实验子模块">${[['benchmark','Benchmark'],['records','实验记录']].map(([key,label])=>`<button data-module="${key}" class="${state.module===key?'active':''}" aria-pressed="${state.module===key}">${label}</button>`).join('')}</div><span class="card-sub">${metricContext(state.kind,state.track)}</span></div>
         <div id="research-warnings">${(state.catalog.warnings||[]).map(w=>`<div class="notice warning">${esc(w)}</div>`).join('')}</div>
@@ -357,16 +358,16 @@
     }
     async function navigate(page){
         if(page==='research')page='model-experiments';
-        if(!['dashboard','batches','predictions','exposure','model-experiments','strategy-experiments','analyses'].includes(page))page='dashboard';
-        const isResearch=['model-experiments','strategy-experiments'].includes(page);
+        if(!['dashboard','batches','predictions','exposure','model-experiments','strategy-experiments','exposure-experiments','analyses'].includes(page))page='dashboard';
+        const isResearch=['model-experiments','strategy-experiments','exposure-experiments'].includes(page);
         if(isResearch){
-            const kind=page==='strategy-experiments'?'strategy':'model';
+            const kind=page==='strategy-experiments'?'strategy':page==='exposure-experiments'?'exposure':'model';
             if(kind!==state.kind){state.kind=kind;state.metricFocus='';state.status='';state.experimentType='';state.strategyModel='';state.query='';}
         }
         state.page=page;const token=tracker.begin(page);window.PlatformMonitor.clear();if(dialog.open)dialog.close();
         const isMonitor=['dashboard','batches','predictions','exposure'].includes(page);
         document.getElementById('refresh').hidden=isMonitor;
-        document.getElementById('module-name').textContent=isMonitor?'实盘监控':isResearch?(state.kind==='model'?'模型实验':'策略实验'):'分析档案';
+        document.getElementById('module-name').textContent=isMonitor?'实盘监控':isResearch?(state.kind==='model'?'模型实验':state.kind==='exposure'?'仓位实验':'策略实验'):'分析档案';
         document.querySelectorAll('nav [data-page]').forEach(a=>a.classList.toggle('active',a.dataset.page===page||(a.parentElement.tagName==='NAV'&&a.dataset.page==='dashboard'&&isMonitor)));
         document.getElementById('monitor-nav').style.display=isMonitor?'block':'none';document.getElementById('monitor-nav').hidden=!isMonitor;
         content.innerHTML='<div class="loading">正在读取'+(isMonitor?'实盘快照':isResearch?'研究目录':'分析档案')+'…</div>';

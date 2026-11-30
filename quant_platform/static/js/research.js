@@ -8,11 +8,13 @@
     const regimeNames={D:'D · 防御/震荡',F:'F · 高波博弈',T:'T · 大盘趋势'};
     const compactStrategyLabels={annualized_return:'扣费 CAGR',sharpe_ratio:'夏普',alpha:'Alpha',beta:'Beta',
         benchmark_cumulative_return:'基准涨幅',max_drawdown:'最大回撤',calmar_ratio:'Calmar',
-        annualized_volatility:'年化波动',annualized_one_way_turnover:'年换手（倍）'};
+        annualized_volatility:'年化波动',annualized_one_way_turnover:'年换手（倍）',
+        recall:'召回率',precision:'精确率',f1:'F1',accuracy:'准确率',defensive_rate:'防守日占比'};
 
     const recordTrack=record=>record?.track||'all_a';
     const typeLabels={training_target:'训练目标',early_stopping:'早停方法',model_structure:'模型结构',
-        features:'特征',evaluation_method:'评估方法',strategy_backtest:'策略回测',uncategorized:'未分类'};
+        features:'特征',evaluation_method:'评估方法',strategy_backtest:'策略回测',
+        market_exposure:'仓位控制',uncategorized:'未分类'};
     function experimentType(record){
         const key=H.experimentTypeKey(record),label=record.experiment_type_label;
         return {key,label:typeof label==='string'&&label.trim()?label.trim():typeLabels[key]||key};
@@ -32,14 +34,24 @@
         }
         return record.id;
     }
-    const recordsForTrack=(records,kind,track='all_a')=>records.filter(r=>r.kind===kind&&recordTrack(r)===track);
-    const availableTracks=(records,kind)=>[...new Set(records.filter(r=>r.kind===kind).map(recordTrack))]
+    const recordsOfKind=(records,kind)=>records.filter(r=>{
+        const wanted=kind==='exposure'?'strategy':kind;
+        if(r.kind!==wanted)return false;
+        const type=H.experimentTypeKey(r);
+        if(kind==='exposure')return type==='market_exposure';
+        if(wanted==='strategy')return type!=='market_exposure';
+        return true;
+    });
+    const recordsForTrack=(records,kind,track='all_a')=>recordsOfKind(records,kind).filter(r=>recordTrack(r)===track);
+    const availableTracks=(records,kind)=>[...new Set(recordsOfKind(records,kind).map(recordTrack))]
         .sort((a,b)=>a===b?0:a==='all_a'?-1:b==='all_a'?1:a.localeCompare(b));
     function definitionsForTrack(catalog,kind,track='all_a',record){
         if(record){
             if(Array.isArray(record.metric_definitions))return record.metric_definitions;
             track=recordTrack(record);
+            if(H.experimentTypeKey(record)==='market_exposure')kind='exposure';
         }
+        if(kind==='exposure')return catalog?.metric_definitions?.exposure||[];
         return catalog?.metric_definitions_by_track?.[track]?.[kind]||
             (track==='all_a'?catalog?.metric_definitions?.[kind]:null)||[];
     }
@@ -77,7 +89,7 @@
 
     function metricDefinitions(definitions,kind,view='full'){
         const visible=kind==='strategy'?definitions.filter(d=>d.key!=='annualized_return_arith'):definitions;
-        return H.metricColumns(visible,view).map(d=>kind==='strategy'&&view==='full'?
+        return H.metricColumns(visible,view).map(d=>(kind==='strategy'||kind==='exposure')&&view==='full'?
             {...d,displayLabel:compactStrategyLabels[d.key]||d.label}:{...d});
     }
 
@@ -85,7 +97,7 @@
         const selected={},known={},group=(kind,track='all_a')=>kind+':'+track;
         return {
             sync(records){
-                for(const kind of ['model','strategy']){
+                for(const kind of ['model','strategy','exposure']){
                     const tracks=new Set([...availableTracks(records,kind),
                         ...Object.keys(known).filter(key=>key.startsWith(kind+':')).map(key=>key.slice(kind.length+1))]);
                     for(const track of tracks){
@@ -138,11 +150,11 @@
         if(record.kind==='strategy'&&record.is_baseline){
             const summary=strategyBenchmarkSummary(record),tag=interactive?'button':'span';
             return `<${tag} class="record-name strategy-benchmark-name"${interactive?` data-detail="${esc(record.id)}"`:''} title="${esc(summary.title)}"><span class="benchmark-version">${esc(summary.version||'未登记版本')}</span><span class="benchmark-model">${esc(summary.modelLabel)}</span><span class="benchmark-strategy">${esc(summary.strategyName)}</span></${tag}>`+
-                (record.current?' <span class="badge badge-current">当前</span>':'');
+                (record.current||record.current_exposure?' <span class="badge badge-current">当前</span>':'');
         }
         const shown=compact?(version||name):label,title=compact?` title="${esc(label)}"`:'';
         return (interactive?`<button class="record-name" data-detail="${esc(record.id)}"${title}>${esc(shown)}</button>`:`<span class="record-name"${title}>${esc(shown)}</span>`)+
-            (record.current?' <span class="badge badge-current">当前</span>':'')+
+            (record.current||record.current_exposure?' <span class="badge badge-current">当前</span>':'')+
             (compact?'':`<div class="record-id" title="${esc(identity)}">${esc(identity)}</div>`);
     }
 
@@ -157,7 +169,7 @@
                 const label=compact?(column.displayLabel||column.label):column.label;
                 return `<th scope="col"${label!==column.label?` title="${esc(column.label)}"`:''}>${sortable&&table.view==='full'?`<button class="text-button" data-sort="${esc(column.key)}">${esc(label)}${sort===column.key?(order==='desc'?' ↓':' ↑'):' ↕'}</button>`:esc(label)}</th>`;
             }).join('');
-            const rows=table.rows.map(({record,values})=>`<tr class="${record.current?'current-row':''}">`+
+            const rows=table.rows.map(({record,values})=>`<tr class="${record.current||record.current_exposure?'current-row':''}">`+
                 (selectable?`<td class="benchmark-selection"><input type="checkbox" data-benchmark="${esc(record.id)}" aria-label="展示 ${esc(H.strategyVersionLabel(record)||record.display_name||record.name||record.id)}"${selection.has(record.id)?' checked':''}></td>`:'')+
                 `<td class="record-column">${recordLabel(record,interactive,compact)}</td>${values.map((value,index)=>`<td>${H.formatMetric(value,table.columns[index].format)}</td>`).join('')}</tr>`).join('');
             return `<section class="metric-section" data-metric-table="${esc(table.key)}"><h3>${esc(table.title)}</h3>`+

@@ -1,0 +1,50 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "baseline/market-exposure-tb382",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "baseline",
+  "title": "实盘 TB382：次日中证全指下跌判断",
+  "experiment_type": "market_exposure",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "strategy_summary": {
+    "name": "TB382 下跌判断",
+    "description": "次日中证全指收益<0 为下跌；预测正类为防守。恢复 3 日、广度阈值 0.40。"
+  },
+  "analysis": {
+    "conclusion": "仓位控制实验以实盘趋势＋广度 100%/38.2%、三日恢复、阈值 0.40 为下跌判断对照。",
+    "evidence": [
+      "metrics/decline-detection.json"
+    ],
+    "limitations": "召回=防守日覆盖的次日下跌比例；精确率=防守日后确实下跌的比例。晋升需 F1 提高且召回不低于对照 0.5 个百分点。",
+    "review_status": "draft",
+    "updated_at": "2026-11-29"
+  },
+  "phase": "S",
+  "direction": "market-exposure",
+  "activity": "market_exposure",
+  "changed_axes": [],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244"
+    }
+  ],
+  "reports": [],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/records/1d7f500677538f8e94a8185eaba6d49240d73dd2c946122dbf4267c91072f57d.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/records/4298d91a00eea861f3e1294ac1e49bd54f27056f6214aa61ef22fbec6989571b.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json"
+  ],
+  "docs": [],
+  "records_directory": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/records",
+  "metrics_source": {
+    "path": "metrics/decline-detection.json",
+    "sha256": "c49c4c1b9a165baea066de924073cfe2dd5376e5892e6aacf13e67e9beac1c4a"
+  }
+}

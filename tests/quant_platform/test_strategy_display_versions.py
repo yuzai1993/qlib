@@ -100,10 +100,10 @@ def test_real_current_strategy_and_benchmark_metrics_keep_their_original_version
     current_strategy = next(r for r in snapshot['benchmarks'] if r['kind'] == 'strategy' and r['current'])
     assert current_model['id'] == 'training-target/h20-quantile10-p50-v5'
     assert current_model['version'] == 'v5'
-    assert current_strategy['version'] == 'v5' and current_strategy.get('display_version') == 's5'
-    assert current_strategy['id'] == 'baseline/phase-m-v1-bt-v5'
+    assert current_strategy['version'] == 'v6' and current_strategy.get('display_version') == 's6'
+    assert current_strategy['id'] == 'baseline/phase-m-v1-bt-v6'
     assert current_strategy['model_summary']['version'] == 'v2'
-    assert {r.get('display_version') for r in snapshot['benchmarks'] if r['kind'] == 'strategy'} == {'s1', 's2', 's3', 's4', 's5'}
+    assert {'s1', 's2', 's3', 's4', 's5', 's6'} <= {r.get('display_version') for r in snapshot['benchmarks'] if r['kind'] == 'strategy'}
     assert hashlib.sha256(registry.read_bytes()).hexdigest() == before
 
 

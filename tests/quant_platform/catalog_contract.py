@@ -14,14 +14,20 @@ def assert_current_registry_contract(root, snapshot):
         eid for eid, event in latest.items()
         if any(event.get(key) is True for key in ("current_baseline", "current_bt", "current"))
     }
-    # The user-selected model v5 and historical-model-v2 execution s5 are
-    # independent baselines; new experiments must not silently promote either.
-    assert declared == {"training-target/h20-quantile10-p50-v5", "baseline/phase-m-v1-bt-v5"}
+    exposure = {
+        eid for eid, event in latest.items()
+        if event.get("current_exposure") is True
+    }
+    # Model v5, execution s6, and the 仓位控制 e2 benchmark are independent.
+    assert declared == {"training-target/h20-quantile10-p50-v5", "baseline/phase-m-v1-bt-v6"}
+    assert exposure == {"baseline/market-exposure-e2"}
     assert latest["training-target/h20-quantile10-p50-v5"]["baseline_version"] == "v5"
-    assert latest["baseline/phase-m-v1-bt-v5"]["bt_version"] == "v5"
+    assert latest["baseline/phase-m-v1-bt-v6"]["bt_version"] == "v6"
+    assert latest["baseline/market-exposure-e2"]["exposure_version"] == "e2"
     for key in ("records", "benchmarks", "experiment_records"):
         rows = snapshot[key]
         assert len(rows) == len({r["id"] for r in rows}), key
     for key in ("records", "benchmarks"):
         assert {r["id"] for r in snapshot[key] if r["current"]} == declared, key
+        assert {r["id"] for r in snapshot[key] if r.get("current_exposure")} == exposure, key
 

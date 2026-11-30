@@ -1,0 +1,52 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "baseline/phase-m-v1-bt-v6",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "baseline",
+  "title": "v2 Top5 × TB382 等槽 100%/38.2%（实盘费率）",
+  "experiment_type": "strategy_backtest",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "strategy_summary": {
+    "name": "Top5换1·持1·F100 · TB382等槽",
+    "description": "趋势＋广度 100%/38.2%、三日恢复、等槽新买+老仓等比。实盘费率；仓位规则给出 100%/38.2%。"
+  },
+  "analysis": {
+    "conclusion": "用户于2026-11-29将实盘 TB382 等槽晋升为执行层 s6。全期扣费年化 29.71%，夏普 1.288，最大回撤 19.89%。",
+    "evidence": [
+      "metrics/s6_tb382.json",
+      "configs/s6_tb382.yaml"
+    ],
+    "limitations": "历史选型窗口：2020-08-03~2026-11-26。s6 使用当前生产费率（买 9.54e-05、卖 0.0005954、最低 5 元）、risk_degree=1.0 由仓位规则给出 100%/38.2%，等槽新买+老仓等比。与 s5 的 0.00021/0.00071、risk=0.90、截止 2026-07-31 窗口不是同一口径。",
+    "review_status": "draft",
+    "updated_at": "2026-11-29"
+  },
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "changed_axes": [],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/reports/phase_m_v1_bt_v6.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/records/d6d2885b0090f5471f1547977956739f225f66a89cf51b46e6fa9e33f897c016.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json"
+  ],
+  "docs": [],
+  "metrics_source": {
+    "path": "metrics/s6_tb382.json",
+    "sha256": "e9457fffa1b770a401a4972769bfee4c44b31cd29541f428cb20f53605ea6974"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/records"
+}

@@ -76,4 +76,5 @@ def test_real_current_model_matches_registry_v5_and_v1_remains_historical():
     assert records["training-target/h20-quantile10-p50-v5"]["current"]
     assert v2["core_results"]["records"][0]["metrics"]["net_ann"] == .2933431911523481
     assert records["baseline/phase-m-v1-bt-v1"]["model_summary"]["version"] == "v1"
-    assert records["baseline/phase-m-v1-bt-v5"]["current"]
+    assert records["baseline/phase-m-v1-bt-v6"]["current"]
+    assert not records["baseline/phase-m-v1-bt-v5"]["current"]

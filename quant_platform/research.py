@@ -34,6 +34,7 @@ from .strategy_history import strategy_history
 
 SEEDS = [42, 1000, 2000, 3000, 4000]
 WINDOW = ["2020-08-03", "2026-07-31"]
+STRATEGY_WINDOW = ["2020-08-03", "2026-11-26"]
 MODEL_METRICS = [
     ("net_ann", "扣费净年化（算术）", "pct"),
     ("net_ann_vol", "扣费波动（HAC）", "pct"),
@@ -61,6 +62,13 @@ CSI1000_STRATEGY_METRICS = [
 CSI1000_MODEL_METRICS = [
     ("ic_mean", "IC", "rankic"), ("rank_ic_mean", "RankIC", "rankic"),
     ("icir", "ICIR", "number"), ("rank_icir", "RankICIR", "number"),
+]
+EXPOSURE_METRICS = [
+    ("recall", "下跌召回率", "pct"),
+    ("precision", "下跌精确率", "pct"),
+    ("f1", "下跌 F1", "number"),
+    ("accuracy", "判断准确率", "pct"),
+    ("defensive_rate", "防守日占比", "pct"),
 ]
 _LIMIT = 16 * 1024 * 1024
 _ALLOWED_SUFFIXES = {
@@ -101,8 +109,9 @@ def _number(value: Any) -> float | None:
         return None
 
 
-def _metrics(cell: Any, kind: str, *, sliced: bool = False) -> dict:
-    definitions = MODEL_METRICS if kind == "model" else STRATEGY_METRICS
+def _metrics(cell: Any, kind: str, *, sliced: bool = False, definitions=None) -> dict:
+    if definitions is None:
+        definitions = MODEL_METRICS if kind == "model" else STRATEGY_METRICS
     return {key: _number(_dict(cell).get(key)) for key, _, _ in definitions if not (sliced and key == "rank_ic_mean")}
 
 
@@ -310,14 +319,23 @@ class ResearchCatalog:
             kind = (
                 "model"
                 if row.get("phase_m_protocol") == "v1"
-                else ("strategy" if str(row.get("report_kind", "")).startswith("phase_m_v1_b") else None)
+                else (
+                    "strategy"
+                    if str(row.get("report_kind", "")).startswith(("phase_m_v1_b", "market_exposure"))
+                    else None
+                )
             )
             manifest = manifests.get(row["exp_id"])
             classification = classify_experiment(row)
             if kind or typed:
                 if kind:
                     record = self._record(row, kind)
-                    record.update(track="all_a", protocol_id=f"phase_m_v1:{kind}", registered=True)
+                    exposure = str(row.get("report_kind", "")).startswith("market_exposure")
+                    record.update(
+                        track="all_a",
+                        protocol_id="market_exposure:strategy" if exposure else f"phase_m_v1:{kind}",
+                        registered=True,
+                    )
                 else:
                     placeholder = manifest or {
                         **classification, "exp_id": row["exp_id"], "title": row["exp_id"],
@@ -394,6 +412,8 @@ class ResearchCatalog:
                     record["promoted_version"] = target["version"]
         groups = {(r["track"], r["kind"], r["protocol_id"]) for r in records}
         for track, kind, protocol in groups:
+            if protocol == "market_exposure:strategy":
+                continue
             baseline = [r for r in declared_baselines.values()
                         if (r["track"], r["kind"], r["protocol_id"]) == (track, kind, protocol)]
             explicit = [r for r in baseline if r["_explicit_current"]]
@@ -414,6 +434,8 @@ class ResearchCatalog:
                 category = "strategy_backtest" if record["kind"] == "strategy" else "uncategorized"
             record["experiment_type"] = category
             record["experiment_type_label"] = EXPERIMENT_TYPES[category]
+            if category == "market_exposure":
+                self._project_exposure_metrics(record, manifest)
             analysis = _dict(manifest.get("analysis"))
             record["analysis"] = {
                 key: analysis[key]
@@ -599,7 +621,8 @@ class ResearchCatalog:
             "benchmarks": benchmark_records,
             "metric_definitions": {
                 kind: [{"key": k, "label": label, "format": fmt} for k, label, fmt in defs]
-                for kind, defs in (("model", MODEL_METRICS), ("strategy", STRATEGY_METRICS))
+                for kind, defs in (("model", MODEL_METRICS), ("strategy", STRATEGY_METRICS),
+                                   ("exposure", EXPOSURE_METRICS))
             },
             "metric_definitions_by_track": {
                 track: {kind: [{"key": k, "label": label, "format": fmt} for k, label, fmt in defs]
@@ -1060,7 +1083,7 @@ class ResearchCatalog:
         elif capital_cost_diagnostic:
             scope = "capital_cost_diagnostic"
             warnings.append("资金与费率复算仅作诊断；主指标对应主表窗口，新增期间结果另见原始报告")
-        elif window != WINDOW or "extended_window" in str(row.get("report_kind", "")):
+        elif window != (STRATEGY_WINDOW if kind == "strategy" else WINDOW) or "extended_window" in str(row.get("report_kind", "")):
             scope = "extended_window_diagnostic"
         elif not complete:
             scope = "single_seed_diagnostic" if len(actual_seeds) == 1 else "seed_incomplete"
@@ -1087,7 +1110,12 @@ class ResearchCatalog:
             warnings.append(f"评估协议无效：{exc}")
 
         version = row.get("baseline_version") if kind == "model" else row.get("bt_version")
-        is_baseline = bool(version) if kind == "model" else row.get("report_kind") == "phase_m_v1_bt_baseline"
+        exposure_baseline = row.get("report_kind") == "market_exposure_baseline"
+        is_baseline = bool(version) if kind == "model" else (
+            row.get("report_kind") == "phase_m_v1_bt_baseline" or exposure_baseline
+        )
+        if exposure_baseline:
+            version = str(row.get("exposure_version") or version or "e1")
         if is_baseline and not version:
             match = re.search(r"(v\d+)$", row["exp_id"])
             version = match.group(1) if match else ""
@@ -1118,7 +1146,9 @@ class ResearchCatalog:
             "version": str(version or ""),
             "current": False,
             "is_baseline": is_baseline,
-            "_explicit_current": any(row.get(k) is True for k in ("current_bt", "current_baseline", "current")),
+            "current_exposure": row.get("current_exposure") is True,
+            "_explicit_current": any(row.get(k) is True for k in ("current_bt", "current_baseline", "current"))
+            and row.get("report_kind") != "market_exposure_baseline",
             "status": state,
             "source_status": source_status,
             "date": str(row.get("date") or ""),
@@ -1149,6 +1179,53 @@ class ResearchCatalog:
             "source": str(eval_source or ""),
             "original_source": str(row.get("eval_output") or ""),
         }
+
+    def _project_exposure_metrics(self, record: dict, manifest: dict) -> None:
+        """Replace execution CAGR with next-session decline detection when the archive is 仓位控制."""
+        warnings = record.setdefault("warnings", [])
+        decline = {}
+        source = record.get("source")
+        if source:
+            doc, status = self._load(source, warnings)
+            decline = _dict(doc.get("decline_detection"))
+            if not decline and status == "available" and any(key in doc for key in ("recall", "f1", "accuracy")):
+                decline = doc
+        if not decline:
+            directory = str(manifest.get("directory") or "")
+            sidecar = self._safe_path(f"{directory}/metrics/decline-detection.json") if directory else None
+            if sidecar and sidecar.is_file():
+                loaded, _ = self._load(sidecar.relative_to(self.root).as_posix() if sidecar.is_relative_to(self.root) else sidecar.as_posix(), warnings)
+                decline = _dict(loaded.get("decline_detection")) or loaded
+                resource = self._resource(sidecar.relative_to(self.root).as_posix(), "metrics")
+                if resource and resource["id"] not in {item["id"] for item in record.get("resources", [])}:
+                    record.setdefault("resources", []).append(resource)
+        if not decline:
+            warnings.append("仓位控制实验缺少下跌判断指标")
+            record["comparable"] = False
+            return
+        record["metrics"] = _metrics(decline, "strategy", definitions=EXPOSURE_METRICS)
+        record["years"] = {
+            str(key): _metrics(value, "strategy", definitions=EXPOSURE_METRICS)
+            for key, value in _dict(decline.get("years")).items()
+        }
+        record["regimes"] = {}
+        record["metric_definitions"] = [
+            {"key": key, "label": label, "format": fmt} for key, label, fmt in EXPOSURE_METRICS
+        ]
+        record["protocol"] = str(
+            decline.get("label") or record.get("protocol") or "next_session_csi985_negative"
+        )
+        window = _window([decline.get("start"), decline.get("end")])
+        if window:
+            record["window"] = {"start": window[0], "end": window[1]}
+        required = ("recall", "f1", "accuracy")
+        record["official"] = all(record["metrics"].get(key) is not None for key in required)
+        record["comparable"] = (
+            record["official"]
+            and record.get("status") in {"completed", "promoted"}
+            and record.get("source_status") in {"available", "historical_summary"}
+        )
+        record["comparison_key"] = "market_exposure:next_session_csi985_negative"
 
     def _style_expert_record(self, row: dict) -> dict:
         """Project the common-window expert comparison with its own holding periods."""

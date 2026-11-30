@@ -600,6 +600,9 @@
     "backtest/experiments/models/horizon-style/h30-common-v1": "backtest/experiments/models/training-target/horizon-style-h30-common-v1",
     "backtest/experiments/strategies/horizon-style/fixed-s5-h30-common-v1": "backtest/experiments/strategies/topk-dropout/fixed-s5-horizon-style/variants/h30-common",
     "backtest/experiments/models/training-target/h20-quantile10-p50-v5": "backtest/experiments/models/training-target/quantile10-p50-v5",
-    "backtest/experiments/strategies/regime-adapt/quantile10-p50-ladder-20261107-v1": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1"
+    "backtest/experiments/strategies/regime-adapt/quantile10-p50-ladder-20261107-v1": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1",
+    "backtest/experiments/strategies/baseline/phase-m-v1-bt-v6": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6",
+    "backtest/experiments/strategies/baseline/market-exposure-tb382": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1",
+    "backtest/experiments/strategies/baseline/market-exposure-e2": "backtest/experiments/strategies/topk-dropout/market-exposure-e2"
   }
 }

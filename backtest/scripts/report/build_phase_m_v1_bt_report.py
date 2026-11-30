@@ -226,6 +226,18 @@ def _benchmark_label(item: dict) -> str:
     return " · ".join(part for part in (_strategy_version(item), _model_label(item), _strategy_label(item)) if part)
 
 
+def _window_text(item: dict | None) -> str:
+    item = item or {}
+    doc = item.get("doc") or {}
+    window = doc.get("backtest_window")
+    if isinstance(window, (list, tuple)) and len(window) == 2:
+        return f"{window[0]}~{window[1]}"
+    curve = (doc.get("ensemble") or {}).get("nav_curve") or []
+    if curve:
+        return f"{curve[0][0]}~{curve[-1][0]}"
+    return "2020-08-03~2026-07-31"
+
+
 def enrich_strategy_labels(baselines: list[dict], experiments: list[dict], snapshot: dict) -> tuple[list[dict], list[dict]]:
     """Attach catalogue display labels without changing registry-owned versions."""
     sources = {record["id"]: record for record in snapshot.get("records", [])}
@@ -259,7 +271,7 @@ def render_hub(baselines: list[dict], experiments: list[dict], *, output_path: P
         "先对五种子 pred 做日截面 z-score，再等权平均，回测一次。"
         f"不是五次回测指标的算术平均。当前对照锚点是 <b>{escape(anchor)}</b>。"
         + (f"策略 {escape(strategy)}。" if strategy else "")
-        + "日频 ST / 等权全A / 窗 2020-08-03~2026-07-31。"
+        + f"日频 ST / 等权全A / 窗 {_window_text(cur)}。"
         "主年化是扣费净值累乘后再折年（CAGR）；算术年化（日均×250）只作审计。"
         "夏普分子仍是算术年化。</p>",
     ]
@@ -514,7 +526,7 @@ def fold_strategy_experiments(items: list[dict], snapshot: dict) -> list[dict]:
     by_id = {item["exp_id"]: item for item in items}
     result = []
     for record in snapshot["experiment_records"]:
-        if record.get("kind") != "strategy":
+        if record.get("kind") != "strategy" or record.get("experiment_type") == "market_exposure":
             continue
         summary = record.get("group_summary")
         if summary:

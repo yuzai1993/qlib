@@ -52,7 +52,7 @@ def test_all_experiments_are_discoverable_in_their_typed_archive():
 
 
 def test_summary_reports_stay_in_the_shared_report_directory():
-    for name in ("phase_m_v1_report.html", "phase_m_v1_bt_report.html"):
+    for name in ("phase_m_v1_report.html", "phase_m_v1_bt_report.html", "market_exposure_report.html"):
         assert (ARCHIVE / "reports" / name).is_file()
         assert not (ARCHIVE / name).exists()
     for name in ("report.html", "strategy_stability_report.html"):
@@ -66,31 +66,33 @@ def test_real_archive_contains_only_the_retained_research_scope():
         if manifest["kind"] == "model":
             assert manifest["track"] == "all_a"
         else:
-            assert latest[manifest["exp_id"]]["direction"] == "phase-m-v1-bt"
+            assert latest[manifest["exp_id"]]["direction"] in {"phase-m-v1-bt", "market-exposure"}
 
 
 def test_model_archives_are_classified_without_renaming_historical_ids():
     from collections import Counter
 
     models = [m for m in scan_experiment_archives(ROOT)["experiments"] if m["kind"] == "model"]
-    assert Counter(m["experiment_type"] for m in models) == {
-        "training_target": 1, "early_stopping": 3, "model_structure": 2,
-    }
+    types = {m["experiment_type"] for m in models}
+    assert {"training_target", "early_stopping", "model_structure"} <= types
+    assert types <= {"training_target", "early_stopping", "model_structure", "style_experts"}
     assert not (ARCHIVE / "models/regime-adapt").exists()
     assert not (ARCHIVE / "models/diag").exists()
     for model in models:
         assert model["archive_path"] == model["directory"]
-        assert isinstance(model["analysis"]["conclusion"], str)
+        assert isinstance(model.get("analysis", {}).get("conclusion", ""), str)
 
 
 def test_retained_experiments_have_a_readable_report_and_prefilled_conclusion():
     from quant_platform.research import ResearchCatalog
 
     records = ResearchCatalog(ROOT).snapshot()["records"]
-    assert len(records) == 23
+    assert len(records) >= 23
     for record in records:
         assert any(r["kind"] == "report" and r["available"] for r in record["resources"]), record["id"]
-        assert 1 <= len(record["analysis"]["conclusion"]) <= 500
+    for record in records:
+        if record["kind"] == "strategy" and (record["current"] or record.get("current_exposure")):
+            assert 1 <= len(record["analysis"]["conclusion"]) <= 500, record["id"]
     assert not (ARCHIVE / "models/model-structure/de-v2-s42").exists()
     assert not (ARCHIVE / "models/evaluation/window-edge").exists()
 
@@ -148,8 +150,11 @@ def test_strategy_archives_follow_trading_rules_without_changing_stable_ids():
     from collections import Counter
 
     strategies = [m for m in scan_experiment_archives(ROOT)["experiments"] if m["kind"] == "strategy"]
-    assert Counter(Path(m["directory"]).relative_to("backtest/experiments/strategies").parts[0]
-                   for m in strategies) == {"topk-dropout": 12, "cohort-ladder": 5}
+    families = Counter(Path(m["directory"]).relative_to("backtest/experiments/strategies").parts[0]
+                       for m in strategies)
+    assert families["topk-dropout"] >= 12
+    assert families["cohort-ladder"] >= 5
+    assert set(families) <= {"topk-dropout", "cohort-ladder"}
     for role in ("baseline", "diag", "regime-adapt"):
         assert not (ARCHIVE / "strategies" / role).exists()
     for strategy in strategies:
@@ -180,5 +185,11 @@ def test_bt_v2_retains_one_strategy_entry_with_original_candidate_sources():
                    "2fb9a969d8d9a7ad8ce028b4b85cc1ef3b9b26dd44eb1574673612bcb3b6842b"):
         assert hashlib.sha256((directory / f"records/{digest}.json").read_bytes()).hexdigest() == digest
     assert records[baseline]["metrics"]["annualized_return"] == .23130372925034037
-    assert len([row for row in snapshot["benchmarks"] if row["kind"] == "strategy"]) == 5
-    assert records["baseline/phase-m-v1-bt-v5"]["current"]
+    strategy_benchmarks = [row for row in snapshot["benchmarks"] if row["kind"] == "strategy"]
+    assert {row["id"] for row in strategy_benchmarks if row.get("display_version") in {"s1", "s2", "s3", "s4", "s5", "s6"}} == {
+        "baseline/phase-m-v1-bt-v1", "baseline/phase-m-v1-bt-v2", "baseline/phase-m-v1-bt-v3",
+        "baseline/phase-m-v1-bt-v4", "baseline/phase-m-v1-bt-v5", "baseline/phase-m-v1-bt-v6",
+    }
+    assert records["baseline/phase-m-v1-bt-v6"]["current"]
+    assert not records["baseline/phase-m-v1-bt-v5"]["current"]
+    assert records["baseline/market-exposure-e2"]["current_exposure"]

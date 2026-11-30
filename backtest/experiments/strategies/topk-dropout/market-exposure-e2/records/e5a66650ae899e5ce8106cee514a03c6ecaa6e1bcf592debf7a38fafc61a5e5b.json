@@ -1,0 +1,39 @@
+{
+  "exp_id": "baseline/market-exposure-e2",
+  "direction": "market-exposure",
+  "phase": "S",
+  "date": "2026-11-29",
+  "state": "completed",
+  "report_kind": "market_exposure_baseline",
+  "exposure_version": "e2",
+  "current_exposure": true,
+  "display_name": "超参最优 r3_t050：次日中证全指下跌判断",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "baseline_ref": "self",
+  "promoted_from": "topk-dropout/exposure-hyperparams-20261129",
+  "experiment_type": "market_exposure",
+  "hypothesis": "更短恢复或不同阈值可提高下跌 F1 且召回不差于实盘 TB382。",
+  "eval_protocol": "label=next_session_csi985_negative | predicted=defensive | gold 2020-08-03~2026-11-26",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+  "metrics": {
+    "recall": 0.3989431968295905,
+    "precision": 0.483974358974359,
+    "f1": 0.4373642288196959,
+    "accuracy": 0.4924885695623775,
+    "defensive_rate": 0.4075767472240366,
+    "n": 1531
+  },
+  "evaluation_mode": "historical_selection_window",
+  "detail_report": "backtest/experiments/reports/market_exposure_report.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml"
+  ]
+}

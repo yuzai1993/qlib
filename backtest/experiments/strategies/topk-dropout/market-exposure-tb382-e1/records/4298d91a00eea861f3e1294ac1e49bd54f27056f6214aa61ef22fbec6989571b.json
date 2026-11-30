@@ -1,0 +1,39 @@
+{
+  "exp_id": "baseline/market-exposure-tb382",
+  "direction": "market-exposure",
+  "phase": "S",
+  "date": "2026-11-29",
+  "state": "completed",
+  "report_kind": "market_exposure_baseline",
+  "exposure_version": "e1",
+  "current_exposure": false,
+  "display_name": "实盘 TB382：次日中证全指下跌判断",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "baseline_ref": "self",
+  "experiment_type": "market_exposure",
+  "hypothesis": "仓位控制实验以实盘趋势＋广度 100%/38.2%、三日恢复、阈值 0.40 为下跌判断对照。",
+  "eval_protocol": "label=next_session_csi985_negative | predicted=defensive | gold 2020-08-03~2026-11-26",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+  "metrics": {
+    "recall": 0.3527080581241744,
+    "precision": 0.49353049907578556,
+    "f1": 0.41140215716486905,
+    "accuracy": 0.5009797517962117,
+    "defensive_rate": 0.35336381450032656,
+    "n": 1531
+  },
+  "evaluation_mode": "historical_selection_window",
+  "note": "2026-11-29 由超参最优接替 current_exposure。",
+  "detail_report": "backtest/experiments/reports/market_exposure_report.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml"
+  ]
+}

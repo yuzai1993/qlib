@@ -36,10 +36,12 @@ def test_retained_strategy_reports_and_current_model_and_bt_are_unchanged():
     assert all(c.resource(r["id"]).is_file() for r in retained["resources"] if r["kind"] == "report")
     assert not records["regime-adapt/m0-h20-t5h5-es-v1"]["current"]
     assert records["training-target/h20-quantile10-p50-v5"]["current"]
-    assert records["baseline/phase-m-v1-bt-v5"]["current"]
+    assert records["baseline/phase-m-v1-bt-v6"]["current"]
+    assert not records["baseline/phase-m-v1-bt-v5"]["current"]
     # The equivalent F100 candidate now shares the historical BT v5 source.
     assert "regime-adapt/m0h20es-all-top5d1f100-bt" not in records
     assert records["baseline/phase-m-v1-bt-v5"]["metrics"]["annualized_return"] == .3483992380540464
+    assert records["baseline/phase-m-v1-bt-v6"]["metrics"]["annualized_return"] == .2971299601154158
 
 
 def test_pre_merge_bt_v2_report_url_still_resolves_without_a_duplicate_link():

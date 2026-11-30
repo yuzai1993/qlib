@@ -6,44 +6,37 @@
   ],
   "phase": "S",
   "direction": "phase-m-v1-bt",
-  "records_directory": "backtest/experiments/strategies/topk-dropout/bt-v5/records",
+  "records_directory": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records",
   "configs": [
     {
-      "path": "backtest/experiments/strategies/topk-dropout/bt-v5/configs/bench_ew_all.csv",
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv",
       "shared": false,
       "sha256": "92d5cfdb4d328705db1204c7f3ff8df459b83f1e62b5b80c635cecb3a05154a9"
     },
     {
-      "path": "backtest/experiments/strategies/topk-dropout/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
       "shared": false,
       "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f"
     }
   ],
   "reports": [
-    "backtest/experiments/strategies/topk-dropout/bt-v5/reports/phase_m_v1_bt_v5.html",
-    "backtest/experiments/strategies/topk-dropout/bt-v5/reports/all_top5d1f100_m0h20es.html",
-    "backtest/experiments/strategies/topk-dropout/v2-top5-drop1-f100/reports/all_top5d1f100_m0h20es.html",
-    "backtest/experiments/strategies/topk-dropout/bt-v5/reports/phase_m_v1_bt_m0h20es_f100.html",
-    "backtest/experiments/strategies/topk-dropout/v2-top5-drop1-f100/reports/phase_m_v1_bt_m0h20es_f100.html",
-    "backtest/experiments/baseline/phase-m-v1-bt-v5/reports/phase_m_v1_bt_v5.html",
-    "backtest/result/20260822_091415_phase_s_m0h20es_all_top5d1f100_ensemble/run_01/report.html",
-    "backtest/experiments/regime-adapt/m0h20es-all-top5d1f100-bt/reports/phase_m_v1_bt_m0h20es_f100.html"
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/reports/phase_m_v1_bt_v5.html",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/reports/all_top5d1f100_m0h20es.html",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/reports/phase_m_v1_bt_m0h20es_f100.html",
+    "backtest/result/20260822_091415_phase_s_m0h20es_all_top5d1f100_ensemble/run_01/report.html"
   ],
   "docs": [],
   "data": [
-    "backtest/experiments/strategies/topk-dropout/bt-v5/configs/bench_ew_all.csv",
-    "backtest/experiments/strategies/topk-dropout/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
-    "backtest/experiments/strategies/topk-dropout/bt-v5/metrics/all_top5d1f100_m0h20es.json",
-    "backtest/experiments/strategies/topk-dropout/v2-top5-drop1-f100/metrics/all_top5d1f100_m0h20es.json",
-    "backtest/experiments/strategies/topk-dropout/bt-v5/metrics/m0h20es.json",
-    "backtest/experiments/strategies/topk-dropout/v2-top5-drop1-f100/metrics/m0h20es.json",
-    "backtest/experiments/regime-adapt/m0h20es-all-top5d1f100-bt/metrics/all_top5d1f100_m0h20es.json"
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/all_top5d1f100_m0h20es.json",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/m0h20es.json"
   ],
   "shared_assets": [],
   "records": [
-    "backtest/experiments/strategies/topk-dropout/bt-v5/records/887242cbbdc91436f5413fec483f9a52f3843f2467e9d6a00d5c01f8cbf2c1b5.json",
-    "backtest/experiments/strategies/topk-dropout/bt-v5/records/a7569e62fa0b7e461670e8886c3751b4b8f2373c7e77e25e21eb9c72ede2d0fc.json",
-    "backtest/experiments/strategies/topk-dropout/v2-top5-drop1-f100/records/a7569e62fa0b7e461670e8886c3751b4b8f2373c7e77e25e21eb9c72ede2d0fc.json"
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/887242cbbdc91436f5413fec483f9a52f3843f2467e9d6a00d5c01f8cbf2c1b5.json",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/a7569e62fa0b7e461670e8886c3751b4b8f2373c7e77e25e21eb9c72ede2d0fc.json",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f.json"
   ],
   "inventory_kind": "asset_snapshot",
   "registry_authority": "backtest/experiments/registry.jsonl",

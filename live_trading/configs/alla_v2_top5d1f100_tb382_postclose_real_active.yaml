@@ -11,7 +11,7 @@ account:
 provenance:
   repository: /Users/yuxianqi/Project/qlib
   strategy_baseline_config: backtest/configs/regime-adapt/phase-s/bt_m0h20es_all_top5d1f100_ensemble.yaml
-  bt_baseline: baseline/phase-m-v1-bt-v5
+  bt_baseline: baseline/phase-m-v1-bt-v6
 model:
   experiment_name: regime-adapt/m0-h20-t5h5-es-v1
   baseline_ref: v2

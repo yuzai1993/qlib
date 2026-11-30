@@ -1,16 +1,18 @@
 # Qlib 实验规范标准（EXPERIMENT_STANDARD）
 
-版本：v2.18（2026-11-07）
+版本：v2.19（2026-11-29）
 状态：生效中
 适用范围：本仓库内所有模型迭代与策略迭代实验（人工或 agent 执行）。
 
-2026-11-07，用户明确要求将旧标签样本的等样本n=10五种子模型晋升为 **v5 · H20等样本10档／patience50**（`training-target/h20-quantile10-p50-v5`）。直接复用已完成模型与官方预测，零新增训练；来源清单见 `backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json`。当前执行层baseline仍是s5（历史v2×Top5/drop1/hold1/f100），生产配置不随本次研究模型晋升切换。主格、时间窗、费用和评测方法均不变；历史段落中的“当前”按对应批准日期理解。
+2026-11-29，用户明确要求将实盘趋势＋广度 100%/38.2%、三日恢复、等槽新买+老仓等比晋升为执行层回测基线 **s6**（`baseline/phase-m-v1-bt-v6`），后续策略回测沿用该仓位规则；并另开仓位控制实验轨道，以下跌判断召回/精确率/F1/准确率为观察指标，最初对照为同一套实盘 TB382 规则（`baseline/market-exposure-tb382`，e1）。超参网格后仓位控制当前对照为 **e2**（`baseline/market-exposure-e2`，recovery=3、广度阈值 0.50）。e2 在 v2 全窗 CAGR 未超过 s6，执行层对照仍为 s6；未切换实盘仓位 YAML。s6 使用实盘费率（买 9.54e-05、卖 0.0005954、最低 5 元）、100 万账户、窗 2020-08-03~2026-11-26；与 s5 的 0.00021/0.00071、risk=0.90、截止 2026-07-31 窗口不是同一口径。模型研究基线仍为 v5。生产 YAML 策略 ID 不变，`bt_baseline` 指向 s6。
+
+2026-11-07，用户明确要求将旧标签样本的等样本n=10五种子模型晋升为 **v5 · H20等样本10档／patience50**（`training-target/h20-quantile10-p50-v5`）。直接复用已完成模型与官方预测，零新增训练；来源清单见 `backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json`。当时执行层baseline仍是s5（历史v2×Top5/drop1/hold1/f100），生产配置不随该次研究模型晋升切换。主格、时间窗、费用和评测方法均不变；历史段落中的“当前”按对应批准日期理解。
 
 2026-11-01目录整理（用户明确要求）：`backtest/result/`只保留当前平台维护实验及其现存必要依赖；本轮保留22目录，删除6个旧CSI运行目录，两份生产切换审计归`live_trading/logs/`，不改历史指标或重建已缺产物。当前平台使用`maintenance/cleanup_experiment_artifacts.py --result-retention platform --only-result`（默认dry-run，执行另加`--apply`）；本轮及该模式不删除mlruns。脚本按`prepare/train/evaluate/report/register/maintenance`分类，旧CSI基线模式及下文历史保留协议不改变，不能拿它代替平台范围；具体见`backtest/scripts/README.md`。
 
 2026-11-01保留范围例外（用户明确要求）：删除CSI1000全历史冻结预测`csi1000_full.pkl`及`backtest/models/baselines/`中的B1-M/B6-M研究副本和清单。预测manifest及条目标记为`retired`并保留原SHA/覆盖与模型绑定；模型原清单、文件指纹及删除核验保存在`_catalog/audits/20261101-model-baseline-retirement/`，仅作历史凭证，不作为运行时输入。下文CSI1000冻结模型路径记录原协议，当前文件已移除；缺失或退役输入不能用于研究或清理门禁，也不得自动改用实盘/训练目录副本。重新研究须显式重建并验证模型清单、指定新预测输出目录。当前全A模型、`live_trading/models/`全部模型、历史指标与结果保留；不修改评测口径、生产配置或当前全A模型v2/策略s5。
 
-2026-10-31 策略命名说明（用户明确要求）：全A执行层策略版本统一展示为 **s1–s5**，模型仍使用 **v1–v4**；当前为模型v2、策略s5。s编号对应历史冻结登记的`bt_version: vN`，原实验ID、登记原件和生产配置文件名保持可追溯；该命名调整不改变策略参数、指标、版本选择或晋升事实。
+2026-10-31 策略命名说明（用户明确要求）：全A执行层策略版本统一展示为 **sN**，模型仍使用 **vN**；2026-11-29 起当前为模型v5、策略s6。s编号对应历史冻结登记的`bt_version: vN`，原实验ID、登记原件和生产配置文件名保持可追溯；该命名调整不改变策略参数、指标、版本选择或晋升事实。
 
 2026-10-31 归档范围说明：按用户明确要求，现存实验归档与登记仅保留全A模型及 `phase-m-v1-bt` 策略方向。其它实验结果档案已删除；下文 CSI1000 条款保留历史研究定义，参数、评估口径及时间划分未因此改动。当前保留范围见 `backtest/experiments/README.md`。
 同日按用户要求归并完全重复的策略候选、删除当前失败档案，并把14个策略源变体按5个参数组展示；保留23个源实体、24条登记事件和9个Benchmark。参数组只负责目录组织及展示，不登记新事件、不决定晋升、不改写成员指标；后续失败实验仍按本规范登记。本次归档核验见 `backtest/experiments/_catalog/audits/20261031-strategy-experiment-groups/`。
@@ -150,37 +152,61 @@ B0-M 为 CSI300、Alpha158、LGBM、fit 2006-01-02 ~ 2020-01-10；B0-S 与历史
 
 `regime-adapt/m0-h20-rankices-v1`（`baseline_version: v4`）于2026-08-22获批晋升，2026-10-31起保留为历史研究版本。它沿用H20训练目标，早停为全评估窗H5标签`daily_rank_ic`，不是v1的499天次日RankIC。五种子session `regimeadaptfast_m0h20_rankices_s{42,1000,2000,3000,4000}`保留；官方Top3×H5源JSON `eval_regime_ablation/eval_m0h20_rankices.json`约净年化+30.6%、波动57.8%、夏普0.53、全局RankIC0.0999。历史指标、版本和实验对照均不改写。
 
-### 1.6 Phase M v1 执行层回测基线 s5
+### 1.6 Phase M v1 执行层回测基线 s6
 
-本基线只服务 **Phase M v1 的真实执行层对照**，不是CSI1000 Phase S，也不替换第1.5节模型基线。s5使用v2模型与TopkDropout；它与模型主格top3×h5的组合规则不同。当前模型研究基线v5与执行层基线s5的版本号分别管理。
+本基线只服务 **Phase M v1 的真实执行层对照**，不是CSI1000 Phase S，也不替换第1.5节模型基线。s6使用v2模型、TopkDropout 选股与实盘 TB382 仓位规则；它与模型主格top3×h5的组合规则不同。当前模型研究基线v5与执行层基线s6的版本号分别管理。仓位控制实验轨道见第1.7节，不占用本表 CAGR 对照。
 
 | 项 | 值 |
 |---|---|
-| 回测基线版本 | **s5**（2026-10-29，用户批准晋升现有 top5d1/hold1/f100 官方合成信号回测） |
-| registry | `baseline/phase-m-v1-bt-v5`；来源 `regime-adapt/m0h20es-all-top5d1f100-bt` |
-| 冻结模型 | **历史模型 v2 · M0 H20 ES**：`regime-adapt/m0-h20-t5h5-es-v1`；五种子 `regimeadaptfast_m0h20_t5h5es_s{42,1000,2000,3000,4000}`；早停 `top5_h5_net_ann`，并非 v4 RankIC ES |
+| 回测基线版本 | **s6**（2026-11-29，用户批准晋升实盘 TB382 等槽） |
+| registry | `baseline/phase-m-v1-bt-v6`；来源 `topk-dropout/equal-slot-exposure-20261128` |
+| 冻结模型 | **历史模型 v2 · M0 H20 ES**：`regime-adapt/m0-h20-t5h5-es-v1`；五种子 `regimeadaptfast_m0h20_t5h5es_s{42,1000,2000,3000,4000}`；早停 `top5_h5_net_ann`，并非 v4 RankIC ES 或研究模型 v5 |
 | 官方信号 | 五种子 pred 先做**日截面 z-score**，再等权平均，**只回测这一次** |
 | 禁止 | 用五次回测指标的算术平均充当官方数字 |
-| 策略 | `TopkDropoutStrategy`：`topk=5,n_drop=1,hold_thresh=1,force_sell_rank=100,risk_degree=0.90`；`only_tradable=false,forbid_all_trade_at_limit=false` |
+| 策略 | `ExposureControlledTopkStrategy`：选股 `topk=5,n_drop=1,hold_thresh=1,force_sell_rank=100`；仓位 趋势＋广度 100%/38.2%、`recovery_closes=3`、`breadth_threshold=0.40`、等槽新买+老仓等比 |
 | 账户 | 1,000,000 |
-| 窗 | 2020-08-03 ~ 2026-07-31 |
+| 窗 | 2020-08-03 ~ 2026-11-26 |
 | 过滤 | 日频 `st_daily` + 成交额≥1000万 + 上市≥60日 + 近60交易日连续有成交 |
 | 涨跌停 | `limit_threshold: market_cn`（主板 9.5%、创业板/科创板 19.5%） |
-| 原历史费用 | 买 `0.00021`、卖 `0.00071`、最低5元、100股整手、收盘价成交；30万当前费用另列诊断，不回写本基线 |
+| 费用 | 买 `9.54e-05`、卖 `0.0005954`、最低5元、100股整手、收盘价成交（当前生产费率） |
 | 基准 | 等权全A |
 | 总报告 | `backtest/experiments/reports/phase_m_v1_bt_report.html` |
 | 官方年化 | **CAGR**：\((1+\text{累计})^{250/n}-1\)。JSON 字段 `annualized_return` |
 | 审计年化 | 算术：日均扣费收益 ×250，字段 `annualized_return_arith` |
 | 夏普 | 算术年化 /（日收益标准差 ×√250），分子不用 CAGR |
-| 官方数字 | 读 `backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/all_top5d1f100_m0h20es.json` 的 `ensemble`；来源是 `backtest/result/phase_s_regime/all_top5d1f100/m0h20es.json` 与原日收益CSV。直觉约数：CAGR +34.8%、算术年化 +34.1%、夏普 1.18、Alpha +24.7%、回撤 −33.0%、波动29.0%、单边年换手73.3；2026截至7月底CAGR +26.3%。以JSON为准，不手填报告数字 |
-| 可复核来源 | 持久化JSON保存原结果、日收益CSV、ensemble预测、元数据和风格标签的路径及SHA-256；净值曲线与风格切片由原CSV重算，报告可在无 `mlruns/` / `backtest/result/` 的checkout重建 |
-| 选型限制 | `historical_selection_window`：2020-08-03~2026-07-31参与早停与策略比较，不是独立样本外检验；新增期间冻结参数诊断不用于再调参 |
+| 官方数字 | 读 `backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json` 的 `ensemble`；来源 equal-slot `slots` 账户。直觉约数：CAGR +29.71%、夏普 1.288、回撤 −19.89%、实际均仓 77.72%。以JSON为准，不手填报告数字 |
+| 可复核来源 | 持久化JSON保存原结果、日收益CSV、parity YAML 与风格标签的路径及SHA-256 |
+| 选型限制 | `historical_selection_window`：2020-08-03~2026-11-26；与 s5 费用、risk_degree、截止日不是同一口径，禁止混比绝对收益 |
+
+**TopkDropout含义**：目标最多5只；普通轮换最多1只/日，并非每天必换。`hold_thresh=1`是普通卖出的最低持有门槛，不是满1天必卖。掉出有效评分前100或个股缺失有效分数时强卖，不占普通 `n_drop`、不受最低持有期限制，但仍须遵守可成交限制。仓位由 TB382 规则给出 100% 或 38.2%，等槽分配新买、老仓等比缩放。
+
+总报告必须维护：历史 BT baseline 全周期表（含可移植带图报告链接）、分年矩阵、分风格矩阵、实验表。当前行标 **s6**；s1–s5 留在历史表。重建用 `build_phase_m_v1_bt_report.py`。后续策略回测默认对照最新 `current_bt`（s6），配置模板 `s6_tb382.yaml`。
+
+### 1.6.0 历史回测基线 s5
+
+`baseline/phase-m-v1-bt-v5` 是 2026-10-29~2026-11-29 的执行层锚点：v2 × TopkDropout `topk=5,n_drop=1,hold_thresh=1,force_sell_rank=100,risk_degree=0.90`，100万、买 0.00021 / 卖 0.00071、窗 2020-08-03~2026-07-31。官方CAGR +34.8%、夏普 1.18、回撤 −33.0%。来源 `regime-adapt/m0h20es-all-top5d1f100-bt`；JSON `backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/all_top5d1f100_m0h20es.json`。历史数字不改写，不能与 s6 混比。
 
 **TopkDropout含义**：目标最多5只；普通轮换最多1只/日，并非每天必换。`hold_thresh=1`是普通卖出的最低持有门槛，不是满1天必卖。掉出有效评分前100或个股缺失有效分数时强卖，不占普通 `n_drop`、不受最低持有期限制，但仍须遵守可成交限制。此配置买入金额按卖出后现金的90%分配，不强制每天将总仓位调回90%。
 
 本次晋升依据是用户在历史比较后确认收益、波动与换手的取舍，不是逐维占优：相对 s4，CAGR +34.8%/+26.3%、夏普1.18/1.04、回撤−33.02%/−32.96%、波动29.0%/25.7%、换手73.3/44.3。候选2021～2023收益均低于s4，优势较依赖2025；这些限制随报告保存。晋升不等于实盘激活。
 
-总报告必须维护：历史 BT baseline 全周期表（含可移植带图报告链接）、分年矩阵（一行一个 baseline 版本、一列一年、每个指标一张表）、分风格矩阵（D/F/T，同样每个指标一张表）、实验表（链接到独立实验或参数组的详细报告）。实验详细报告版式与总报告相同，但「历史 baseline」换成**实验组 vs 基准组**；参数组直接列各源变体的原始指标。风格标签用 `backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv`。当前行标 **s5**；s1、s2、s3、s4 留在历史表。重建用 `build_phase_m_v1_bt_report.py`；历史行优先读取 `portable_eval_output`，原 `eval_output` 与 `baseline_ref` 保留。
+s5 的总报告版式、风格标签与历史数字仍按原晋升时点理解；2026-11-29 起当前行标 **s6**。
+
+### 1.7 仓位控制实验基线 e2
+
+本轨道只服务 **下跌判断**，不替换第1.6节执行层 CAGR 对照。标签：信号日 D 的决策对应次日中证全指收益是否 < 0。预测正类：当日决策为防守。主指标为召回率、精确率、F1、准确率；晋升规则为 F1 提高且召回不低于对照 0.5 个百分点。防守仓位档位（38.2% vs 0%）不进入 F1。
+
+| 项 | 值 |
+|---|---|
+| 仓位对照版本 | **e2**（2026-11-29 超参网格最优 r3/t0.50） |
+| registry | `baseline/market-exposure-e2`；`current_exposure: true`；来源 `topk-dropout/exposure-hyperparams-20261129` |
+| 规则 | `recovery_closes=3`，`breadth_threshold=0.50`，正常仓 100%，防守仓 38.2% |
+| 历史对照 e1 | 实盘 TB382：`recovery_closes=3`，`breadth_threshold=0.40`（`baseline/market-exposure-tb382`） |
+| 窗 | 金标准信号 2020-08-03~2026-11-26（标注日 1531，末日报价无次日标签） |
+| 总报告 | `backtest/experiments/reports/market_exposure_report.html` |
+| harness 轨道 | `all_a_exposure` |
+
+e2 相对 e1：F1 0.411→0.437，召回 0.353→0.399，防守日占比 0.353→0.408。精确率略降。未切换实盘 YAML。同一规则在 v2 全窗 CAGR 29.08% 未超过 s6 的 29.71%，执行层对照仍为 s6。重叠窗 2020-08-03~2026-07-31：v2 CAGR 30.87% / 夏普 1.458，v5 CAGR 19.39% / 夏普 1.027。
 
 #### 1.6.1 历史回测基线 s1 / s2 / s3 / s4
 
@@ -533,7 +559,8 @@ Phase M v1（全A / regime-adapt）checklist：
 [ ] 3. 用 eval_ic_multi_pool.py 按第 5.1.2 节口径评估（主格 top3×h5；分年/分风格只报这一格，不叉乘 k×h；日频 ST + 成交额 + 上市 + 剔 t+1 涨停；官方合成信号须带 h5 RankIC）
 [ ] 4. 登记 registry：phase_m_protocol=v1、baseline_ref、detail_report、主格主指标
 [ ] 5. 重建phase_m_v1_report.html（四块）与该实验详细HTML；总报告第1块须含当前baseline版本（现为v5）与全局RankIC
-[ ] 6. 若做执行层对照：五种子均值信号单次回测，对照当前 BT baseline（现为 s5），登记 report_kind=phase_m_v1_bt，重建 phase_m_v1_bt_report.html
+[ ] 6. 若做执行层对照：五种子均值信号单次回测，对照当前 BT baseline（现为 s6），登记 report_kind=phase_m_v1_bt，重建 phase_m_v1_bt_report.html
+[ ] 7. 若做仓位控制对照：以下跌判断 F1/召回为主指标，对照当前 exposure baseline（现为 e2），登记 report_kind=market_exposure，重建 market_exposure_report.html
 ```
 
 

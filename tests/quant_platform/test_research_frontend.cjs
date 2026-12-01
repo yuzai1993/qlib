@@ -414,3 +414,24 @@ test('model profile keeps explicit features and split methods without parsing de
     assert.equal(legacy.features,'');assert.equal(legacy.earlyStopping,'');assert.equal(legacy.predictionSignal,'');
     assert.equal(JSON.stringify(input),before);
 });
+
+test('exposure comparison groups and CSV preserve label timing, current status and rule identity', () => {
+    const R = require('../../quant_platform/static/js/research.js');
+    const H = require('../../quant_platform/static/js/helpers.js');
+    const basis = {kind:'strategy',experiment_type:'market_exposure',name:'规则',version:'e1',metrics:{f1:.119935,n:1530}};
+    const tail = {...basis,id:'tail',current_exposure:true,exposure_metric_protocol:'effective_tail5_csi985_v1',exposure_metric_label:'大跌日 · 实际防守',exposure_rule:'e1',
+        metric_definitions:[{key:'f1',label:'大跌日 F1',format:'score4'},{key:'n',label:'可评价日数',format:'integer'}]};
+    const old = {...basis,id:'old',current_exposure:false,exposure_metric_protocol:'next_session_csi985_negative',exposure_metric_label:'历史 · 次日下跌预警',metrics:{f1:.437364},
+        metric_definitions:[{key:'f1',label:'次日下跌 F1',format:'score4'}]};
+    const tables=R.metricTables([tail,old],tail.metric_definitions,'full');
+    assert.equal(tables.length,2);
+    assert.deepEqual(tables.map(t=>t.rows.map(r=>r.record.id)),[['tail'],['old']]);
+    assert.equal(H.formatMetric(.119935,'score4'),'0.1199');
+    assert.equal(H.formatMetric(1530,'integer'),'1530');
+    const csv=R.metricCsvRows(tables), header=csv[0];
+    assert.equal(csv[1][header.indexOf('当前基线')],'是');
+    assert.equal(csv[1][header.indexOf('代表规则')],'e1');
+    assert.equal(csv[1][header.indexOf('大跌日 F1')],.119935);
+    assert.equal(csv[2][header.indexOf('大跌日 F1')],'');
+    assert.equal(csv[2][header.indexOf('次日下跌 F1')],.437364);
+});

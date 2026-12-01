@@ -513,6 +513,105 @@ def test_strategy_track_uses_strategy_selection_and_archive_kind(research):
     assert state["variants"]["strategy/first"]["attempts"][-1]["outcome"] == "succeeded"
 
 
+def test_exposure_default_requires_effective_tail_metrics_and_preserves_frozen_legacy(
+    research,
+):
+    root, _, plan = research
+    archive = "backtest/experiments/strategies/exposure/check"
+    plan.update(
+        track="all_a_exposure",
+        anchor_exp_id="exposure/check",
+        archive_path=archive,
+        baseline_ref="baseline/e1",
+    )
+    write_json(
+        root / archive / "metadata.json",
+        {
+            "exp_id": "exposure/check",
+            "archive_path": archive,
+            "kind": "strategy",
+            "track": "all_a",
+        },
+    )
+    with (root / "backtest/experiments/registry.jsonl").open("a") as stream:
+        stream.write(
+            json.dumps(
+                {
+                    "exp_id": "baseline/e1",
+                    "report_kind": "market_exposure_baseline",
+                    "exposure_metric_protocol": "effective_tail5_csi985_v1",
+                    "current_exposure": True,
+                }
+            )
+            + "\n"
+        )
+    source = write_json(root / archive / "configs/harness-plan.json", plan)
+    state = api().initialize(source, repo_root=root)
+    protocol = "effective_tail5_csi985_v1"
+    assert state["plan"]["exposure_metric_protocol"] == protocol
+    rel = archive + "/metrics/evaluation.json"
+    legacy = {
+        "seeds": plan["seeds"],
+        "evaluation_mode": "historical_selection_window",
+        "data_version": plan["data_version"],
+        "decline_detection": {
+            "n": 58,
+            "f1": 0.4,
+            "precision": 0.4,
+            "recall": 0.4,
+            "accuracy": 0.6,
+        },
+    }
+    write_json(root / rel, legacy)
+    with pytest.raises(ValueError, match="tail_detection|protocol"):
+        api()._evaluation(root, state, rel, {})
+    old = copy.deepcopy(state)
+    del old["plan"]["exposure_metric_protocol"]
+    assert api()._evaluation(root, old, rel, {})["path"] == rel
+    tail = {
+        "tp": 1,
+        "fp": 1,
+        "tn": 54,
+        "fn": 2,
+        "tail_days": 3,
+        "n_days": 58,
+        "precision": 0.5,
+        "recall": 1 / 3,
+        "label": "csi985_bottom5pct_return",
+        "stage": "effective",
+        "predicted_positive": "defensive",
+        "window": "fixture",
+        "source_window": ["2020-01-02", "2020-03-31"],
+        "start": "2020-01-06",
+        "end": "2020-03-31",
+        "f1": 0.4,
+        "accuracy": 55 / 58,
+        "defensive_rate": 2 / 58,
+    }
+    write_json(
+        root / rel,
+        {**legacy, "exposure_metric_protocol": protocol, "tail_detection": tail},
+    )
+    assert api()._evaluation(root, state, rel, {})["path"] == rel
+    for wrong in (
+        {"f1": 0.9},
+        {"tn": 53},
+        {"tail_days": 18},
+        {"stage": "warning"},
+        {"label": "next_session_csi985_negative"},
+    ):
+        write_json(
+            root / rel,
+            {
+                **legacy,
+                "exposure_metric_protocol": protocol,
+                "tail_detection": {**tail, **wrong},
+            },
+        )
+        with pytest.raises(ValueError, match="tail_detection"):
+            api()._evaluation(root, state, rel, {})
+
+
 def test_out_of_scope_axis_is_rejected(research):
     root, path, _ = initialized(research)
     plan_variant(root, path)

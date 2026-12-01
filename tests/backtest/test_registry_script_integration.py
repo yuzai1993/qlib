@@ -14,6 +14,24 @@ sys.path.insert(0, str(ROOT))
 from backtest.scripts.register.experiment_registry import load_registry, write_registry  # noqa: E402
 
 
+def test_historical_exposure_promotions_preserve_later_benchmark(tmp_path, monkeypatch):
+    from backtest.scripts.register import promote_bt_v6_tb382, register_exposure_hyperparams
+
+    registry = tmp_path / "backtest/experiments/registry.jsonl"
+    registry.parent.mkdir(parents=True)
+    registry.write_text(json.dumps({
+        "exp_id": "baseline/market-exposure-tb382", "date": "2026-12-02",
+        "report_kind": "market_exposure_baseline", "current_exposure": True,
+    }) + "\n")
+    original = registry.read_bytes()
+    monkeypatch.setattr(register_exposure_hyperparams, "ROOT", tmp_path)
+    with pytest.raises(ValueError, match="later exposure benchmark"):
+        register_exposure_hyperparams.register()
+    with pytest.raises(ValueError, match="later exposure benchmark"):
+        promote_bt_v6_tb382.promote(tmp_path)
+    assert registry.read_bytes() == original
+
+
 READERS = [
     ("backtest.scripts.report.build_experiment_report", "load_registry", None),
     ("backtest.scripts.report.build_phase_m_v1_report", "load_registry", None),

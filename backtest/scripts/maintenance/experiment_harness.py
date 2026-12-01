@@ -26,6 +26,12 @@ from contextlib import contextmanager
 from datetime import date
 from pathlib import Path
 
+from backtest.scripts.evaluate.exposure_tail_validation import (
+    LEGACY_PROTOCOL,
+    TAIL_PROTOCOL,
+    current_exposure_baseline,
+    validate_tail_evaluation,
+)
 from backtest.scripts.maintenance.research_layout import (
     report_href,
     resolve_research_path,
@@ -165,18 +171,15 @@ def _files(root, values):
     return refs
 
 
-def _baseline(root, track):
+def _baseline(root, track, *, protocol=None):
     rows = load_registry(_path(root, "backtest/experiments/registry.jsonl"))
+    if track == "all_a_exposure":
+        return current_exposure_baseline(rows, protocol=protocol)
     for row in reversed(rows):
         if track == "all_a_model":
             selected = (
                 row.get("phase_m_protocol") == "v1"
                 and row.get("current_baseline") is True
-            )
-        elif track == "all_a_exposure":
-            selected = (
-                row.get("report_kind") == "market_exposure_baseline"
-                and row.get("current_exposure") is True
             )
         else:
             selected = (
@@ -231,6 +234,12 @@ def _normalize_plan(root, raw):
         "CSI1000 inputs are retired; explicit rebuild and new support required",
     )
     _require(track in HUBS, "unsupported track")
+    if track == "all_a_exposure":
+        protocol = plan.setdefault("exposure_metric_protocol", TAIL_PROTOCOL)
+        _require(
+            protocol in (TAIL_PROTOCOL, LEGACY_PROTOCOL),
+            "unsupported exposure metric protocol",
+        )
     _require(plan.get("seeds") == SEEDS, f"fixed seeds required: {SEEDS}")
     _require(
         isinstance(plan.get("allowed_changes"), list) and plan["allowed_changes"],
@@ -396,7 +405,7 @@ def initialize(plan_path: Path, *, repo_root: Path = ROOT) -> dict:
         source == anchor / "configs/harness-plan.json",
         "plan must live in anchor configs/harness-plan.json",
     )
-    current = _baseline(root, plan["track"])
+    current = _baseline(root, plan["track"], protocol=plan.get("exposure_metric_protocol"))
     _require(
         current.get("exp_id") == plan["baseline_ref"],
         "baseline_ref is not the explicit current selection",
@@ -678,10 +687,29 @@ def _evaluation(root, state, raw, variant):
                 "evaluation mode mismatch",
             )
             if state["plan"]["track"] == "all_a_exposure":
-                cell = dict(doc.get("decline_detection") or doc)
-                if "n_days" not in cell and "n" in cell:
-                    cell["n_days"] = cell["n"]
-                values = [cell[key] for key in ("recall", "precision", "f1", "accuracy")]
+                # Pre-migration state files froze the historical protocol implicitly.
+                protocol = state["plan"].get(
+                    "exposure_metric_protocol", LEGACY_PROTOCOL
+                )
+                if protocol == TAIL_PROTOCOL:
+                    cell = validate_tail_evaluation(doc)
+                    _require(
+                        doc.get("data_version") == state["plan"]["data_version"],
+                        "evaluation data_version mismatch",
+                    )
+                else:
+                    _require(
+                        protocol == LEGACY_PROTOCOL
+                        and doc.get("exposure_metric_protocol", LEGACY_PROTOCOL)
+                        == LEGACY_PROTOCOL,
+                        "exposure evaluation protocol mismatch",
+                    )
+                    cell = dict(doc.get("decline_detection") or doc)
+                    if "n_days" not in cell and "n" in cell:
+                        cell["n_days"] = cell["n"]
+                values = [
+                    cell[key] for key in ("recall", "precision", "f1", "accuracy")
+                ]
             else:
                 _require(
                     doc["model_ref"] == state["baseline_model_ref"],
@@ -782,6 +810,29 @@ def _registry_receipt(root, state, variant, attempt):
             row.get("report_kind") == "market_exposure",
             "exposure registration requires report_kind=market_exposure",
         )
+        if (
+            state["plan"].get("exposure_metric_protocol") == TAIL_PROTOCOL
+            and attempt["outcome"] == "succeeded"
+        ):
+            _require(
+                row.get("exposure_metric_protocol") == TAIL_PROTOCOL,
+                "registered exposure metric protocol mismatch",
+            )
+            if "metrics" in row:
+                source = _json(_path(root, raw))
+                official = source["tail_detection"]
+                registered = row["metrics"]
+                _require(
+                    isinstance(registered, dict)
+                    and all(
+                        registered.get(key) == official[key]
+                        for key in ("tp", "fp", "tn", "fn")
+                    ),
+                    "registered tail_detection differs from evaluated counts",
+                )
+                validate_tail_evaluation(
+                    {**source, "tail_detection": {**official, **registered}}
+                )
     else:
         _require(
             row.get("report_kind") == "phase_m_v1_bt",

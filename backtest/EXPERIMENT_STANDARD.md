@@ -1,10 +1,12 @@
 # Qlib 实验规范标准（EXPERIMENT_STANDARD）
 
-版本：v2.19（2026-11-29）
+版本：v2.20（2026-12-02）
 状态：生效中
 适用范围：本仓库内所有模型迭代与策略迭代实验（人工或 agent 执行）。
 
-2026-11-29，用户明确要求将实盘趋势＋广度 100%/38.2%、三日恢复、等槽新买+老仓等比晋升为执行层回测基线 **s6**（`baseline/phase-m-v1-bt-v6`），后续策略回测沿用该仓位规则；并另开仓位控制实验轨道，以下跌判断召回/精确率/F1/准确率为观察指标，最初对照为同一套实盘 TB382 规则（`baseline/market-exposure-tb382`，e1）。超参网格后仓位控制当前对照为 **e2**（`baseline/market-exposure-e2`，recovery=3、广度阈值 0.50）。e2 在 v2 全窗 CAGR 未超过 s6，执行层对照仍为 s6；未切换实盘仓位 YAML。s6 使用实盘费率（买 9.54e-05、卖 0.0005954、最低 5 元）、100 万账户、窗 2020-08-03~2026-11-26；与 s5 的 0.00021/0.00071、risk=0.90、截止 2026-07-31 窗口不是同一口径。模型研究基线仍为 v5。生产 YAML 策略 ID 不变，`bt_baseline` 指向 s6。
+2026-12-02，经用户确认，仓位控制 Benchmark 以**大跌发生前已生效的防守仓位 F1** 为主指标。按同窗比较选定 **e1**（`baseline/market-exposure-tb382`）为当前对照。标签、执行时点、判定规则和结果见第 1.7 节。
+
+2026-11-29，用户明确要求将实盘趋势＋广度 100%/38.2%、三日恢复、等槽新买+老仓等比晋升为执行层回测基线 **s6**（`baseline/phase-m-v1-bt-v6`），后续策略回测沿用该仓位规则；并另开仓位控制实验轨道，以下跌判断召回/精确率/F1/准确率为观察指标，最初对照为同一套实盘 TB382 规则（`baseline/market-exposure-tb382`，e1）。当天超参网格按次日任意下跌 F1 选出 **e2**（`baseline/market-exposure-e2`，recovery=3、广度阈值 0.50）。e2 在 v2 全窗 CAGR 未超过 s6，执行层对照仍为 s6；未切换实盘仓位 YAML。s6 使用实盘费率（买 9.54e-05、卖 0.0005954、最低 5 元）、100 万账户、窗 2020-08-03~2026-11-26；与 s5 的 0.00021/0.00071、risk=0.90、截止 2026-07-31 窗口不是同一口径。模型研究基线仍为 v5。生产 YAML 策略 ID 不变，`bt_baseline` 指向 s6。
 
 2026-11-07，用户明确要求将旧标签样本的等样本n=10五种子模型晋升为 **v5 · H20等样本10档／patience50**（`training-target/h20-quantile10-p50-v5`）。直接复用已完成模型与官方预测，零新增训练；来源清单见 `backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json`。当时执行层baseline仍是s5（历史v2×Top5/drop1/hold1/f100），生产配置不随该次研究模型晋升切换。主格、时间窗、费用和评测方法均不变；历史段落中的“当前”按对应批准日期理解。
 
@@ -192,21 +194,22 @@ B0-M 为 CSI300、Alpha158、LGBM、fit 2006-01-02 ~ 2020-01-10；B0-S 与历史
 
 s5 的总报告版式、风格标签与历史数字仍按原晋升时点理解；2026-11-29 起当前行标 **s6**。
 
-### 1.7 仓位控制实验基线 e2
+### 1.7 仓位控制实验基线 e1
 
-本轨道只服务 **下跌判断**，不替换第1.6节执行层 CAGR 对照。标签：信号日 D 的决策对应次日中证全指收益是否 < 0。预测正类：当日决策为防守。主指标为召回率、精确率、F1、准确率；晋升规则为 F1 提高且召回不低于对照 0.5 个百分点。防守仓位档位（38.2% vs 0%）不进入 F1。
+仓位控制轨道 `all_a_exposure` 的正式口径为 `effective_tail5_csi985_v1`。每个候选和对照使用相同的中证全指（SH000985）收盘日历、窗口与大跌日期。主指标为大跌日 F1，辅助披露精确率、召回率、防守日数、大跌日数和混淆矩阵。
 
-| 项 | 值 |
-|---|---|
-| 仓位对照版本 | **e2**（2026-11-29 超参网格最优 r3/t0.50） |
-| registry | `baseline/market-exposure-e2`；`current_exposure: true`；来源 `topk-dropout/exposure-hyperparams-20261129` |
-| 规则 | `recovery_closes=3`，`breadth_threshold=0.50`，正常仓 100%，防守仓 38.2% |
-| 历史对照 e1 | 实盘 TB382：`recovery_closes=3`，`breadth_threshold=0.40`（`baseline/market-exposure-tb382`） |
-| 窗 | 金标准信号 2020-08-03~2026-11-26（标注日 1531，末日报价无次日标签） |
-| 总报告 | `backtest/experiments/reports/market_exposure_report.html` |
-| harness 轨道 | `all_a_exposure` |
+- **标签与样本**　只取信号、成交、收益三个收盘都在窗口内的完整区间。将这些区间的指数日收益由低到高排序，前 `ceil(0.05 × N)` 天为大跌日，同收益按日期先者优先。其余日期也进入混淆矩阵。大跌日通过事后排序确定，只用于评分。
+- **防守时点**　D 收盘生成信号，D+1 收盘执行，首次完整承担 D+1 至 D+2 的指数收益。每个收益日按区间起点已经生效的防守状态记预测正类，连续防守按交易日分别计数。前一收盘刚产生的预警可单列诊断。
+- **选型**　以同口径、同窗的完整计数计算 `F1 = 2TP / (2TP + FP + FN)`。候选的未舍入 F1 严格更高才优于当前对照，平分保留当前对照。展示精确率和召回率以解释取舍，版本变更按 1.4 节确认。历史选型窗与独立验证窗须明确标注。
 
-e2 相对 e1：F1 0.411→0.437，召回 0.353→0.399，防守日占比 0.353→0.408。精确率略降。未切换实盘 YAML。同一规则在 v2 全窗 CAGR 29.08% 未超过 s6 的 29.71%，执行层对照仍为 s6。重叠窗 2020-08-03~2026-07-31：v2 CAGR 30.87% / 夏普 1.458，v5 CAGR 19.39% / 夏普 1.027。
+本次在已复评的 e1 和 e2 之间，用户选定 e1 为当前 Benchmark（`baseline/market-exposure-tb382`，最新登记 `current_exposure: true`）。两版均连续 3 日恢复，正常仓 100%、防守仓 38.2%。正式窗为 2020-08-03 至 2026-11-26，可评分收益日从 2020-08-05 开始，合计 1,530 天，其中大跌 77 天。
+
+| 版本 | 广度阈值 | 命中 / 防守日 | 精确率 | 召回率 | 大跌日 F1 |
+|---|---:|---:|---:|---:|---:|
+| **e1 · 当前** | 0.40 | 37 / 540 | 6.85% | 48.05% | **0.1199** |
+| e2 | 0.50 | 41 / 623 | 6.58% | 53.25% | 0.1171 |
+
+2026-11-29 的 e2 是原网格按次日任意下跌选出的历史版本。旧标签为 D 至 D+1 指数收益小于零，原全窗 1,531 个标签，e1 / e2 的原 F1 分别为 0.4114 / 0.4374。两套指标分别展示。详见[大跌日对照与逐项计数](experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html)和[仓位控制总报告](experiments/reports/market_exposure_report.html)。
 
 #### 1.6.1 历史回测基线 s1 / s2 / s3 / s4
 
@@ -560,7 +563,7 @@ Phase M v1（全A / regime-adapt）checklist：
 [ ] 4. 登记 registry：phase_m_protocol=v1、baseline_ref、detail_report、主格主指标
 [ ] 5. 重建phase_m_v1_report.html（四块）与该实验详细HTML；总报告第1块须含当前baseline版本（现为v5）与全局RankIC
 [ ] 6. 若做执行层对照：五种子均值信号单次回测，对照当前 BT baseline（现为 s6），登记 report_kind=phase_m_v1_bt，重建 phase_m_v1_bt_report.html
-[ ] 7. 若做仓位控制对照：以下跌判断 F1/召回为主指标，对照当前 exposure baseline（现为 e2），登记 report_kind=market_exposure，重建 market_exposure_report.html
+[ ] 7. 仓位控制按第 1.7 节计算已生效防守仓位的大跌日 F1，对照当前 e1，登记 report_kind=market_exposure，重建 market_exposure_report.html
 ```
 
 

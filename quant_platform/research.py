@@ -15,6 +15,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+from backtest.scripts.evaluate.exposure_tail_validation import (
+    LEGACY_PROTOCOL as LEGACY_EXPOSURE_PROTOCOL,
+    REFERENCE_WINDOWS,
+    TAIL_PROTOCOL as TAIL_EXPOSURE_PROTOCOL,
+    validate_tail_evaluation,
+)
 from backtest.scripts.register.experiment_registry import decode_registry_line
 from backtest.scripts.maintenance.research_layout import research_path_identity, relocate_path, resolve_research_path
 from backtest.scripts.maintenance.experiment_archive import (
@@ -64,10 +70,20 @@ CSI1000_MODEL_METRICS = [
     ("icir", "ICIR", "number"), ("rank_icir", "RankICIR", "number"),
 ]
 EXPOSURE_METRICS = [
-    ("recall", "下跌召回率", "pct"),
-    ("precision", "下跌精确率", "pct"),
-    ("f1", "下跌 F1", "number"),
-    ("accuracy", "判断准确率", "pct"),
+    ("f1", "大跌日 F1", "score4"),
+    ("recall", "大跌日召回率", "pct"),
+    ("precision", "大跌日精确率", "pct"),
+    ("n", "可评价日数", "integer"),
+    ("k", "大跌日数", "integer"),
+    ("tp", "命中大跌日数", "integer"),
+    ("alarm_days", "防守日数", "integer"),
+    ("defensive_rate", "防守日占比", "pct"),
+]
+LEGACY_EXPOSURE_METRICS = [
+    ("f1", "次日下跌 F1", "score4"),
+    ("recall", "次日下跌召回率", "pct"),
+    ("precision", "次日下跌精确率", "pct"),
+    ("accuracy", "次日下跌判断准确率", "pct"),
     ("defensive_rate", "防守日占比", "pct"),
 ]
 _LIMIT = 16 * 1024 * 1024
@@ -423,6 +439,7 @@ class ResearchCatalog:
                 current["current"] = True
         if not details_valid:
             warnings.append("研究登记详情校验失败，暂停当前基线标识；修复详情后自动恢复")
+        latest_rows = {row["exp_id"]: row for row in rows if row["exp_id"] not in invalid_ids}
         for record in records:
             record.pop("_explicit_current", None)
             manifest = manifests.get(record["id"], {})
@@ -431,18 +448,24 @@ class ResearchCatalog:
                 record["name"] = manifest["title"]
             category = manifest.get("experiment_type")
             if category not in EXPERIMENT_TYPES:
-                category = "strategy_backtest" if record["kind"] == "strategy" else "uncategorized"
+                if record.get("protocol_id") == "market_exposure:strategy":
+                    category = "market_exposure"
+                else:
+                    category = "strategy_backtest" if record["kind"] == "strategy" else "uncategorized"
             record["experiment_type"] = category
             record["experiment_type_label"] = EXPERIMENT_TYPES[category]
             if category == "market_exposure":
-                self._project_exposure_metrics(record, manifest)
+                row = latest_rows.get(record["id"], {})
+                baseline = latest_rows.get(row.get("baseline_ref"), {})
+                self._project_exposure_metrics(record, manifest, row, baseline)
+                if not details_valid or not record["official"]:
+                    record["current_exposure"] = False
             analysis = _dict(manifest.get("analysis"))
             record["analysis"] = {
                 key: analysis[key]
                 for key in ("conclusion", "evidence", "limitations", "review_status", "updated_at")
                 if key in analysis
             }
-        latest_rows = {row["exp_id"]: row for row in rows if row["exp_id"] not in invalid_ids}
         # Consolidated baseline receipts supply historical controls and model
         # descriptions only; they are never active experiments or promotions.
         historical = {}
@@ -1180,52 +1203,98 @@ class ResearchCatalog:
             "original_source": str(row.get("eval_output") or ""),
         }
 
-    def _project_exposure_metrics(self, record: dict, manifest: dict) -> None:
-        """Replace execution CAGR with next-session decline detection when the archive is 仓位控制."""
+    def _project_exposure_metrics(self, record: dict, manifest: dict, row: dict, baseline: dict) -> None:
         warnings = record.setdefault("warnings", [])
-        decline = {}
         source = record.get("source")
-        if source:
-            doc, status = self._load(source, warnings)
-            decline = _dict(doc.get("decline_detection"))
-            if not decline and status == "available" and any(key in doc for key in ("recall", "f1", "accuracy")):
-                decline = doc
-        if not decline:
+        doc, status = self._load(source, warnings) if source else ({}, "missing")
+        if record.get("source_status") in {"invalid", "unsafe"}:
+            doc, status = {}, record["source_status"]
+        declared = row.get("exposure_metric_protocol") or doc.get("exposure_metric_protocol")
+        supplement = row.get("tail_prf_output")
+        tail = bool(declared or supplement)
+        definitions = EXPOSURE_METRICS if tail else LEGACY_EXPOSURE_METRICS
+        cell = {}
+        rule = ""
+        tail_document = {}
+        if declared:
+            if declared == TAIL_EXPOSURE_PROTOCOL and doc.get("exposure_metric_protocol") == declared:
+                tail_document = doc
+        elif supplement:
+            # Retain the study's declared comparison rule when presenting a multi-rule supplement.
+            rule = str(baseline.get("exposure_version") or "")
+            source = supplement
+            data, status = self._load(source, warnings)
+            window = _dict(_dict(data.get("windows")).get("official_full"))
+            stage = _dict(_dict(window.get("stages")).get("effective"))
+            selected = _dict(_dict(stage.get("rules")).get(rule))
+            if (data.get("label") == "worst_5pct_common_realized_index_days" and selected
+                    and row.get("baseline_ref") in (row.get("stable_policies") or [])):
+                n, k, tp, tn = (selected.get("n"), window.get("k"), selected.get("tp"), selected.get("tn"))
+                if type(n) is int and n > 0 and all(type(v) is int for v in (k, tp, tn)):
+                    tail_document = {
+                        "exposure_metric_protocol": TAIL_EXPOSURE_PROTOCOL, "backtest_window": window.get("source_window"),
+                        "tail_detection": {**selected, "stage": "effective", "window": "official_full", "rule": rule,
+                            "label": "csi985_bottom5pct_return", "predicted_positive": "defensive",
+                            "n_days": n, "k": k, "tail_days": k, "accuracy": (tp + tn) / n, "positive_rate": k / n,
+                            "start": window.get("first_return"), "end": window.get("last_return"),
+                            "first_return": window.get("first_return"), "last_return": window.get("last_return"),
+                            "minimum_tail_loss": window.get("min_tail_drop"), "source_window": window.get("source_window")},
+                    }
+        else:
+            cell = _dict(doc.get("decline_detection"))
+            if not cell and status == "available" and all(key in doc for key in ("recall", "f1", "accuracy")):
+                cell = doc
             directory = str(manifest.get("directory") or "")
             sidecar = self._safe_path(f"{directory}/metrics/decline-detection.json") if directory else None
-            if sidecar and sidecar.is_file():
-                loaded, _ = self._load(sidecar.relative_to(self.root).as_posix() if sidecar.is_relative_to(self.root) else sidecar.as_posix(), warnings)
-                decline = _dict(loaded.get("decline_detection")) or loaded
-                resource = self._resource(sidecar.relative_to(self.root).as_posix(), "metrics")
-                if resource and resource["id"] not in {item["id"] for item in record.get("resources", [])}:
-                    record.setdefault("resources", []).append(resource)
-        if not decline:
-            warnings.append("仓位控制实验缺少下跌判断指标")
-            record["comparable"] = False
-            return
-        record["metrics"] = _metrics(decline, "strategy", definitions=EXPOSURE_METRICS)
-        record["years"] = {
-            str(key): _metrics(value, "strategy", definitions=EXPOSURE_METRICS)
-            for key, value in _dict(decline.get("years")).items()
-        }
-        record["regimes"] = {}
-        record["metric_definitions"] = [
-            {"key": key, "label": label, "format": fmt} for key, label, fmt in EXPOSURE_METRICS
-        ]
-        record["protocol"] = str(
-            decline.get("label") or record.get("protocol") or "next_session_csi985_negative"
+            if not cell and sidecar and sidecar.is_file():
+                source = sidecar.relative_to(self.root).as_posix()
+                data, status = self._load(source, warnings)
+                cell = _dict(data.get("decline_detection")) or data
+        if tail:
+            try:
+                cell = validate_tail_evaluation(tail_document)
+                cell = {**cell, "n": cell["n_days"], "k": cell["tail_days"], "alarm_days": cell["tp"] + cell["fp"]}
+                rule = str(cell.get("rule") or doc.get("exposure_version") or row.get("exposure_version") or record["id"])
+                if row.get("exposure_version") and rule != row["exposure_version"]:
+                    raise ValueError("仓位基线版本与有效防守规则不符")
+                source_window = cell["source_window"]
+                record["exposure_source_window"] = source_window
+            except (TypeError, ValueError, KeyError) as exc:
+                cell = {}
+                if status == "available":
+                    status = "invalid"
+                warnings.append(f"大跌日 F1 来源无效：{exc}")
+        if not tail and not cell:
+            warnings.append("历史仓位实验缺少次日下跌判断指标")
+        if source and source != record.get("source"):
+            resource = self._resource(source, "metrics")
+            if resource and resource["id"] not in {item["id"] for item in record.get("resources", [])}:
+                record.setdefault("resources", []).append(resource)
+        record["exposure_metric_protocol"] = TAIL_EXPOSURE_PROTOCOL if tail else LEGACY_EXPOSURE_PROTOCOL
+        record["exposure_rule"] = rule
+        record["exposure_metric_label"] = "大跌日 · 实际防守" if tail else "历史 · 次日下跌预警"
+        record["protocol"] = (
+            "中证全指窗口内最差 5% 收益日 · 收益开始前已成交的防守状态"
+            if tail else "次日中证全指收益低于零 · 前一收盘防守预警"
         )
-        window = _window([decline.get("start"), decline.get("end")])
+        record["source"] = source or ""
+        record["source_status"] = status
+        record["metrics"] = _metrics(cell, "strategy", definitions=definitions)
+        record["metric_definitions"] = [{"key": k, "label": l, "format": f} for k, l, f in definitions]
+        record["years"] = {str(k): _metrics(v, "strategy", definitions=definitions)
+                           for k, v in _dict(cell.get("years")).items()}
+        record["regimes"] = {}
+        window = _window([cell.get("start"), cell.get("end")])
         if window:
             record["window"] = {"start": window[0], "end": window[1]}
-        required = ("recall", "f1", "accuracy")
-        record["official"] = all(record["metrics"].get(key) is not None for key in required)
-        record["comparable"] = (
-            record["official"]
-            and record.get("status") in {"completed", "promoted"}
-            and record.get("source_status") in {"available", "historical_summary"}
-        )
-        record["comparison_key"] = "market_exposure:next_session_csi985_negative"
+        required = ("recall", "precision", "f1") if tail else ("recall", "f1", "accuracy")
+        record["official"] = status == "available" and all(record["metrics"][key] is not None for key in required)
+        record["comparable"] = record["official"] and record.get("status") in {"completed", "promoted"}
+        record["comparison_key"] = f"market_exposure:{record['exposure_metric_protocol']}"
+        if tail and cell:
+            start, end = record["exposure_source_window"]
+            record["scope"] = "standard" if (start, end) == REFERENCE_WINDOWS["official_full"][:2] else "exposure_window"
+            record["comparison_key"] += f":{start}:{end}:{cell['start']}:{cell['end']}:{cell['n_days']}"
 
     def _style_expert_record(self, row: dict) -> dict:
         """Project the common-window expert comparison with its own holding periods."""

@@ -1,0 +1,78 @@
+{
+  "exp_id": "baseline/market-exposure-tb382",
+  "direction": "market-exposure",
+  "phase": "S",
+  "date": "2026-12-02",
+  "state": "completed",
+  "report_kind": "market_exposure_baseline",
+  "exposure_version": "e1",
+  "current_exposure": true,
+  "display_name": "e1 · 趋势＋广度 0.40 · 大跌日 F1",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "baseline_ref": "self",
+  "experiment_type": "market_exposure",
+  "hypothesis": "仓位 Benchmark 按实际持仓生效的中证全指最差 5% 收益日 F1 选择。",
+  "eval_protocol": "中证全指 | 有效持仓：t−2 收盘预警、t−1 收盘执行，覆盖 (t−1,t] | 最差 ceil(5%×N) 日为正类 | 全窗口完整持有区间 | 官方窗 2020-08-03~2026-11-26",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/effective-tail5-csi985-v1.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/effective-tail5-csi985-v1.json",
+  "metrics": {
+    "n": 1530,
+    "n_days": 1530,
+    "k": 77,
+    "tail_days": 77,
+    "tp": 37,
+    "fp": 503,
+    "tn": 950,
+    "fn": 40,
+    "alarm_days": 540,
+    "precision": 0.06851851851851852,
+    "recall": 0.4805194805194805,
+    "f1": 0.11993517017828202,
+    "defensive_rate": 0.35294117647058826,
+    "positive_rate": 0.05032679738562092,
+    "accuracy": 0.6450980392156863
+  },
+  "evaluation_mode": "historical_selection_window",
+  "note": "比较范围为已复评的 e1 和 e2；全窗与重叠窗均为历史观察，尾日标签在各窗内事后确定。",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml"
+  ],
+  "exposure_metric_protocol": "effective_tail5_csi985_v1",
+  "data_version": "2026-11-26",
+  "selection_rule": "仅在原完整窗有效持仓 F1 严格高于现任时更换；平手保留现任。",
+  "selection": {
+    "evaluated_rules": [
+      "e1",
+      "e2"
+    ],
+    "official_window": "official_full",
+    "scored_stage": "effective",
+    "rank_by": "f1",
+    "direction": "maximize",
+    "candidate_must_strictly_exceed_incumbent": true,
+    "tie_break": "retain_incumbent",
+    "previous_current": "e2",
+    "selected": "e1",
+    "training_fits": 0,
+    "new_account_runs": 0
+  },
+  "source_study": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a.json",
+    "sha256": "47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a",
+    "size": 4605
+  },
+  "selection_audit": "backtest/experiments/_catalog/audits/20261202-exposure-effective-tail5/selection.json",
+  "conclusion": "本次复评 e1、e2 两条既有规则。e1 的原完整窗有效持仓 F1 较高，已选为当前仓位 Benchmark。77 个尾日中命中 37 个，540 个防守日中误报 503 个，F1 为 0.119935。",
+  "previous_baseline_event": {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/records/4298d91a00eea861f3e1294ac1e49bd54f27056f6214aa61ef22fbec6989571b.json",
+    "sha256": "4298d91a00eea861f3e1294ac1e49bd54f27056f6214aa61ef22fbec6989571b",
+    "size": 1510
+  }
+}

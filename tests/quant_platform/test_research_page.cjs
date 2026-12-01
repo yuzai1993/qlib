@@ -1548,3 +1548,42 @@ test('benchmark detail retains yearly metric matrices with slices rather than fu
     assert.doesNotMatch(matrices.textContent, /41\.00%|全局 RankIC/);
     assert.ok(matrices.querySelectorAll('tbody tr').every(row => row.textContent.includes('模型二')));
 });
+
+
+test('default exposure Benchmark exports the visible big-drop scores and selection, and history retains legacy labels', async () => {
+    const page=await researchPage('#exposure-experiments',{catalog(catalog){
+        const first=catalog.records.find(r=>r.id==='exposure/e1');
+        const defs=[{key:'f1',label:'大跌日 F1',format:'score4'},{key:'recall',label:'大跌日召回率',format:'pct'},
+            {key:'n',label:'可评价日数',format:'integer'}];
+        catalog.metric_definitions.exposure=defs;
+        Object.assign(first,{comparison_key:'tail-full',exposure_metric_protocol:'effective_tail5_csi985_v1',
+            exposure_metric_label:'实际防守',exposure_source_window:['2020-08-03','2026-11-26'],metric_definitions:defs,
+            current:false,exposure_rule:'e1',metrics:{f1:74/617,recall:37/77,n:1530}});
+        catalog.records.push({...first,id:'exposure/e2',name:'仓位二',current_exposure:false,version:'e2',exposure_rule:'e2',
+            metrics:{f1:82/700,recall:41/77,n:1530}});
+        catalog.records.push({...first,id:'exposure/legacy',name:'旧实验',current_exposure:false,is_baseline:false,version:'',
+            comparison_key:'legacy',exposure_metric_protocol:'next_session_csi985_negative',exposure_metric_label:'历史次日预警',
+            metric_definitions:[{key:'f1',label:'次日下跌 F1',format:'score4'}],metrics:{f1:.437364},conclusion:'原归档'});
+    }});
+    const core=page.get('#research-core');
+    assert.match(core.textContent,/大跌日 F1/);
+    assert.match(core.textContent,/0\.1199/);
+    assert.match(core.textContent,/0\.1171/);
+    assert.equal(core.querySelectorAll('span').filter(span=>span.classList.contains('badge-current')).length,1);
+    assert.doesNotMatch(page.get('#research-table').textContent,/高波博弈/);
+    await page.click('#export-csv');
+    const csv=await page.downloads[0].text();
+    assert.match(csv,/大跌日 F1/);
+    assert.ok(csv.includes(String(74/617)) && csv.includes(String(82/700)));
+    assert.doesNotMatch(csv,/高波博弈|次日下跌 F1/);
+    await page.check('exposure/e2',false);
+    await page.click('#export-csv');
+    assert.doesNotMatch(await page.downloads[1].text(),/exposure\/e2/);
+    await page.click('[data-module="records"]');
+    assert.match(page.get('#research-table').textContent,/次日下跌 F1/);
+    await page.click('#export-csv');
+    const history=await page.downloads[2].text();
+    assert.match(history,/大跌日 F1/);
+    assert.match(history,/次日下跌 F1/);
+    assert.match(history,/原归档/);
+});

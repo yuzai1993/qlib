@@ -1,17 +1,19 @@
 # 研究脚本入口
 
-脚本按使用阶段分为六类，共159个正式模块/入口（130个Python文件、29个shell文件，不含包标记）。同一功能只维护一份实现，跨目录使用明确的Python包导入。
+脚本按使用阶段分为六类，共161个正式模块/入口（132个Python文件、29个shell文件，不含包标记）。同一功能只维护一份实现，跨目录使用明确的Python包导入。
 
 | 目录 | 数量 | 放什么 | 常用入口 |
 |---|---:|---|---|
 | `prepare/` | 23 | 准备样本、特征、标签、配置及固定预测输入。 | `prepare_regime_train_chunks.py`、`build_regime_alt_labels.py` |
 | `train/` | 20 | 训练模型、选择训练轮次，以及串联训练流程的批处理配方。 | `train_regime_arm.py`、`run_backtest.py` |
-| `evaluate/` | 54 | 预测、回测、计算指标、比较参数和诊断持仓；宇宙过滤也由这里统一提供。 | `eval_ic_multi_pool.py`、`run_pred_backtest.py`、`run_regime_phase_s.py`、`run_exposure_hyperparams.py` |
+| `evaluate/` | 56 | 预测、回测、计算指标、比较参数和诊断持仓；宇宙过滤也由这里统一提供。 | `eval_ic_multi_pool.py`、`run_pred_backtest.py`、`run_regime_phase_s.py`、`run_exposure_hyperparams.py` |
 | `report/` | 15 | 从登记和指标生成报告，以及报告共用的显示工具。 | `build_phase_m_v1_report.py`、`build_phase_m_v1_bt_report.py`、`build_market_exposure_report.py` |
 | `register/` | 35 | 维护实验登记、完成结果登记及经批准的版本晋升。 | `experiment_registry.py`、`register_regime_ablation.py`、`register_exposure_hyperparams.py` |
 | `maintenance/` | 12 | 路径解析、配置加载、实验档案校验、协议检查、实验进度与产物清理。 | `research_layout.py`、`experiment_archive.py`、`experiment_harness.py`、`cleanup_experiment_artifacts.py` |
 
 `train/run_backtest.py`是训练/工作流调度入口，`evaluate/run_pred_backtest.py`是免重训回测实现，二者有调用关系，不是两份重复回测器。
+
+仓位控制的评估入口 `evaluate/run_exposure_hyperparams.py` 默认采用第 1.7 节的大跌日 F1，按同窗比较候选与当前仓位对照。使用 `--output` 指定结果路径，评分本身不执行晋升。`--protocol next_session_csi985_negative` 用于回放 2026-11-29 的历史次日下跌口径。[仓位控制实验标准](../EXPERIMENT_STANDARD.md#17-仓位控制实验基线-e1)
 
 ## 怎么调用
 

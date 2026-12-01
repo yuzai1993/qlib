@@ -18,9 +18,9 @@ def assert_current_registry_contract(root, snapshot):
         eid for eid, event in latest.items()
         if event.get("current_exposure") is True
     }
-    # Model v5, execution s6, and the 仓位控制 e2 benchmark are independent.
+    # Model v5, execution s6, and the 仓位控制 e1 benchmark are independent.
     assert declared == {"training-target/h20-quantile10-p50-v5", "baseline/phase-m-v1-bt-v6"}
-    assert exposure == {"baseline/market-exposure-e2"}
+    assert exposure == {"baseline/market-exposure-tb382"}
     assert latest["training-target/h20-quantile10-p50-v5"]["baseline_version"] == "v5"
     assert latest["baseline/phase-m-v1-bt-v6"]["bt_version"] == "v6"
     assert latest["baseline/market-exposure-e2"]["exposure_version"] == "e2"

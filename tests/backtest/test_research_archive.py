@@ -224,4 +224,37 @@ def test_bt_v2_retains_one_strategy_entry_with_original_candidate_sources():
     }
     assert records["baseline/phase-m-v1-bt-v6"]["current"]
     assert not records["baseline/phase-m-v1-bt-v5"]["current"]
-    assert records["baseline/market-exposure-e2"]["current_exposure"]
+    assert records["baseline/market-exposure-tb382"]["current_exposure"]
+    assert not records["baseline/market-exposure-e2"]["current_exposure"]
+
+
+def test_exposure_report_and_catalog_keep_tail_and_legacy_protocols_separate():
+    from quant_platform.research import ResearchCatalog, TAIL_EXPOSURE_PROTOCOL
+
+    catalog = ResearchCatalog(ROOT).snapshot()
+    by_id = {r["id"]: r for r in catalog["records"]}
+    current = by_id["baseline/market-exposure-tb382"]
+    former = by_id["baseline/market-exposure-e2"]
+    for record, version in ((current, "e1"), (former, "e2")):
+        source = json.loads((ROOT / record["source"]).read_text())
+        assert record["exposure_metric_protocol"] == source["exposure_metric_protocol"] == TAIL_EXPOSURE_PROTOCOL
+        assert record["exposure_rule"] == version
+        assert record["metrics"]["f1"] == source["tail_detection"]["f1"]
+        assert record["metrics"]["n"] == 1530 and record["metrics"]["k"] == 77
+        assert record["window"] == {"start": "2020-08-05", "end": "2026-11-26"}
+        assert record["metric_definitions"][0]["label"] == "大跌日 F1"
+    assert current["metrics"]["f1"] > former["metrics"]["f1"]
+    assert current["comparable"] and former["comparable"]
+    assert current["comparison_key"] == former["comparison_key"]
+    old = by_id["topk-dropout/exposure-hyperparams-20261129"]
+    assert old["comparison_key"] != current["comparison_key"]
+    assert old["metric_definitions"][0]["label"] == "次日下跌 F1"
+    supplement = by_id["topk-dropout/exposure-net-timing-20261202"]
+    assert supplement["source"].endswith("supplements/tail-prf/metrics/tail-prf.json")
+    assert supplement["exposure_rule"] == "e2"
+    assert supplement["metrics"]["f1"] == former["metrics"]["f1"]
+    report = (ARCHIVE/"reports/market_exposure_report.html").read_text()
+    tail, legacy = report.split("<h2>历史口径 · 次日指数收益低于零</h2>")
+    assert "<th>大跌日 F1</th>" in tail and "<td>0.1199</td>" in tail and "<td>0.1171</td>" in tail
+    assert "<td>0.4374</td>" not in tail
+    assert "<th>次日下跌 F1</th>" in legacy and "<td>0.4374</td>" in legacy

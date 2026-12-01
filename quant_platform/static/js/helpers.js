@@ -1,7 +1,7 @@
 (function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;if(root)root.PlatformHelpers=api;})(typeof globalThis==='undefined'?null:globalThis,function(){
     'use strict';
     const escape=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-    function formatMetric(value,format){if(value==null||!Number.isFinite(Number(value)))return '—';const n=Number(value);return format==='pct'?(n*100).toFixed(2)+'%':n.toFixed(format==='rankic'?4:2);}
+    function formatMetric(value,format){if(value==null||!Number.isFinite(Number(value)))return '—';const n=Number(value);return format==='pct'?(n*100).toFixed(2)+'%':n.toFixed(format==='integer'?0:format==='rankic'||format==='score4'?4:2);}
     function metricsFor(r,view,slice){return view==='year'?(r.years?.[slice]||{}):view==='regime'?(r.regimes?.[slice]||{}):(r.metrics||{});}
     function metricColumns(definitions,view,focus){const defs=['year','regime'].includes(view)?definitions.filter(d=>d.format!=='rankic'):definitions;const selected=focus?defs.filter(d=>d.key===focus):[];return selected.length?selected:defs;}
     const statuses={complete:'已完成',completed:'已完成',success:'已完成',ok:'已完成',running:'运行中',failed:'失败',error:'错误',archived:'已归档',active:'进行中',missing:'资料缺失',invalid:'解析异常',partial:'不完整',historical:'历史归档',promoted:'已晋升',baseline:'基线',candidate:'候选',preregistered:'已预登记',planned:'已计划',pending:'待处理',cancelled:'已取消',aborted:'已中止',superseded:'已取代',unknown:'未标注'};

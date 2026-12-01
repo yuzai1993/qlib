@@ -11,8 +11,10 @@ import json
 import shutil
 from pathlib import Path
 
+from backtest.scripts.evaluate.exposure_decline_metrics import LABEL_ID
 from backtest.scripts.evaluate.run_exposure_hyperparams import run_grid
 from backtest.scripts.register.experiment_registry import append_registry, load_registry
+from backtest.scripts.register.promote_bt_v6_tb382 import check_november_exposure_replay
 
 ROOT = Path(__file__).resolve().parents[3]
 EXP_ID = "topk-dropout/exposure-hyperparams-20261129"
@@ -33,8 +35,10 @@ def _rel(path: Path) -> str:
 
 
 def register(grid: dict | None = None) -> dict:
+    registry = ROOT / "backtest/experiments/registry.jsonl"
+    check_november_exposure_replay(registry)
     grid_path = ARCHIVE / "metrics/grid.json"
-    result = grid or run_grid(grid_path)
+    result = grid or run_grid(grid_path, protocol=LABEL_ID)
     winner = result["winner"]
     live = result["benchmark"]
     promoted = bool(result["promoted"])
@@ -96,7 +100,6 @@ def register(grid: dict | None = None) -> dict:
             "updated_at": "2026-11-29",
         },
     })
-    registry = ROOT / "backtest/experiments/registry.jsonl"
     event = {
         "exp_id": EXP_ID, "direction": "market-exposure", "phase": "S", "date": "2026-11-29",
         "state": "completed", "report_kind": "market_exposure", "display_name": "仓位控制超参：恢复天数 × 广度阈值",

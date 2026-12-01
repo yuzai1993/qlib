@@ -26,14 +26,17 @@
     function download(name,text,type='text/csv;charset=utf-8'){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
     const pageHead=(eyebrow,title,subtitle,actions='')=>`<div class="page-head"><div><div class="eyebrow">${eyebrow}</div><h2>${title}</h2><div class="subtitle">${subtitle}</div></div><div class="page-actions">${actions}</div></div>`;
     const trackLabel=track=>track==='csi1000'?'CSI1000':track==='all_a'?'全A':track;
-    const metricContext=(kind,track)=>!track?'暂无股票范围':track==='csi1000'?(kind==='model'?'CSI1000 · IC / RankIC · B6-M':'CSI1000 · 扣费绝对收益 / 邻域 P25 · B4-S'):(kind==='model'?(state.module==='records'?'持有期与指标口径见各实验详情':'固定 top3 × h5 · 算术年化'):kind==='exposure'?'次日中证全指下跌召回 / 精确率 / F1':'执行层复合收益 · CAGR');
+    const metricContext=(kind,track)=>!track?'暂无股票范围':track==='csi1000'?(kind==='model'?'CSI1000 · IC / RankIC · B6-M':'CSI1000 · 扣费绝对收益 / 邻域 P25 · B4-S'):(kind==='model'?(state.module==='records'?'持有期与指标口径见各实验详情':'固定 top3 × h5 · 算术年化'):kind==='exposure'?'中证全指最差 5% · 实际防守 · 大跌日 F1':'执行层复合收益 · CAGR');
     function metricDefinitions(view=state.view){return R.metricDefinitions(R.definitionsForTrack(state.catalog,state.kind,state.track),state.kind,view);}
     const historyRecords=()=>Array.isArray(state.catalog.experiment_records)?state.catalog.experiment_records:state.catalog.records||[];
     const scopedRecords=()=>R.recordsForTrack(historyRecords(),state.kind,state.track);
     const benchmarkRecords=()=>Array.isArray(state.catalog.benchmarks)?state.catalog.benchmarks:
         (state.catalog.records||[]).filter(record=>record.is_baseline);
     const researchRecords=()=>[...(state.catalog.records||[]),...benchmarkRecords()];
-    const baselines=()=>R.orderVersions(R.recordsForTrack(benchmarkRecords(),state.kind,state.track).filter(r=>r.is_baseline));
+    const baselines=()=>{
+        const rows=R.orderVersions(R.recordsForTrack(benchmarkRecords(),state.kind,state.track).filter(r=>r.is_baseline));
+        return state.kind==='exposure'?rows.sort((a,b)=>Number(Boolean(b.current_exposure))-Number(Boolean(a.current_exposure))):rows;
+    };
     function visibleRecords(){
         if(state.module==='records')return R.orderHistory(H.filterRecords(scopedRecords(),{query:state.query,status:state.status,experimentType:state.kind==='model'?state.experimentType:'',modelRef:state.kind==='strategy'?state.strategyModel:''}));
         const ids=benchmarkSelection.ids(state.kind,state.track);
@@ -54,15 +57,15 @@
         renderResearchShell(token);
     }
     function renderResearchShell(token){
-        const all=scopedRecords(),history=state.module==='records',isModel=state.kind==='model',tracks=R.availableTracks(researchRecords(),state.kind),types=isModel?R.experimentTypes(all):[],models=isModel?[]:R.strategyModels(all);
+        const all=scopedRecords(),history=state.module==='records',isModel=state.kind==='model',tracks=R.availableTracks(researchRecords(),state.kind),types=isModel?R.experimentTypes(all):[],models=state.kind==='strategy'?R.strategyModels(all):[];
         if(!isModel||state.experimentType&&!types.some(type=>type.key===state.experimentType))state.experimentType='';
         if(isModel||state.strategyModel&&!models.some(model=>model.ref===state.strategyModel))state.strategyModel='';
         const isExposure=state.kind==='exposure';
-        content.innerHTML=pageHead(isModel?'RESEARCH / MODELS':isExposure?'RESEARCH / EXPOSURE':'RESEARCH / STRATEGIES',isModel?'模型实验':isExposure?'仓位实验':'策略实验',isExposure?'观察次日下跌判断的召回率、精确率、F1 与准确率。':'查看基线版本表现与实验记录。','<button id="export-csv">↓ 导出 CSV</button>')+
+        content.innerHTML=pageHead(isModel?'RESEARCH / MODELS':isExposure?'RESEARCH / EXPOSURE':'RESEARCH / STRATEGIES',isModel?'模型实验':isExposure?'仓位实验':'策略实验',isExposure?'按收益开始前已成交的防守状态评估大跌日 F1，辅以召回率与精确率。历史次日下跌预警另列。':'查看基线版本表现与实验记录。','<button id="export-csv">↓ 导出 CSV</button>')+
         `
         <div class="research-intro"><div class="page-actions"><label for="research-track">股票范围</label><select id="research-track" aria-label="股票范围"${tracks.length?'':' disabled'}>${tracks.map(key=>`<option value="${esc(key)}"${state.track===key?' selected':''}>${esc(trackLabel(key))}</option>`).join('')}</select></div><div class="segmented" aria-label="实验子模块">${[['benchmark','Benchmark'],['records','实验记录']].map(([key,label])=>`<button data-module="${key}" class="${state.module===key?'active':''}" aria-pressed="${state.module===key}">${label}</button>`).join('')}</div><span class="card-sub">${metricContext(state.kind,state.track)}</span></div>
         <div id="research-warnings">${(state.catalog.warnings||[]).map(w=>`<div class="notice warning">${esc(w)}</div>`).join('')}</div>
-        ${history?`<div class="filters"><input type="search" id="research-search" aria-label="搜索实验" placeholder="搜索版本、实验名称或 ID" value="${esc(state.query)}">${isModel?`<select id="research-type" aria-label="实验类型"><option value="">全部类型</option>${types.map(type=>`<option value="${esc(type.key)}" ${type.key===state.experimentType?'selected':''}>${esc(type.label)}</option>`).join('')}</select>`:`<select id="research-model" aria-label="模型"><option value="">全部模型</option>${models.map(model=>`<option value="${esc(model.ref)}" ${model.ref===state.strategyModel?'selected':''}>${esc(model.label)}</option>`).join('')}</select>`}<select id="research-status" aria-label="实验状态"><option value="">全部状态</option>${[...new Set(all.map(r=>r.status).filter(Boolean))].sort().map(s=>`<option value="${esc(s)}" ${s===state.status?'selected':''}>${esc(statusName(s))}</option>`).join('')}</select></div>`:'<div id="research-core"></div><div id="research-controls"></div>'}
+        ${history?`<div class="filters"><input type="search" id="research-search" aria-label="搜索实验" placeholder="搜索版本、实验名称或 ID" value="${esc(state.query)}">${isModel?`<select id="research-type" aria-label="实验类型"><option value="">全部类型</option>${types.map(type=>`<option value="${esc(type.key)}" ${type.key===state.experimentType?'selected':''}>${esc(type.label)}</option>`).join('')}</select>`:isExposure?'' :`<select id="research-model" aria-label="模型"><option value="">全部模型</option>${models.map(model=>`<option value="${esc(model.ref)}" ${model.ref===state.strategyModel?'selected':''}>${esc(model.label)}</option>`).join('')}</select>`}<select id="research-status" aria-label="实验状态"><option value="">全部状态</option>${[...new Set(all.map(r=>r.status).filter(Boolean))].sort().map(s=>`<option value="${esc(s)}" ${s===state.status?'selected':''}>${esc(statusName(s))}</option>`).join('')}</select></div>`:'<div id="research-core"></div><div id="research-controls"></div>'}
         <div id="research-table"></div><div class="source-line">研究源：${esc(state.catalog.sources?.root||'未提供')}<br>Registry：${esc(state.catalog.sources?.registry||'—')} · 源更新时间 ${esc(H.formatDate(state.catalog.sources?.modified_at,true))}</div>`;
         content.querySelectorAll('[data-module]').forEach(button=>button.onclick=()=>{state.module=button.dataset.module;renderResearchShell(token);});
         document.getElementById('research-track').onchange=event=>{
@@ -75,12 +78,12 @@
                 if(event.target.value&&!types.some(type=>type.key===event.target.value))return;
                 state.experimentType=event.target.value;renderResearchTable(token);
             };
-            else document.getElementById('research-model').onchange=event=>{
+            else if(!isExposure)document.getElementById('research-model').onchange=event=>{
                 if(event.target.value&&!models.some(model=>model.ref===event.target.value))return;
                 state.strategyModel=event.target.value;renderResearchTable(token);
             };
             document.getElementById('research-status').onchange=event=>{state.status=event.target.value;renderResearchTable(token);};
-        }else renderResearchControls(token);
+        }else if(!isExposure)renderResearchControls(token);
         document.getElementById('export-csv').onclick=exportResearch;
         renderResearchTable(token);
     }
@@ -94,13 +97,15 @@
     function exportResearch(){
         const rows=visibleRecords(),strategy=state.kind==='strategy';
         const contentColumns=strategy?['模型版本','模型简称','策略简称','策略描述','Baseline','对照范围','历史登记Baseline']:['实验内容','Baseline'];
-        const data=state.module==='records'?[['日期','实验 ID',...(strategy?[]:['实验类型']),...contentColumns,'结论','结论来源','备注','报告链接',strategy?'晋升策略版本':'Benchmark版本',...(strategy?['晋升对应参数']:[]),'状态'],...rows.map(r=>{
+        const exposure=state.kind==='exposure';
+        const data=exposure?R.metricCsvRows(R.metricTables(rows,metricDefinitions('full'),'full'),state.module==='records'):
+            state.module==='records'?[['日期','实验 ID',...(strategy?[]:['实验类型']),...contentColumns,'结论','结论来源','备注','报告链接',strategy?'晋升策略版本':'Benchmark版本',...(strategy?['晋升对应参数']:[]),'状态'],...rows.map(r=>{
             const s=R.historySummary(r),links=(r.resources||[]).filter(resource=>resource.kind==='report'&&resource.available).map(resource=>'/api/resources/'+encodeURIComponent(resource.id)).join('\n');
             const short=R.strategyHistorySummary(r),model=R.modelHistorySummary(r),annotation=strategy?R.strategyHistoryAnnotations(r):null,identity=strategy?
                 [short.modelVersion||'未登记',short.modelName||'未登记模型',short.strategyName,short.strategyDescription,annotation.baselineLabel,annotation.baselineScopeLabel,annotation.historicalLabel]:[model.changeDescription,model.baselineLabel];
             return [s.date,r.id,...(strategy?[]:[R.experimentType(r).label]),...identity,s.conclusion,s.conclusionSource==='analysis'?'人工分析':s.conclusionSource==='registry'?'原登记结论':'',s.note,links,strategy?annotation.promotionLabel||'未晋升':s.promotion,...(strategy?[annotation.promotionParameters]:[]),s.status];
         })]:R.metricCsvRows(currentMetricTables());
-        download(`qlib-${state.track}-${state.kind}-${state.module}-${state.view}.csv`,H.csv(data));toast(`已导出 ${rows.length} 条记录（指标为原始数值）`);
+        download(`qlib-${state.track}-${state.kind}-${state.module}-${exposure?'full':state.view}.csv`,H.csv(data));toast(`已导出 ${rows.length} 条记录（指标为原始数值）`);
     }
     function bindResources(container){
         container.querySelectorAll('[data-resource]').forEach(button=>button.onclick=event=>{
@@ -170,6 +175,13 @@
     }
     function renderExperimentTable(token){
         const rows=visibleRecords(),strategy=state.kind==='strategy';
+        if(state.kind==='exposure'){
+            const detail=R.metricTables(rows,metricDefinitions('full'),'full');
+            document.getElementById('research-table').innerHTML=R.renderMetricTables(detail,{interactive:true})+
+                (rows.length?'<div class="table-wrap"><table><thead><tr><th>实验</th><th>结论</th><th>报告链接</th></tr></thead><tbody>'+rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${conclusionCell(r,R.historySummary(r))}</td><td>${R.reportLinks(r)}</td></tr>`).join('')+'</tbody></table></div>':'');
+            content.querySelectorAll('[data-detail]').forEach(button=>button.onclick=()=>researchDetail(button.dataset.detail,token));
+            bindResources(content);bindConclusionEditors(token);return;
+        }
         const contentHeaders=strategy?'<th>模型</th><th>策略</th>':'<th>实验类型</th><th>实验内容</th>';
         let html=rows.length?'<div class="table-wrap"><table class="experiment-history"><thead><tr><th>日期</th>'+contentHeaders+'<th>结论</th><th>报告链接</th><th>'+(strategy?'晋升策略版本':'Benchmark版本')+'</th></tr></thead><tbody>'+rows.map(r=>{
             const s=R.historySummary(r);
@@ -200,8 +212,8 @@
             R.renderMetricTables(R.metricTables(all,metricDefinitions('full'),'full'),{interactive:true,selection:ids,compact:state.kind==='strategy'}):
             '<div class="empty">暂无已晋升版本。</div>';
         document.getElementById('research-table').innerHTML=(issue?`<div class="notice warning">${esc(issue)}。以下仅展示各版本原始指标。</div>`:'')+
-            (all.length?R.renderMetricTables(currentMetricTables(),{interactive:true}):'')+
-            `<div class="table-meta"><span>分维度已选 ${rows.length} / ${all.length} 个版本</span><span>在核心指标首列勾选版本 · 缺失值为「—」</span></div>`;
+            (state.kind!=='exposure'&&all.length?R.renderMetricTables(currentMetricTables(),{interactive:true}):'')+
+            `<div class="table-meta"><span>${state.kind==='exposure'?'CSV 导出已选':'分维度已选'} ${rows.length} / ${all.length} 个版本</span><span>在核心指标首列勾选版本 · 缺失值为「—」</span></div>`;
         content.querySelectorAll('[data-benchmark]').forEach(box=>box.onchange=()=>{
             benchmarkSelection.set(state.kind,box.dataset.benchmark,box.checked,state.track);renderResearchTable(token);
         });
@@ -295,7 +307,8 @@
         const defs=R.metricDefinitions(R.definitionsForTrack(state.catalog,record.kind,R.recordTrack(record),record),record.kind,'full');
         const metrics=document.getElementById('detail-metrics');
         metrics.className='experiment-core-results';
-        metrics.innerHTML=groupedCoreMetrics(record,defs,{experiment:true});
+        metrics.innerHTML=record.experiment_type==='market_exposure'?
+            R.renderMetricTables(R.metricTables([record],defs,'full')):groupedCoreMetrics(record,defs,{experiment:true});
         bindResources(dialogBody);
     }
     function researchDetail(id,token){

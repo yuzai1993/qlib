@@ -277,14 +277,27 @@ def _demote_s5(registry: Path) -> None:
     append_registry(registry, demoted)
 
 
+def check_november_exposure_replay(registry: Path) -> None:
+    """Protect later benchmark decisions before either November replay writes any assets."""
+    if registry.exists() and any(
+        row.get("report_kind") == "market_exposure_baseline" and row.get("date", "") > "2026-11-29"
+        for row in load_registry(registry)
+    ):
+        raise ValueError("A later exposure benchmark is registered; replay the 2026-11-29 promotion in its historical checkout.")
+
+
 def promote(repo_root: Path = ROOT) -> dict:
     repo_root = Path(repo_root).resolve()
+    registry = repo_root / "backtest/experiments/registry.jsonl"
+    check_november_exposure_replay(registry)
+    if repo_root != ROOT:
+        # The historical builders materialize their assets in the script's own checkout.
+        check_november_exposure_replay(ROOT / "backtest/experiments/registry.jsonl")
     portable, portable_path, html, metrics = build_s6_portable()
     exposure_doc, exposure_path, decline = build_exposure_benchmark()
     close = load_index_close(GOLD / "sh000985_20261126.csv")
     tag_exposure_archives(close)
     _clear_logical_baseline()
-    registry = repo_root / "backtest/experiments/registry.jsonl"
     ensure_archive_directory_alias(repo_root, BASELINE, "strategy", atomic_writer=_atomic_write)
     ensure_archive_directory_alias(repo_root, EXPOSURE_BASELINE, "strategy", atomic_writer=_atomic_write)
     _demote_s5(registry)

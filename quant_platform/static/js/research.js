@@ -130,6 +130,21 @@
     // Both benchmark and single-experiment views consume these same table models.
     function metricTables(records,definitions,view='full',dimensionRecords=records){
         if(!records.length)return [];
+        if(records.every(r=>r.exposure_metric_protocol)){
+            const group=r=>r.comparison_key||r.exposure_metric_protocol;
+            return [...new Set(records.map(group))].flatMap(protocol=>{
+                const rows=records.filter(r=>group(r)===protocol);
+                const own=rows[0].metric_definitions||definitions;
+                const columns=definitions.length===1?own.filter(d=>d.key===definitions[0].key):own;
+                const tables=metricTableGroup(rows,columns,view,dimensionRecords.filter(r=>group(r)===protocol));
+                const range=rows[0].exposure_source_window?.join(' ~ ');
+                return tables.map(t=>({...t,title:[rows[0].exposure_metric_label,range,t.title].filter(Boolean).join(' · ')}));
+            });
+        }
+        return metricTableGroup(records,definitions,view,dimensionRecords);
+    }
+
+    function metricTableGroup(records,definitions,view,dimensionRecords){
         const defs=H.metricColumns(definitions,view);
         if(view==='full')return [{key:'full',title:'核心指标',view,columns:defs,
             rows:records.map(record=>({record,values:defs.map(d=>record.metrics?.[d.key]??null)}))}];
@@ -147,7 +162,7 @@
     function recordLabel(record,interactive,compact=false){
         const name=record.display_name||H.strategyReferenceText(record,record.name)||record.id,version=H.strategyVersionLabel(record),label=recordLabelText(record);
         const identity=recordIdentity(record);
-        if(record.kind==='strategy'&&record.is_baseline){
+        if(record.kind==='strategy'&&record.is_baseline&&H.experimentTypeKey(record)!=='market_exposure'){
             const summary=strategyBenchmarkSummary(record),tag=interactive?'button':'span';
             return `<${tag} class="record-name strategy-benchmark-name"${interactive?` data-detail="${esc(record.id)}"`:''} title="${esc(summary.title)}"><span class="benchmark-version">${esc(summary.version||'未登记版本')}</span><span class="benchmark-model">${esc(summary.modelLabel)}</span><span class="benchmark-strategy">${esc(summary.strategyName)}</span></${tag}>`+
                 (record.current||record.current_exposure?' <span class="badge badge-current">当前</span>':'');
@@ -155,6 +170,7 @@
         const shown=compact?(version||name):label,title=compact?` title="${esc(label)}"`:'';
         return (interactive?`<button class="record-name" data-detail="${esc(record.id)}"${title}>${esc(shown)}</button>`:`<span class="record-name"${title}>${esc(shown)}</span>`)+
             (record.current||record.current_exposure?' <span class="badge badge-current">当前</span>':'')+
+            (record.exposure_rule&&!record.is_baseline?` <span class="badge badge-neutral">规则 ${esc(record.exposure_rule)}</span>`:'')+
             (compact?'':`<div class="record-id" title="${esc(identity)}">${esc(identity)}</div>`);
     }
 
@@ -179,8 +195,19 @@
         }).join('');
     }
 
-    function metricCsvRows(tables){
+    function metricCsvRows(tables,includeHistory=false){
         if(!tables.length)return [['实验 ID','名称','版本']];
+        if(tables.every(t=>t.rows.every(({record})=>H.experimentTypeKey(record)==='market_exposure'))){
+            const labels=[...new Set(tables.flatMap(t=>t.columns.map(c=>c.label)))];
+            return [['指标表','实验 ID','名称','仓位版本','当前基线','指标口径','代表规则',...labels,...(includeHistory?['日期','状态','结论','报告链接']:[])],
+                ...tables.flatMap(t=>t.rows.map(({record,values})=>{
+                    const cells=new Map(t.columns.map((c,i)=>[c.label,values[i]]));
+                    return [t.title,record.id,record.name,record.version||'',record.current_exposure?'是':'否',
+                        record.exposure_metric_label||record.protocol||'',record.exposure_rule||'',...labels.map(l=>cells.get(l)??''),
+                        ...(includeHistory?[record.date||'',record.status||'',historySummary(record).conclusion,
+                            (record.resources||[]).filter(r=>r.kind==='report'&&r.available).map(r=>'/api/resources/'+encodeURIComponent(r.id)).join('\n')]:[])];
+                }))];
+        }
         const sliced=tables[0].view!=='full',strategy=tables[0].rows.every(({record})=>record.kind==='strategy');
         return [[...(sliced?['指标']:[]),'实验 ID','名称',strategy?'策略版本':'版本',...(strategy?['模型版本','模型简称','策略简称']:[]),...tables[0].columns.map(c=>c.label)],
             ...tables.flatMap(table=>table.rows.map(({record,values})=>{
@@ -194,7 +221,7 @@
         const summary=H.strategyHistorySummary(record),version=H.strategyVersionLabel(record);
         return {...summary,version,title:[version,summary.modelLabel,summary.strategyName].filter(Boolean).join(' · ')};
     }
-    const recordTitle=record=>record.kind==='strategy'&&record.is_baseline?
+    const recordTitle=record=>record.kind==='strategy'&&record.is_baseline&&H.experimentTypeKey(record)!=='market_exposure'?
         strategyBenchmarkSummary(record).title:record.display_name||H.strategyReferenceText(record,record.name)||record.id;
 
     function strategyHistoryAnnotations(record){

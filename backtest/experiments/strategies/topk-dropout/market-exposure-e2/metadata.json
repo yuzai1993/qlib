@@ -5,7 +5,7 @@
   "kind": "strategy",
   "track": "all_a",
   "role": "baseline",
-  "title": "仓位控制 e2 · r3_t050",
+  "title": "e2 · 趋势＋广度 0.50 · 大跌日 F1",
   "experiment_type": "market_exposure",
   "archive_path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2",
   "inventory_kind": "asset_snapshot",
@@ -13,17 +13,17 @@
   "phase": "S",
   "direction": "market-exposure",
   "strategy_summary": {
-    "name": "r3_t050 下跌判断",
-    "description": "恢复 3 日、广度阈值 0.5。"
+    "name": "e2 · 趋势＋广度",
+    "description": "恢复 3 日，广度阈值 0.50，正常 100%、防守 38.2%；按实际持仓生效的大跌日 F1 评测。"
   },
   "analysis": {
-    "conclusion": "超参最优 r3_t050 的下跌 F1 超过实盘 TB382，晋升为仓位控制对照。",
+    "conclusion": "本次复评 e1、e2 两条既有规则。e2 的原完整窗有效持仓 F1 较低，保留为比较版本。77 个尾日中命中 41 个，623 个防守日中误报 582 个，F1 为 0.117143。",
+    "limitations": "比较范围为已复评的 e1 和 e2；全窗与重叠窗均为历史观察，尾日标签在各窗内事后确定。",
     "evidence": [
-      "metrics/decline-detection.json"
+      "metrics/effective-tail5-csi985-v1.json"
     ],
-    "limitations": "未切换实盘 YAML。执行层 s6 是否替换另看出 v2 回测。",
-    "review_status": "draft",
-    "updated_at": "2026-11-29"
+    "review_status": "reviewed",
+    "updated_at": "2026-12-02"
   },
   "activity": "market_exposure",
   "changed_axes": [],
@@ -35,15 +35,18 @@
   ],
   "reports": [],
   "records": [
-    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records/e5a66650ae899e5ce8106cee514a03c6ecaa6e1bcf592debf7a38fafc61a5e5b.json"
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records/e5a66650ae899e5ce8106cee514a03c6ecaa6e1bcf592debf7a38fafc61a5e5b.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records/3fd60a496b7ceeb3e0aa8374fd11979c33cdcc694d5d6fc586aebf88c77eb2a1.json"
   ],
   "data": [
-    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json"
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/effective-tail5-csi985-v1.json"
   ],
   "docs": [],
+  "records_directory": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records",
+  "exposure_metric_protocol": "effective_tail5_csi985_v1",
   "metrics_source": {
-    "path": "metrics/decline-detection.json",
-    "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40"
-  },
-  "records_directory": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/records"
+    "path": "metrics/effective-tail5-csi985-v1.json",
+    "sha256": "965890fd149448d318f63dbbd4eb5e947dc387ec16c32e77c2f72f4c25258f84"
+  }
 }

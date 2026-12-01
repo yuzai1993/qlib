@@ -151,7 +151,7 @@ CLI 仅管理合同和进度，不执行命令、计算指标、追加正式 reg
 
 `data_version` 必须换成实际数据版本；`frozen-candidate.json` 是实际候选的配置证据，须包含完整五种子、窗、早停与评估约束。`inputs` 列出全部相关规则外源码、配置、数据清单/缓存、模型和预测文件，不能只照抄上述三项。工具指纹化显式普通文件，不递归哈希目录，不从 `data_version` 推断数据身份；允许仓库内相对路径或明确的绝对文件路径，拒绝 `..`、符号链接、缺失输入。计划/状态/档案必须在本仓库的正确位置。
 
-轨道支持 `all_a_model`、`all_a_strategy` 和 `all_a_exposure`。策略档案须为 `kind=strategy`、路径在 `strategies/`，对照来自最新明确 `current_bt` 的 s6 稳定 ID `baseline/phase-m-v1-bt-v6`；不是重选模型。仓位控制轨道对照来自最新明确 `current_exposure` 的 e2 稳定 ID `baseline/market-exposure-e2`，主指标为次日中证全指下跌召回/精确率/F1/准确率。CSI1000 轨道明确拒绝初始化。工具自动冻结当前基线事件、AGENTS、实验标准、本协议及显式输入；合同 schema 支持 `1`、`2`，初始化状态沿用合同版本。`budget: {}` 使用上文默认值，可覆盖字段为 `max_rounds`、`max_variants`、`max_attempts_per_variant`、`max_wall_hours`、`max_no_new_evidence_rounds`、`concurrency`；只接受 `concurrency=1`。
+轨道支持 `all_a_model`、`all_a_strategy` 和 `all_a_exposure`。策略档案须为 `kind=strategy`、路径在 `strategies/`，对照来自最新明确 `current_bt` 的 s6 稳定 ID `baseline/phase-m-v1-bt-v6`；不是重选模型。仓位控制轨道从各版本最新登记读取唯一的 `current_exposure`，当前为 e1（`baseline/market-exposure-tb382`）。新合同按实验标准第 1.7 节，以中证全指最差 5% 收益日和下跌前已生效的防守仓位计算大跌日 F1。正式评估使用 `exposure_metric_protocol=effective_tail5_csi985_v1` 和 `tail_detection`；既有合同的原次日下跌指标按其冻结定义审计。CSI1000 轨道明确拒绝初始化。工具自动冻结当前基线事件、AGENTS、实验标准、本协议及显式输入；合同 schema 支持 `1`、`2`，初始化状态沿用合同版本。`budget: {}` 使用上文默认值，可覆盖字段为 `max_rounds`、`max_variants`、`max_attempts_per_variant`、`max_wall_hours`、`max_no_new_evidence_rounds`、`concurrency`；只接受 `concurrency=1`。
 
 schema v2 的普通五 session 模型输出、策略输出及原生命周期不变；`jobs` 初始为空。只有 v2 的全A模型合同可选增加下列**执行成本**预算，普通合同可省略；v1 若声明该字段会报错，不会静默忽略：
 

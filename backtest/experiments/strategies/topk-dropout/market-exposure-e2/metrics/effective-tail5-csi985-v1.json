@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "exposure_metric_protocol": "effective_tail5_csi985_v1",
+  "exposure_version": "e2",
+  "rule": "e2",
+  "evaluation_mode": "historical_selection_window",
+  "data_version": "2026-11-26",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "seed_scope": "沿用仓位轨道登记标签；分类直接读取冻结市场信号与日期。",
+  "backtest_window": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "tail_detection": {
+    "n": 1530,
+    "tp": 41,
+    "fp": 582,
+    "tn": 871,
+    "fn": 36,
+    "alarm_days": 623,
+    "precision": 0.06581059390048154,
+    "recall": 0.5324675324675324,
+    "f1": 0.11714285714285715,
+    "defensive_rate": 0.4071895424836601,
+    "n_days": 1530,
+    "k": 77,
+    "tail_days": 77,
+    "positive_rate": 0.05032679738562092,
+    "accuracy": 0.596078431372549,
+    "label": "csi985_bottom5pct_return",
+    "predicted_positive": "defensive",
+    "stage": "effective",
+    "window": "official_full",
+    "rule": "e2",
+    "source_window": [
+      "2020-08-03",
+      "2026-11-26"
+    ],
+    "start": "2020-08-05",
+    "end": "2026-11-26",
+    "first_return": "2020-08-05",
+    "last_return": "2026-11-26",
+    "minimum_tail_loss": 0.020027277356429285
+  },
+  "windows": {
+    "official_full": {
+      "source_window": [
+        "2020-08-03",
+        "2026-11-26"
+      ],
+      "tail_detection": {
+        "n": 1530,
+        "tp": 41,
+        "fp": 582,
+        "tn": 871,
+        "fn": 36,
+        "alarm_days": 623,
+        "precision": 0.06581059390048154,
+        "recall": 0.5324675324675324,
+        "f1": 0.11714285714285715,
+        "defensive_rate": 0.4071895424836601,
+        "n_days": 1530,
+        "k": 77,
+        "tail_days": 77,
+        "positive_rate": 0.05032679738562092,
+        "accuracy": 0.596078431372549,
+        "label": "csi985_bottom5pct_return",
+        "predicted_positive": "defensive",
+        "stage": "effective",
+        "window": "official_full",
+        "rule": "e2",
+        "source_window": [
+          "2020-08-03",
+          "2026-11-26"
+        ],
+        "start": "2020-08-05",
+        "end": "2026-11-26",
+        "first_return": "2020-08-05",
+        "last_return": "2026-11-26",
+        "minimum_tail_loss": 0.020027277356429285
+      }
+    },
+    "primary": {
+      "source_window": [
+        "2020-08-03",
+        "2026-07-31"
+      ],
+      "tail_detection": {
+        "n": 1452,
+        "tp": 35,
+        "fp": 547,
+        "tn": 832,
+        "fn": 38,
+        "alarm_days": 582,
+        "precision": 0.06013745704467354,
+        "recall": 0.4794520547945205,
+        "f1": 0.1068702290076336,
+        "defensive_rate": 0.40082644628099173,
+        "n_days": 1452,
+        "k": 73,
+        "tail_days": 73,
+        "positive_rate": 0.05027548209366391,
+        "accuracy": 0.5971074380165289,
+        "label": "csi985_bottom5pct_return",
+        "predicted_positive": "defensive",
+        "stage": "effective",
+        "window": "primary",
+        "rule": "e2",
+        "source_window": [
+          "2020-08-03",
+          "2026-07-31"
+        ],
+        "start": "2020-08-05",
+        "end": "2026-07-31",
+        "first_return": "2020-08-05",
+        "last_return": "2026-07-31",
+        "minimum_tail_loss": 0.01969130710537481
+      }
+    }
+  },
+  "label_definition": "各窗完整损益日按中证全指收盘到收盘收益排序，取最差 ceil(5%×N) 日，同收益按日期先后。窗内所有完整损益日进入混淆矩阵。",
+  "decision_timing": "收益结束日 t 的实际防守状态取 t−2 收盘信号，该信号在 t−1 收盘生效，覆盖 (t−1,t]。",
+  "selection_rule": "仅在原完整窗有效持仓 F1 严格高于现任时更换；平手保留现任。",
+  "selection": {
+    "evaluated_rules": [
+      "e1",
+      "e2"
+    ],
+    "official_window": "official_full",
+    "scored_stage": "effective",
+    "rank_by": "f1",
+    "direction": "maximize",
+    "candidate_must_strictly_exceed_incumbent": true,
+    "tie_break": "retain_incumbent",
+    "previous_current": "e2",
+    "selected": "e1",
+    "training_fits": 0,
+    "new_account_runs": 0
+  },
+  "sources": {
+    "tail_classification": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/metrics/tail-prf.json",
+      "sha256": "ccabb6a4266808dcea7379f158580b154741e366f14702bdf4820a34a2f7f658",
+      "size": 7329
+    },
+    "independent_validation": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/validation.json",
+      "sha256": "c2d6c1620626a76851559ea6f43259ce47482d1943a398bb09e265d03a515b3d",
+      "size": 2007
+    },
+    "label_definition": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/configs/definition.json",
+      "sha256": "eedae50a23364c38e3f11dfb38bda5b492c909c29d8109ab8ee78e2fdf70909a",
+      "size": 5291
+    },
+    "source_experiment_event": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a.json",
+      "sha256": "47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a",
+      "size": 4605
+    },
+    "source_report": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html",
+      "sha256": "d4d0923b7a288abf488a8f02a1ed0ae7f1ccf6c63edc54a869007965632be511",
+      "size": 6898
+    }
+  },
+  "historical_evaluation": {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+    "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40",
+    "size": 10554
+  },
+  "strategy_config": {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+    "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+    "size": 3296
+  }
+}

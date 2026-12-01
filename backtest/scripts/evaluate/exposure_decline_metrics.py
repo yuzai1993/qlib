@@ -21,10 +21,9 @@ def load_index_close(path) -> pd.Series:
     frame = pd.read_csv(path, index_col=0, parse_dates=True)
     close = frame.iloc[:, 0].astype(float)
     close.index = pd.DatetimeIndex(close.index).tz_localize(None)
-    close = close.sort_index()
     if close.index.has_duplicates or not close.index.is_monotonic_increasing:
         raise ValueError("index close must be a unique increasing session series")
-    if not close.map(lambda value: pd.notna(value) and float(value) > 0).all():
+    if not (close.gt(0) & close.lt(float("inf"))).all():
         raise ValueError("index close must be finite and positive")
     close.name = "close"
     return close

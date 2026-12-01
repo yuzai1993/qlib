@@ -87,8 +87,9 @@ def test_real_history_keeps_original_groups_and_preserves_registry_and_versions(
     assert first['promotions'][0]['label'] == 'Top5换1·持1'
     assert history['regime-adapt/m0h20es-all-ladder-k5h5-bt']['strategy_history']['baseline']['display_version'] == 's2'
     assert history['regime-adapt/m0h20rankices-all-ladder-k3h5-e20260830-bt']['strategy_history']['baseline']['display_version'] == 's4'
-    assert {r['version'] for r in snapshot['benchmarks'] if r['kind'] == 'strategy'} == {'v1', 'v2', 'v3', 'v4', 'v5'}
-    assert next(r for r in snapshot['benchmarks'] if r['kind'] == 'strategy' and r['current'])['version'] == 'v5'
+    execution = [r for r in snapshot['benchmarks'] if r['protocol_id'] == 'phase_m_v1:strategy']
+    assert {r['version'] for r in execution} == {'v1', 'v2', 'v3', 'v4', 'v5', 'v6'}
+    assert [r['version'] for r in execution if r['current']] == ['v6']
     assert registry.read_bytes() == before
     assert all('strategy_history' not in r for r in [*snapshot['records'], *snapshot['benchmarks']])
 

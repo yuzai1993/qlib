@@ -1,0 +1,105 @@
+{
+  "directory": "/tmp/qlib-v5-ladder-e2-20261201",
+  "items": [
+    {
+      "name": "__pycache__",
+      "type": "directory",
+      "bytes": 192
+    },
+    {
+      "name": "account_gate.py",
+      "type": "file",
+      "bytes": 4895
+    },
+    {
+      "name": "audit_pair.py",
+      "type": "file",
+      "bytes": 20318
+    },
+    {
+      "name": "filtered.pkl",
+      "type": "file",
+      "bytes": 77260585
+    },
+    {
+      "name": "gate.lock",
+      "type": "file",
+      "bytes": 0
+    },
+    {
+      "name": "harness_init.py",
+      "type": "file",
+      "bytes": 6786
+    },
+    {
+      "name": "ladder_adapter.py",
+      "type": "file",
+      "bytes": 11590
+    },
+    {
+      "name": "native-check.json",
+      "type": "file",
+      "bytes": 14457
+    },
+    {
+      "name": "native-init.json",
+      "type": "file",
+      "bytes": 14457
+    },
+    {
+      "name": "native-status.json",
+      "type": "file",
+      "bytes": 14457
+    },
+    {
+      "name": "prepare.log",
+      "type": "file",
+      "bytes": 5049
+    },
+    {
+      "name": "prepare_pair.py",
+      "type": "file",
+      "bytes": 4418
+    },
+    {
+      "name": "register_and_report.py",
+      "type": "file",
+      "bytes": 13711
+    },
+    {
+      "name": "report-viewport.png",
+      "type": "file",
+      "bytes": 105276
+    },
+    {
+      "name": "retention-dry-run.json",
+      "type": "file",
+      "bytes": 54848
+    },
+    {
+      "name": "run.log",
+      "type": "file",
+      "bytes": 16210
+    },
+    {
+      "name": "run_pair.py",
+      "type": "file",
+      "bytes": 8062
+    },
+    {
+      "name": "test_ladder_adapter.py",
+      "type": "file",
+      "bytes": 4645
+    }
+  ],
+  "reproducibility": [
+    "docs/input-validation.json",
+    "docs/reproduction-sources.json",
+    "docs/analysis-sources.json",
+    "docs/quote-snapshot.json",
+    "docs/pair-validation.json",
+    "docs/result-cleanup.json",
+    "data/target-caps.csv"
+  ],
+  "removal_scope": "task-only temporary directory listed above after all evidence written, including disposable filtered.pkl; official v5 inputs are separate and retained"
+}

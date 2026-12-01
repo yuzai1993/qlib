@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-state.json",
+  "plan": {
+    "schema_version": 1,
+    "campaign_id": "exposure-net-timing-20261202",
+    "direction": "market-exposure",
+    "anchor_exp_id": "topk-dropout/exposure-net-timing-20261202",
+    "archive_path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202",
+    "baseline_ref": "baseline/market-exposure-e2",
+    "idea": "固定 e1、e2 仓位规则在同平均仓位资本暴露下，能否产生正的扣费净择时收益、减轻共同尾日的净损失？",
+    "selection_rule": "分布内两种固定规则绝对与相对结果，一次性描述；不调参、不选优、不晋升。",
+    "data_version": "2026-11-26",
+    "track": "all_a_exposure",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "seed_scope": "继承仓位轨道登记协议标签；指数收益账户为确定性台账，零预测与训练。",
+    "allowed_changes": [
+      "固定预先登记的 e1/e2 规则，对照各自同窗平均仓位恒配；两窗口重复同一评估。"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 2,
+      "max_no_new_evidence_rounds": 1,
+      "concurrency": 1
+    },
+    "inputs": [
+      "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+      "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/baseline-identities.json",
+      "tests/live_trading/fixtures/market_exposure/SOURCES.json",
+      "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/detection-comparison.json",
+      "qlib/contrib/strategy/market_exposure.py",
+      "backtest/scripts/evaluate/exposure_decline_metrics.py",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml"
+    ],
+    "account_budget": {
+      "planned": 8,
+      "max": 16,
+      "paired_attempts": 2,
+      "model_fits": 0,
+      "max_per_book": 2,
+      "rule_parameter_trials": 0
+    },
+    "stop": "完成一套预先指定的8本账户、独立校验和报告后停止。仅在技术失败时按同配重试一次。",
+    "temporary_directory": "/tmp/qlib-e-net-timing-20261202"
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/harness-plan.json",
+    "sha256": "0ae5e07436be620e4654bab4191906e1d7c39fe165d26000be3662c33a833973",
+    "size": 2590
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+      "sha256": "c0d4c0887a7fc53082fef3c87ea0ae544e10c1379e9fcc63fc7507c040382d71",
+      "size": 2484
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/baseline-identities.json",
+      "sha256": "19ffb0e693ef3c84b0afa41c0186803910f3e4ab8314e48034f5416a26565fb4",
+      "size": 3648
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/SOURCES.json",
+      "sha256": "be4611dea2fc0598eabe4b64b4d1d69eb0c8ced020cf1f24dd9cdfb749bfbcf7",
+      "size": 782
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "sha256": "0624e4699eb83f04f7ac98b822e06292ce92ffd2ab3f02d60b96a6946d25f1f3",
+      "size": 32017
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+      "sha256": "c49c4c1b9a165baea066de924073cfe2dd5376e5892e6aacf13e67e9beac1c4a",
+      "size": 5039
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+      "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40",
+      "size": 10554
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/detection-comparison.json",
+      "sha256": "bc03a577bd43e39e0ff8d71f921066ca09d7fd2bae134bdaa46cf58b00d05166",
+      "size": 12568
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "size": 8092
+    },
+    {
+      "path": "backtest/scripts/evaluate/exposure_decline_metrics.py",
+      "sha256": "f2a9d0a3dd9c010a6dc5be4a44449ba77992ca556b9ada0a150d5a512ac2ce2e",
+      "size": 6573
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "size": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+      "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+      "size": 3296
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "d59d022280346ee4523b76d9a4a9a8c46c94eb509a4b896777ad17c00d108340",
+      "size": 12865
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "7c414cdad911f2123a0e4d3aa16b338dd5b09cb2c63f0de17845118f066d845c",
+      "size": 67436
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "5c946fbce621e827569cba7f4ccddd816f6409c0a9f984c4a30d15f0c6928b73",
+      "size": 69583
+    }
+  ],
+  "baseline_sha256": "9abf00a1bc7a9c8780dc168daafe8bfdd1e3eeb73b1205a8b8ac432faf82aeec",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1796140935.989344,
+  "deadline": 1796148135.989344,
+  "revision": 9,
+  "status": "closed",
+  "variants": {
+    "topk-dropout/exposure-net-timing-20261202": {
+      "exp_id": "topk-dropout/exposure-net-timing-20261202",
+      "archive_path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202",
+      "round": 1,
+      "hypothesis": "固定 e1、e2 仓位规则在同平均仓位资本暴露下，能否产生正的扣费净择时收益、减轻共同尾日的净损失？",
+      "changed_axis": "固定预先登记的 e1/e2 规则，对照各自同窗平均仓位恒配；两窗口重复同一评估。",
+      "configs": [
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+          "sha256": "c0d4c0887a7fc53082fef3c87ea0ae544e10c1379e9fcc63fc7507c040382d71",
+          "size": 2484
+        }
+      ],
+      "attempts": [
+        {
+          "attempt_id": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+          "outcome": "succeeded",
+          "started_at": 1796141135.5058491,
+          "command": [
+            "/opt/anaconda3/envs/qlib/bin/python",
+            "/tmp/qlib-e-net-timing-20261202/evaluate.py"
+          ],
+          "evaluation": {
+            "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+            "sha256": "78a2142120d5eab7edaa674008415a3f0854477e309f662d9a2845aa2f14204c",
+            "size": 7163
+          },
+          "finished_at": 1796141306.931551,
+          "evidence": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+              "sha256": "78a2142120d5eab7edaa674008415a3f0854477e309f662d9a2845aa2f14204c",
+              "size": 7163
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/timing.json",
+              "sha256": "652104833e7b21d1c172b424f3978582c6f53864490cf7514a400215b4ba166d",
+              "size": 147001
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/uncertainty.json",
+              "sha256": "cc05cfc0914fd01cc5b6eb570058e81175881c2884191fe1fab948b9614f25a4",
+              "size": 1256
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json",
+              "sha256": "357581a9110c19ecf5de6cb13246a2d91e8ec4d7b2e0b301b3ea4836052c894a",
+              "size": 41406
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/data/daily.csv.gz",
+              "sha256": "ebfd5869c5f03b15d2aebc683fca90e01f53a4832b42c32ff302bb3b642c86c2",
+              "size": 1165459
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+              "sha256": "7d42fc53c5b3b99d80667e2620b5283063bad77f53a15dfde5c7da1d9cf274f4",
+              "size": 21897
+            },
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/runner-source.json",
+              "sha256": "d0b52602ae75de74a9d002540e18a196901dfb4336481b3e7538c346017117de",
+              "size": 15269
+            }
+          ],
+          "reason": "",
+          "registered": {
+            "event_sha256": "255d2385562e2f01f769ba7470e5ba869aea864f6feae151f2d5114cc918b5c8",
+            "detail_report": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html"
+          },
+          "reported": [
+            {
+              "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+              "sha256": "7d42fc53c5b3b99d80667e2620b5283063bad77f53a15dfde5c7da1d9cf274f4",
+              "size": 21897
+            },
+            {
+              "path": "backtest/experiments/reports/market_exposure_report.html",
+              "sha256": "29afff1213c65c2f6018fbd2d2c1cd722f0dbe5673969904580500572ec5f35a",
+              "size": 6023
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "reflections": [
+    {
+      "type": "reflection",
+      "round": 1,
+      "observations": "账户同窗内，e1、e2 相对各自同平均仓位恒配的日均扣费择时差分别为 -0.460、-0.534 bp。共同最差 5% 指数收益日，平均净损失分别减少 14.23、13.96 bp。表内下跌识别列沿用原完整窗口 e2 官方诊断。",
+      "interpretation": "两个历史窗重叠；恒配目标按各自窗口事后匹配。可分割的中证全指价格代理账户按收盘撮合收费。样本外表现、实际可交易产品的跟踪成本与 v5 个股账户收益需另外验证。",
+      "new_evidence": true,
+      "next_hypothesis": ""
+    }
+  ],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted",
+    "summary": "两份冻结窗口和八本指数代理账户完成，零额外政策、重试、训练或晋升。"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-cleanup.json",
+      "sha256": "2a43979dbe77b92b3e5c45d17e52eef55a77acd66836cb409571b63d8fd14860",
+      "size": 1156
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1796140936.080966,
+      "event": {
+        "type": "plan_variant",
+        "exp_id": "topk-dropout/exposure-net-timing-20261202",
+        "archive_path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202",
+        "round": 1,
+        "hypothesis": "固定 e1、e2 仓位规则在同平均仓位资本暴露下，能否产生正的扣费净择时收益、减轻共同尾日的净损失？",
+        "changed_axis": "固定预先登记的 e1/e2 规则，对照各自同窗平均仓位恒配；两窗口重复同一评估。",
+        "configs": [
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json"
+        ]
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1796141135.5058508,
+      "event": {
+        "type": "start",
+        "exp_id": "topk-dropout/exposure-net-timing-20261202",
+        "command": [
+          "/opt/anaconda3/envs/qlib/bin/python",
+          "/tmp/qlib-e-net-timing-20261202/evaluate.py"
+        ],
+        "runner_source": {
+          "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/runner-source.json",
+          "sha256": "d0b52602ae75de74a9d002540e18a196901dfb4336481b3e7538c346017117de",
+          "size": 15269
+        },
+        "pre_execution_supplement": {
+          "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/precision-and-uncertainty.json",
+          "sha256": "04cb94d601f9df5d7836dcae5ab1fb4d0b9cd59639dd82fcd550e31864626040",
+          "size": 1323
+        },
+        "books": [
+          "overlap/e1/dynamic",
+          "overlap/e1/constant",
+          "overlap/e2/dynamic",
+          "overlap/e2/constant",
+          "full/e1/dynamic",
+          "full/e1/constant",
+          "full/e2/dynamic",
+          "full/e2/constant"
+        ]
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1796141306.9315531,
+      "event": {
+        "type": "result",
+        "exp_id": "topk-dropout/exposure-net-timing-20261202",
+        "outcome": "succeeded",
+        "evaluation": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+        "evidence": [
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/timing.json",
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/uncertainty.json",
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json",
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/data/daily.csv.gz",
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+          "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/runner-source.json"
+        ]
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1796141307.468786,
+      "event": {
+        "type": "registered",
+        "exp_id": "topk-dropout/exposure-net-timing-20261202"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1796141309.702749,
+      "event": {
+        "type": "reported",
+        "exp_id": "topk-dropout/exposure-net-timing-20261202"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1796141309.794954,
+      "event": {
+        "type": "reflection",
+        "round": 1,
+        "observations": "账户同窗内，e1、e2 相对各自同平均仓位恒配的日均扣费择时差分别为 -0.460、-0.534 bp。共同最差 5% 指数收益日，平均净损失分别减少 14.23、13.96 bp。表内下跌识别列沿用原完整窗口 e2 官方诊断。",
+        "interpretation": "两个历史窗重叠；恒配目标按各自窗口事后匹配。可分割的中证全指价格代理账户按收盘撮合收费。样本外表现、实际可交易产品的跟踪成本与 v5 个股账户收益需另外验证。",
+        "new_evidence": true,
+        "next_hypothesis": ""
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1796141309.79706,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted",
+        "summary": "两份冻结窗口和八本指数代理账户完成，零额外政策、重试、训练或晋升。"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1796141367.145262,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1796141367.2429109,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "checksum": "fda7b635c378f6713f4836c1358cfc26da75248452dfe037d58d4d600e41e594"
+}

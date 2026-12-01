@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "campaign_id": "v5-ladder-e1-supplement-20261201",
+  "parent_experiment": "cohort-ladder/v5-e2-pair-20261201",
+  "supplement": "e1",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1",
+  "scientific_arms": [
+    "e1"
+  ],
+  "historical_arms": {
+    "off": "parent off",
+    "e2": "parent on"
+  },
+  "hypothesis": "检验 v5 真阶梯在历史 e1 广度阈值下的收益、波动与回撤，并与 e2、固定满仓比较。",
+  "unique_change": "e2 breadth_threshold=0.50 改为 e1 breadth_threshold=0.40",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "source_provider_date": "2026-11-03",
+  "market_signal_date": "2026-11-26",
+  "execution_baseline": "baseline/phase-m-v1-bt-v6",
+  "current_exposure_benchmark": "baseline/market-exposure-e2",
+  "account_parameters": {
+    "model_ref": "training-target/h20-quantile10-p50-v5",
+    "prediction": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "provider": "backtest/result/20261103_h20_causal_inputs/evaluation-provider",
+    "data_version": "2026-11-03",
+    "market_signals": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+    "market_signals_as_of": "2026-11-26",
+    "window": [
+      "2020-08-03",
+      "2026-07-31"
+    ],
+    "account": 1000000,
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "execution": "收盘成交，100股一手，市场涨跌停；到期后卖出，每日新建Top3等权梯队，持5日。两臂共享同一份过滤后信号、基准、行情与撮合条件。",
+    "risk_degree": 1,
+    "open_cost": 0.00021,
+    "close_cost": 0.00071,
+    "min_cost": 5,
+    "off": {
+      "exposure": 1,
+      "implementation": "原 CohortLadderStrategy"
+    },
+    "on": {
+      "normal_exposure": 1.0,
+      "defensive_exposure": 0.382,
+      "recovery_closes": 3,
+      "breadth_threshold": 0.4,
+      "rule": "依据前收盘可得的 E2 目标。切档时在保留到期时间的前提下全体在途梯队等比调整；新梯队依当前仓位预算。"
+    },
+    "reporting": "同一模型配对；全期 CAGR、夏普、最大回撤、波动、alpha/beta、换手、实际仓位与分年。同风险配置的off为主要对照，历史 risk=.9 和 s6 仅作历史身份参考。",
+    "evaluation_mode": "historical_selection_window"
+  },
+  "decision_rule": "固定单臂一次对照，报告三个账户所有结果、同窗及原完整窗口下跌分类指标。无调参或晋升。",
+  "budget": {
+    "max_rounds": 1,
+    "max_new_variants": 1,
+    "max_new_attempts": 2,
+    "max_model_fits": 0,
+    "concurrency": 1,
+    "wall_hours": 3
+  },
+  "prior_spent": {
+    "unique_arms": 2,
+    "account_jobs": 2,
+    "model_fits": 0,
+    "historical_window_observed": true
+  },
+  "native_parent": {
+    "status": "closed",
+    "revision": 8,
+    "check_exit": 2,
+    "check_output": "harness: campaign is closed; new launches refused",
+    "protocol": "docs/research/experiment_harness.md",
+    "supplementary_coverage": "明确有限补账覆盖启动、预算、配置身份、结果、登记、报告、停止及清理。保持父正式原生状态和关闭账本完整。"
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+      "sha256": "b35d8ac9c39e532249555ba6d5238b42be8b8aac887a3d6f48bfa8cb48450168",
+      "bytes": 1491
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/harness-plan.json",
+      "sha256": "b9abc67c1bf5d17091ee539f87b88b6a84732ef9337cf795b898d534a0017efe",
+      "bytes": 5503
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-state.json",
+      "sha256": "81c45cab80ad5b40abb1ce9d813ad6cef7ddfb82908b8b116440635af4379d35",
+      "bytes": 17591
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json",
+      "sha256": "76b377a7cb5c303f19246d15632649df1cba369219ae3d31164d361c627f3201",
+      "bytes": 7792
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/input-validation.json",
+      "sha256": "c249ee37ccc64e83198a4b866688b3545a61eada5333524eb2a3cd65ebfb026b",
+      "bytes": 3422
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+      "bytes": 35813
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/quote-snapshot.json",
+      "sha256": "0f16349314d844b01a919927a4d3b7f10356841d8cb0933701bc24b90e4a3ade",
+      "bytes": 454
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/pair-validation.json",
+      "sha256": "ffaf3f8fdb21179d9e1819dcda1bbfade1ddfa2a6ed68fa072192b1f3b9a24a3",
+      "bytes": 6258
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-cleanup.json",
+      "sha256": "29997254f6ab44b635f25b72834a7734145a5f32fa706f02f3bf43afc8bf1aa1",
+      "bytes": 1631
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/metrics/evaluation.json",
+      "sha256": "dc77c594e794dde1a3658ae94f2964f2242159d046eb8af31e301413a97741a0",
+      "bytes": 21366
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/target-caps.csv",
+      "sha256": "c5815310a9fa3045bc64d4b05364ff24e9f0dcf2c6bdf02cb1a25f244398a821",
+      "bytes": 28813
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699.json",
+      "sha256": "4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699",
+      "bytes": 3213
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+      "sha256": "19d39fcbb5914844edfda19c5ed2f03ab3d6127bc616e30dbbf7a78e52eee099",
+      "bytes": 47590
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/concentration.csv",
+      "sha256": "923f910547d06cbcb72c8ceac13973207f4e610bce2166e021c4b0bd16faf083",
+      "bytes": 129356
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/exposure-audit.csv",
+      "sha256": "ad5d206206d7eb5b43174fe65f17e2798b5ef6747f0f88846a7307633106db9f",
+      "bytes": 120405
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/ledger-audit.csv",
+      "sha256": "081ce798a61db908ad1b09a2282745d4ed611ffe0a1d17f62a58327bb6d9a257",
+      "bytes": 82239
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json",
+      "sha256": "dc80069508349c3ce5423b49b3e6def4fe3169176e12c9979e993f3b9fab2900",
+      "bytes": 8765
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/orders.csv.gz",
+      "sha256": "a081532fd2f14e83a5e620110b0a868f8043a7b96e216b7d86daef3a6690fc0e",
+      "bytes": 330329
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/positions.csv.gz",
+      "sha256": "0e377413895a5a59d6a34ca3cb9d33419933f781ba2dff54b30b7940edad8e37",
+      "bytes": 353135
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/report_normal.csv",
+      "sha256": "26b52242e537e614b286552cebe9e7e02388b138fa23427e02fd0e13e67b3db8",
+      "bytes": 273483
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/concentration.csv",
+      "sha256": "f73cff235fcadcb014d9b042a03d27c925a2b963cde2397aeb05bba6459e3247",
+      "bytes": 130105
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/exposure-audit.csv",
+      "sha256": "c8c803fa6fb1ce944f0070fc7f57b485db44ef6432e1dc4175456bd3e98674d8",
+      "bytes": 149288
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/ledger-audit.csv",
+      "sha256": "60a73a4e4804bcbcd8ca4c11b03270444770ff9cd5eaa066985a44b55901e72a",
+      "bytes": 83534
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/metrics.json",
+      "sha256": "74b3432cea394b7727311c81c1923b42060636a2a7c7f0bd11a2bdb57cb6c0c7",
+      "bytes": 8804
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/orders.csv.gz",
+      "sha256": "4eb2a22bf107cc2c1c70b6ae278b8673b9f0cfa72335d9abc30d9c03779e271e",
+      "bytes": 357480
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/positions.csv.gz",
+      "sha256": "dda7211e818ffb022a3a0d3da5c9df131390affb399526763946085ba7ba5a29",
+      "bytes": 358012
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/report_normal.csv",
+      "sha256": "73951c8a1acd184451a25fa8ed3258bed8527868c4eaef17d000e9a959b046eb",
+      "bytes": 273441
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+      "sha256": "c49c4c1b9a165baea066de924073cfe2dd5376e5892e6aacf13e67e9beac1c4a",
+      "bytes": 5039
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "bytes": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+      "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40",
+      "bytes": 10554
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+      "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+      "bytes": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+      "sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+      "bytes": 58346
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "bytes": 8092
+    },
+    {
+      "path": "backtest/scripts/evaluate/exposure_decline_metrics.py",
+      "sha256": "f2a9d0a3dd9c010a6dc5be4a44449ba77992ca556b9ada0a150d5a512ac2ce2e",
+      "bytes": 6573
+    }
+  ],
+  "actual_e2_adapter": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+  "temporary_directory": "/tmp/qlib-v5-ladder-e1-20261201"
+}

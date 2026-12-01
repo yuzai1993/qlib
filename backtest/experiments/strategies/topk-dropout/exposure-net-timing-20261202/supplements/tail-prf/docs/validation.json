@@ -1,0 +1,94 @@
+{
+  "status": "passed",
+  "cells_checked": 8,
+  "label": "past-window fixed 5% index tail",
+  "independent_method": "Independent reconstruction of close-to-close index returns and sorting from frozen index closes, Boolean 3-session recovery rules from frozen breadth and trend, date offsets by trading-session index; compared to parent daily tail flags and effective positions. Exact 8 confusion matrices and marginal hit dates agreed with the main account-based classification.",
+  "count_order": [
+    "tp",
+    "fp",
+    "tn",
+    "fn"
+  ],
+  "independent_counts": {
+    "primary": {
+      "effective": {
+        "e1": [
+          31,
+          474,
+          905,
+          42
+        ],
+        "e2": [
+          35,
+          547,
+          832,
+          38
+        ]
+      },
+      "warning": {
+        "e1": [
+          35,
+          471,
+          908,
+          38
+        ],
+        "e2": [
+          37,
+          546,
+          833,
+          36
+        ]
+      }
+    },
+    "official_full": {
+      "effective": {
+        "e1": [
+          37,
+          503,
+          950,
+          40
+        ],
+        "e2": [
+          41,
+          582,
+          871,
+          36
+        ]
+      },
+      "warning": {
+        "e1": [
+          41,
+          500,
+          953,
+          36
+        ],
+        "e2": [
+          43,
+          581,
+          872,
+          34
+        ]
+      }
+    }
+  },
+  "independent_incremental_hit_dates": {
+    "effective": [
+      "2022-02-24",
+      "2022-03-08",
+      "2022-10-28",
+      "2024-02-28"
+    ],
+    "warning": [
+      "2022-03-07",
+      "2022-10-28"
+    ]
+  },
+  "supplement_metrics_sha256": "ccabb6a4266808dcea7379f158580b154741e366f14702bdf4820a34a2f7f658",
+  "paired_identities": [
+    "same outcome dates for both times and both rules",
+    "e2 warnings contain all e1 warnings at each timing",
+    "TP + FN equals window number of true tail days",
+    "TP + FP counts all predicted defensive days",
+    "F1 = 2 TP / (2 TP + FP + FN)"
+  ]
+}

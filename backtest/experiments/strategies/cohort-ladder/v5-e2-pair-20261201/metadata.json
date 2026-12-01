@@ -1,0 +1,123 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "cohort-ladder/v5-e2-pair-20261201",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "experiment",
+  "title": "v5 真阶梯 Top3×H5 · 固定满仓、e1 与 e2",
+  "experiment_type": "strategy_backtest",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "comparison_baseline": {
+    "ref": "baseline/phase-m-v1-bt-v6",
+    "version": "s6"
+  },
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "changed_axes": [
+    "仓位控制"
+  ],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/harness-plan.json",
+      "sha256": "b9abc67c1bf5d17091ee539f87b88b6a84732ef9337cf795b898d534a0017efe"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+      "sha256": "b35d8ac9c39e532249555ba6d5238b42be8b8aac887a3d6f48bfa8cb48450168"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/configs/harness-plan.json",
+      "sha256": "671746b19e2680b4b18d53a37d90a922cf1d7179416a0703bfc57435dd28e906"
+    }
+  ],
+  "docs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/baseline-selections.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-compatibility.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/pair-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/prepare.log.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/run.log.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/analysis-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/registration-report-verification.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/result-cleanup.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/scoped-retention-check.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/temporary-ownership.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/e1-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/execution-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/prepare.log.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/run.log.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/analysis-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/registration-report-verification.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/retention-check.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/temporary-ownership.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/harness-cleanup.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/metrics/evaluation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/metrics/pair-attribution.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/detection-comparison.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/e1-e2-attribution.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/evaluation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/e2-extra-defense-timing.json"
+  ],
+  "reports": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/fe900d38c810985f2516aafc08765d1a543ec47957255562c9d0621b031c2bb8.json"
+  ],
+  "analysis": {
+    "conclusion": "v5 真阶梯的固定满仓、e1、e2 扣费 CAGR 分别为 30.70%、24.99%、23.01%，最大回撤分别为 -34.60%、-18.00%、-16.99%。e1 相对 e2 的 CAGR 差为 +1.98 个百分点，年化波动差为 +0.98 个百分点。",
+    "limitations": "模型早停和仓控规则比较均使用过这段历史数据。指标仅描述这段历史表现。e1 与 e2 的信号质量按次日中证全指涨跌统计，账户收益由 v5 实际持股、仓位与费用共同决定。",
+    "evidence": [
+      "supplements/e1/metrics/evaluation.json",
+      "supplements/e1/metrics/detection-comparison.json",
+      "supplements/e1/docs/e1-validation.json"
+    ],
+    "review_status": "draft",
+    "updated_at": "2026-12-01"
+  },
+  "records_directory": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records",
+  "metrics_source": {
+    "path": "supplements/e1/metrics/evaluation.json",
+    "sha256": "30f2abcf078bca366e65a539d10d6311ab20f9d9adbdcb643065e9b1353f642d"
+  }
+}

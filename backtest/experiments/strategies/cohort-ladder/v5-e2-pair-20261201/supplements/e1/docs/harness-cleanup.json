@@ -1,0 +1,45 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "scope": "一个直接 Qlib 研究账户；前次两臂仅复用；确认本任务无 result 或 mlruns 会话。",
+  "directory_confirmed_absent": "/tmp/qlib-v5-ladder-e1-20261201",
+  "official_global_dry_run": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/retention-check.json",
+    "sha256": "af995b16d7108619a0482d8ab570efc373babb368a5201d762c703446249d0c1",
+    "bytes": 743
+  },
+  "ownership": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/temporary-ownership.json",
+    "sha256": "362de9e991df8a90535e4f09dd9e91319805c47b589a5c3974a3ef65cf7a5ea9",
+    "bytes": 1737
+  },
+  "audited_results": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/analysis-sources.json",
+    "sha256": "210a04494bfc8e869b1df7e97ab8f5254f372fccf69ec7af7f4eae95b710dfbc",
+    "bytes": 51701
+  },
+  "registration_and_report_verification": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/registration-report-verification.json",
+    "sha256": "e88ac5c1e72ef961adb5f8fe48d67592281ca867b5dd44fe39948b902afb1e3e",
+    "bytes": 1948
+  },
+  "native_parent_closed_unchanged": true,
+  "review_artifacts": {
+    "prior_detail": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+      "sha256": "19d39fcbb5914844edfda19c5ed2f03ab3d6127bc616e30dbbf7a78e52eee099",
+      "size": 47590
+    },
+    "three_arm_detail": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/reports/detail.html",
+      "sha256": "b97109fe5852016c1b0eb94e17ed50a623e9cc729c6e4aba1e388910677d18c0",
+      "bytes": 60512
+    },
+    "e2_incremental_timing": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/e2-extra-defense-timing.json",
+      "sha256": "382e1e8e192e786f43ab845374b2303bcd68a0adf0aceefa68113f6af209a5bc",
+      "bytes": 13908
+    }
+  }
+}

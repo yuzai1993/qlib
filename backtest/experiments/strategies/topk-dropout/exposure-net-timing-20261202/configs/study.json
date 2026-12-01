@@ -1,0 +1,55 @@
+{
+  "original_question": "估计 e1、e2 相对各自同窗平均仓位恒配的扣费净择时收益，以及共同尾部下跌日的平均损失改善。",
+  "scope": "预指定下游经济性诊断；官方下跌识别指标另列，基线身份从正式登记读取。",
+  "data": "冻结中证全指收盘和全市场广度、趋势；无股票组合、无模型预测或训练。",
+  "windows": {
+    "overlap": [
+      "2020-08-03",
+      "2026-07-31"
+    ],
+    "full": [
+      "2020-08-03",
+      "2026-11-26"
+    ]
+  },
+  "timing": "D 收盘生成目标，D+1 收盘计费并达到目标，D+1 至 D+2 的指数收益与该笔入场/调整费用配对。仅保留三日均落窗的完整持有区间；初始建仓计费，末日按市值计量，不虚设清算。",
+  "budget_and_fees": {
+    "initial_cash": 1000000,
+    "buy_rate": 9.54e-05,
+    "sell_rate": 0.0005954,
+    "min_fee_per_nonzero_order": 5,
+    "cash_return": 0,
+    "fractional_index_units": true,
+    "rebalance": "分别以扣费后净值计算目标权重，动态和恒配都在实际持有区间的入场收盘纠正漂移。",
+    "benchmark_exposure": "每个政策与窗口单独取完整持有区间的目标仓位算术均值。全窗均值仅用于事后匹配对照。"
+  },
+  "rules": {
+    "e1": {
+      "breadth_threshold": 0.4
+    },
+    "e2": {
+      "breadth_threshold": 0.5
+    },
+    "common": {
+      "trend_window": 60,
+      "breadth_window": 20,
+      "recovery_closes": 3,
+      "normal_exposure": 1.0,
+      "defensive_exposure": 0.382
+    }
+  },
+  "comparison": "按同一收益日动态与同平均仓位恒配作净收益差，日报基点及日差×250的算术年化。累计净值和 CAGR 单列。",
+  "tail": "按同窗完整区间未加仓位指数收益由小至大，收益同值择日期先者；取精确 ceil(0.05*N) 日，两个规则共享日期。按动态净收益减匹配恒配净收益报告日均损失改善。尾日按交易日序数相差不超过5归一簇，并留全窗、分年、逐簇明细。",
+  "books": [
+    "overlap/e1/dynamic",
+    "overlap/e1/constant",
+    "overlap/e2/dynamic",
+    "overlap/e2/constant",
+    "full/e1/dynamic",
+    "full/e1/constant",
+    "full/e2/dynamic",
+    "full/e2/constant"
+  ],
+  "fees_attribution": "只使用本日区间起始交易费；每个窗口起止各守自身边界。",
+  "interpretation": "分布内两种固定规则绝对与相对结果，一次性描述；不调参、不选优、不晋升。"
+}

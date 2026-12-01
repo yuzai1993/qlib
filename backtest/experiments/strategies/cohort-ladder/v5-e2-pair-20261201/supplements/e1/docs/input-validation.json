@@ -1,0 +1,111 @@
+{
+  "model_manifest_sha256": "45bdf3c225c399c61f6a79bb50deb31ea68d9e12deb50931d088feb001136583",
+  "verified_components": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "official_prediction": {
+    "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+    "size": 83046157
+  },
+  "raw": {
+    "shape": [
+      6914485,
+      1
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "ca3f03c500137cf593cf688d11a42167d2edf5d3f5c3a06e2964f5be03da4fb3",
+    "values_sha256": "cd011a94a6b73084f4b86ddcccd036c4e0abfd9373ba7c477366cb658be58ba8"
+  },
+  "filtered": {
+    "shape": [
+      6914485,
+      1
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "ca3f03c500137cf593cf688d11a42167d2edf5d3f5c3a06e2964f5be03da4fb3",
+    "values_sha256": "e3c7b3369be9aa06062a7b4f445d6478e0897af4259e2cbed4d2b2da134d6f34"
+  },
+  "temporary_filtered_sha256": "ecece7c17fe323b4124dda42b5ce2633fb5f07298825141ed67cb0e1c331ff0d",
+  "filter_stats": {
+    "n_days": 1454,
+    "n_raw": 6914485,
+    "n_keep": 6432354,
+    "keep_rate": 0.930272319630457,
+    "eligible_min": 3239,
+    "eligible_median": 4600.0,
+    "eligible_max": 4930,
+    "eligible_mean": 4423.902338376892,
+    "sample_day": "2023-08-01",
+    "sample_day_eligible": 4671,
+    "sample_day_raw": 4946,
+    "pool": "all",
+    "min_amount": 10000000.0,
+    "min_listing_days": 60,
+    "st_filter": "daily",
+    "n_st_symbols": 179474,
+    "min_recent_trading_days": 60
+  },
+  "source_verification": "Matched original ordered index, value signatures and all filter stats before removing NaNs.",
+  "inputs": {
+    "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+    "backtest/result/20261103_h20_causal_inputs/evaluation-provider/calendars/day.txt": "be7df8349fdb87a3f148e18c3f5bda4ded0d17745dfcea7663f6487b3b60fa94",
+    "backtest/result/20261103_h20_causal_inputs/evaluation-provider/instruments/all.txt": "61a5907b409952f8994de1a711228e6b80e04073596d473ed3c68e1269166343",
+    "backtest/result/20261103_h20_causal_inputs/st_daily.csv": "774261b654e573e40b0b4650ed27263c1520bca11455fab59cbb173fb5e68e88",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv": "92d5cfdb4d328705db1204c7f3ff8df459b83f1e62b5b80c635cecb3a05154a9",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/target-caps.csv": "c5815310a9fa3045bc64d4b05364ff24e9f0dcf2c6bdf02cb1a25f244398a821",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/order-overlay.csv": "9daeef1d00e4a1297f03c5f9a47f82288c97998f07d45b7e65923efacdfc3ecc",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/target-caps.csv": "ffd36d32636381b1652e9d9a2168872296aaaada93b75f2f5a20fb75d55fc8cd"
+  },
+  "provider_version": "2026-11-03",
+  "days": 1454,
+  "start": "2020-08-03",
+  "end": "2026-07-31",
+  "nav_benchmark": {
+    "equal_weight_csv": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv"
+  },
+  "cap_application": "Signal close t; next session close execution. e1 matches the frozen e1 account's execution caps on every day; e2 equals the previous paired study's signal-date caps.",
+  "raw_cap_counts": {
+    "e1": {
+      "1.0": 948,
+      "0.382": 506
+    },
+    "e2": {
+      "1.0": 870,
+      "0.382": 584
+    }
+  },
+  "prep_source_sha256": "3e2ac7a5c353c248faddb118ffdfc8cb318563d496668af750914d4846b0aa58",
+  "reused_accounts": {
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/report_normal.csv": "26b52242e537e614b286552cebe9e7e02388b138fa23427e02fd0e13e67b3db8",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/concentration.csv": "923f910547d06cbcb72c8ceac13973207f4e610bce2166e021c4b0bd16faf083",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/positions.csv.gz": "0e377413895a5a59d6a34ca3cb9d33419933f781ba2dff54b30b7940edad8e37",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/orders.csv.gz": "a081532fd2f14e83a5e620110b0a868f8043a7b96e216b7d86daef3a6690fc0e",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/exposure-audit.csv": "ad5d206206d7eb5b43174fe65f17e2798b5ef6747f0f88846a7307633106db9f",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json": "dc80069508349c3ce5423b49b3e6def4fe3169176e12c9979e993f3b9fab2900",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/report_normal.csv": "73951c8a1acd184451a25fa8ed3258bed8527868c4eaef17d000e9a959b046eb",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/concentration.csv": "f73cff235fcadcb014d9b042a03d27c925a2b963cde2397aeb05bba6459e3247",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/positions.csv.gz": "dda7211e818ffb022a3a0d3da5c9df131390affb399526763946085ba7ba5a29",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/orders.csv.gz": "4eb2a22bf107cc2c1c70b6ae278b8673b9f0cfa72335d9abc30d9c03779e271e",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/exposure-audit.csv": "c8c803fa6fb1ce944f0070fc7f57b485db44ef6432e1dc4175456bd3e98674d8",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/metrics.json": "74b3432cea394b7727311c81c1923b42060636a2a7c7f0bd11a2bdb57cb6c0c7"
+  },
+  "scientific_change": "0.50 to 0.40 breadth threshold; all other allocation settings unchanged"
+}

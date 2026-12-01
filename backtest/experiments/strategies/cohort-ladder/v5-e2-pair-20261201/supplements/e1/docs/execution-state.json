@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "kind": "finite_supplementary_ledger",
+  "campaign_id": "v5-ladder-e1-supplement-20261201",
+  "parent_experiment": "cohort-ladder/v5-e2-pair-20261201",
+  "status": "closed",
+  "budget": {
+    "max_rounds": 1,
+    "max_new_variants": 1,
+    "max_new_attempts": 2,
+    "max_model_fits": 0,
+    "concurrency": 1,
+    "wall_hours": 3
+  },
+  "new_model_fits": 0,
+  "prior_spent": {
+    "unique_arms": 2,
+    "account_jobs": 2,
+    "model_fits": 0,
+    "historical_window_observed": true
+  },
+  "created_at": 1796139134.630563,
+  "deadline": 1796149934.630563,
+  "plan": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/configs/harness-plan.json",
+    "sha256": "671746b19e2680b4b18d53a37d90a922cf1d7179416a0703bfc57435dd28e906",
+    "bytes": 11279
+  },
+  "parent_native_status": "closed",
+  "parent_native_revision": 8,
+  "revision": 5,
+  "jobs": [
+    {
+      "job_id": "e1-a1",
+      "arm": "e1",
+      "status": "succeeded",
+      "started_at": 1796139265.1697888,
+      "runner_pid": 86526,
+      "frozen_inputs": [
+        {
+          "path": "/tmp/qlib-v5-ladder-e1-20261201/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e1-20261201/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e1-20261201/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e1-20261201/run_e1.py",
+          "sha256": "3e2ac7a5c353c248faddb118ffdfc8cb318563d496668af750914d4846b0aa58",
+          "bytes": 6671
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/input-validation.json",
+          "sha256": "21d854f92a61234d1dcbda0318894da13f3d49a1fdf009a2df483cff781d9d33",
+          "bytes": 6483
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/target-caps.csv",
+          "sha256": "ffd36d32636381b1652e9d9a2168872296aaaada93b75f2f5a20fb75d55fc8cd",
+          "bytes": 29824
+        }
+      ],
+      "evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/report_normal.csv",
+          "sha256": "c04bb65899358f5362cf393fdc09311bdad935bcc60caa8e20814e10803e86fd",
+          "bytes": 273380
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/concentration.csv",
+          "sha256": "3125b017c212a9740314121c6fdedcf8e41e333ff4c00e3e3be3fb155d158ae4",
+          "bytes": 129906
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/positions.csv.gz",
+          "sha256": "6264044bec056af2bed52ef8efa830b48f96b18e7da555a773498895b6f7ac49",
+          "bytes": 357662
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/orders.csv.gz",
+          "sha256": "40a2058e9c1a2a7713270109091eff1b96716c755fba137a8d6dd7022eb834af",
+          "bytes": 356280
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/exposure-audit.csv",
+          "sha256": "dcfe7d8013b0606ae760b2cf9fd9583b561eec959434cece231a575d76a5c6c9",
+          "bytes": 149039
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/ledger-audit.csv",
+          "sha256": "886b637c1bcc93f8b8f938adc5f65e1348c0f7fdc6ebf0bc682497dc892889ad",
+          "bytes": 82560
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/metrics.json",
+          "sha256": "0e0a89fc95a393ff83ee88b4983db0e9e01bd159222281dc73c3e9fa52562ad3",
+          "bytes": 8795
+        }
+      ],
+      "finished_at": 1796139273.658149
+    }
+  ],
+  "events": [
+    {
+      "event": "init",
+      "time": 1796139134.630563
+    },
+    {
+      "event": "start",
+      "status": "running",
+      "job_id": "e1-a1",
+      "time": 1796139265.169792,
+      "revision": 1
+    },
+    {
+      "event": "finish",
+      "status": "succeeded",
+      "job_id": "e1-a1",
+      "time": 1796139273.658153,
+      "revision": 2
+    },
+    {
+      "event": "registered_reported",
+      "time": 1796139294.4628139,
+      "revision": 3
+    },
+    {
+      "event": "stop",
+      "reason": "hypotheses_exhausted",
+      "time": 1796139392.239624,
+      "revision": 4
+    },
+    {
+      "event": "cleanup_and_close",
+      "time": 1796139428.342145,
+      "revision": 5,
+      "evidence": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/harness-cleanup.json",
+        "sha256": "4dee5fa629ac12005ec881689dc01cbf5c9ca1be059b79935316f918e003dad5",
+        "bytes": 2155
+      }
+    }
+  ],
+  "frozen_inputs": 34,
+  "account_jobs_cumulative": 3,
+  "registered_event": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/fe900d38c810985f2516aafc08765d1a543ec47957255562c9d0621b031c2bb8.json",
+    "sha256": "fe900d38c810985f2516aafc08765d1a543ec47957255562c9d0621b031c2bb8",
+    "bytes": 3520
+  },
+  "detail_report": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/reports/detail.html",
+    "sha256": "b97109fe5852016c1b0eb94e17ed50a623e9cc729c6e4aba1e388910677d18c0",
+    "bytes": 60512
+  },
+  "closed_at": 1796139428.34221,
+  "new_account_jobs": 1
+}

@@ -1,0 +1,81 @@
+{
+  "exp_id": "topk-dropout/exposure-net-timing-20261202",
+  "display_name": "e1 与 e2 · 净择时、尾部保护及尾日预警",
+  "direction": "market-exposure",
+  "phase": "S",
+  "date": "2026-12-02",
+  "state": "completed",
+  "report_kind": "market_exposure",
+  "experiment_type": "market_exposure",
+  "baseline_ref": "baseline/market-exposure-e2",
+  "hypothesis": "只把原有窗口内最差5%指数收益日视为正类时，e1/e2 的防守预警的精确率、召回率和 F1 是多少？",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "seed_scope": "仓位轨道兼容标签；八本指数代理账户无股票模型、信号预测或新训练。",
+  "data_version": "2026-11-26",
+  "evaluation_mode": "historical_selection_window",
+  "eval_protocol": "冻结 e1/e2 信号 | 收盘后可得的仓控，隔日收盘按费后精确目标交易 | 同平均仓位恒配 | 同窗和原完整窗 | 次日下跌 F1 另作既有轨道诊断",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/harness-plan.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/precision-and-uncertainty.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/uncertainty.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/configs/definition.json"
+  ],
+  "metrics": {
+    "recall": 0.3989431968295905,
+    "precision": 0.483974358974359,
+    "f1": 0.4373642288196959,
+    "accuracy": 0.4924885695623775,
+    "defensive_rate": 0.4075767472240366,
+    "n": 1531
+  },
+  "economic_metrics": {
+    "e1": {
+      "mean_net_timing_bp": -0.45979714190611626,
+      "tail_mean_net_loss_improvement_bp": 14.23163869006397
+    },
+    "e2": {
+      "mean_net_timing_bp": -0.5335311989548474,
+      "tail_mean_net_loss_improvement_bp": 13.96392698217238
+    }
+  },
+  "supplemental_job_receipt": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/execution-state.json",
+  "stable_policies": [
+    "baseline/market-exposure-tb382",
+    "baseline/market-exposure-e2"
+  ],
+  "actual_account_books": 8,
+  "actual_model_fits": 0,
+  "conclusion": "共同窗最差 5% 指数收益日共 73 天。e1/e2 的前一收盘预警 F1 为 0.121/0.113，按已实际生效的防守仓位为 0.107/0.107。表中五列仍为原完整窗 e2 次日下跌指标，净择时及尾部保护见原报告。",
+  "note": "尾日是各历史窗事后确定的最差 5% 指数收益日期。预警与实际持仓按两个不同收盘时点对齐；两个窗口重叠。",
+  "changed_axes": [
+    "固定预先登记的 e1/e2 规则，对照各自同窗平均仓位恒配；两窗口重复同一评估。"
+  ],
+  "supplement_id": "tail-prf",
+  "supplement_type": "frozen_ledger_diagnostic",
+  "previous_event": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314.json",
+    "sha256": "e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314",
+    "size": 3400
+  },
+  "prior_harness": {
+    "campaign_id": "exposure-net-timing-20261202",
+    "attempt_id": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1"
+  },
+  "prior_detail_report": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+  "tail_prf_output": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/metrics/tail-prf.json",
+  "official_metrics_scope": "继承原完整窗 e2 对次日中证全指收益<0的正式诊断；最差 5% 尾日分类见独立 tail_prf_output。",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/execution-state.json",
+  "independent_validation": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/validation.json",
+  "new_accounts": 0,
+  "new_model_fits": 0
+}

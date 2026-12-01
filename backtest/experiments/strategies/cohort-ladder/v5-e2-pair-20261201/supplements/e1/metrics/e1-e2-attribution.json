@@ -1,0 +1,1084 @@
+{
+  "schema_version": 1,
+  "convention": "All deltas use named first minus second cumulative net log returns; compounded subset returns join those dates only. Exposure state inherits prior execution close, fees stay on execution dates.",
+  "exposure_bridge": "Rescale the prior stock weights of the e1 portfolio to the actual prior equity weight of e2. Remaining gross difference reflects stock weights/path. Net difference includes fees.",
+  "full": {
+    "days": 1454,
+    "net_compounded_return": {
+      "off": 3.7443714977988622,
+      "e1": 2.6588232588797136,
+      "e2": 2.334575808762812
+    },
+    "mean_daily_net_return": {
+      "off": 0.0012267067244834805,
+      "e1": 0.0009728090485002714,
+      "e2": 0.0009011619240101153
+    },
+    "mean_prior_equity_weight": {
+      "off": 0.9783481306030359,
+      "e1": 0.7665660199045997,
+      "e2": 0.7337372638664865
+    },
+    "log_e2_minus_e1": -0.09279610424578334,
+    "log_e1_minus_off": -0.25981738585967334,
+    "log_e2_minus_off": -0.35261349010545684,
+    "gross_equity_exposure_effect_log": -0.09088641891405541,
+    "relative_stock_weight_and_path_log": -0.009503380387976736,
+    "fee_effect_log": 0.007593695056248753
+  },
+  "by_inherited_state": {
+    "initial_cash": {
+      "days": 1,
+      "net_compounded_return": {
+        "off": 0.0,
+        "e1": 0.0,
+        "e2": 0.0
+      },
+      "mean_daily_net_return": {
+        "off": 0.0,
+        "e1": 0.0,
+        "e2": 0.0
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.0,
+        "e1": 0.0,
+        "e2": 0.0
+      },
+      "log_e2_minus_e1": 0.0,
+      "log_e1_minus_off": 0.0,
+      "log_e2_minus_off": 0.0,
+      "gross_equity_exposure_effect_log": 0.0,
+      "relative_stock_weight_and_path_log": 0.0,
+      "fee_effect_log": 0.0
+    },
+    "both_normal": {
+      "days": 871,
+      "net_compounded_return": {
+        "off": 1.6734170196993476,
+        "e1": 1.6030750750899723,
+        "e2": 1.5934038166215791
+      },
+      "mean_daily_net_return": {
+        "off": 0.0012277937304199914,
+        "e1": 0.001196960427811395,
+        "e2": 0.001193069936992799
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9785519594372329,
+        "e1": 0.9782159966489388,
+        "e2": 0.9781508042137824
+      },
+      "log_e2_minus_e1": -0.0037222395534577623,
+      "log_e1_minus_off": -0.02666396949511878,
+      "log_e2_minus_off": -0.03038620904857655,
+      "gross_equity_exposure_effect_log": 0.0047727340786385755,
+      "relative_stock_weight_and_path_log": -0.005124385796661088,
+      "fee_effect_log": -0.003370587835435258
+    },
+    "both_defensive": {
+      "days": 505,
+      "net_compounded_return": {
+        "off": 0.5555402572803604,
+        "e1": 0.23490607904809765,
+        "e2": 0.2204424390604431
+      },
+      "mean_daily_net_return": {
+        "off": 0.0011272259831989868,
+        "e1": 0.00045301513879156903,
+        "e2": 0.0004297133148758839
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9799406915172177,
+        "e1": 0.3701526548659423,
+        "e2": 0.3692618320484656
+      },
+      "log_e2_minus_e1": -0.011781469864951639,
+      "log_e1_minus_off": -0.23082799979092186,
+      "log_e2_minus_off": -0.24260946965587346,
+      "gross_equity_exposure_effect_log": -0.006575054371537352,
+      "relative_stock_weight_and_path_log": -0.007703984892826447,
+      "fee_effect_log": 0.0024975693994121603
+    },
+    "only_e2_defensive": {
+      "days": 77,
+      "net_compounded_return": {
+        "off": 0.14085572083751044,
+        "e1": 0.13820583827068766,
+        "e2": 0.05354514078026507
+      },
+      "mean_daily_net_return": {
+        "off": 0.0018827807362036377,
+        "e1": 0.0018589503741029494,
+        "e2": 0.000702861017891668
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9783035845557058,
+        "e1": 0.9822567422436568,
+        "e2": 0.36892735074275074
+      },
+      "log_e2_minus_e1": -0.07729239482737399,
+      "log_e1_minus_off": -0.0023254165736327883,
+      "log_e2_minus_off": -0.07961781140100677,
+      "gross_equity_exposure_effect_log": -0.08908409862115663,
+      "relative_stock_weight_and_path_log": 0.003324990301510799,
+      "fee_effect_log": 0.008466713492271849
+    }
+  },
+  "calendar_year": {
+    "2020": {
+      "days": 103,
+      "net_compounded_return": {
+        "off": 0.1142659904777647,
+        "e1": -0.004356498276309693,
+        "e2": -0.03786454668981609
+      },
+      "mean_daily_net_return": {
+        "off": 0.0011800853154735667,
+        "e1": 2.071064315568045e-05,
+        "e2": -0.0003170753345639402
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9263154469001237,
+        "e1": 0.6835657749905948,
+        "e2": 0.6062986540438351
+      },
+      "log_e2_minus_e1": -0.034234018905558994,
+      "log_e1_minus_off": -0.11256189909634687,
+      "log_e2_minus_off": -0.1467959180019059,
+      "gross_equity_exposure_effect_log": -0.0344794750661624,
+      "relative_stock_weight_and_path_log": -0.0007542575756036349,
+      "fee_effect_log": 0.0009997137362070358
+    },
+    "2021": {
+      "days": 243,
+      "net_compounded_return": {
+        "off": 0.5006439473300593,
+        "e1": 0.5045144355276667,
+        "e2": 0.45578834146966735
+      },
+      "mean_daily_net_return": {
+        "off": 0.0018097713928714012,
+        "e1": 0.0017712312525104742,
+        "e2": 0.0016314541306761776
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9748876697813548,
+        "e1": 0.8246822323642693,
+        "e2": 0.8042690861495536
+      },
+      "log_e2_minus_e1": -0.03292264260480531,
+      "log_e1_minus_off": 0.002575897736254669,
+      "log_e2_minus_off": -0.030346744868550594,
+      "gross_equity_exposure_effect_log": -0.030032429363108567,
+      "relative_stock_weight_and_path_log": -0.004285567852045197,
+      "fee_effect_log": 0.001395354610348459
+    },
+    "2022": {
+      "days": 242,
+      "net_compounded_return": {
+        "off": 0.18401879932898854,
+        "e1": 0.25319453167437317,
+        "e2": 0.21904084066346632
+      },
+      "mean_daily_net_return": {
+        "off": 0.0008724735921315191,
+        "e1": 0.0010185643191176607,
+        "e2": 0.0008922979180105527
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9694070921980054,
+        "e1": 0.7283334939442496,
+        "e2": 0.6986220172006016
+      },
+      "log_e2_minus_e1": -0.027631563243028016,
+      "log_e1_minus_off": 0.05678150244900402,
+      "log_e2_minus_off": 0.029149939205975958,
+      "gross_equity_exposure_effect_log": -0.023316181523714178,
+      "relative_stock_weight_and_path_log": -0.005206758548770321,
+      "fee_effect_log": 0.0008913768294564698
+    },
+    "2023": {
+      "days": 242,
+      "net_compounded_return": {
+        "off": 0.2506029225527443,
+        "e1": 0.06398547504397485,
+        "e2": 0.09736824819058298
+      },
+      "mean_daily_net_return": {
+        "off": 0.0010006263547523602,
+        "e1": 0.0002937113524651809,
+        "e2": 0.0004177899693620131
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9883820576280281,
+        "e1": 0.7808356098682724,
+        "e2": 0.7341948326508044
+      },
+      "log_e2_minus_e1": 0.03089307200237522,
+      "log_e1_minus_off": -0.1616040335169901,
+      "log_e2_minus_off": -0.13071096151461487,
+      "gross_equity_exposure_effect_log": 0.02923242775453283,
+      "relative_stock_weight_and_path_log": -0.0004820230685547328,
+      "fee_effect_log": 0.002142667316397109
+    },
+    "2024": {
+      "days": 242,
+      "net_compounded_return": {
+        "off": 0.23914168156201293,
+        "e1": 0.24077225983888964,
+        "e2": 0.25109647802700014
+      },
+      "mean_daily_net_return": {
+        "off": 0.0011802113357180601,
+        "e1": 0.0010272165088637294,
+        "e2": 0.0010387158831029325
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9865220600853657,
+        "e1": 0.6917059593267738,
+        "e2": 0.650762807844566
+      },
+      "log_e2_minus_e1": 0.00828637327987495,
+      "log_e1_minus_off": 0.0013150283037124313,
+      "log_e2_minus_off": 0.00960140158358734,
+      "gross_equity_exposure_effect_log": 0.005042507286510081,
+      "relative_stock_weight_and_path_log": 0.0018578805681641669,
+      "fee_effect_log": 0.0013859854252007034
+    },
+    "2025": {
+      "days": 243,
+      "net_compounded_return": {
+        "off": 0.45922766076380495,
+        "e1": 0.3304444945328194,
+        "e2": 0.2801372213197452
+      },
+      "mean_daily_net_return": {
+        "off": 0.0016483893332670675,
+        "e1": 0.0012475601997112462,
+        "e2": 0.001087031434479973
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9892835344503235,
+        "e1": 0.870970211603033,
+        "e2": 0.8515089422029608
+      },
+      "log_e2_minus_e1": -0.038545816473169944,
+      "log_e1_minus_off": -0.09239420345901936,
+      "log_e2_minus_off": -0.1309400199321893,
+      "gross_equity_exposure_effect_log": -0.03793369287712285,
+      "relative_stock_weight_and_path_log": -0.0014996396867099186,
+      "fee_effect_log": 0.0008875160906628171
+    },
+    "2026": {
+      "days": 139,
+      "net_compounded_return": {
+        "off": 0.059717473994477126,
+        "e1": 0.10968108180628106,
+        "e2": 0.11118959876581531
+      },
+      "mean_daily_net_return": {
+        "off": 0.0005960316767186068,
+        "e1": 0.0008101275519166276,
+        "e2": 0.0008197531811710669
+      },
+      "mean_prior_equity_weight": {
+        "off": 0.9877034204262237,
+        "e1": 0.7160029421114582,
+        "e2": 0.7037761312465476
+      },
+      "log_e2_minus_e1": 0.0013584916985287414,
+      "log_e1_minus_off": 0.04607032172371184,
+      "log_e2_minus_off": 0.04742881342224062,
+      "gross_equity_exposure_effect_log": 0.0006004248750096815,
+      "relative_stock_weight_and_path_log": 0.0008669857755429009,
+      "fee_effect_log": -0.00010891895202384198
+    }
+  },
+  "max_drawdown": {
+    "off": {
+      "peak_close": "2022-03-02",
+      "trough_close": "2022-04-26",
+      "max_drawdown": -0.34597671359304805,
+      "peak_nav_multiple": 1.8016496725723368,
+      "trough_nav_multiple": 1.1783208398097686,
+      "first_recovered_close": "2022-08-08"
+    },
+    "e1": {
+      "peak_close": "2022-03-02",
+      "trough_close": "2022-04-26",
+      "max_drawdown": -0.18004203978842004,
+      "peak_nav_multiple": 1.5438215910209951,
+      "trough_nav_multiple": 1.2658688027041711,
+      "first_recovered_close": "2022-06-24"
+    },
+    "e2": {
+      "peak_close": "2022-03-02",
+      "trough_close": "2022-04-26",
+      "max_drawdown": -0.16988934738168415,
+      "peak_nav_multiple": 1.4296315371040327,
+      "trough_nav_multiple": 1.1867523682691545,
+      "first_recovered_close": "2022-06-24"
+    }
+  },
+  "only_e2_defensive_spells": {
+    "count": 29,
+    "e2_ahead": 15,
+    "e1_ahead": 14,
+    "sorted_by_e2_minus_e1_log": [
+      {
+        "start_return_date": "2024-09-25",
+        "end_return_date": "2024-09-27",
+        "days": 3,
+        "net_compounded_return": {
+          "off": 0.11405269308700379,
+          "e1": 0.11616382249054942,
+          "e2": 0.04357128399733969
+        },
+        "mean_daily_net_return": {
+          "off": 0.03690102818249367,
+          "e1": 0.0375633176814779,
+          "e2": 0.014355269672358575
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9735134642393715,
+          "e1": 0.9904680272770557,
+          "e2": 0.3774709693039915
+        },
+        "log_e2_minus_e1": -0.06724888992271302,
+        "log_e1_minus_off": 0.0018932063495757639,
+        "log_e2_minus_off": -0.06535568357313726,
+        "gross_equity_exposure_effect_log": -0.0675537847324528,
+        "relative_stock_weight_and_path_log": 9.95221924040739e-05,
+        "fee_effect_log": 0.00020537261733571607
+      },
+      {
+        "start_return_date": "2022-11-04",
+        "end_return_date": "2022-11-04",
+        "days": 1,
+        "net_compounded_return": {
+          "off": 0.0517039520972167,
+          "e1": 0.051089573454844904,
+          "e2": 0.019513992672808397
+        },
+        "mean_daily_net_return": {
+          "off": 0.0517039520972167,
+          "e1": 0.051089573454844904,
+          "e2": 0.0195139926728084
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9887416735213298,
+          "e1": 0.9898954817763851,
+          "e2": 0.37365958541093297
+        },
+        "log_e2_minus_e1": -0.03050127917416362,
+        "log_e1_minus_off": -0.0005843452078278591,
+        "log_e2_minus_off": -0.03108562438199148,
+        "gross_equity_exposure_effect_log": -0.030845858013974443,
+        "relative_stock_weight_and_path_log": 0.0003451920251754115,
+        "fee_effect_log": -6.131853645882646e-07
+      },
+      {
+        "start_return_date": "2021-03-17",
+        "end_return_date": "2021-03-19",
+        "days": 3,
+        "net_compounded_return": {
+          "off": 0.0469939385963242,
+          "e1": 0.04786017071726996,
+          "e2": 0.01655258392762741
+        },
+        "mean_daily_net_return": {
+          "off": 0.015430050450450233,
+          "e1": 0.015711332639311067,
+          "e2": 0.005488462298137484
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9533875804123269,
+          "e1": 0.9653914536759,
+          "e2": 0.33291667579105116
+        },
+        "log_e2_minus_e1": -0.03033306898414599,
+        "log_e1_minus_off": 0.0008270095434959341,
+        "log_e2_minus_off": -0.029506059440650056,
+        "gross_equity_exposure_effect_log": -0.030998322778223675,
+        "relative_stock_weight_and_path_log": 0.0003938086042469158,
+        "fee_effect_log": 0.0002714451898307678
+      },
+      {
+        "start_return_date": "2022-02-28",
+        "end_return_date": "2022-03-02",
+        "days": 3,
+        "net_compounded_return": {
+          "off": 0.0450941971613314,
+          "e1": 0.0451792529460338,
+          "e2": 0.01880787603082754
+        },
+        "mean_daily_net_return": {
+          "off": 0.014825080400504767,
+          "e1": 0.014854223846094333,
+          "e2": 0.006233499096332939
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9715347401630291,
+          "e1": 0.971255958995726,
+          "e2": 0.3640192085527045
+        },
+        "log_e2_minus_e1": -0.025555209839095667,
+        "log_e1_minus_off": 8.138244758836184e-05,
+        "log_e2_minus_off": -0.025473827391507303,
+        "gross_equity_exposure_effect_log": -0.028045159569084228,
+        "relative_stock_weight_and_path_log": 0.0023152691590553674,
+        "fee_effect_log": 0.00017468057093319393
+      },
+      {
+        "start_return_date": "2025-01-24",
+        "end_return_date": "2025-02-06",
+        "days": 4,
+        "net_compounded_return": {
+          "off": 0.04208997280585923,
+          "e1": 0.04159748336842587,
+          "e2": 0.015606619441417927
+        },
+        "mean_daily_net_return": {
+          "off": 0.010401373625160075,
+          "e1": 0.010282576672968575,
+          "e2": 0.003884910989688213
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9907443035337447,
+          "e1": 0.9832766134455457,
+          "e2": 0.37231926196203463
+        },
+        "log_e2_minus_e1": -0.025269487756865307,
+        "log_e1_minus_off": -0.0004727095180659395,
+        "log_e2_minus_off": -0.025742197274931246,
+        "gross_equity_exposure_effect_log": -0.025647963203898165,
+        "relative_stock_weight_and_path_log": 5.928535408670973e-05,
+        "fee_effect_log": 0.0003191900929461486
+      },
+      {
+        "start_return_date": "2020-11-30",
+        "end_return_date": "2020-12-04",
+        "days": 5,
+        "net_compounded_return": {
+          "off": 0.0398633232632506,
+          "e1": 0.03964436262949324,
+          "e2": 0.014069463504908822
+        },
+        "mean_daily_net_return": {
+          "off": 0.007878972482961462,
+          "e1": 0.00783642878985652,
+          "e2": 0.002802289146921613
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9806390133985277,
+          "e1": 0.9813607815282678,
+          "e2": 0.36892506996712066
+        },
+        "log_e2_minus_e1": -0.02490728839648371,
+        "log_e1_minus_off": -0.00021058891587848964,
+        "log_e2_minus_off": -0.0251178773123622,
+        "gross_equity_exposure_effect_log": -0.024764978912340287,
+        "relative_stock_weight_and_path_log": -0.0005630450369505879,
+        "fee_effect_log": 0.0004207355528071638
+      },
+      {
+        "start_return_date": "2021-11-10",
+        "end_return_date": "2021-11-12",
+        "days": 3,
+        "net_compounded_return": {
+          "off": 0.02246764283096141,
+          "e1": 0.02329312410197011,
+          "e2": 0.008065883259452076
+        },
+        "mean_daily_net_return": {
+          "off": 0.007450079848942009,
+          "e1": 0.00772257390809612,
+          "e2": 0.0026836469865343985
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9438834756385502,
+          "e1": 0.9757675129378245,
+          "e2": 0.35802346434595395
+        },
+        "log_e2_minus_e1": -0.014992451860809842,
+        "log_e1_minus_off": 0.0008070164695235616,
+        "log_e2_minus_off": -0.014185435391286277,
+        "gross_equity_exposure_effect_log": -0.015004916799045729,
+        "relative_stock_weight_and_path_log": -0.00020183078607167404,
+        "fee_effect_log": 0.0002142957243075627
+      },
+      {
+        "start_return_date": "2025-04-29",
+        "end_return_date": "2025-05-07",
+        "days": 4,
+        "net_compounded_return": {
+          "off": 0.018435839717601033,
+          "e1": 0.021176805394990703,
+          "e2": 0.006704588044811569
+        },
+        "mean_daily_net_return": {
+          "off": 0.004626764255524775,
+          "e1": 0.0052957139390489745,
+          "e2": 0.001679027484344465
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9894536024365178,
+          "e1": 0.9783892007767518,
+          "e2": 0.3737300578472275
+        },
+        "log_e2_minus_e1": -0.014273480787339374,
+        "log_e1_minus_off": 0.0026877332164009066,
+        "log_e2_minus_off": -0.011585747570938467,
+        "gross_equity_exposure_effect_log": -0.013650716359116086,
+        "relative_stock_weight_and_path_log": -0.0009527107345426164,
+        "fee_effect_log": 0.00032994630631932875
+      },
+      {
+        "start_return_date": "2022-10-20",
+        "end_return_date": "2022-10-20",
+        "days": 1,
+        "net_compounded_return": {
+          "off": 0.0180395968759421,
+          "e1": 0.018924454090779502,
+          "e2": 0.0067250889934275
+        },
+        "mean_daily_net_return": {
+          "off": 0.0180395968759421,
+          "e1": 0.018924454090779502,
+          "e2": 0.0067250889934275
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9701289135887987,
+          "e1": 0.9828285075763098,
+          "e2": 0.36680443174979044
+        },
+        "log_e2_minus_e1": -0.012045037733158351,
+        "log_e1_minus_off": 0.0008688000851816459,
+        "log_e2_minus_off": -0.011176237647976706,
+        "gross_equity_exposure_effect_log": -0.011825395159436088,
+        "relative_stock_weight_and_path_log": -0.00021981691372688437,
+        "fee_effect_log": 1.7434000462376864e-07
+      },
+      {
+        "start_return_date": "2023-07-03",
+        "end_return_date": "2023-07-04",
+        "days": 2,
+        "net_compounded_return": {
+          "off": 0.014630243928990651,
+          "e1": 0.015127111351550033,
+          "e2": 0.005446715539268138
+        },
+        "mean_daily_net_return": {
+          "off": 0.007292831538218549,
+          "e1": 0.00753966687829805,
+          "e2": 0.0027202128246683324
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9796328044134104,
+          "e1": 0.9924318751543987,
+          "e2": 0.36871151438295635
+        },
+        "log_e2_minus_e1": -0.009581901684285788,
+        "log_e1_minus_off": 0.0004895830836048722,
+        "log_e2_minus_off": -0.009092318600680915,
+        "gross_equity_exposure_effect_log": -0.009635695198174555,
+        "relative_stock_weight_and_path_log": -4.754235614053983e-05,
+        "fee_effect_log": 0.00010133587002930742
+      },
+      {
+        "start_return_date": "2021-02-24",
+        "end_return_date": "2021-02-24",
+        "days": 1,
+        "net_compounded_return": {
+          "off": 0.0116871795779818,
+          "e1": 0.0118828641646288,
+          "e2": 0.0043926447771216
+        },
+        "mean_daily_net_return": {
+          "off": 0.0116871795779818,
+          "e1": 0.0118828641646288,
+          "e2": 0.0043926447771216
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9762396500206237,
+          "e1": 0.9832152286887136,
+          "e2": 0.37784196039249796
+        },
+        "log_e2_minus_e1": -0.007429792020382583,
+        "log_e1_minus_off": 0.00019340530154820373,
+        "log_e2_minus_off": -0.007236386718834379,
+        "gross_equity_exposure_effect_log": -0.007372415496564731,
+        "relative_stock_weight_and_path_log": -4.4358461796874596e-05,
+        "fee_effect_log": -1.3018062020976953e-05
+      },
+      {
+        "start_return_date": "2022-05-18",
+        "end_return_date": "2022-05-18",
+        "days": 1,
+        "net_compounded_return": {
+          "off": 0.010752201773418903,
+          "e1": 0.0108247243014936,
+          "e2": 0.0039310499068095995
+        },
+        "mean_daily_net_return": {
+          "off": 0.010752201773418901,
+          "e1": 0.0108247243014936,
+          "e2": 0.0039310499068095995
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9751163800036659,
+          "e1": 0.9862713032968429,
+          "e2": 0.3681191606996078
+        },
+        "log_e2_minus_e1": -0.006843212845174359,
+        "log_e1_minus_off": 7.174847236371927e-05,
+        "log_e2_minus_off": -0.00677146437281064,
+        "gross_equity_exposure_effect_log": -0.006846837958051238,
+        "relative_stock_weight_and_path_log": 1.867859177013924e-05,
+        "fee_effect_log": -1.5053478893261099e-05
+      },
+      {
+        "start_return_date": "2020-11-13",
+        "end_return_date": "2020-11-23",
+        "days": 7,
+        "net_compounded_return": {
+          "off": 0.010674096218986663,
+          "e1": 0.010814867616861741,
+          "e2": 0.003929507373584815
+        },
+        "mean_daily_net_return": {
+          "off": 0.0015646850666416856,
+          "e1": 0.001585072678723257,
+          "e2": 0.0005669047240349539
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9759416698940621,
+          "e1": 0.983712899512289,
+          "e2": 0.36012144566738197
+        },
+        "log_e2_minus_e1": -0.006834998160681883,
+        "log_e1_minus_off": 0.00013927496080464656,
+        "log_e2_minus_off": -0.006695723199877238,
+        "gross_equity_exposure_effect_log": -0.007653366513104793,
+        "relative_stock_weight_and_path_log": 0.00015655983080431512,
+        "fee_effect_log": 0.0006618085216185975
+      },
+      {
+        "start_return_date": "2020-10-26",
+        "end_return_date": "2020-10-26",
+        "days": 1,
+        "net_compounded_return": {
+          "off": 0.0017329421717234,
+          "e1": 0.0016419657124721,
+          "e2": 0.0008859550365846384
+        },
+        "mean_daily_net_return": {
+          "off": 0.0017329421717234,
+          "e1": 0.0016419657124721,
+          "e2": 0.0008859550365846384
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9668134041469704,
+          "e1": 0.9740061070581059,
+          "e2": 0.38122544057234115
+        },
+        "log_e2_minus_e1": -0.0007550563504973396,
+        "log_e1_minus_off": -9.082319934806374e-05,
+        "log_e2_minus_off": -0.0008458795498454034,
+        "gross_equity_exposure_effect_log": -0.0012922163733336735,
+        "relative_stock_weight_and_path_log": 0.00012168985480520255,
+        "fee_effect_log": 0.00041547016803113136
+      },
+      {
+        "start_return_date": "2024-08-13",
+        "end_return_date": "2024-08-21",
+        "days": 7,
+        "net_compounded_return": {
+          "off": 0.0006801367823328359,
+          "e1": 0.00026457822901834087,
+          "e2": 0.0004077308726337939
+        },
+        "mean_daily_net_return": {
+          "off": 0.00014380301558385706,
+          "e1": 8.39951945486859e-05,
+          "e2": 6.497301397843073e-05
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9912698011113277,
+          "e1": 0.9868009857624537,
+          "e2": 0.3769159471294904
+        },
+        "log_e2_minus_e1": 0.00014310453861785102,
+        "log_e1_minus_off": -0.0004153623597608381,
+        "log_e2_minus_off": -0.00027225782114298665,
+        "gross_equity_exposure_effect_log": -0.0009742851480252113,
+        "relative_stock_weight_and_path_log": 1.2670087324270698e-05,
+        "fee_effect_log": 0.001104719599318794
+      },
+      {
+        "start_return_date": "2026-04-30",
+        "end_return_date": "2026-05-07",
+        "days": 3,
+        "net_compounded_return": {
+          "off": 3.9473965842997777e-05,
+          "e1": -0.00011941716993072299,
+          "e2": 0.0012323734039109678
+        },
+        "mean_daily_net_return": {
+          "off": 2.67954417262336e-05,
+          "e1": -2.6208476374200002e-05,
+          "e2": 0.0004128799282575064
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9430072278916221,
+          "e1": 0.9406405413564549,
+          "e2": 0.37711157436115617
+        },
+        "log_e2_minus_e1": 0.0013510389558468706,
+        "log_e1_minus_off": -0.00015889748749516866,
+        "log_e2_minus_off": 0.001192141468351702,
+        "gross_equity_exposure_effect_log": -0.00014095909895496528,
+        "relative_stock_weight_and_path_log": 0.0013180566876472635,
+        "fee_effect_log": 0.00017394136715457188
+      },
+      {
+        "start_return_date": "2024-08-05",
+        "end_return_date": "2024-08-05",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.0040374584001168995,
+          "e1": -0.0038965934528101998,
+          "e2": -0.0016081796188776002
+        },
+        "mean_daily_net_return": {
+          "off": -0.0040374584001168995,
+          "e1": -0.0038965934528101998,
+          "e2": -0.0016081796188776002
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9792579634994624,
+          "e1": 0.9903010256259115,
+          "e2": 0.37643651775478576
+        },
+        "log_e2_minus_e1": 0.0022947308243489745,
+        "log_e1_minus_off": 0.00014142598810297025,
+        "log_e2_minus_off": 0.0024361568124519443,
+        "gross_equity_exposure_effect_log": 0.0023045592695866016,
+        "relative_stock_weight_and_path_log": 2.1651504107812053e-06,
+        "fee_effect_log": -1.1993595648408274e-05
+      },
+      {
+        "start_return_date": "2023-09-05",
+        "end_return_date": "2023-09-07",
+        "days": 3,
+        "net_compounded_return": {
+          "off": -0.008152055215986892,
+          "e1": -0.008191715661656572,
+          "e2": -0.0031140684907505875
+        },
+        "mean_daily_net_return": {
+          "off": -0.0026973460978754332,
+          "e1": -0.0027090185438322333,
+          "e2": -0.0010348714287231797
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9693008251568815,
+          "e1": 0.9894519172994033,
+          "e2": 0.3714267766232307
+        },
+        "log_e2_minus_e1": 0.005106524838678151,
+        "log_e1_minus_off": -3.9987216628267416e-05,
+        "log_e2_minus_off": 0.005066537622049883,
+        "gross_equity_exposure_effect_log": 0.004818489163401227,
+        "relative_stock_weight_and_path_log": 7.490812289131133e-05,
+        "fee_effect_log": 0.00021312755238561167
+      },
+      {
+        "start_return_date": "2023-05-31",
+        "end_return_date": "2023-06-07",
+        "days": 6,
+        "net_compounded_return": {
+          "off": -0.010346829056086504,
+          "e1": -0.010538656999758584,
+          "e2": -0.0035818966711015556
+        },
+        "mean_daily_net_return": {
+          "off": -0.0016948641661010337,
+          "e1": -0.0017278094106950006,
+          "e2": -0.0005928474459314376
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9959128132211214,
+          "e1": 0.9953832973040733,
+          "e2": 0.3704491730551283
+        },
+        "log_e2_minus_e1": 0.007006254885263335,
+        "log_e1_minus_off": -0.000193852293964038,
+        "log_e2_minus_off": 0.0068124025912993,
+        "gross_equity_exposure_effect_log": 0.005805807141833666,
+        "relative_stock_weight_and_path_log": 0.0001955981147668969,
+        "fee_effect_log": 0.001004849628662774
+      },
+      {
+        "start_return_date": "2023-05-23",
+        "end_return_date": "2023-05-23",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.012060664218931701,
+          "e1": -0.0123101017888588,
+          "e2": -0.004821844443210201
+        },
+        "mean_daily_net_return": {
+          "off": -0.012060664218931701,
+          "e1": -0.0123101017888588,
+          "e2": -0.004821844443210201
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9765824153724869,
+          "e1": 0.9968330308208412,
+          "e2": 0.3768954760390054
+        },
+        "log_e2_minus_e1": 0.0075529916681676005,
+        "log_e1_minus_off": -0.0002525145578540274,
+        "log_e2_minus_off": 0.007300477110313573,
+        "gross_equity_exposure_effect_log": 0.007607814768761723,
+        "relative_stock_weight_and_path_log": -3.8966765340856316e-05,
+        "fee_effect_log": -1.5856335253265977e-05
+      },
+      {
+        "start_return_date": "2024-01-08",
+        "end_return_date": "2024-01-08",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.011786981734046197,
+          "e1": -0.0121044145220598,
+          "e2": -0.004481933804208366
+        },
+        "mean_daily_net_return": {
+          "off": -0.011786981734046199,
+          "e1": -0.0121044145220598,
+          "e2": -0.004481933804208366
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9966597743694758,
+          "e1": 0.9960307438590041,
+          "e2": 0.38019042520259166
+        },
+        "log_e2_minus_e1": 0.007686261752326605,
+        "log_e1_minus_off": -0.00032127059225643163,
+        "log_e2_minus_off": 0.007364991160070174,
+        "gross_equity_exposure_effect_log": 0.00723648224322732,
+        "relative_stock_weight_and_path_log": 2.098456528285258e-05,
+        "fee_effect_log": 0.0004287949438164327
+      },
+      {
+        "start_return_date": "2024-08-07",
+        "end_return_date": "2024-08-09",
+        "days": 3,
+        "net_compounded_return": {
+          "off": -0.01629231902917804,
+          "e1": -0.016206898085428724,
+          "e2": -0.006256814920677499
+        },
+        "mean_daily_net_return": {
+          "off": -0.0054493004283405,
+          "e1": -0.005420552939812699,
+          "e2": -0.002088236711430766
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9863350499917192,
+          "e1": 0.9829335358998387,
+          "e2": 0.37777861059792633
+        },
+        "log_e2_minus_e1": 0.01006319550111214,
+        "log_e1_minus_off": 8.683192865388697e-05,
+        "log_e2_minus_off": 0.010150027429766027,
+        "gross_equity_exposure_effect_log": 0.009780690778669046,
+        "relative_stock_weight_and_path_log": 8.028383564506622e-05,
+        "fee_effect_log": 0.00020222088679802892
+      },
+      {
+        "start_return_date": "2023-09-11",
+        "end_return_date": "2023-09-15",
+        "days": 5,
+        "net_compounded_return": {
+          "off": -0.016355775848504478,
+          "e1": -0.016587858381964193,
+          "e2": -0.006222112379427503
+        },
+        "mean_daily_net_return": {
+          "off": -0.003232176216137121,
+          "e1": -0.00327957491501012,
+          "e2": -0.0012390401873268566
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9870118975290376,
+          "e1": 0.9850281501801511,
+          "e2": 0.37326329835317973
+        },
+        "log_e2_minus_e1": 0.010485427116458154,
+        "log_e1_minus_off": -0.00023596937899216528,
+        "log_e2_minus_off": 0.010249457737465991,
+        "gross_equity_exposure_effect_log": 0.009920684872186123,
+        "relative_stock_weight_and_path_log": -0.00030725078896490525,
+        "fee_effect_log": 0.0008719930332369398
+      },
+      {
+        "start_return_date": "2023-11-02",
+        "end_return_date": "2023-11-02",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.018159757247057803,
+          "e1": -0.0184025377513594,
+          "e2": -0.006669271569502299
+        },
+        "mean_daily_net_return": {
+          "off": -0.0181597572470578,
+          "e1": -0.0184025377513594,
+          "e2": -0.0066692715695022995
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9781808136919724,
+          "e1": 0.9616697202403317,
+          "e2": 0.3449735346556653
+        },
+        "log_e2_minus_e1": 0.011882360370408036,
+        "log_e1_minus_off": -0.0002473014600060698,
+        "log_e2_minus_off": 0.011635058910401966,
+        "gross_equity_exposure_effect_log": 0.011814315228839276,
+        "relative_stock_weight_and_path_log": 5.112665863166079e-05,
+        "fee_effect_log": 1.6918482937097745e-05
+      },
+      {
+        "start_return_date": "2022-02-24",
+        "end_return_date": "2022-02-24",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.019624535903404797,
+          "e1": -0.0224745076079731,
+          "e2": -0.008246911823545
+        },
+        "mean_daily_net_return": {
+          "off": -0.019624535903404797,
+          "e1": -0.0224745076079731,
+          "e2": -0.008246911823545
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9506580858594629,
+          "e1": 0.9767631165818274,
+          "e2": 0.35488917458088826
+        },
+        "log_e2_minus_e1": 0.014449802562545539,
+        "log_e1_minus_off": -0.0029112542266357226,
+        "log_e2_minus_off": 0.011538548335909816,
+        "gross_equity_exposure_effect_log": 0.014415198537724334,
+        "relative_stock_weight_and_path_log": 4.849660592991939e-05,
+        "fee_effect_log": -1.3892581108714691e-05
+      },
+      {
+        "start_return_date": "2022-10-27",
+        "end_return_date": "2022-10-31",
+        "days": 3,
+        "net_compounded_return": {
+          "off": -0.028838811168710343,
+          "e1": -0.028965128145173765,
+          "e2": -0.010637802522752742
+        },
+        "mean_daily_net_return": {
+          "off": -0.009630489003070133,
+          "e1": -0.009675336141321834,
+          "e2": -0.003547573316516627
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9841862583411037,
+          "e1": 0.9830597326655343,
+          "e2": 0.364420220865266
+        },
+        "log_e2_minus_e1": 0.018698109552998204,
+        "log_e1_minus_off": -0.00013007644202192781,
+        "log_e2_minus_off": 0.018568033110976274,
+        "gross_equity_exposure_effect_log": 0.01802114270264034,
+        "relative_stock_weight_and_path_log": 3.878612063136933e-05,
+        "fee_effect_log": 0.0006381807297264887
+      },
+      {
+        "start_return_date": "2021-01-25",
+        "end_return_date": "2021-01-25",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.033579322138697396,
+          "e1": -0.0340104492090263,
+          "e2": -0.012416606528239033
+        },
+        "mean_daily_net_return": {
+          "off": -0.033579322138697396,
+          "e1": -0.0340104492090263,
+          "e2": -0.012416606528239033
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9784384499959193,
+          "e1": 0.9766703594212647,
+          "e2": 0.362867671038208
+        },
+        "log_e2_minus_e1": 0.022107925127536926,
+        "log_e1_minus_off": -0.00044620657776450745,
+        "log_e2_minus_off": 0.02166171854977242,
+        "gross_equity_exposure_effect_log": 0.021578177890479444,
+        "relative_stock_weight_and_path_log": 0.00011217716989729565,
+        "fee_effect_log": 0.0004175700671601862
+      },
+      {
+        "start_return_date": "2022-03-08",
+        "end_return_date": "2022-03-08",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.040743415725166696,
+          "e1": -0.041007386200255194,
+          "e2": -0.015249171376231416
+        },
+        "mean_daily_net_return": {
+          "off": -0.040743415725166696,
+          "e1": -0.041007386200255194,
+          "e2": -0.015249171376231415
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.9991636162821486,
+          "e1": 0.9995360932408757,
+          "e2": 0.3791849108378337
+        },
+        "log_e2_minus_e1": 0.026505270434352142,
+        "log_e1_minus_off": -0.0002752202133275358,
+        "log_e2_minus_off": 0.026230050221024606,
+        "gross_equity_exposure_effect_log": 0.025919586541296103,
+        "relative_stock_weight_and_path_log": 0.00022758250844338336,
+        "fee_effect_log": 0.0003581013846126538
+      },
+      {
+        "start_return_date": "2024-02-28",
+        "end_return_date": "2024-02-28",
+        "days": 1,
+        "net_compounded_return": {
+          "off": -0.0792397443379446,
+          "e1": -0.0825727925344963,
+          "e2": -0.0317222272540766
+        },
+        "mean_daily_net_return": {
+          "off": -0.0792397443379446,
+          "e1": -0.0825727925344963,
+          "e2": -0.0317222272540766
+        },
+        "mean_prior_equity_weight": {
+          "off": 0.953680041223056,
+          "e1": 0.9934737477642461,
+          "e2": 0.38029627942047745
+        },
+        "log_e2_minus_e1": 0.05394576255976233,
+        "log_e1_minus_off": -0.003626454772650209,
+        "log_e2_minus_off": 0.05031930778711212,
+        "gross_equity_exposure_effect_log": 0.053945823553978846,
+        "relative_stock_weight_and_path_log": 7.67090519553093e-06,
+        "fee_effect_log": -7.731899412055654e-06
+      }
+    ]
+  }
+}

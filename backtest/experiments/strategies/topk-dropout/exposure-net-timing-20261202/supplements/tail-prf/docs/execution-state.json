@@ -1,0 +1,80 @@
+{
+  "kind": "bounded_supplementary_observation",
+  "parent": "topk-dropout/exposure-net-timing-20261202",
+  "supplement": "tail-prf",
+  "status": "closed",
+  "started_at": 1796141733.527075,
+  "deadline": 1796148933.527075,
+  "native_parent": "closed",
+  "native_parent_revision": 9,
+  "definition": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/configs/definition.json",
+    "sha256": "eedae50a23364c38e3f11dfb38bda5b492c909c29d8109ab8ee78e2fdf70909a",
+    "bytes": 5291
+  },
+  "attempts": [
+    {
+      "id": "tail-prf/a1",
+      "status": "succeeded",
+      "started_at": 1796141733.527075,
+      "type": "one descriptive cross-tabulation on frozen ledgers",
+      "expected_cells": 8,
+      "new_accounts": 0,
+      "fits": 0,
+      "ended_at": 1796141887.638256,
+      "result": {
+        "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/metrics/tail-prf.json",
+        "sha256": "ccabb6a4266808dcea7379f158580b154741e366f14702bdf4820a34a2f7f658",
+        "size": 7329
+      },
+      "independent_validation": {
+        "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/validation.json",
+        "sha256": "c2d6c1620626a76851559ea6f43259ce47482d1943a398bb09e265d03a515b3d",
+        "size": 2007
+      }
+    }
+  ],
+  "events": [
+    {
+      "type": "check",
+      "status": "passed",
+      "time": 1796141733.527075
+    },
+    {
+      "type": "start",
+      "time": 1796141733.527075
+    },
+    {
+      "type": "result",
+      "time": 1796141887.638284
+    },
+    {
+      "type": "registered",
+      "time": 1796141887.6382852
+    },
+    {
+      "type": "reported",
+      "time": 1796141887.6382852
+    },
+    {
+      "type": "stop",
+      "time": 1796141887.6382852
+    },
+    {
+      "type": "cleanup",
+      "time": 1796141894.303481,
+      "evidence": {
+        "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/harness-cleanup.json",
+        "sha256": "d0f6deb52f215544c20b1209f4d70ad389a519781e58e1885612f7fadc203e99",
+        "size": 1614
+      }
+    },
+    {
+      "type": "close",
+      "time": 1796141894.303518
+    }
+  ],
+  "prior_books": 8,
+  "stop_reason": "all eight prespecified descriptive cells verified",
+  "closed_at": 1796141894.3034801
+}

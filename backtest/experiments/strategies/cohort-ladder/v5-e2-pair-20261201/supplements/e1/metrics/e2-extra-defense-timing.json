@@ -1,0 +1,352 @@
+{
+  "schema_version": 1,
+  "scope": "Full historical selection window. Classify observed complete e2 defensive runs after the fact, using both e1 and e2 state histories within each observed run. Group labels describe realized sequences and are not forward-looking trading signals.",
+  "timing": "Classify each daily net return using the risk target at the previous execution close: signal at D, execute on D+1 close, earn the next close-to-close return. Daily costs remain on actual trade dates. Report compounds only the listed return days; log differences sum.",
+  "group_definitions": {
+    "early_entry": "Prior to the first e1 defensive return day of an observed e2 spell that also contains e1 defense.",
+    "late_recovery": "After the last e1 defensive return day, e1 has already resumed normal exposure while e2 remains defensive.",
+    "e2_only_spell": "No e1 defensive return day anywhere in this observed e2 spell.",
+    "between_e1_spells": "Between two e1 defensive stretches within the same e2 defensive spell."
+  },
+  "window_right_censoring": "The final observed e2 defensive spell is censored at 2026-07-31. Its final day is also e1 defensive.",
+  "sources": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/accounts/e1/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/e1-e2-attribution.json"
+  ],
+  "total": {
+    "n_return_days": 77,
+    "e1_compound": 0.13820583827068766,
+    "e2_compound": 0.05354514078026507,
+    "log_e2_minus_e1": -0.07729239482737399
+  },
+  "groups": {
+    "early_entry": {
+      "n_segments": 7,
+      "n_return_days": 24,
+      "e1_compound": -0.1031435567131323,
+      "e2_compound": -0.038335939468096256,
+      "log_e2_minus_e1": 0.06976937192951896,
+      "segments": [
+        {
+          "e2_defense_spell_begin": "2020-10-26",
+          "e2_defense_spell_end": "2020-11-23",
+          "return_dates_start": "2020-10-26",
+          "return_dates_end": "2020-10-26",
+          "n_return_days": 1,
+          "e1_compound": 0.0016419657124721,
+          "e2_compound": 0.0008859550365846384,
+          "log_e2_minus_e1": -0.0007550563504973396
+        },
+        {
+          "e2_defense_spell_begin": "2022-03-08",
+          "e2_defense_spell_end": "2022-05-18",
+          "return_dates_start": "2022-03-08",
+          "return_dates_end": "2022-03-08",
+          "n_return_days": 1,
+          "e1_compound": -0.041007386200255194,
+          "e2_compound": -0.015249171376231416,
+          "log_e2_minus_e1": 0.026505270434352142
+        },
+        {
+          "e2_defense_spell_begin": "2022-10-27",
+          "e2_defense_spell_end": "2022-11-04",
+          "return_dates_start": "2022-10-27",
+          "return_dates_end": "2022-10-31",
+          "n_return_days": 3,
+          "e1_compound": -0.028965128145173765,
+          "e2_compound": -0.010637802522752742,
+          "log_e2_minus_e1": 0.018698109552998204
+        },
+        {
+          "e2_defense_spell_begin": "2023-05-31",
+          "e2_defense_spell_end": "2023-06-15",
+          "return_dates_start": "2023-05-31",
+          "return_dates_end": "2023-06-07",
+          "n_return_days": 6,
+          "e1_compound": -0.010538656999758584,
+          "e2_compound": -0.0035818966711015556,
+          "log_e2_minus_e1": 0.007006254885263335
+        },
+        {
+          "e2_defense_spell_begin": "2023-09-11",
+          "e2_defense_spell_end": "2023-11-02",
+          "return_dates_start": "2023-09-11",
+          "return_dates_end": "2023-09-15",
+          "n_return_days": 5,
+          "e1_compound": -0.016587858381964193,
+          "e2_compound": -0.006222112379427503,
+          "log_e2_minus_e1": 0.010485427116458154
+        },
+        {
+          "e2_defense_spell_begin": "2024-01-08",
+          "e2_defense_spell_end": "2024-02-28",
+          "return_dates_start": "2024-01-08",
+          "return_dates_end": "2024-01-08",
+          "n_return_days": 1,
+          "e1_compound": -0.0121044145220598,
+          "e2_compound": -0.004481933804208366,
+          "log_e2_minus_e1": 0.007686261752326605
+        },
+        {
+          "e2_defense_spell_begin": "2024-08-13",
+          "e2_defense_spell_end": "2024-09-27",
+          "return_dates_start": "2024-08-13",
+          "return_dates_end": "2024-08-21",
+          "n_return_days": 7,
+          "e1_compound": 0.00026457822901834087,
+          "e2_compound": 0.0004077308726337939,
+          "log_e2_minus_e1": 0.00014310453861785102
+        }
+      ]
+    },
+    "late_recovery": {
+      "n_segments": 17,
+      "n_return_days": 38,
+      "e1_compound": 0.22913039003486238,
+      "e2_compound": 0.07916273085261928,
+      "log_e2_minus_e1": -0.13012142810580948,
+      "segments": [
+        {
+          "e2_defense_spell_begin": "2020-10-26",
+          "e2_defense_spell_end": "2020-11-23",
+          "return_dates_start": "2020-11-13",
+          "return_dates_end": "2020-11-23",
+          "n_return_days": 7,
+          "e1_compound": 0.010814867616861741,
+          "e2_compound": 0.003929507373584815,
+          "log_e2_minus_e1": -0.006834998160681883
+        },
+        {
+          "e2_defense_spell_begin": "2020-12-11",
+          "e2_defense_spell_end": "2021-02-24",
+          "return_dates_start": "2021-02-24",
+          "return_dates_end": "2021-02-24",
+          "n_return_days": 1,
+          "e1_compound": 0.0118828641646288,
+          "e2_compound": 0.0043926447771216,
+          "log_e2_minus_e1": -0.007429792020382583
+        },
+        {
+          "e2_defense_spell_begin": "2021-03-12",
+          "e2_defense_spell_end": "2021-03-19",
+          "return_dates_start": "2021-03-17",
+          "return_dates_end": "2021-03-19",
+          "n_return_days": 3,
+          "e1_compound": 0.04786017071726996,
+          "e2_compound": 0.01655258392762741,
+          "log_e2_minus_e1": -0.03033306898414599
+        },
+        {
+          "e2_defense_spell_begin": "2021-10-08",
+          "e2_defense_spell_end": "2021-11-12",
+          "return_dates_start": "2021-11-10",
+          "return_dates_end": "2021-11-12",
+          "n_return_days": 3,
+          "e1_compound": 0.02329312410197011,
+          "e2_compound": 0.008065883259452076,
+          "log_e2_minus_e1": -0.014992451860809842
+        },
+        {
+          "e2_defense_spell_begin": "2022-01-25",
+          "e2_defense_spell_end": "2022-02-24",
+          "return_dates_start": "2022-02-24",
+          "return_dates_end": "2022-02-24",
+          "n_return_days": 1,
+          "e1_compound": -0.0224745076079731,
+          "e2_compound": -0.008246911823545,
+          "log_e2_minus_e1": 0.014449802562545539
+        },
+        {
+          "e2_defense_spell_begin": "2022-03-08",
+          "e2_defense_spell_end": "2022-05-18",
+          "return_dates_start": "2022-05-18",
+          "return_dates_end": "2022-05-18",
+          "n_return_days": 1,
+          "e1_compound": 0.0108247243014936,
+          "e2_compound": 0.0039310499068095995,
+          "log_e2_minus_e1": -0.006843212845174359
+        },
+        {
+          "e2_defense_spell_begin": "2022-09-16",
+          "e2_defense_spell_end": "2022-10-20",
+          "return_dates_start": "2022-10-20",
+          "return_dates_end": "2022-10-20",
+          "n_return_days": 1,
+          "e1_compound": 0.018924454090779502,
+          "e2_compound": 0.0067250889934275,
+          "log_e2_minus_e1": -0.012045037733158351
+        },
+        {
+          "e2_defense_spell_begin": "2022-10-27",
+          "e2_defense_spell_end": "2022-11-04",
+          "return_dates_start": "2022-11-04",
+          "return_dates_end": "2022-11-04",
+          "n_return_days": 1,
+          "e1_compound": 0.051089573454844904,
+          "e2_compound": 0.019513992672808397,
+          "log_e2_minus_e1": -0.03050127917416362
+        },
+        {
+          "e2_defense_spell_begin": "2023-04-24",
+          "e2_defense_spell_end": "2023-05-23",
+          "return_dates_start": "2023-05-23",
+          "return_dates_end": "2023-05-23",
+          "n_return_days": 1,
+          "e1_compound": -0.0123101017888588,
+          "e2_compound": -0.004821844443210201,
+          "log_e2_minus_e1": 0.0075529916681676005
+        },
+        {
+          "e2_defense_spell_begin": "2023-06-27",
+          "e2_defense_spell_end": "2023-07-04",
+          "return_dates_start": "2023-07-03",
+          "return_dates_end": "2023-07-04",
+          "n_return_days": 2,
+          "e1_compound": 0.015127111351550033,
+          "e2_compound": 0.005446715539268138,
+          "log_e2_minus_e1": -0.009581901684285788
+        },
+        {
+          "e2_defense_spell_begin": "2023-08-15",
+          "e2_defense_spell_end": "2023-09-07",
+          "return_dates_start": "2023-09-05",
+          "return_dates_end": "2023-09-07",
+          "n_return_days": 3,
+          "e1_compound": -0.008191715661656572,
+          "e2_compound": -0.0031140684907505875,
+          "log_e2_minus_e1": 0.005106524838678151
+        },
+        {
+          "e2_defense_spell_begin": "2023-09-11",
+          "e2_defense_spell_end": "2023-11-02",
+          "return_dates_start": "2023-11-02",
+          "return_dates_end": "2023-11-02",
+          "n_return_days": 1,
+          "e1_compound": -0.0184025377513594,
+          "e2_compound": -0.006669271569502299,
+          "log_e2_minus_e1": 0.011882360370408036
+        },
+        {
+          "e2_defense_spell_begin": "2024-01-08",
+          "e2_defense_spell_end": "2024-02-28",
+          "return_dates_start": "2024-02-28",
+          "return_dates_end": "2024-02-28",
+          "n_return_days": 1,
+          "e1_compound": -0.0825727925344963,
+          "e2_compound": -0.0317222272540766,
+          "log_e2_minus_e1": 0.05394576255976233
+        },
+        {
+          "e2_defense_spell_begin": "2024-05-28",
+          "e2_defense_spell_end": "2024-08-05",
+          "return_dates_start": "2024-08-05",
+          "return_dates_end": "2024-08-05",
+          "n_return_days": 1,
+          "e1_compound": -0.0038965934528101998,
+          "e2_compound": -0.0016081796188776002,
+          "log_e2_minus_e1": 0.0022947308243489745
+        },
+        {
+          "e2_defense_spell_begin": "2024-08-13",
+          "e2_defense_spell_end": "2024-09-27",
+          "return_dates_start": "2024-09-25",
+          "return_dates_end": "2024-09-27",
+          "n_return_days": 3,
+          "e1_compound": 0.11616382249054942,
+          "e2_compound": 0.04357128399733969,
+          "log_e2_minus_e1": -0.06724888992271302
+        },
+        {
+          "e2_defense_spell_begin": "2025-01-03",
+          "e2_defense_spell_end": "2025-02-06",
+          "return_dates_start": "2025-01-24",
+          "return_dates_end": "2025-02-06",
+          "n_return_days": 4,
+          "e1_compound": 0.04159748336842587,
+          "e2_compound": 0.015606619441417927,
+          "log_e2_minus_e1": -0.025269487756865307
+        },
+        {
+          "e2_defense_spell_begin": "2025-04-09",
+          "e2_defense_spell_end": "2025-05-07",
+          "return_dates_start": "2025-04-29",
+          "return_dates_end": "2025-05-07",
+          "n_return_days": 4,
+          "e1_compound": 0.021176805394990703,
+          "e2_compound": 0.006704588044811569,
+          "log_e2_minus_e1": -0.014273480787339374
+        }
+      ]
+    },
+    "e2_only_spell": {
+      "n_segments": 4,
+      "n_return_days": 14,
+      "e1_compound": 0.06887640682564057,
+      "e2_compound": 0.027943028642350886,
+      "log_e2_minus_e1": -0.03904826377862037,
+      "segments": [
+        {
+          "e2_defense_spell_begin": "2020-11-30",
+          "e2_defense_spell_end": "2020-12-04",
+          "return_dates_start": "2020-11-30",
+          "return_dates_end": "2020-12-04",
+          "n_return_days": 5,
+          "e1_compound": 0.03964436262949324,
+          "e2_compound": 0.014069463504908822,
+          "log_e2_minus_e1": -0.02490728839648371
+        },
+        {
+          "e2_defense_spell_begin": "2022-02-28",
+          "e2_defense_spell_end": "2022-03-02",
+          "return_dates_start": "2022-02-28",
+          "return_dates_end": "2022-03-02",
+          "n_return_days": 3,
+          "e1_compound": 0.0451792529460338,
+          "e2_compound": 0.01880787603082754,
+          "log_e2_minus_e1": -0.025555209839095667
+        },
+        {
+          "e2_defense_spell_begin": "2024-08-07",
+          "e2_defense_spell_end": "2024-08-09",
+          "return_dates_start": "2024-08-07",
+          "return_dates_end": "2024-08-09",
+          "n_return_days": 3,
+          "e1_compound": -0.016206898085428724,
+          "e2_compound": -0.006256814920677499,
+          "log_e2_minus_e1": 0.01006319550111214
+        },
+        {
+          "e2_defense_spell_begin": "2026-04-30",
+          "e2_defense_spell_end": "2026-05-07",
+          "return_dates_start": "2026-04-30",
+          "return_dates_end": "2026-05-07",
+          "n_return_days": 3,
+          "e1_compound": -0.00011941716993072299,
+          "e2_compound": 0.0012323734039109678,
+          "log_e2_minus_e1": 0.0013510389558468706
+        }
+      ]
+    },
+    "between_e1_spells": {
+      "n_segments": 1,
+      "n_return_days": 1,
+      "e1_compound": -0.0340104492090263,
+      "e2_compound": -0.012416606528239033,
+      "log_e2_minus_e1": 0.022107925127536926,
+      "segments": [
+        {
+          "e2_defense_spell_begin": "2020-12-11",
+          "e2_defense_spell_end": "2021-02-24",
+          "return_dates_start": "2021-01-25",
+          "return_dates_end": "2021-01-25",
+          "n_return_days": 1,
+          "e1_compound": -0.0340104492090263,
+          "e2_compound": -0.012416606528239033,
+          "log_e2_minus_e1": 0.022107925127536926
+        }
+      ]
+    }
+  }
+}

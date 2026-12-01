@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "status": "passed",
+  "previous_auditor_sha256": "66f5929d3f1e633b3ad535b2900b9b2b5ba6a8f482292f306289a1f20bda817d",
+  "filtered_prediction_sha256": "ecece7c17fe323b4124dda42b5ce2633fb5f07298825141ed67cb0e1c331ff0d",
+  "start": "2020-08-03",
+  "end": "2026-07-31",
+  "signal_validation": {
+    "market_signal_sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+    "all_source_dates": 1533,
+    "first": "2020-08-03",
+    "last": "2026-11-27",
+    "valid_all_dates": true,
+    "historical_e2_accounts": {
+      "v2-full": {
+        "trade_sessions": 1532,
+        "max_cap_error": 0.0
+      },
+      "v5-overlap": {
+        "trade_sessions": 1454,
+        "max_cap_error": 0.0
+      }
+    },
+    "original_e1_slots_days": 1532,
+    "last_original_e1_slots_account": "2026-11-26",
+    "max_signal_date_target_error": 0.0,
+    "max_trade_date_e1_target_error": 0.0,
+    "e1_reference_signal": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/decisions.csv.gz",
+    "e1_reference_account": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/order-overlay.csv"
+  },
+  "prior_off_e2_account_evidence_hashes_reverified": true,
+  "first_distinct_close_cap": "2020-10-23",
+  "preceding_identical_nav_sessions": 53,
+  "stock_exposure_transitions": {
+    "to_defensive": {
+      "sessions": 32,
+      "moved_in_target_direction": 32,
+      "mean_prior": 0.9814649014641874,
+      "mean_after": 0.37963114639485684,
+      "median_change": -0.6106583689732523
+    },
+    "to_normal": {
+      "sessions": 31,
+      "moved_in_target_direction": 31,
+      "mean_prior": 0.36948721503205484,
+      "mean_after": 0.9818733571474595,
+      "median_change": 0.6160959514835975
+    },
+    "average_end_of_day_stock_weight": {
+      "normal": {
+        "n": 948,
+        "off": 0.9785317855280794,
+        "on": 0.9785442006687628
+      },
+      "defensive": {
+        "n": 506,
+        "off": 0.9799379940539381,
+        "on": 0.37014730306304394
+      }
+    }
+  },
+  "new_e1_account": {
+    "folder": "e1",
+    "sessions": 1454,
+    "requested_orders_recorded": 9304,
+    "executed_orders": 9241,
+    "positive_position_observations": 14405,
+    "fees_yuan": 451009.6043886689,
+    "price_snapshot": {
+      "fills": {
+        "observations": 9241,
+        "max_abs_close_error": 2.842170943040401e-14,
+        "carried_closes": 0
+      },
+      "positions": {
+        "observations": 14405,
+        "max_abs_close_error": 5.684341886080802e-14,
+        "carried_closes": 52
+      }
+    },
+    "cohorts": {
+      "ranking_signal_lag_sessions": 1,
+      "horizon": 5,
+      "topk": 3,
+      "order_count_by_role": {
+        "maturity": 4382,
+        "new_layer": 4343,
+        "topup": 305,
+        "trim": 274
+      },
+      "three_filled_new_names_sessions": 1442,
+      "fewer_than_three_fill_sessions": 11,
+      "max_quantity_error_vs_independently_replayed_five_vintages": 5.820766091346741e-11
+    },
+    "max_absolute_reconciliation_errors": {
+      "fill_notional": 8.731149137020111e-11,
+      "order_fees": 4.263256414560601e-14,
+      "per_stock_share_balance": 4.3655745685100555e-11,
+      "cash_balance": 5.587935447692871e-09,
+      "trade_costs": 4.0165559767046943e-10,
+      "turnover": 2.9010698199272156e-07,
+      "stock_value": 1.3969838619232178e-09,
+      "net_asset_value": 9.313225746154785e-10,
+      "daily_net_return": 4.34114549863196e-16,
+      "position_weights": 1.3877787807814457e-16,
+      "execution_close_cap": 0.0,
+      "official_n_days": 0.0,
+      "official_annualized_return": 1.0436096431476471e-14,
+      "official_cumulative_return": 1.758593271006248e-13,
+      "official_sharpe_ratio": 4.1744385725905886e-14,
+      "official_annualized_volatility": 5.273559366969494e-16,
+      "official_max_drawdown": 1.4432899320127035e-15,
+      "official_alpha": 8.548717289613705e-15,
+      "official_beta": 2.220446049250313e-16,
+      "official_calmar_ratio": 6.905587213168474e-14,
+      "official_annualized_one_way_turnover": 0.0
+    },
+    "metrics": {
+      "n_days": 1454,
+      "annualized_return": 0.24985787588160902,
+      "cumulative_return": 2.658823258879719,
+      "sharpe_ratio": 1.2126218845443677,
+      "annualized_volatility": 0.2005590243956788,
+      "max_drawdown": -0.18004203978842004,
+      "alpha": 0.17713859616911787,
+      "beta": 0.6187795322990159,
+      "calmar_ratio": 1.3877751894792707,
+      "annualized_one_way_turnover": 40.88250133077093
+    }
+  },
+  "end_of_day_target_counts": {
+    "e1": {
+      "normal": 948,
+      "defensive": 506
+    },
+    "e2": {
+      "normal": 871,
+      "defensive": 583
+    }
+  },
+  "legacy_diagnostics_reused": "Independent v5 audit_pair.audit_account with overlay mode and e1-rebuilt targets; accounting, prices, per-signal Top3 tradable membership, five maturity vintages, cap lag and role-specific fills validated."
+}

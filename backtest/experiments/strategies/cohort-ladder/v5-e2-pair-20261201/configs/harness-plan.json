@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "campaign_id": "v5-ladder-e2-20261201",
+  "direction": "cohort-ladder",
+  "anchor_exp_id": "cohort-ladder/v5-e2-pair-20261201",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201",
+  "idea": "在冻结v5五种子Top3×H5真阶梯上检验e2趋势＋广度仓控的净增益；一对预定账户。",
+  "selection_rule": "运行off与on各一次并报告所有结果，同时考察收益和风险。成对验证后停止，无选型和晋升。",
+  "data_version": "2026-11-03",
+  "track": "all_a_strategy",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "allowed_changes": [
+    "唯一科学变量为e2动态目标仓位的开关；冻结实现与输入后同配技术重试。"
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 2,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 3,
+    "max_no_new_evidence_rounds": 1,
+    "concurrency": 1
+  },
+  "inputs": [
+    "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+    "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+    "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/ladder-signal.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/baseline-selections.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+    "backtest/result/20261103_h20_causal_inputs/evaluation-provider/calendars/day.txt",
+    "backtest/result/20261103_h20_causal_inputs/st_daily.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "qlib/contrib/strategy/cohort_ladder.py",
+    "qlib/contrib/strategy/signal_strategy.py",
+    "qlib/contrib/strategy/market_exposure.py",
+    "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "backtest/scripts/evaluate/universe_filter.py",
+    "backtest/scripts/evaluate/run_pred_backtest.py",
+    "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s42.pkl",
+    "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s42-a1.json",
+    "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s1000.pkl",
+    "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s1000-a1.json",
+    "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s2000.pkl",
+    "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s2000-a1.json",
+    "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s3000.pkl",
+    "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s3000-a1.json",
+    "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s4000.pkl",
+    "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s4000-a1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-compatibility.json"
+  ],
+  "supplementary_execution": {
+    "native_scope": "all_a_strategy may initialize on current s6; native per-variant result requires the selected execution baseline model_ref (v2).",
+    "actual_model_ref": "training-target/h20-quantile10-p50-v5",
+    "native_strategy_baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+    "source": "backtest/scripts/maintenance/experiment_harness.py:687",
+    "precedent": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/harness-compatibility.json",
+    "native_roles": [
+      "contract",
+      "policy and baseline/input identity",
+      "elapsed wall budget",
+      "notes",
+      "stop/cleanup/close"
+    ],
+    "supplementary_roles": [
+      "two stable arms and attempt IDs",
+      "serial job starts and terminal evidence",
+      "same configuration retries",
+      "linked official registration and detail/hub reports"
+    ],
+    "ledger": "docs/execution-state.json",
+    "max_account_jobs": 4,
+    "max_per_arm": 2,
+    "new_fits": 0,
+    "stop": "pair complete; no selection"
+  },
+  "temp_directory": "/tmp/qlib-v5-ladder-e2-20261201",
+  "prelaunch_requirements": [
+    "prepare and validate one filtered score vector shared by both arms",
+    "archive runner and strategy sources with fingerprints",
+    "native check, then record a bounded supplementary start before each real account",
+    "before on, verify off terminal and candidate input identity"
+  ]
+}

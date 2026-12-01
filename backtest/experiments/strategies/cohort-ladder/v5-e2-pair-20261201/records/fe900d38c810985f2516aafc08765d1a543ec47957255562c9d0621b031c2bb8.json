@@ -1,0 +1,68 @@
+{
+  "exp_id": "cohort-ladder/v5-e2-pair-20261201",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-01",
+  "state": "completed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 Top3×H5 · 固定满仓、e1 与 e2",
+  "arm": "v5-top3h5-e1",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "model_baseline_version": "v5",
+  "hypothesis": "检验 v5 真阶梯在历史 e1 广度阈值下的收益、波动与回撤，并与 e2、固定满仓比较。",
+  "eval_protocol": "v5 五种子合成 | Top3×H5 真阶梯，恒定100%、e1及e2各规则 | 100万同窗历史账户、共同撮合费用、每日ST及可交易性过滤 | 2020-08-03~2026-07-31",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "paired_control": {
+    "arm_id": "off",
+    "model_ref": "training-target/h20-quantile10-p50-v5",
+    "metrics": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json"
+  },
+  "policy_ref": "baseline/market-exposure-tb382",
+  "eval_output": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/reports/detail.html",
+  "metrics_source": "ensemble",
+  "metrics": {
+    "n_days": 1454,
+    "annualized_return": 0.24985787588159858,
+    "annualized_return_arith": 0.2432022621250601,
+    "sharpe_ratio": 1.212621884544326,
+    "alpha": 0.17713859616910932,
+    "beta": 0.6187795322990162,
+    "calmar_ratio": 1.3877751894792016,
+    "annualized_volatility": 0.20055902439567933,
+    "max_drawdown": -0.18004203978842148,
+    "annualized_one_way_turnover": 40.88250133077093,
+    "cumulative_return": 2.658823258879543,
+    "benchmark_annualized_return": 0.08255076926224958,
+    "benchmark_annualized_return_arith": 0.1067644653831673,
+    "benchmark_cumulative_return": 0.5861752007260437
+  },
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/configs/harness-plan.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json"
+  ],
+  "data_version": "2026-11-03",
+  "evaluation_mode": "historical_selection_window",
+  "conclusion": "v5 真阶梯的固定满仓、e1、e2 扣费 CAGR 分别为 30.70%、24.99%、23.01%，最大回撤分别为 -34.60%、-18.00%、-16.99%。e1 相对 e2 的 CAGR 差为 +1.98 个百分点，年化波动差为 +0.98 个百分点。",
+  "note": "模型早停和仓控规则比较均使用过这段历史数据。指标仅描述这段历史表现。e1 与 e2 的信号质量按次日中证全指涨跌统计，账户收益由 v5 实际持股、仓位与费用共同决定。",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/execution-state.json",
+  "attempt_ids": [
+    "e1-a1"
+  ],
+  "independent_validation": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/e1-validation.json",
+  "changed_axes": [
+    "仓位控制"
+  ],
+  "cumulative_account_jobs": 3,
+  "comparison_policy_ref": "baseline/market-exposure-e2",
+  "parent_event_sha256": "4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699"
+}

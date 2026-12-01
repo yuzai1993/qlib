@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "campaign_id": "exposure-net-timing-20261202",
+  "direction": "market-exposure",
+  "anchor_exp_id": "topk-dropout/exposure-net-timing-20261202",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202",
+  "baseline_ref": "baseline/market-exposure-e2",
+  "idea": "固定 e1、e2 仓位规则在同平均仓位资本暴露下，能否产生正的扣费净择时收益、减轻共同尾日的净损失？",
+  "selection_rule": "分布内两种固定规则绝对与相对结果，一次性描述；不调参、不选优、不晋升。",
+  "data_version": "2026-11-26",
+  "track": "all_a_exposure",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "seed_scope": "继承仓位轨道登记协议标签；指数收益账户为确定性台账，零预测与训练。",
+  "allowed_changes": [
+    "固定预先登记的 e1/e2 规则，对照各自同窗平均仓位恒配；两窗口重复同一评估。"
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 1,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 2,
+    "max_no_new_evidence_rounds": 1,
+    "concurrency": 1
+  },
+  "inputs": [
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/baseline-identities.json",
+    "tests/live_trading/fixtures/market_exposure/SOURCES.json",
+    "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+    "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/metrics/detection-comparison.json",
+    "qlib/contrib/strategy/market_exposure.py",
+    "backtest/scripts/evaluate/exposure_decline_metrics.py",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml"
+  ],
+  "account_budget": {
+    "planned": 8,
+    "max": 16,
+    "paired_attempts": 2,
+    "model_fits": 0,
+    "max_per_book": 2,
+    "rule_parameter_trials": 0
+  },
+  "stop": "完成一套预先指定的8本账户、独立校验和报告后停止。仅在技术失败时按同配重试一次。",
+  "temporary_directory": "/tmp/qlib-e-net-timing-20261202"
+}

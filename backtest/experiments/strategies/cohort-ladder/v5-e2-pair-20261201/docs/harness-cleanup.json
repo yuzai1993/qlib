@@ -1,0 +1,33 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "scope": "仅本实验拥有的产物与临时目录。两次离线直接 Qlib 账户运行，零训练，未创建 MLflow 或 result 会话。",
+  "global_retention": "全库 dry-run 仍报告既有 s6 元数据问题，记录于 scoped-retention-check.json，未执行全库删除。",
+  "verified_absent": "/tmp/qlib-v5-ladder-e2-20261201",
+  "ownership": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/temporary-ownership.json",
+    "sha256": "ae262a3e6b5690242920469a5e49a5ce1fc8fb5a8f90c36520db4f0d3e3985fa",
+    "bytes": 2102
+  },
+  "global_dry_run": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/result-cleanup.json",
+    "sha256": "da6e4537e580ab9dd7070bd1efcff31656983a4652d16d19582e7664177d7f58",
+    "bytes": 54848
+  },
+  "task_scope": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/scoped-retention-check.json",
+    "sha256": "6c4c6319941c2d12049441d77b24d462dc00f84487e0450becfc4f2c6446bea5",
+    "bytes": 1000
+  },
+  "study_validation": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/pair-validation.json",
+    "sha256": "ffaf3f8fdb21179d9e1819dcda1bbfade1ddfa2a6ed68fa072192b1f3b9a24a3",
+    "bytes": 6258
+  },
+  "registered_and_reported": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/registration-report-verification.json",
+    "sha256": "cc32f7870e6b574338605680afe0ad0e19b88e27dd4ce0aaffe8e7aced01c7ba",
+    "bytes": 2072
+  }
+}

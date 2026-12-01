@@ -1,0 +1,45 @@
+{
+  "status": "passed",
+  "detail": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/reports/detail.html",
+    "sha256": "b97109fe5852016c1b0eb94e17ed50a623e9cc729c6e4aba1e388910677d18c0",
+    "bytes": 60512
+  },
+  "registry_event": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/fe900d38c810985f2516aafc08765d1a543ec47957255562c9d0621b031c2bb8.json",
+    "sha256": "fe900d38c810985f2516aafc08765d1a543ec47957255562c9d0621b031c2bb8",
+    "bytes": 3520
+  },
+  "previous_event": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699.json",
+    "sha256": "4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699",
+    "size": 3213
+  },
+  "previous_detail_unchanged": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+    "sha256": "19d39fcbb5914844edfda19c5ed2f03ab3d6127bc616e30dbbf7a78e52eee099",
+    "size": 47590
+  },
+  "hub": {
+    "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+    "sha256": "3103b44c4ee3975665e7f17173f4b89125023637070663c0f8bd1cfc9c93a280",
+    "bytes": 23203
+  },
+  "links": [
+    "../../../../../../reports/phase_m_v1_bt_report.html",
+    "../../../reports/detail.html",
+    "../configs/harness-plan.json",
+    "../metrics/evaluation.json",
+    "../metrics/detection-comparison.json",
+    "../metrics/e1-e2-attribution.json",
+    "../docs/e1-validation.json",
+    "../docs/execution-state.json",
+    "../../../data/accounts/off/report_normal.csv",
+    "../data/accounts/e1/report_normal.csv",
+    "../../../data/accounts/on/report_normal.csv"
+  ],
+  "hub_link": "../strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/reports/detail.html",
+  "platform_entries": 1,
+  "total_registered_events_for_parent": 2,
+  "parent_harness_status": "closed"
+}

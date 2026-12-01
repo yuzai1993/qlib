@@ -1,0 +1,124 @@
+{
+  "parent_id": "topk-dropout/exposure-net-timing-20261202",
+  "supplement_id": "tail-prf",
+  "research_question": "只把原有窗口内最差5%指数收益日视为正类时，e1/e2 的防守预警的精确率、召回率和 F1 是多少？",
+  "windows": {
+    "primary": [
+      "2020-08-03",
+      "2026-07-31"
+    ],
+    "official_full": [
+      "2020-08-03",
+      "2026-11-26"
+    ]
+  },
+  "observations": "使用冻结 proxy 账本已有的完整交易区间，按收益结束日 t 对齐。所有完整交易区间进入混淆矩阵。",
+  "labels": "直接复用相应窗内原先冻结的最差 ceil(5%*N) 指数收益日期（同收益按日期排序）。每一窗两规则两时点共享同一组标签，无事后重切。",
+  "positive_prediction": "已登记趋势＋广度规则给出防守状态，e1 广度0.40，e2 广度0.50。",
+  "timing": {
+    "warning": "收益段 (t−1,t] 采用 t−1 收盘刚得到的防守预警，衡量提前一个收盘的分类。",
+    "invested": "同一收益段采用 t−2 收盘得到、t−1 收盘执行的仓位状态，衡量实际暴露是否处于防守。"
+  },
+  "endpoints": [
+    "TP FP TN FN",
+    "precision = TP/(TP+FP)",
+    "recall = TP/(TP+FN)",
+    "F1 = 2TP/(2TP+FP+FN)",
+    "同窗同时点 e2 相对 e1 新增防守日、额外命中及误报",
+    "常防守对照，精确率=尾日频率、召回=1、F1=2p/(1+p)"
+  ],
+  "inference": "描述历史尾日标签的命中与覆盖，不据此选型或改变标准下跌标签。",
+  "budget": {
+    "new_parameter_candidates": 0,
+    "new_accounts": 0,
+    "new_fits": 0,
+    "fixed_policy_timing_window_cells": 8,
+    "max_descriptive_batches": 1
+  },
+  "evidence": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-state.json",
+      "sha256": "a2b108f2156bf93d7faac81afc9850956bf27ab0fecef56a447cf2bcdbd99c95",
+      "bytes": 16818
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/execution-jobs.json",
+      "sha256": "cb5369b035875f7f7fe85e438d291c7de3b7e0b7aa19121ace61c73cca8966ae",
+      "bytes": 7399
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json",
+      "sha256": "357581a9110c19ecf5de6cb13246a2d91e8ec4d7b2e0b301b3ea4836052c894a",
+      "bytes": 41406
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+      "sha256": "78a2142120d5eab7edaa674008415a3f0854477e309f662d9a2845aa2f14204c",
+      "bytes": 7163
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/timing.json",
+      "sha256": "652104833e7b21d1c172b424f3978582c6f53864490cf7514a400215b4ba166d",
+      "bytes": 147001
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/data/daily.csv.gz",
+      "sha256": "ebfd5869c5f03b15d2aebc683fca90e01f53a4832b42c32ff302bb3b642c86c2",
+      "bytes": 1165459
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+      "sha256": "c0d4c0887a7fc53082fef3c87ea0ae544e10c1379e9fcc63fc7507c040382d71",
+      "bytes": 2484
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314.json",
+      "sha256": "e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314",
+      "bytes": 3400
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+      "sha256": "7d42fc53c5b3b99d80667e2620b5283063bad77f53a15dfde5c7da1d9cf274f4",
+      "bytes": 21897
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "bytes": 111623
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "sha256": "0624e4699eb83f04f7ac98b822e06292ce92ffd2ab3f02d60b96a6946d25f1f3",
+      "bytes": 32017
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "bytes": 8092
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "bytes": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+      "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+      "bytes": 3296
+    }
+  ],
+  "native_coverage": {
+    "parent_status": "closed",
+    "revision": 9,
+    "check_exit": 2,
+    "check_output": "harness: campaign is closed; new launches refused",
+    "native_parent_reopened": false,
+    "protocol": "docs/research/experiment_harness.md：关闭后有限补充账本。"
+  },
+  "prior_costs": {
+    "books": 8,
+    "model_fits": 0,
+    "paired_attempts": 1,
+    "previous_historical_window_exposure": true
+  }
+}

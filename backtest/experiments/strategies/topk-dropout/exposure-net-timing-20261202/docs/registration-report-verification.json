@@ -1,0 +1,31 @@
+{
+  "status": "passed",
+  "official_event": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314.json",
+    "sha256": "e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314",
+    "size": 3400
+  },
+  "detail": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+    "sha256": "7d42fc53c5b3b99d80667e2620b5283063bad77f53a15dfde5c7da1d9cf274f4",
+    "size": 21897
+  },
+  "hub": {
+    "path": "backtest/experiments/reports/market_exposure_report.html",
+    "sha256": "29afff1213c65c2f6018fbd2d2c1cd722f0dbe5673969904580500572ec5f35a",
+    "size": 6023
+  },
+  "idempotent_hub": true,
+  "hub_href": "../strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+  "detail_href_count": 6,
+  "platform_entry_count": 1,
+  "decline_detection_source": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+  "independent_reconciliation": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json",
+    "sha256": "357581a9110c19ecf5de6cb13246a2d91e8ec4d7b2e0b301b3ea4836052c894a",
+    "size": 41406
+  },
+  "unique_accounts": 8,
+  "scored_account_rows": 11928,
+  "added_fits": 0
+}

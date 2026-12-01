@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "contrast": "(e2 dynamic minus matched e2 constant) minus (e1 dynamic minus matched e1 constant)",
+  "units": "bp per realized date or per common tail date",
+  "sampling": "Independent reproducible runs per window, using the same declared initial random seed. Original dates and tail membership paired across all four accounts.",
+  "config": "../configs/uncertainty.json",
+  "windows": {
+    "primary": {
+      "mean_net_timing": {
+        "point_bp": -0.07373405704873026,
+        "lower_bp": -1.2233618742808172,
+        "upper_bp": 0.9521171424043389,
+        "finite_replications": 4000
+      },
+      "tail_loss_improvement": {
+        "point_bp": -0.26771170789169474,
+        "lower_bp": -8.82203335627645,
+        "upper_bp": 9.888617059269693,
+        "finite_replications": 4000
+      }
+    },
+    "official_full": {
+      "mean_net_timing": {
+        "point_bp": -0.2644330430520263,
+        "lower_bp": -1.4534584753303337,
+        "upper_bp": 0.7678424748707471,
+        "finite_replications": 4000
+      },
+      "tail_loss_improvement": {
+        "point_bp": -1.055891818380511,
+        "lower_bp": -9.205527434291337,
+        "upper_bp": 9.196112767996965,
+        "finite_replications": 4000
+      }
+    }
+  }
+}

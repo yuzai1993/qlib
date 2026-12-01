@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "measurement": "on minus off cumulative net log return; state uses prior execution close, while EOD trading costs stay on execution date",
+  "exposure_decomposition": "Descriptive exact bridge per day. First compare control stock basket at its actual prior equity weight with the same relative stock weights scaled to the treatment prior equity weight; second compare with actual treatment gross return; finally reconcile net fee effects.",
+  "total": {
+    "n": 1454,
+    "off_compound": 3.7443714977988622,
+    "on_compound": 2.334575808762812,
+    "on_minus_off_log": -0.35261349010545684,
+    "gross_on_minus_off_log": -0.40266685148500436,
+    "actual_stock_exposure_effect_log": -0.3861331855853251,
+    "relative_stock_weights_and_path_effect_log": -0.016533665899679296,
+    "cost_effect_on_minus_off_log": 0.05005336137954765
+  },
+  "by_inherited_exposure": {
+    "initial_cash": {
+      "n": 1,
+      "off_compound": 0.0,
+      "on_compound": 0.0,
+      "on_minus_off_log": 0.0,
+      "gross_on_minus_off_log": 0.0,
+      "actual_stock_exposure_effect_log": 0.0,
+      "relative_stock_weights_and_path_effect_log": 0.0,
+      "cost_effect_on_minus_off_log": 0.0
+    },
+    "normal": {
+      "n": 871,
+      "off_compound": 1.6734170196993476,
+      "on_compound": 1.5934038166215791,
+      "on_minus_off_log": -0.03038620904857655,
+      "gross_on_minus_off_log": -0.019880340013226375,
+      "actual_stock_exposure_effect_log": 0.002086301419606468,
+      "relative_stock_weights_and_path_effect_log": -0.021966641432832845,
+      "cost_effect_on_minus_off_log": -0.01050586903535017
+    },
+    "defensive": {
+      "n": 582,
+      "off_compound": 0.7746470015113518,
+      "on_compound": 0.2857912012741446,
+      "on_minus_off_log": -0.32222728105688014,
+      "gross_on_minus_off_log": -0.382786511471778,
+      "actual_stock_exposure_effect_log": -0.3882194870049316,
+      "relative_stock_weights_and_path_effect_log": 0.005432975533153545,
+      "cost_effect_on_minus_off_log": 0.060559230414897816
+    }
+  },
+  "by_calendar_year": {
+    "2020": {
+      "n": 103,
+      "off_compound": 0.1142659904777647,
+      "on_compound": -0.03786454668981609,
+      "on_minus_off_log": -0.1467959180019059,
+      "gross_on_minus_off_log": -0.150729970921582,
+      "actual_stock_exposure_effect_log": -0.138183106959835,
+      "relative_stock_weights_and_path_effect_log": -0.012546863961746986,
+      "cost_effect_on_minus_off_log": 0.003934052919676103
+    },
+    "2021": {
+      "n": 243,
+      "off_compound": 0.5006439473300593,
+      "on_compound": 0.45578834146966735,
+      "on_minus_off_log": -0.030346744868550594,
+      "gross_on_minus_off_log": -0.03650907817441104,
+      "actual_stock_exposure_effect_log": -0.03572199085537639,
+      "relative_stock_weights_and_path_effect_log": -0.0007870873190346617,
+      "cost_effect_on_minus_off_log": 0.006162333305860422
+    },
+    "2022": {
+      "n": 242,
+      "off_compound": 0.18401879932898854,
+      "on_compound": 0.21904084066346632,
+      "on_minus_off_log": 0.029149939205975958,
+      "gross_on_minus_off_log": 0.020074412893203282,
+      "actual_stock_exposure_effect_log": 0.018792596038645706,
+      "relative_stock_weights_and_path_effect_log": 0.0012818168545576313,
+      "cost_effect_on_minus_off_log": 0.00907552631277268
+    },
+    "2023": {
+      "n": 242,
+      "off_compound": 0.2506029225527443,
+      "on_compound": 0.09736824819058298,
+      "on_minus_off_log": -0.13071096151461487,
+      "gross_on_minus_off_log": -0.13937530621644406,
+      "actual_stock_exposure_effect_log": -0.1425103432608068,
+      "relative_stock_weights_and_path_effect_log": 0.0031350370443627186,
+      "cost_effect_on_minus_off_log": 0.00866434470182919
+    },
+    "2024": {
+      "n": 242,
+      "off_compound": 0.23914168156201293,
+      "on_compound": 0.25109647802700014,
+      "on_minus_off_log": 0.00960140158358734,
+      "gross_on_minus_off_log": -0.002540093917961367,
+      "actual_stock_exposure_effect_log": -0.00034508247728380625,
+      "relative_stock_weights_and_path_effect_log": -0.0021950114406775957,
+      "cost_effect_on_minus_off_log": 0.012141495501548714
+    },
+    "2025": {
+      "n": 243,
+      "off_compound": 0.45922766076380495,
+      "on_compound": 0.2801372213197452,
+      "on_minus_off_log": -0.1309400199321893,
+      "gross_on_minus_off_log": -0.1349655584231589,
+      "actual_stock_exposure_effect_log": -0.1285661923094797,
+      "relative_stock_weights_and_path_effect_log": -0.006399366113679226,
+      "cost_effect_on_minus_off_log": 0.004025538490969595
+    },
+    "2026": {
+      "n": 139,
+      "off_compound": 0.059717473994477126,
+      "on_compound": 0.11118959876581531,
+      "on_minus_off_log": 0.04742881342224062,
+      "gross_on_minus_off_log": 0.04137874327534967,
+      "actual_stock_exposure_effect_log": 0.04040093423881082,
+      "relative_stock_weights_and_path_effect_log": 0.000977809036538826,
+      "cost_effect_on_minus_off_log": 0.006050070146890945
+    }
+  }
+}

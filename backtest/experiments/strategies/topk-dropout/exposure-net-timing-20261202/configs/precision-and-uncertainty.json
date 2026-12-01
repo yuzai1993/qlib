@@ -1,0 +1,30 @@
+{
+  "signed_before_first_evaluation": true,
+  "order_numerics": {
+    "currency": "CNY",
+    "unrounded_drift_tolerance": 1e-07,
+    "post_fee_trade_value_minimum": 5.0,
+    "handling": "未计费目标差绝对值不超过 1e-7 元直接跳过。否则按买卖方向求扣费后权重；无正解或交易额不超过 5 元跳过且不收费。正常非零调仓按买卖费率、最低5元。"
+  },
+  "auxiliary_uncertainty": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/uncertainty.json",
+    "sha256": "63ab9da7ce69c63839a4a0547939385b73edd218d9b5fed508a92adfd45a4c9c"
+  },
+  "inputs": [
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/decisions_defense382.csv",
+      "sha256": "3ff11169ffe4da506713c2eb5324dab709a04f987e0eacf81cfb50f18a6be792",
+      "bytes": 41497
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/target-caps.csv",
+      "sha256": "ffd36d32636381b1652e9d9a2168872296aaaada93b75f2f5a20fb75d55fc8cd",
+      "bytes": 29824
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/uncertainty.json",
+      "sha256": "63ab9da7ce69c63839a4a0547939385b73edd218d9b5fed508a92adfd45a4c9c",
+      "bytes": 908
+    }
+  ]
+}

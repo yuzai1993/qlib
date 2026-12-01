@@ -1,0 +1,23 @@
+{
+  "command": "cleanup_experiment_artifacts.py --result-retention platform --only-result (dry-run)",
+  "archive": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/result-cleanup.json",
+    "sha256": "da6e4537e580ab9dd7070bd1efcff31656983a4652d16d19582e7664177d7f58",
+    "size": 54848
+  },
+  "dry_run_without_this_study_errors": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "current_errors": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "repository_wide_apply": "blocked by pre-existing baseline metadata; no global deletion performed",
+  "task_scope": "no new result/ or mlruns/ paths, both accounts wrote to the formal experiment archive only",
+  "artifact_root_mtime_utc_s": {
+    "backtest/result": 1795710380.6843305,
+    "mlruns": 1795016617.977523
+  },
+  "campaign_start": 1796138455.351251
+}

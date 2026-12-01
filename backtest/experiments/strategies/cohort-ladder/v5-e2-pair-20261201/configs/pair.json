@@ -1,0 +1,38 @@
+{
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "prediction": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+  "provider": "backtest/result/20261103_h20_causal_inputs/evaluation-provider",
+  "data_version": "2026-11-03",
+  "market_signals": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+  "market_signals_as_of": "2026-11-26",
+  "window": [
+    "2020-08-03",
+    "2026-07-31"
+  ],
+  "account": 1000000,
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "execution": "收盘成交，100股一手，市场涨跌停；到期后卖出，每日新建Top3等权梯队，持5日。两臂共享同一份过滤后信号、基准、行情与撮合条件。",
+  "risk_degree": 1,
+  "open_cost": 0.00021,
+  "close_cost": 0.00071,
+  "min_cost": 5,
+  "off": {
+    "exposure": 1,
+    "implementation": "原 CohortLadderStrategy"
+  },
+  "on": {
+    "normal_exposure": 1.0,
+    "defensive_exposure": 0.382,
+    "recovery_closes": 3,
+    "breadth_threshold": 0.5,
+    "rule": "依据前收盘可得的 E2 目标。切档时在保留到期时间的前提下全体在途梯队等比调整；新梯队依当前仓位预算。"
+  },
+  "reporting": "同一模型配对；全期 CAGR、夏普、最大回撤、波动、alpha/beta、换手、实际仓位与分年。同风险配置的off为主要对照，历史 risk=.9 和 s6 仅作历史身份参考。",
+  "evaluation_mode": "historical_selection_window"
+}

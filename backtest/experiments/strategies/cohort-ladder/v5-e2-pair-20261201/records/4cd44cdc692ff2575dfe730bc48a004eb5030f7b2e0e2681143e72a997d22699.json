@@ -1,0 +1,66 @@
+{
+  "exp_id": "cohort-ladder/v5-e2-pair-20261201",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-01",
+  "state": "completed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 Top3×H5 · e2 仓控开关",
+  "arm": "v5-top3h5-e2-on",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "model_baseline_version": "v5",
+  "hypothesis": "同一v5真阶梯账户采用e2动态仓位是否改善历史扣费收益和风险。",
+  "eval_protocol": "v5 五种子合成 | CohortLadder Top3×H5、risk_degree=1，100%/38.2% vs 固定100% | 收盘撮合、原阶梯费用 | 冻结全A三过滤与等权基准 | 2020-08-03 至 2026-07-31",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "paired_control": {
+    "arm_id": "off",
+    "model_ref": "training-target/h20-quantile10-p50-v5",
+    "metrics": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json"
+  },
+  "policy_ref": "baseline/market-exposure-e2",
+  "eval_output": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/metrics/evaluation.json",
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+  "metrics_source": "ensemble",
+  "metrics": {
+    "n_days": 1454,
+    "annualized_return": 0.23007424812946953,
+    "annualized_return_arith": 0.22529048100252883,
+    "sharpe_ratio": 1.1810823328037394,
+    "alpha": 0.16282639888434847,
+    "beta": 0.5850643460256514,
+    "calmar_ratio": 1.3542594145857196,
+    "annualized_volatility": 0.19074917534979788,
+    "max_drawdown": -0.16988934738168415,
+    "annualized_one_way_turnover": 39.4540597483661,
+    "cumulative_return": 2.3345758087628043,
+    "benchmark_annualized_return": 0.08255076926225446,
+    "benchmark_annualized_return_arith": 0.1067644653831661,
+    "benchmark_cumulative_return": 0.5861752007260854
+  },
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/harness-plan.json"
+  ],
+  "data_version": "2026-11-03",
+  "evaluation_mode": "historical_selection_window",
+  "conclusion": "同一 v5 真阶梯从固定满仓切换至 e2，扣费 CAGR 由 30.70% 变为 23.01%，差 -7.69 个百分点。夏普由 1.100 变为 1.181，最大回撤由 -34.60% 变为 -16.99%。",
+  "note": "历史选型窗口曾用于该模型早停与仓控规则评估，样本外持续性尚待验证。固定满仓与 e2 两臂共享原阶梯交易费率，历史阶梯 risk_degree=0.90 与当前 s6 具有不同的仓位、模型或费用口径。",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json",
+  "attempt_ids": [
+    "off-a1",
+    "on-a1"
+  ],
+  "independent_validation": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/pair-validation.json",
+  "changed_axes": [
+    "仓位控制"
+  ]
+}

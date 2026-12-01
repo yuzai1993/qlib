@@ -25,6 +25,38 @@ def test_registered_experiments_have_local_records_and_asset_manifests():
         assert metadata["registry_authority"] == "backtest/experiments/registry.jsonl"
 
 
+def test_exposure_summary_links_independent_registered_details(tmp_path, monkeypatch):
+    from backtest.scripts.report import build_market_exposure_report as report
+
+    archive = tmp_path / "backtest/experiments"
+    detail = archive / "strategies/exposure" / 'detail & "rules".html'
+    detail.parent.mkdir(parents=True)
+    detail.write_text("detail", encoding="utf-8")
+    records = [
+        {"id": name, "name": name, "experiment_type": "market_exposure"}
+        for name in ["study <A>", "self", "missing", "outside"]
+    ]
+    declared = [
+        detail.relative_to(tmp_path).as_posix(),
+        "backtest/experiments/reports/market_exposure_report.html",
+        "backtest/experiments/absent.html",
+        "../external.html",
+    ]
+    rows = [{"exp_id": record["id"], "detail_report": rel} for record, rel in zip(records, declared)]
+
+    class Catalog:
+        def snapshot(self):
+            return {"records": records}
+
+    monkeypatch.setattr(report, "ResearchCatalog", lambda _: Catalog())
+    monkeypatch.setattr(report, "_load_registry_rows", lambda _: rows)
+    output = report.write_all(tmp_path)
+    first = output.read_text(encoding="utf-8")
+    assert '<a href="../strategies/exposure/detail%20%26%20%22rules%22.html">study &lt;A&gt;</a>' in first
+    assert first.count("<a ") == 1
+    assert report.write_all(tmp_path).read_text(encoding="utf-8") == first
+
+
 def test_archived_assets_and_frozen_config_hashes_are_present():
     ids = {row["exp_id"] for row in load_registry(ARCHIVE / "registry.jsonl")}
     directories = {item["exp_id"]: ROOT / item["directory"] for item in scan_experiment_archives(ROOT)["experiments"]}

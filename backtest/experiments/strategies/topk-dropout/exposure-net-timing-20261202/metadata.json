@@ -1,0 +1,90 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "topk-dropout/exposure-net-timing-20261202",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "experiment",
+  "title": "e1 与 e2 · 净择时、尾部保护及尾日预警",
+  "experiment_type": "market_exposure",
+  "archive_path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "phase": "S",
+  "direction": "market-exposure",
+  "activity": "market_exposure",
+  "changed_axes": [
+    "固定预先登记的 e1/e2 规则，对照各自同窗平均仓位恒配；两窗口重复同一评估。"
+  ],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/harness-plan.json",
+      "sha256": "0ae5e07436be620e4654bab4191906e1d7c39fe165d26000be3662c33a833973"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/precision-and-uncertainty.json",
+      "sha256": "04cb94d601f9df5d7836dcae5ab1fb4d0b9cd59639dd82fcd550e31864626040"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/study.json",
+      "sha256": "c0d4c0887a7fc53082fef3c87ea0ae544e10c1379e9fcc63fc7507c040382d71"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/configs/uncertainty.json",
+      "sha256": "63ab9da7ce69c63839a4a0547939385b73edd218d9b5fed508a92adfd45a4c9c"
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/configs/definition.json",
+      "sha256": "eedae50a23364c38e3f11dfb38bda5b492c909c29d8109ab8ee78e2fdf70909a"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/data/daily.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/timing.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/uncertainty.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/metrics/tail-prf.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/baseline-identities.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/execution-jobs.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-state.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/runner-source.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/registration-report-verification.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/retention-check.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/temporary-ownership.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/execution-state.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/reproduction.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/validation.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/registration-report-verification.json",
+    "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/registry-sources.json"
+  ],
+  "analysis": {
+    "conclusion": "共同窗最差 5% 指数收益日共 73 天。e1/e2 的前一收盘预警 F1 为 0.121/0.113，按已实际生效的防守仓位为 0.107/0.107。表中五列仍为原完整窗 e2 次日下跌指标，净择时及尾部保护见原报告。",
+    "limitations": "尾日是各历史窗事后确定的最差 5% 指数收益日期。预警与实际持仓按两个不同收盘时点对齐；两个窗口重叠。",
+    "evidence": [
+      "metrics/evaluation.json",
+      "supplements/tail-prf/metrics/tail-prf.json",
+      "supplements/tail-prf/docs/validation.json"
+    ],
+    "updated_at": "2026-12-02",
+    "review_status": "draft"
+  },
+  "records_directory": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records",
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "78a2142120d5eab7edaa674008415a3f0854477e309f662d9a2845aa2f14204c"
+  }
+}

@@ -1,0 +1,256 @@
+{
+  "schema_version": 1,
+  "label": "worst_5pct_common_realized_index_days",
+  "unit": "one complete close-to-close index return; a continuing defensive state counts once per session",
+  "stages": {
+    "warning": "warning at t-1 close for close[t]/close[t-1]-1",
+    "effective": "decision at t-2 close executed at t-1 close, held through t"
+  },
+  "source_definition": "../configs/definition.json",
+  "windows": {
+    "primary": {
+      "n": 1452,
+      "k": 73,
+      "source_window": [
+        "2020-08-03",
+        "2026-07-31"
+      ],
+      "first_return": "2020-08-05",
+      "last_return": "2026-07-31",
+      "min_tail_drop": 0.01969130710537481,
+      "prevalence": 0.05027548209366391,
+      "always_defensive": {
+        "n": 1452,
+        "tp": 73,
+        "fp": 1379,
+        "tn": 0,
+        "fn": 0,
+        "alarm_days": 1452,
+        "precision": 0.05027548209366391,
+        "recall": 1.0,
+        "f1": 0.09573770491803278,
+        "defensive_rate": 1.0
+      },
+      "stages": {
+        "effective": {
+          "rules": {
+            "e1": {
+              "n": 1452,
+              "tp": 31,
+              "fp": 474,
+              "tn": 905,
+              "fn": 42,
+              "alarm_days": 505,
+              "precision": 0.061386138613861385,
+              "recall": 0.4246575342465753,
+              "f1": 0.10726643598615916,
+              "defensive_rate": 0.3477961432506887
+            },
+            "e2": {
+              "n": 1452,
+              "tp": 35,
+              "fp": 547,
+              "tn": 832,
+              "fn": 38,
+              "alarm_days": 582,
+              "precision": 0.06013745704467354,
+              "recall": 0.4794520547945205,
+              "f1": 0.1068702290076336,
+              "defensive_rate": 0.40082644628099173
+            }
+          },
+          "extra": {
+            "alarm_days": 77,
+            "additional_tp": 4,
+            "additional_fp": 73,
+            "precision": 0.05194805194805195,
+            "hit_dates": [
+              {
+                "return_date": "2022-02-24",
+                "index_return": -0.021061389287658883
+              },
+              {
+                "return_date": "2022-03-08",
+                "index_return": -0.02595951278368802
+              },
+              {
+                "return_date": "2022-10-28",
+                "index_return": -0.029644903771005815
+              },
+              {
+                "return_date": "2024-02-28",
+                "index_return": -0.0295584876867514
+              }
+            ]
+          }
+        },
+        "warning": {
+          "rules": {
+            "e1": {
+              "n": 1452,
+              "tp": 35,
+              "fp": 471,
+              "tn": 908,
+              "fn": 38,
+              "alarm_days": 506,
+              "precision": 0.0691699604743083,
+              "recall": 0.4794520547945205,
+              "f1": 0.12089810017271158,
+              "defensive_rate": 0.3484848484848485
+            },
+            "e2": {
+              "n": 1452,
+              "tp": 37,
+              "fp": 546,
+              "tn": 833,
+              "fn": 36,
+              "alarm_days": 583,
+              "precision": 0.0634648370497427,
+              "recall": 0.5068493150684932,
+              "f1": 0.11280487804878049,
+              "defensive_rate": 0.4015151515151515
+            }
+          },
+          "extra": {
+            "alarm_days": 77,
+            "additional_tp": 2,
+            "additional_fp": 75,
+            "precision": 0.025974025974025976,
+            "hit_dates": [
+              {
+                "return_date": "2022-03-07",
+                "index_return": -0.025932660665347718
+              },
+              {
+                "return_date": "2022-10-28",
+                "index_return": -0.029644903771005815
+              }
+            ]
+          }
+        }
+      }
+    },
+    "official_full": {
+      "n": 1530,
+      "k": 77,
+      "source_window": [
+        "2020-08-03",
+        "2026-11-26"
+      ],
+      "first_return": "2020-08-05",
+      "last_return": "2026-11-26",
+      "min_tail_drop": 0.020027277356429285,
+      "prevalence": 0.05032679738562092,
+      "always_defensive": {
+        "n": 1530,
+        "tp": 77,
+        "fp": 1453,
+        "tn": 0,
+        "fn": 0,
+        "alarm_days": 1530,
+        "precision": 0.05032679738562092,
+        "recall": 1.0,
+        "f1": 0.09583074051026758,
+        "defensive_rate": 1.0
+      },
+      "stages": {
+        "effective": {
+          "rules": {
+            "e1": {
+              "n": 1530,
+              "tp": 37,
+              "fp": 503,
+              "tn": 950,
+              "fn": 40,
+              "alarm_days": 540,
+              "precision": 0.06851851851851852,
+              "recall": 0.4805194805194805,
+              "f1": 0.11993517017828202,
+              "defensive_rate": 0.35294117647058826
+            },
+            "e2": {
+              "n": 1530,
+              "tp": 41,
+              "fp": 582,
+              "tn": 871,
+              "fn": 36,
+              "alarm_days": 623,
+              "precision": 0.06581059390048154,
+              "recall": 0.5324675324675324,
+              "f1": 0.11714285714285715,
+              "defensive_rate": 0.4071895424836601
+            }
+          },
+          "extra": {
+            "alarm_days": 83,
+            "additional_tp": 4,
+            "additional_fp": 79,
+            "precision": 0.04819277108433735,
+            "hit_dates": [
+              {
+                "return_date": "2022-02-24",
+                "index_return": -0.021061389287658883
+              },
+              {
+                "return_date": "2022-03-08",
+                "index_return": -0.02595951278368802
+              },
+              {
+                "return_date": "2022-10-28",
+                "index_return": -0.029644903771005815
+              },
+              {
+                "return_date": "2024-02-28",
+                "index_return": -0.0295584876867514
+              }
+            ]
+          }
+        },
+        "warning": {
+          "rules": {
+            "e1": {
+              "n": 1530,
+              "tp": 41,
+              "fp": 500,
+              "tn": 953,
+              "fn": 36,
+              "alarm_days": 541,
+              "precision": 0.07578558225508318,
+              "recall": 0.5324675324675324,
+              "f1": 0.13268608414239483,
+              "defensive_rate": 0.3535947712418301
+            },
+            "e2": {
+              "n": 1530,
+              "tp": 43,
+              "fp": 581,
+              "tn": 872,
+              "fn": 34,
+              "alarm_days": 624,
+              "precision": 0.06891025641025642,
+              "recall": 0.5584415584415584,
+              "f1": 0.12268188302425109,
+              "defensive_rate": 0.40784313725490196
+            }
+          },
+          "extra": {
+            "alarm_days": 83,
+            "additional_tp": 2,
+            "additional_fp": 81,
+            "precision": 0.024096385542168676,
+            "hit_dates": [
+              {
+                "return_date": "2022-03-07",
+                "index_return": -0.025932660665347718
+              },
+              {
+                "return_date": "2022-10-28",
+                "index_return": -0.029644903771005815
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

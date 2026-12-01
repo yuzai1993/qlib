@@ -1,0 +1,218 @@
+{
+  "campaign_id": "exposure-net-timing-20261202",
+  "native_variant": "topk-dropout/exposure-net-timing-20261202",
+  "status": "closed",
+  "budget": {
+    "planned": 8,
+    "max": 16,
+    "paired_attempts": 2,
+    "model_fits": 0,
+    "max_per_book": 2,
+    "rule_parameter_trials": 0
+  },
+  "planned_book_ids": [
+    "overlap/e1/dynamic",
+    "overlap/e1/constant",
+    "overlap/e2/dynamic",
+    "overlap/e2/constant",
+    "full/e1/dynamic",
+    "full/e1/constant",
+    "full/e2/dynamic",
+    "full/e2/constant"
+  ],
+  "jobs": [
+    {
+      "book_id": "overlap/e1/dynamic",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1452,
+      "return_period": [
+        "2020-08-05",
+        "2026-07-31"
+      ],
+      "final_nav": 964163.1073005446,
+      "gross_paid_fees": 14100.529420247785,
+      "source_filter": {
+        "window": "primary",
+        "rule": "e1",
+        "account": "dynamic"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "overlap/e1/constant",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1452,
+      "return_period": [
+        "2020-08-05",
+        "2026-07-31"
+      ],
+      "final_nav": 1035152.48309113,
+      "gross_paid_fees": 7314.155383727291,
+      "source_filter": {
+        "window": "primary",
+        "rule": "e1",
+        "account": "constant"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "overlap/e2/dynamic",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1452,
+      "return_period": [
+        "2020-08-05",
+        "2026-07-31"
+      ],
+      "final_nav": 954807.9491866973,
+      "gross_paid_fees": 15862.603840665346,
+      "source_filter": {
+        "window": "primary",
+        "rule": "e2",
+        "account": "dynamic"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "overlap/e2/constant",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1452,
+      "return_period": [
+        "2020-08-05",
+        "2026-07-31"
+      ],
+      "final_nav": 1036166.7944533275,
+      "gross_paid_fees": 7317.645099271391,
+      "source_filter": {
+        "window": "primary",
+        "rule": "e2",
+        "account": "constant"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "full/e1/dynamic",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1530,
+      "return_period": [
+        "2020-08-05",
+        "2026-11-26"
+      ],
+      "final_nav": 856533.9228374419,
+      "gross_paid_fees": 15453.982003292576,
+      "source_filter": {
+        "window": "official_full",
+        "rule": "e1",
+        "account": "dynamic"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "full/e1/constant",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1530,
+      "return_period": [
+        "2020-08-05",
+        "2026-11-26"
+      ],
+      "final_nav": 889405.5759023889,
+      "gross_paid_fees": 7704.015813241382,
+      "source_filter": {
+        "window": "official_full",
+        "rule": "e1",
+        "account": "constant"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "full/e2/dynamic",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1530,
+      "return_period": [
+        "2020-08-05",
+        "2026-11-26"
+      ],
+      "final_nav": 828997.7973460844,
+      "gross_paid_fees": 17246.6626738936,
+      "source_filter": {
+        "window": "official_full",
+        "rule": "e2",
+        "account": "dynamic"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    },
+    {
+      "book_id": "full/e2/constant",
+      "paired_attempt": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "status": "validated",
+      "observations": 1530,
+      "return_period": [
+        "2020-08-05",
+        "2026-11-26"
+      ],
+      "final_nav": 896245.1948112017,
+      "gross_paid_fees": 7707.453097761034,
+      "source_filter": {
+        "window": "official_full",
+        "rule": "e2",
+        "account": "constant"
+      },
+      "independent_evidence": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/validation.json"
+    }
+  ],
+  "attempts": [
+    {
+      "attempt_id": "exposure-net-timing-20261202/topk-dropout/exposure-net-timing-20261202/a1",
+      "start_time": 1796141135.5058491,
+      "runner": {
+        "path": "/tmp/qlib-e-net-timing-20261202/evaluate.py",
+        "sha256": "d1933f41ff6907c3e2a81840f939e77ba551d434214f1547a240046693df404d",
+        "size": 14065
+      },
+      "native_start_revision": 2,
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/tmp/qlib-e-net-timing-20261202/evaluate.py"
+      ]
+    }
+  ],
+  "new_model_fits": 0,
+  "outputs": {
+    "daily": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/data/daily.csv.gz",
+      "sha256": "ebfd5869c5f03b15d2aebc683fca90e01f53a4832b42c32ff302bb3b642c86c2",
+      "size": 1165459
+    },
+    "timing": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/timing.json",
+      "sha256": "652104833e7b21d1c172b424f3978582c6f53864490cf7514a400215b4ba166d",
+      "size": 147001
+    }
+  },
+  "books_computed": 8,
+  "actual_model_fits": 0,
+  "actual_attempts": 1,
+  "calculation_observed_at": 1796141172.035548,
+  "official_event": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314.json",
+    "sha256": "e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314",
+    "size": 3400
+  },
+  "detail": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+    "sha256": "7d42fc53c5b3b99d80667e2620b5283063bad77f53a15dfde5c7da1d9cf274f4",
+    "size": 21897
+  },
+  "finished_at": 1796141367.3911831,
+  "cleanup": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/harness-cleanup.json",
+    "sha256": "2a43979dbe77b92b3e5c45d17e52eef55a77acd66836cb409571b63d8fd14860",
+    "size": 1156
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "native_scope": "all_a_strategy may initialize on current s6; native per-variant result requires the selected execution baseline model_ref (v2).",
+  "actual_model_ref": "training-target/h20-quantile10-p50-v5",
+  "native_strategy_baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "source": "backtest/scripts/maintenance/experiment_harness.py:687",
+  "precedent": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/harness-compatibility.json",
+  "native_roles": [
+    "contract",
+    "policy and baseline/input identity",
+    "elapsed wall budget",
+    "notes",
+    "stop/cleanup/close"
+  ],
+  "supplementary_roles": [
+    "two stable arms and attempt IDs",
+    "serial job starts and terminal evidence",
+    "same configuration retries",
+    "linked official registration and detail/hub reports"
+  ],
+  "ledger": "docs/execution-state.json",
+  "max_account_jobs": 4,
+  "max_per_arm": 2,
+  "new_fits": 0,
+  "stop": "pair complete; no selection"
+}

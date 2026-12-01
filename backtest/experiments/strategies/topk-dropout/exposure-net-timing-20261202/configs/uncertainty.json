@@ -1,0 +1,11 @@
+{
+  "purpose": "Descriptive sampling sensitivity of the paired difference e2 minus e1. This is not a selection criterion.",
+  "method": "circular moving-block bootstrap of paired realized interval returns in their original order inside each sampled block",
+  "block_sessions": 20,
+  "replications": 4000,
+  "random_seed": 42,
+  "quantiles": [0.025, 0.975],
+  "conditioning": "Each window uses its original fitted average exposure and original common bottom-5% date membership. Resample paired scores and the date mask together. Do not retrain, recalibrate, or rebuild transaction histories.",
+  "statistics": ["mean net timing advantage e2 minus e1 in bp per session", "mean tail net loss avoided e2 minus e1 in bp per tail session"],
+  "interpretation": "Historical uncertainty conditional on the observed rules and tail cutoff. Both windows overlap, and the original F1 selection used the full history."
+}

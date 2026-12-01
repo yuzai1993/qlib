@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "record": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699.json",
+    "sha256": "4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699",
+    "size": 3213
+  },
+  "detail": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+    "sha256": "19d39fcbb5914844edfda19c5ed2f03ab3d6127bc616e30dbbf7a78e52eee099",
+    "size": 47590
+  },
+  "checked_detail_links": [
+    "../../../../reports/phase_m_v1_bt_report.html",
+    "../configs/pair.json",
+    "../docs/input-validation.json",
+    "../data/target-caps.csv",
+    "../data/accounts/off/report_normal.csv",
+    "../data/accounts/on/report_normal.csv",
+    "../metrics/evaluation.json",
+    "../metrics/pair-attribution.json",
+    "../docs/pair-validation.json",
+    "../docs/execution-state.json"
+  ],
+  "hub": {
+    "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+    "sha256": "2ddc76d1c683c4c10fc9c97e9191d2ffe07563497bcaee04f9c5352b00824349",
+    "size": 23179
+  },
+  "hub_link": "../strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+  "paired_source_ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json",
+  "independent_validation": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/pair-validation.json",
+    "sha256": "ffaf3f8fdb21179d9e1819dcda1bbfade1ddfa2a6ed68fa072192b1f3b9a24a3",
+    "size": 6258
+  },
+  "account_metrics": {
+    "off": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json",
+      "sha256": "dc80069508349c3ce5423b49b3e6def4fe3169176e12c9979e993f3b9fab2900",
+      "size": 8765
+    },
+    "on": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/metrics.json",
+      "sha256": "74b3432cea394b7727311c81c1923b42060636a2a7c7f0bd11a2bdb57cb6c0c7",
+      "size": 8804
+    }
+  }
+}

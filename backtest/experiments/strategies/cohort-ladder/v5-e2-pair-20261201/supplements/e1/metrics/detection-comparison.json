@@ -1,0 +1,340 @@
+{
+  "schema_version": 1,
+  "data_version": "2026-11-26",
+  "evaluation_mode": "historical_selection_window",
+  "method": {
+    "signal": "D收盘，等权净值低于60日均线且合格股票中高于自身20日均线的比例低于0.40（e1）或0.50（e2），三日恢复，目标100%/38.2%。",
+    "official_label": "正类为中证全指SH000985的close[D+1]/close[D]-1<0，预测正类为D防守；零收益计入非下跌。",
+    "boundaries": "先将指数收盘截断到各账户窗口末日，再生成次交易日标签。每个窗口末日的信号不参加评分，因次日收盘超出窗口。",
+    "execution": "D信号在D+1收盘成交；该次仓位变动首先完整参与的收益是D+1收盘到D+2收盘。官方检测D到D+1的标签早一个收益区间。执行时段的指数统计在窗口内独立截断，不代表v5选股账户收益。",
+    "selection": "e2从同一全历史信号窗的18组超参中按F1和召回选出，此处属于历史复核。",
+    "units": "所有率及收益以小数表示。disagreements仅统计两条防守状态不同的信号日；命中为相应次交易日指数下跌。",
+    "v2_account_reference": "复核同窗原有v2 Top5等槽账户e1和e2的扣费曲线；与v5阶梯账户为不同选股与执行组合。"
+  },
+  "verification": {
+    "all_gold_signal_days_equal_account_policy_for_e1_and_e2": true,
+    "gold_e1_matches_frozen_decisions": true,
+    "account_common_caps_match_e2": true,
+    "e2_includes_every_e1_warning": true
+  },
+  "sources": {
+    "gold_signals": {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf"
+    },
+    "index_close": {
+      "path": "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "sha256": "0624e4699eb83f04f7ac98b822e06292ce92ffd2ab3f02d60b96a6946d25f1f3"
+    },
+    "e1_frozen_decisions": {
+      "path": "tests/live_trading/fixtures/market_exposure/decisions_defense382.csv",
+      "sha256": "3ff11169ffe4da506713c2eb5324dab709a04f987e0eacf81cfb50f18a6be792"
+    },
+    "account_recipe_signals": {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+      "sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f"
+    },
+    "v5_e2_frozen_caps": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/target-caps.csv",
+      "sha256": "c5815310a9fa3045bc64d4b05364ff24e9f0dcf2c6bdf02cb1a25f244398a821"
+    },
+    "official_e1": {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/decline-detection.json",
+      "sha256": "c49c4c1b9a165baea066de924073cfe2dd5376e5892e6aacf13e67e9beac1c4a"
+    },
+    "official_e2": {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/decline-detection.json",
+      "sha256": "8041e2bbd9081d4538ad886e8120dcf3a18920c987656346f52ed9653b7a2f40"
+    },
+    "v2_comparison": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/metrics/model-comparison.json",
+      "sha256": "f6381ff817b1639a3e22b6bba479da3d884c370f19d38132c5607e48e57e0e06"
+    },
+    "v2_e1_account": {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8"
+    },
+    "v2_e2_account": {
+      "path": "backtest/experiments/strategies/topk-dropout/exposure-hyperparams-20261129/data/accounts/v2-full/report_normal.csv",
+      "sha256": "61172782ce5fee72662409500094331f9a4604668e3d8b70c5e636c33737ad45"
+    },
+    "official_scoring_implementation": {
+      "path": "backtest/scripts/evaluate/exposure_decline_metrics.py",
+      "sha256": "f2a9d0a3dd9c010a6dc5be4a44449ba77992ca556b9ada0a150d5a512ac2ce2e"
+    },
+    "policy_implementation": {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa"
+    }
+  },
+  "windows": {
+    "official_full": {
+      "observed_close_dates": [
+        "2020-08-03",
+        "2026-11-26"
+      ],
+      "scored_signal_dates": [
+        "2020-08-03",
+        "2026-11-25"
+      ],
+      "label_end_session_dates": [
+        "2020-08-04",
+        "2026-11-26"
+      ],
+      "n_signal_sessions": 1532,
+      "n_scored_signals": 1531,
+      "disagreements": {
+        "e2_only": {
+          "n": 83,
+          "hits": 35,
+          "false_alarms": 48,
+          "fraction_negative": 0.42168674698795183,
+          "mean_index_return": 0.0025489314807231995
+        },
+        "e1_only": {
+          "n": 0,
+          "hits": 0,
+          "false_alarms": 0,
+          "fraction_negative": null,
+          "mean_index_return": null
+        }
+      },
+      "v2_accounts": {
+        "e1": {
+          "n_days": 1532,
+          "annualized_return": 0.2971299601154278,
+          "sharpe_ratio": 1.2880608340570463,
+          "max_drawdown": -0.1988730666366102,
+          "calmar_ratio": 1.4940683780894122,
+          "alpha": 0.23882402553480936,
+          "beta": 0.5995027582887407
+        },
+        "e2": {
+          "n_days": 1532,
+          "annualized_return": 0.29079536566971287,
+          "sharpe_ratio": 1.3731946189692654,
+          "max_drawdown": -0.18301369915623233,
+          "calmar_ratio": 1.5889267689271236,
+          "alpha": 0.23525265633982867,
+          "beta": 0.5264298655056725
+        }
+      },
+      "e1": {
+        "n": 1531,
+        "tp": 267,
+        "fp": 274,
+        "tn": 500,
+        "fn": 490,
+        "recall": 0.3527080581241744,
+        "precision": 0.49353049907578556,
+        "accuracy": 0.5009797517962117,
+        "f1": 0.41140215716486905,
+        "defensive_rate": 0.35336381450032656,
+        "positive_rate": 0.49444807315480077,
+        "labelled_defensive_days": 541,
+        "down_rate_when_normal": 0.494949494949495,
+        "precision_minus_unconditional_down_rate": -0.0009175740790152154,
+        "mean_index_return_when_defensive": -0.00019437467212724094,
+        "mean_index_return_when_normal": 5.526958594707974e-05
+      },
+      "e2": {
+        "n": 1531,
+        "tp": 302,
+        "fp": 322,
+        "tn": 452,
+        "fn": 455,
+        "recall": 0.3989431968295905,
+        "precision": 0.483974358974359,
+        "accuracy": 0.4924885695623775,
+        "f1": 0.4373642288196959,
+        "defensive_rate": 0.4075767472240366,
+        "positive_rate": 0.49444807315480077,
+        "labelled_defensive_days": 624,
+        "down_rate_when_normal": 0.5016538037486218,
+        "precision_minus_unconditional_down_rate": -0.010473714180441795,
+        "mean_index_return_when_defensive": 0.00017052021679357085,
+        "mean_index_return_when_normal": -0.00017292659626506792
+      },
+      "first_exposure_interval_diagnostic": {
+        "last_signal_date": "2026-11-24",
+        "n_scored_signals": 1530,
+        "first_label_start_close": "2020-08-04",
+        "last_label_end_close": "2026-11-26",
+        "e2_only": {
+          "n": 83,
+          "hits": 42,
+          "false_alarms": 41,
+          "fraction_negative": 0.5060240963855421,
+          "mean_index_return": 0.0007243808593657068
+        },
+        "e1": {
+          "n": 1530,
+          "tp": 267,
+          "fp": 273,
+          "tn": 501,
+          "fn": 489,
+          "recall": 0.3531746031746032,
+          "precision": 0.49444444444444446,
+          "accuracy": 0.5019607843137255,
+          "f1": 0.41203703703703703,
+          "defensive_rate": 0.35294117647058826,
+          "positive_rate": 0.49411764705882355
+        },
+        "e2": {
+          "n": 1530,
+          "tp": 309,
+          "fp": 314,
+          "tn": 460,
+          "fn": 447,
+          "recall": 0.4087301587301587,
+          "precision": 0.4959871589085072,
+          "accuracy": 0.5026143790849673,
+          "f1": 0.44815083393763594,
+          "defensive_rate": 0.4071895424836601,
+          "positive_rate": 0.49411764705882355
+        }
+      },
+      "e2_minus_e1": {
+        "f1": 0.025962071654826835,
+        "recall": 0.04623513870541612,
+        "precision": -0.00955614010142658,
+        "accuracy": -0.00849118223383416,
+        "defensive_rate": 0.05421293272371003
+      }
+    },
+    "v5_overlap": {
+      "observed_close_dates": [
+        "2020-08-03",
+        "2026-07-31"
+      ],
+      "scored_signal_dates": [
+        "2020-08-03",
+        "2026-07-30"
+      ],
+      "label_end_session_dates": [
+        "2020-08-04",
+        "2026-07-31"
+      ],
+      "n_signal_sessions": 1454,
+      "n_scored_signals": 1453,
+      "disagreements": {
+        "e2_only": {
+          "n": 77,
+          "hits": 33,
+          "false_alarms": 44,
+          "fraction_negative": 0.42857142857142855,
+          "mean_index_return": 0.0024481185788624766
+        },
+        "e1_only": {
+          "n": 0,
+          "hits": 0,
+          "false_alarms": 0,
+          "fraction_negative": null,
+          "mean_index_return": null
+        }
+      },
+      "v2_accounts": {
+        "e1": {
+          "n_days": 1454,
+          "annualized_return": 0.2930198397889603,
+          "sharpe_ratio": 1.3154721572988193,
+          "max_drawdown": -0.1988730666366102,
+          "calmar_ratio": 1.4734013244959878,
+          "alpha": 0.2171327507093453,
+          "beta": 0.5859610832904973
+        },
+        "e2": {
+          "n_days": 1454,
+          "annualized_return": 0.3086712064900201,
+          "sharpe_ratio": 1.457574355470341,
+          "max_drawdown": -0.18301369915623233,
+          "calmar_ratio": 1.6866016473800598,
+          "alpha": 0.23332644235027855,
+          "beta": 0.5188848810192525
+        }
+      },
+      "e1": {
+        "n": 1453,
+        "tp": 247,
+        "fp": 259,
+        "tn": 478,
+        "fn": 469,
+        "recall": 0.34497206703910616,
+        "precision": 0.4881422924901186,
+        "accuracy": 0.4989676531314522,
+        "f1": 0.4042553191489362,
+        "defensive_rate": 0.34824501032346866,
+        "positive_rate": 0.4927735719201652,
+        "labelled_defensive_days": 506,
+        "down_rate_when_normal": 0.4952481520591341,
+        "precision_minus_unconditional_down_rate": -0.004631279430046598,
+        "mean_index_return_when_defensive": 2.3599744546786734e-05,
+        "mean_index_return_when_normal": 0.0001324899064164912
+      },
+      "e2": {
+        "n": 1453,
+        "tp": 280,
+        "fp": 303,
+        "tn": 434,
+        "fn": 436,
+        "recall": 0.39106145251396646,
+        "precision": 0.48027444253859347,
+        "accuracy": 0.4913971094287681,
+        "f1": 0.4311008468052348,
+        "defensive_rate": 0.4012388162422574,
+        "positive_rate": 0.4927735719201652,
+        "labelled_defensive_days": 583,
+        "down_rate_when_normal": 0.5011494252873563,
+        "precision_minus_unconditional_down_rate": -0.012499129381571716,
+        "mean_index_return_when_defensive": 0.00034381921322999105,
+        "mean_index_return_when_normal": -7.245653930573971e-05
+      },
+      "first_exposure_interval_diagnostic": {
+        "last_signal_date": "2026-07-29",
+        "n_scored_signals": 1452,
+        "first_label_start_close": "2020-08-04",
+        "last_label_end_close": "2026-07-31",
+        "e2_only": {
+          "n": 77,
+          "hits": 40,
+          "false_alarms": 37,
+          "fraction_negative": 0.5194805194805194,
+          "mean_index_return": 0.0002866216436639575
+        },
+        "e1": {
+          "n": 1452,
+          "tp": 246,
+          "fp": 259,
+          "tn": 478,
+          "fn": 469,
+          "recall": 0.34405594405594403,
+          "precision": 0.4871287128712871,
+          "accuracy": 0.4986225895316804,
+          "f1": 0.40327868852459015,
+          "defensive_rate": 0.3477961432506887,
+          "positive_rate": 0.49242424242424243
+        },
+        "e2": {
+          "n": 1452,
+          "tp": 286,
+          "fp": 296,
+          "tn": 441,
+          "fn": 429,
+          "recall": 0.4,
+          "precision": 0.49140893470790376,
+          "accuracy": 0.5006887052341598,
+          "f1": 0.441017733230532,
+          "defensive_rate": 0.40082644628099173,
+          "positive_rate": 0.49242424242424243
+        }
+      },
+      "e2_minus_e1": {
+        "f1": 0.026845527656298607,
+        "recall": 0.0460893854748603,
+        "precision": -0.007867849951525119,
+        "accuracy": -0.007570543702684118,
+        "defensive_rate": 0.05299380591878872
+      }
+    }
+  }
+}

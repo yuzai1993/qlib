@@ -1,0 +1,53 @@
+{
+  "result": "no_changes",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "temporary_scope": "this supplementary registration workspace",
+  "removed_directory": "/tmp/qlib-tail-prf-20261202-accounts",
+  "confirmed_members": [
+    {
+      "name": "__pycache__",
+      "type": "directory",
+      "size": 128
+    },
+    {
+      "name": "close.py",
+      "type": "file",
+      "size": 3860
+    },
+    {
+      "name": "finalize.py",
+      "type": "file",
+      "size": 7505
+    },
+    {
+      "name": "init.py",
+      "type": "file",
+      "size": 4373
+    }
+  ],
+  "original_retention_issue": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "existing_scope_receipt": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/docs/retention-check.json",
+    "sha256": "c599001addc1ad05f95624d13f0a5b88029545cb9030ad352b280929525e2464",
+    "size": 869
+  },
+  "formal_platform_dry_run": {
+    "command": "cleanup_experiment_artifacts.py --only-result --result-retention platform",
+    "delete_result_candidates": 0,
+    "delete_mlruns_candidates": 0,
+    "global_cleanup_applied": false
+  },
+  "actual_new_model_fits": 0,
+  "actual_new_accounts": 0,
+  "descriptive_cells_verified": 8,
+  "previous_scope_preserved": true,
+  "verification": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/registration-report-verification.json",
+    "sha256": "684692dda72ee953670cbec7a3b8a9d3f9b8ecbe857a5be1f7cbd210ad18e60c",
+    "size": 2346
+  }
+}

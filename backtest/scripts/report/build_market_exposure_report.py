@@ -8,7 +8,9 @@ if __package__ in (None, ""):
 
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
+from backtest.scripts.maintenance.research_layout import report_href, resolve_research_path
 from backtest.scripts.register.experiment_registry import load_registry as _load_registry_rows
 from quant_platform.research import ResearchCatalog
 
@@ -29,7 +31,23 @@ def fmt(value, kind):
     return f"{value*100:.1f}%" if kind == "pct" else f"{value:.3f}"
 
 
+def _detail_href(raw: str | None, output: Path, root: Path) -> str:
+    if not isinstance(raw, str) or not raw or "\x00" in raw or "\\" in raw:
+        return ""
+    path = Path(raw)
+    if path.is_absolute() or ".." in path.parts or path.suffix.lower() != ".html":
+        return ""
+    target = resolve_research_path(path, root)
+    if target == output or not target.is_relative_to(root / "backtest/experiments") or not target.is_file():
+        return ""
+    return quote(report_href(target, output, root), safe="/.-_~")
+
+
 def write_all(root: Path = ROOT) -> Path:
+    root = root.resolve()
+    output = root / OUT.relative_to(ROOT)
+    registry = root / "backtest/experiments/registry.jsonl"
+    details = {row["exp_id"]: row.get("detail_report") for row in _load_registry_rows(registry)}
     snapshot = ResearchCatalog(root).snapshot()
     rows = [
         record for record in snapshot["records"]
@@ -51,13 +69,16 @@ def write_all(root: Path = ROOT) -> Path:
         name = escape(record.get("name") or record["id"])
         if record.get("current_exposure"):
             name += " · 当前"
+        href = _detail_href(details.get(record["id"]), output, root)
+        if href:
+            name = f'<a href="{escape(href, quote=True)}">{name}</a>'
         cells = "".join(f"<td>{fmt(metrics.get(key), kind)}</td>" for key, _, kind in COLS)
         conclusion = (record.get("analysis") or {}).get("conclusion") or record.get("conclusion") or ""
         parts.append(f"<tr class='{cls}'><td>{name}</td>{cells}<td>{escape(conclusion)}</td></tr>")
     parts.append("</tbody></table></body></html>")
-    OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text("".join(parts), encoding="utf-8")
-    return OUT
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text("".join(parts), encoding="utf-8")
+    return output
 
 
 if __name__ == "__main__":

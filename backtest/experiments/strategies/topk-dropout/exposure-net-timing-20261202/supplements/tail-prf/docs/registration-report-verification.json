@@ -1,0 +1,50 @@
+{
+  "status": "passed",
+  "new_event": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a.json",
+    "sha256": "47512a7af13ef246591ff4594d08d979fe1aac6227109a5e789e9113d2363e7a",
+    "size": 4605
+  },
+  "old_event": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/records/e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314.json",
+    "sha256": "e9995829d8a8735d33feb684b251ed79625c749347532d77bbd3d68f8f20d314",
+    "size": 3400
+  },
+  "old_detail": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/reports/detail.html",
+    "sha256": "7d42fc53c5b3b99d80667e2620b5283063bad77f53a15dfde5c7da1d9cf274f4",
+    "size": 21897
+  },
+  "new_detail": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html",
+    "sha256": "d4d0923b7a288abf488a8f02a1ed0ae7f1ccf6c63edc54a869007965632be511",
+    "size": 6898
+  },
+  "tail_prf_output": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/metrics/tail-prf.json",
+    "sha256": "ccabb6a4266808dcea7379f158580b154741e366f14702bdf4820a34a2f7f658",
+    "size": 7329
+  },
+  "official_evaluation_unchanged": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/metrics/evaluation.json",
+    "sha256": "78a2142120d5eab7edaa674008415a3f0854477e309f662d9a2845aa2f14204c",
+    "size": 7163
+  },
+  "hub": {
+    "path": "backtest/experiments/reports/market_exposure_report.html",
+    "sha256": "a0e81ab6220bc1f8e39820853815302bcdf54ede2f11581bd84167e2d685de42",
+    "size": 6032
+  },
+  "hub_link": "../strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/reports/detail.html",
+  "hub_render_idempotent": true,
+  "prior_detail_link_checked": true,
+  "new_detail_link_count": 4,
+  "parent_record_count": 2,
+  "platform_entry_count": 1,
+  "diagnostic_cells": 8,
+  "independent_validation": {
+    "path": "backtest/experiments/strategies/topk-dropout/exposure-net-timing-20261202/supplements/tail-prf/docs/validation.json",
+    "sha256": "c2d6c1620626a76851559ea6f43259ce47482d1943a398bb09e265d03a515b3d",
+    "size": 2007
+  }
+}

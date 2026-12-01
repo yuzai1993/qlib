@@ -1,0 +1,16 @@
+{
+  "sha256": "588cb5eb7b23b59e4dcfce13a3f69bd6cbd90e7174995d3158646f4abe37c804",
+  "format": "SHA256 of pandas uint64 row hashes including index; sorted columns",
+  "rows": 6918212,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "provider": "/Users/yuxianqi/Project/qlib/backtest/result/20261103_h20_causal_inputs/evaluation-provider",
+  "start": "2020-07-31",
+  "end": "2026-07-31"
+}

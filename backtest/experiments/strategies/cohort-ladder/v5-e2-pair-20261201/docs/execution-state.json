@@ -1,0 +1,185 @@
+{
+  "campaign_id": "v5-ladder-e2-20261201",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "created_at": 1796138455.351251,
+  "status": "completed",
+  "arms": [
+    "off",
+    "on"
+  ],
+  "new_model_fits": 0,
+  "max_account_jobs": 4,
+  "max_attempts_per_arm": 2,
+  "jobs": [
+    {
+      "job_id": "off-a1",
+      "arm": "off",
+      "status": "succeeded",
+      "runner_pid": 83829,
+      "started_at": 1796138650.99329,
+      "frozen_inputs": [
+        {
+          "path": "/tmp/qlib-v5-ladder-e2-20261201/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e2-20261201/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e2-20261201/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+          "sha256": "b35d8ac9c39e532249555ba6d5238b42be8b8aac887a3d6f48bfa8cb48450168",
+          "bytes": 1491
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/input-validation.json",
+          "sha256": "c249ee37ccc64e83198a4b866688b3545a61eada5333524eb2a3cd65ebfb026b",
+          "bytes": 3422
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/target-caps.csv",
+          "sha256": "c5815310a9fa3045bc64d4b05364ff24e9f0dcf2c6bdf02cb1a25f244398a821",
+          "bytes": 28813
+        }
+      ],
+      "research_ledger": "supplementary",
+      "preflight_native_revision": 0,
+      "last_native_revision": 2,
+      "finished_at": 1796138659.2559528,
+      "evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/report_normal.csv",
+          "sha256": "26b52242e537e614b286552cebe9e7e02388b138fa23427e02fd0e13e67b3db8",
+          "bytes": 273483
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/concentration.csv",
+          "sha256": "923f910547d06cbcb72c8ceac13973207f4e610bce2166e021c4b0bd16faf083",
+          "bytes": 129356
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/positions.csv.gz",
+          "sha256": "0e377413895a5a59d6a34ca3cb9d33419933f781ba2dff54b30b7940edad8e37",
+          "bytes": 353135
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/orders.csv.gz",
+          "sha256": "a081532fd2f14e83a5e620110b0a868f8043a7b96e216b7d86daef3a6690fc0e",
+          "bytes": 330329
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/exposure-audit.csv",
+          "sha256": "ad5d206206d7eb5b43174fe65f17e2798b5ef6747f0f88846a7307633106db9f",
+          "bytes": 120405
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/off/metrics.json",
+          "sha256": "dc80069508349c3ce5423b49b3e6def4fe3169176e12c9979e993f3b9fab2900",
+          "bytes": 8765
+        }
+      ]
+    },
+    {
+      "job_id": "on-a1",
+      "arm": "on",
+      "status": "succeeded",
+      "runner_pid": 83829,
+      "started_at": 1796138659.923083,
+      "frozen_inputs": [
+        {
+          "path": "/tmp/qlib-v5-ladder-e2-20261201/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e2-20261201/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/tmp/qlib-v5-ladder-e2-20261201/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+          "sha256": "b35d8ac9c39e532249555ba6d5238b42be8b8aac887a3d6f48bfa8cb48450168",
+          "bytes": 1491
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/input-validation.json",
+          "sha256": "c249ee37ccc64e83198a4b866688b3545a61eada5333524eb2a3cd65ebfb026b",
+          "bytes": 3422
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/target-caps.csv",
+          "sha256": "c5815310a9fa3045bc64d4b05364ff24e9f0dcf2c6bdf02cb1a25f244398a821",
+          "bytes": 28813
+        }
+      ],
+      "research_ledger": "supplementary",
+      "preflight_native_revision": 2,
+      "last_native_revision": 4,
+      "finished_at": 1796138669.4142442,
+      "evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/report_normal.csv",
+          "sha256": "73951c8a1acd184451a25fa8ed3258bed8527868c4eaef17d000e9a959b046eb",
+          "bytes": 273441
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/concentration.csv",
+          "sha256": "f73cff235fcadcb014d9b042a03d27c925a2b963cde2397aeb05bba6459e3247",
+          "bytes": 130105
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/positions.csv.gz",
+          "sha256": "dda7211e818ffb022a3a0d3da5c9df131390affb399526763946085ba7ba5a29",
+          "bytes": 358012
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/orders.csv.gz",
+          "sha256": "4eb2a22bf107cc2c1c70b6ae278b8673b9f0cfa72335d9abc30d9c03779e271e",
+          "bytes": 357480
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/exposure-audit.csv",
+          "sha256": "c8c803fa6fb1ce944f0070fc7f57b485db44ef6432e1dc4175456bd3e98674d8",
+          "bytes": 149288
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/data/accounts/on/metrics.json",
+          "sha256": "74b3432cea394b7727311c81c1923b42060636a2a7c7f0bd11a2bdb57cb6c0c7",
+          "bytes": 8804
+        }
+      ]
+    }
+  ],
+  "plan": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/harness-plan.json",
+  "compatibility": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-compatibility.json",
+  "spent_attempts": 2,
+  "registration": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/records/4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699.json",
+    "sha256": "4cd44cdc692ff2575dfe730bc48a004eb5030f7b2e0e2681143e72a997d22699",
+    "size": 3213
+  },
+  "report": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/reports/detail.html",
+    "sha256": "19d39fcbb5914844edfda19c5ed2f03ab3d6127bc616e30dbbf7a78e52eee099",
+    "size": 47590
+  },
+  "closed_at": 1796138823.648986,
+  "cleanup": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-cleanup.json",
+    "sha256": "29997254f6ab44b635f25b72834a7734145a5f32fa706f02f3bf43afc8bf1aa1",
+    "bytes": 1631
+  },
+  "native_revision": 8
+}

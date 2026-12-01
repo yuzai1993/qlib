@@ -1,0 +1,396 @@
+{
+  "schema_version": 1,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-state.json",
+  "plan": {
+    "schema_version": 1,
+    "campaign_id": "v5-ladder-e2-20261201",
+    "direction": "cohort-ladder",
+    "anchor_exp_id": "cohort-ladder/v5-e2-pair-20261201",
+    "baseline_ref": "baseline/phase-m-v1-bt-v6",
+    "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201",
+    "idea": "在冻结v5五种子Top3×H5真阶梯上检验e2趋势＋广度仓控的净增益；一对预定账户。",
+    "selection_rule": "运行off与on各一次并报告所有结果，同时考察收益和风险。成对验证后停止，无选型和晋升。",
+    "data_version": "2026-11-03",
+    "track": "all_a_strategy",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "allowed_changes": [
+      "唯一科学变量为e2动态目标仓位的开关；冻结实现与输入后同配技术重试。"
+    ],
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 2,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 3,
+      "max_no_new_evidence_rounds": 1,
+      "concurrency": 1
+    },
+    "inputs": [
+      "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+      "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+      "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/ladder-signal.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/baseline-selections.json",
+      "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+      "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+      "backtest/result/20261103_h20_causal_inputs/evaluation-provider/calendars/day.txt",
+      "backtest/result/20261103_h20_causal_inputs/st_daily.csv",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "qlib/contrib/strategy/cohort_ladder.py",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "qlib/contrib/strategy/market_exposure.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/scripts/evaluate/universe_filter.py",
+      "backtest/scripts/evaluate/run_pred_backtest.py",
+      "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s42.pkl",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s42-a1.json",
+      "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s1000.pkl",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s1000-a1.json",
+      "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s2000.pkl",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s2000-a1.json",
+      "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s3000.pkl",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s3000-a1.json",
+      "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s4000.pkl",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s4000-a1.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-compatibility.json"
+    ],
+    "supplementary_execution": {
+      "native_scope": "all_a_strategy may initialize on current s6; native per-variant result requires the selected execution baseline model_ref (v2).",
+      "actual_model_ref": "training-target/h20-quantile10-p50-v5",
+      "native_strategy_baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+      "source": "backtest/scripts/maintenance/experiment_harness.py:687",
+      "precedent": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/harness-compatibility.json",
+      "native_roles": [
+        "contract",
+        "policy and baseline/input identity",
+        "elapsed wall budget",
+        "notes",
+        "stop/cleanup/close"
+      ],
+      "supplementary_roles": [
+        "two stable arms and attempt IDs",
+        "serial job starts and terminal evidence",
+        "same configuration retries",
+        "linked official registration and detail/hub reports"
+      ],
+      "ledger": "docs/execution-state.json",
+      "max_account_jobs": 4,
+      "max_per_arm": 2,
+      "new_fits": 0,
+      "stop": "pair complete; no selection"
+    },
+    "temp_directory": "/tmp/qlib-v5-ladder-e2-20261201",
+    "prelaunch_requirements": [
+      "prepare and validate one filtered score vector shared by both arms",
+      "archive runner and strategy sources with fingerprints",
+      "native check, then record a bounded supplementary start before each real account",
+      "before on, verify off terminal and candidate input identity"
+    ]
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/harness-plan.json",
+    "sha256": "b9abc67c1bf5d17091ee539f87b88b6a84732ef9337cf795b898d534a0017efe",
+    "size": 5503
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+      "sha256": "45bdf3c225c399c61f6a79bb50deb31ea68d9e12deb50931d088feb001136583",
+      "size": 9535
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+      "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+      "size": 83046157
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+      "size": 1805
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/ladder-signal.json",
+      "sha256": "cbeca1a8094fc66c5fb27a0e5b51191a4dbe87f84385b9b48239745fb60126f0",
+      "size": 1907
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/baseline-selections.json",
+      "sha256": "972bb155d4e0768efbe5c7c5f630b0e399804b52a0c495de8a21568baec4e025",
+      "size": 14977
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+      "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+      "size": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+      "sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+      "size": 58346
+    },
+    {
+      "path": "backtest/result/20261103_h20_causal_inputs/evaluation-provider/calendars/day.txt",
+      "sha256": "be7df8349fdb87a3f148e18c3f5bda4ded0d17745dfcea7663f6487b3b60fa94",
+      "size": 63635
+    },
+    {
+      "path": "backtest/result/20261103_h20_causal_inputs/st_daily.csv",
+      "sha256": "774261b654e573e40b0b4650ed27263c1520bca11455fab59cbb173fb5e68e88",
+      "size": 30202983
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv",
+      "sha256": "92d5cfdb4d328705db1204c7f3ff8df459b83f1e62b5b80c635cecb3a05154a9",
+      "size": 44141
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f",
+      "size": 1203
+    },
+    {
+      "path": "qlib/contrib/strategy/cohort_ladder.py",
+      "sha256": "17064220a23f3e06fe19a5d6fff298dfebe50f795cca384d97e848d954f2a0e0",
+      "size": 12786
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "size": 47077
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "size": 8092
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "size": 11690
+    },
+    {
+      "path": "backtest/scripts/evaluate/run_pred_backtest.py",
+      "sha256": "9883480618d01063a5c9ed1010e65793495dc29e5336b1445ab3f2259d78ffed",
+      "size": 11636
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "b9df5f68b212348865fe611ca725c2decdeceec7ce1e165eb8b11af9ab0c3837",
+      "size": 59488457
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s42.pkl",
+      "sha256": "8bad9ee807084e769140728cef32cff0e4ff66ad736504e5ed7b74bbe337e6f2",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s42-a1.json",
+      "sha256": "2b59955f653f85e2f71adc3a2d4ec7ae7e3d5b0013dc2d66855e9231857352ee",
+      "size": 38305
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f45298b52219c7eeb18c120ab39efb38a5bca1fc5497dbd3a71c3517c8da4340",
+      "size": 59781408
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s1000.pkl",
+      "sha256": "9f52cfa2e9b11b93a7c15af1f7f1dcbf94a0014a34d573f20dc250cd4d14d439",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s1000-a1.json",
+      "sha256": "15f9eb1484dbc5e4b4ff5bfe52f6e5d28b24cf8af39056554df81e6274a0b913",
+      "size": 44465
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "9d04213c35c204cb5a2639d01db39a46e8e6b4da18879d0fe594d04633fe779c",
+      "size": 60495908
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s2000.pkl",
+      "sha256": "09f99b5e2a6b8b176f3176dc8c2325a22d0425fbaa271c8fcbbe4f59a0bf3131",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s2000-a1.json",
+      "sha256": "f7e301e2e448bf841a4ca46c4d049fae2a33144e550f5b05f0ef81d81070761d",
+      "size": 59236
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "d7de33924b4947c144e8eae0d443d916d930397ef81fb9171eacc651c26f366d",
+      "size": 59546157
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s3000.pkl",
+      "sha256": "4136b5c13beb1d882170f6f957cdea7c8389c4406bd2069d68b494aabb39cbb4",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s3000-a1.json",
+      "sha256": "8cb6e8a248c8f1efce64558afce4d7c5938ae1110ed663104901a2d32cd682d3",
+      "size": 39348
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0719f8a38ca09bdf2926e068a4d433f4f7aee4e5f3e675a592a04e66c19caba5",
+      "size": 60125167
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s4000.pkl",
+      "sha256": "e93ada017614ffd229cefe1b2061c76d9163efee5d253f7ea8c8c8fb0a03586c",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/quantile10-old-s4000-a1.json",
+      "sha256": "83046f427ac7871ca4cab4e14728f414fd8e34ad405669e0e94e7cbdf905c11a",
+      "size": 51355
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/configs/pair.json",
+      "sha256": "b35d8ac9c39e532249555ba6d5238b42be8b8aac887a3d6f48bfa8cb48450168",
+      "size": 1491
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-compatibility.json",
+      "sha256": "ac2c94add621755a0f085f8bfe16e31190a8e274dce5e9a94754068edb5d5ac9",
+      "size": 984
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "d59d022280346ee4523b76d9a4a9a8c46c94eb509a4b896777ad17c00d108340",
+      "size": 12865
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "7c414cdad911f2123a0e4d3aa16b338dd5b09cb2c63f0de17845118f066d845c",
+      "size": 67436
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "5c946fbce621e827569cba7f4ccddd816f6409c0a9f984c4a30d15f0c6928b73",
+      "size": 69583
+    }
+  ],
+  "baseline_sha256": "a14061c0837566e396c5f34a8e7aa2302a9642eed2b2ba36493ef0fccba177fd",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1796138461.899863,
+  "deadline": 1796149261.899863,
+  "revision": 8,
+  "status": "closed",
+  "variants": {},
+  "reflections": [],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted",
+    "summary": "Both predeclared arms complete and independently validated. Two actual accounts, zero retries, zero new model fits, zero production operations."
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "complete",
+    "audit": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-cleanup.json",
+      "sha256": "29997254f6ab44b635f25b72834a7734145a5f32fa706f02f3bf43afc8bf1aa1",
+      "size": 1631
+    }
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1796138650.994098,
+      "event": {
+        "type": "note",
+        "text": "Supplementary true-v5 account ledger off-a1 start running; actual model v5; zero fits.",
+        "supplementary_job": "off-a1",
+        "ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json"
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1796138659.256772,
+      "event": {
+        "type": "note",
+        "text": "Supplementary true-v5 account ledger off-a1 finish succeeded; actual model v5; zero fits.",
+        "supplementary_job": "off-a1",
+        "ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json"
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1796138659.92401,
+      "event": {
+        "type": "note",
+        "text": "Supplementary true-v5 account ledger on-a1 start running; actual model v5; zero fits.",
+        "supplementary_job": "on-a1",
+        "ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json"
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1796138669.415054,
+      "event": {
+        "type": "note",
+        "text": "Supplementary true-v5 account ledger on-a1 finish succeeded; actual model v5; zero fits.",
+        "supplementary_job": "on-a1",
+        "ledger": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/execution-state.json"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1796138723.766976,
+      "event": {
+        "type": "note",
+        "text": "Two completed supplementary true-v5 jobs independently validated and reported together. Each arm trace resolves through the registration and report verification receipt.",
+        "evidence": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/registration-report-verification.json"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1796138724.255529,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted",
+        "summary": "Both predeclared arms complete and independently validated. Two actual accounts, zero retries, zero new model fits, zero production operations."
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1796138823.132417,
+      "event": {
+        "type": "cleanup",
+        "outcome": "complete",
+        "audit": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/harness-cleanup.json"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1796138823.13412,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "checksum": "83ec893b1e1c2412c2fc44653be7a0e951032aa6523c48c93fbead54d778dade"
+}

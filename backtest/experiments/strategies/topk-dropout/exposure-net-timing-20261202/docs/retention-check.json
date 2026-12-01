@@ -1,0 +1,25 @@
+{
+  "command": [
+    "/opt/anaconda3/envs/qlib/bin/python",
+    "backtest/scripts/maintenance/cleanup_experiment_artifacts.py",
+    "--result-retention",
+    "platform",
+    "--only-result"
+  ],
+  "mode": "dry-run; only task-owned deletions permitted",
+  "global_errors": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "errors_without_this_experiment": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "pending_repository_wide_cleanup": true,
+  "task_result_sessions": [],
+  "task_mlruns": [],
+  "keep_result_directory_count": 184,
+  "candidate_result_count": 0,
+  "candidate_mlruns_count": 0,
+  "task_scope": "Eight proxy ledgers are saved directly within this archive; zero Qlib training or MLflow sessions."
+}

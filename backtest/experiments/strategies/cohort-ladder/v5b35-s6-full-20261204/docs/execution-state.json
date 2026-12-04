@@ -1,0 +1,343 @@
+{
+  "campaign_id": "v5b35-s6-full-20261204",
+  "state": "settled",
+  "hypothesis": "比较同窗、同撮合行情、同基准和费率的两个连续账户，核验 v5 真阶梯广度 0.35 全期扣费夏普是否超过 s6，并给出累计收益、CAGR 和最大回撤差。",
+  "reused_candidate": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/metrics.json",
+      "sha256": "6575148b050004f846b6eb00b6dc9c33bde766b5127aeada584059de4102808b",
+      "bytes": 9245
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/quote-snapshot.json",
+      "sha256": "ff435dcbfd2c014c1648601c042b5fa43a65afc1503a73f64c9a0089b4782aff",
+      "bytes": 646
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/report_normal.csv",
+      "sha256": "3ea8c242f501ce70ec299ff982c2588fbebbe4e4ecc85d605e3f69ca9352defe",
+      "bytes": 289311
+    }
+  ],
+  "jobs": [
+    {
+      "id": "inference-a1",
+      "kind": "inference",
+      "state": "succeeded",
+      "started_at": "2026-12-04T15:21:29.303724+00:00",
+      "argv": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/extend_v2.py",
+        "--provider",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/provider",
+        "--st-daily",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/st_daily.csv",
+        "--output-dir",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2"
+      ],
+      "output_dir": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2",
+      "native_revision": 1,
+      "fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/extend_v2.py",
+          "sha256": "c79ea48d5a0c5cb77a043524ff43153812a6147b96719d380297d56166d4fea9",
+          "bytes": 17229
+        }
+      ],
+      "pid": 98861,
+      "ended_at": "2026-12-04T15:23:10.200416+00:00",
+      "evidence": [
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-eligible.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-filtered.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-receipt.json",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-filtered.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s1000-tail.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s2000-tail.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s3000-tail.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s4000-tail.pkl",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s42-tail.pkl"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-eligible.pkl",
+          "sha256": "188028c5ecd671cccbddb0813cb1174c60bbdb3d4d86abdc20f7f73f0b8b911f",
+          "bytes": 295143
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-filtered.pkl",
+          "sha256": "5fd1839a4fac769bae3d77ebbd92a9654c95fef6ba5f66ebd13524af0cf030a8",
+          "bytes": 357157
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-receipt.json",
+          "sha256": "6382e5305622c1552af837ffd5f626e6e36b8daa3ffb80c66483c492833ea8ff",
+          "bytes": 47542
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-filtered.pkl",
+          "sha256": "047d66c438028c2562bf61f00c90946e2fabfc4ddb8996b37774b232a4a9789a",
+          "bytes": 82163365
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s1000-tail.pkl",
+          "sha256": "d9a61ff39299ab42ee3016a96ae4f3733ee11d5a0f0212504cf2663d8327b379",
+          "bytes": 373273
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s2000-tail.pkl",
+          "sha256": "ea03c465f3c77a4a0636c871f1304d666c98631fef258c227d410a509e3cbd6d",
+          "bytes": 373273
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s3000-tail.pkl",
+          "sha256": "f43ee0bfec65946408c09bc7cb21ad870fa8a37801576a9fab9173df86dae66f",
+          "bytes": 373273
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s4000-tail.pkl",
+          "sha256": "d923e2c577a4baa8a877b4f43e6bbafc9ac23a9ad6e198e9ebc9b1dba0b40c52",
+          "bytes": 373273
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s42-tail.pkl",
+          "sha256": "92b3531e637461c8a1505820a1654d3f3df188b0ccb3f42e342ce55c07794d63",
+          "bytes": 373273
+        }
+      ],
+      "archived_evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/v2-extension-receipt.json",
+          "sha256": "6382e5305622c1552af837ffd5f626e6e36b8daa3ffb80c66483c492833ea8ff",
+          "bytes": 47542
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/v2-extension-portable.json",
+          "sha256": "60cf7425d3d526809556363ba92cfd23012d4ce9740cf26d24c71b797f291fc5",
+          "bytes": 4350
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s1000-tail.pkl.gz",
+          "sha256": "8b3ef5764d718af0256ca3c80efbe9328678c7daec4810b865ffd900e7c4caee",
+          "bytes": 226370
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s3000-tail.pkl.gz",
+          "sha256": "4d86e8ef5c3671a32d3f84555e02a51cf677c1cad98df559d60c0d3952412b92",
+          "bytes": 226281
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s4000-tail.pkl.gz",
+          "sha256": "ad3feb4c3997f72c01d81f1e548a019f2304533cfdbcbace7b4be55d77ec627f",
+          "bytes": 226319
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s42-tail.pkl.gz",
+          "sha256": "9195957afd154f1a8f7f0fb59699341b5262b59af5868069ab732e665afa4a45",
+          "bytes": 226290
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-extension-eligible.pkl.gz",
+          "sha256": "f117aa633e67dc0cc8a4409e59167a91c2457fbad5c33a5382ab91695e5d6cc1",
+          "bytes": 35775
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s2000-tail.pkl.gz",
+          "sha256": "d13b36f041c75cce6316946043fa38e3c7cc09b491287406d6c13c936bcbe514",
+          "bytes": 226309
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-extension-filtered.pkl.gz",
+          "sha256": "fb2b575caf359591e46386a1da02373b575deb9c0a48ebeccde3776064737081",
+          "bytes": 214723
+        }
+      ]
+    },
+    {
+      "id": "s6-a1",
+      "kind": "s6",
+      "state": "succeeded",
+      "started_at": "2026-12-04T15:23:10.652843+00:00",
+      "argv": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/control/replay.py",
+        "--provider",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/provider",
+        "--scores",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-filtered.pkl",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/e1-target-caps.csv",
+        "--cap-column",
+        "e1",
+        "--bench",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/benchmark.csv",
+        "--out",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6",
+        "--end",
+        "2026-12-04",
+        "--data-version",
+        "2026-12-04"
+      ],
+      "output_dir": "/private/tmp/qlib-v5b35-s6-full-20261204/s6",
+      "native_revision": 2,
+      "fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/control/account_adapter.py",
+          "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+          "bytes": 12459
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/control/equal_slot.py",
+          "sha256": "befecdeeffdfa6c9fefe457c30459f339c2efb98b04a964de1dec3d437f3a1b2",
+          "bytes": 2102
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/control/replay.py",
+          "sha256": "c84b88de0c03c4bc502f8b5b9c0aa66169e2b58fe9d6d851afe0fd4370f0de23",
+          "bytes": 17830
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-filtered.pkl",
+          "sha256": "047d66c438028c2562bf61f00c90946e2fabfc4ddb8996b37774b232a4a9789a",
+          "bytes": 82163365
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/e1-target-caps.csv",
+          "sha256": "502d1ce0690255930ab5305c53f721d5ee5ab8541145c358d68dd061f9e333b9",
+          "bytes": 24181
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/benchmark.csv",
+          "sha256": "3ed00298df98c945a5eccd8068b2d827a9db646c986fc3cd377e5052865f4602",
+          "bytes": 49881
+        }
+      ],
+      "pid": 99648,
+      "ended_at": "2026-12-04T15:23:57.848998+00:00",
+      "evidence": [
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/concentration.csv",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/exposure-audit.csv",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/input-validation.json",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/metrics.json",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/orders.csv.gz",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/positions.csv.gz",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/published-bridge.json",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/quote-snapshot.json",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/report_normal.csv",
+        "/private/tmp/qlib-v5b35-s6-full-20261204/s6/target-caps.csv"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/concentration.csv",
+          "sha256": "90fb26ac96186e3790bd727a263352370cec357402b5e4d3f8fc3d55bd2451d2",
+          "bytes": 136496
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/exposure-audit.csv",
+          "sha256": "abaf3603fdde0088f0beda7ceab577d4eb2ca37e34cd3cee2753b6656ab2e08d",
+          "bytes": 268301
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/input-validation.json",
+          "sha256": "ef842b36744d5fddbc9e442ed6193af4bca39a582de5a8e3883d4ee670e888d8",
+          "bytes": 5044
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/metrics.json",
+          "sha256": "4394cbe2418c16fd4e26008ec71ada7dc0ec39200d4a2ae0d9c8da21b671aa52",
+          "bytes": 15456
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/orders.csv.gz",
+          "sha256": "0feab1500a72778742f2c49b4f09eeb8780243bdee7ab4a9bf05c88a8996cd2a",
+          "bytes": 318376
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/positions.csv.gz",
+          "sha256": "74ec9e3ef0146abeb268db2983a4242e7a98f6da8385bdf17fe164f61c171f6b",
+          "bytes": 217336
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/published-bridge.json",
+          "sha256": "a9d2ceaf7c1b3d6b4bb460dbff81c141d31675b728394c0f3ac914d9e9a1b7de",
+          "bytes": 1756
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/quote-snapshot.json",
+          "sha256": "e00602119ce4b84f3399356426e520dad8906933f4a6db2ae97a3cee63bb4a41",
+          "bytes": 889
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/report_normal.csv",
+          "sha256": "ef5ca8b5a920e894a9aece47ce4e16efe54f4a24be419df84ac2c0dab8e43f82",
+          "bytes": 289059
+        },
+        {
+          "path": "/private/tmp/qlib-v5b35-s6-full-20261204/s6/target-caps.csv",
+          "sha256": "502d1ce0690255930ab5305c53f721d5ee5ab8541145c358d68dd061f9e333b9",
+          "bytes": 24181
+        }
+      ],
+      "archived_evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/concentration.csv",
+          "sha256": "90fb26ac96186e3790bd727a263352370cec357402b5e4d3f8fc3d55bd2451d2",
+          "bytes": 136496
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/exposure-audit.csv",
+          "sha256": "abaf3603fdde0088f0beda7ceab577d4eb2ca37e34cd3cee2753b6656ab2e08d",
+          "bytes": 268301
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/input-validation.json",
+          "sha256": "ef842b36744d5fddbc9e442ed6193af4bca39a582de5a8e3883d4ee670e888d8",
+          "bytes": 5044
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/metrics.json",
+          "sha256": "4394cbe2418c16fd4e26008ec71ada7dc0ec39200d4a2ae0d9c8da21b671aa52",
+          "bytes": 15456
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/orders.csv.gz",
+          "sha256": "0feab1500a72778742f2c49b4f09eeb8780243bdee7ab4a9bf05c88a8996cd2a",
+          "bytes": 318376
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/positions.csv.gz",
+          "sha256": "74ec9e3ef0146abeb268db2983a4242e7a98f6da8385bdf17fe164f61c171f6b",
+          "bytes": 217336
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/published-bridge.json",
+          "sha256": "a9d2ceaf7c1b3d6b4bb460dbff81c141d31675b728394c0f3ac914d9e9a1b7de",
+          "bytes": 1756
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/quote-snapshot.json",
+          "sha256": "e00602119ce4b84f3399356426e520dad8906933f4a6db2ae97a3cee63bb4a41",
+          "bytes": 889
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/report_normal.csv",
+          "sha256": "ef5ca8b5a920e894a9aece47ce4e16efe54f4a24be419df84ac2c0dab8e43f82",
+          "bytes": 289059
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/target-caps.csv",
+          "sha256": "502d1ce0690255930ab5305c53f721d5ee5ab8541145c358d68dd061f9e333b9",
+          "bytes": 24181
+        }
+      ]
+    }
+  ],
+  "models_fit": 0,
+  "reused_b35": true,
+  "registration": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/registration-report-verification.json",
+    "sha256": "6941941c4e54c1d3e9624deae9857b5548afc8165668479f618c377dd9de1048",
+    "bytes": 1285
+  }
+}

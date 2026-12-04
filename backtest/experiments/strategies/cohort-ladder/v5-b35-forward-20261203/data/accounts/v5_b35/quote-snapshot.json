@@ -1,0 +1,36 @@
+{
+  "provider": "/private/tmp/qlib-v5-b35-forward-20261203/provider",
+  "start": "2026-06-30",
+  "end": "2026-11-26",
+  "rows": 532193,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "sha256": "dd64b94bbd3d49cfaf1278b5959abb5e64ff39156c4b2bf9daacb87a7dc185b7",
+  "method": "SHA256 of pandas uint64 row hashes with index, sorted columns",
+  "s6_quote_snapshot": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/quote-snapshot.json",
+    "sha256": "eba30f169b82b01dd2e51174b3182e337ecd0582ea81205b6594270eac216f1e",
+    "bytes": 417
+  },
+  "s6_quote_rows_full_window": 7325462,
+  "s6_fills_on_common_window": 602,
+  "s6_fills_exact_adjusted_close": 585,
+  "s6_fill_symbols": 136,
+  "s6_fill_single_observation_symbols": 2,
+  "max_adjusted_close_absolute_difference": 0.87371826171875,
+  "max_adjusted_close_relative_difference": 0.023232617335145034,
+  "max_relative_difference_after_per_symbol_rebase": 8.393673023299186e-08,
+  "count_above_1e-6_relative_after_rebase": 0,
+  "nontrivial_rebases": {
+    "SH600663": 0.9885029882757409,
+    "SH688629": 0.9990040321668492,
+    "SZ001309": 0.996849026136364,
+    "SZ002966": 0.9767674165964132
+  }
+}

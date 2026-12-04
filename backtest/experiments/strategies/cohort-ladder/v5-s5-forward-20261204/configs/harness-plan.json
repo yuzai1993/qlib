@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "campaign_id": "v5-s5-forward-20261204",
+  "track": "all_a_strategy",
+  "direction": "cohort-ladder",
+  "anchor_exp_id": "cohort-ladder/v5-s5-forward-20261204",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "comparison_baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "data_version": "2026-12-03",
+  "idea": "沿用上一轮 7 月预热与 8 月至 11 月比较窗，检验 s5、原版 v5 真阶梯和广度 0.35 真阶梯在统一费率下的扣费表现。",
+  "allowed_changes": [
+    "account_recipe"
+  ],
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "selection_rule": "原版 s5 与原版 v5 真阶梯均沿用 risk_degree 0.90，0.35 版按原仓位规则。统一 s5 历史费率。固定比较日内扣费累计收益、夏普、最大回撤、月收益、实际均仓，不按本段挑参数。",
+  "inputs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/provider-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/configs/forward.json",
+    "/private/tmp/qlib-v5-s5-forward-20261204/provider/calendars/day.txt",
+    "/private/tmp/qlib-v5-s5-forward-20261204/provider/instruments/all.txt",
+    "/private/tmp/qlib-v5-s5-forward-20261204/st_daily.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/all_top5d1f100_m0h20es.json",
+    "backtest/result/20260822_091415_phase_s_m0h20es_all_top5d1f100_ensemble/meta.json",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f.json",
+    "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/audit.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/harness-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+    "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+    "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+    "backtest/scripts/evaluate/run_pred_backtest.py",
+    "backtest/scripts/evaluate/universe_filter.py",
+    "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "qlib/contrib/strategy/signal_strategy.py",
+    "qlib/contrib/strategy/cohort_ladder.py",
+    "qlib/contrib/strategy/market_exposure.py",
+    "qlib/backtest/exchange.py"
+  ],
+  "temp_directory": "/private/tmp/qlib-v5-s5-forward-20261204",
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 2,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 3,
+    "max_no_new_evidence_rounds": 1,
+    "concurrency": 1
+  },
+  "supplementary": {
+    "ledger": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json",
+    "s5_role": "frozen matched control",
+    "model_fits": 0,
+    "why": "Native harness anchors current s6 and requires v2 strategy results. The requested s5 comparator and v5 portfolios use a supplemental attempt ledger."
+  }
+}

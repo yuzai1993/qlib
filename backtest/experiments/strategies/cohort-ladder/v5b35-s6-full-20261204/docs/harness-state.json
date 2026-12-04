@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/harness-state.json",
+  "plan": {
+    "schema_version": 1,
+    "campaign_id": "v5b35-s6-full-20261204",
+    "track": "all_a_strategy",
+    "direction": "cohort-ladder",
+    "anchor_exp_id": "cohort-ladder/v5b35-s6-full-20261204",
+    "archive_path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204",
+    "baseline_ref": "baseline/phase-m-v1-bt-v6",
+    "idea": "比较同窗、同撮合行情、同基准和费率的两个连续账户，核验 v5 真阶梯广度 0.35 全期扣费夏普是否超过 s6，并给出累计收益、CAGR 和最大回撤差。",
+    "data_version": "2026-12-04",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "allowed_changes": [
+      "execution_account_recipe"
+    ],
+    "selection_rule": "Primary paired whole-window net Sharpe; direct same-window CAGR, cumulative return and maximum drawdown differences.",
+    "inputs": [
+      "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/configs/pair.json",
+      "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/e1-target-caps.csv",
+      "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/provider-snapshot.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/signals.csv",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/benchmark.csv",
+      "/private/tmp/qlib-v5b35-s6-full-20261204/st_daily.csv",
+      "/private/tmp/qlib-v5b35-s6-full-20261204/provider/calendars/day.txt",
+      "/private/tmp/qlib-v5b35-s6-full-20261204/provider/instruments/all.txt",
+      "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/reproduction-sources.json",
+      "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/v2_top5_live_fee.yaml",
+      "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/decisions.csv.gz",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/provider-snapshot.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/registration-report-verification.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/score-retention.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/harness-state.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/metrics/evaluation.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/report_normal.csv",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/metrics.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/quote-snapshot.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/exposure-audit.csv",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/input-validation.json",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "qlib/contrib/strategy/market_exposure.py",
+      "qlib/backtest/exchange.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "backtest/scripts/evaluate/ensemble_preds.py",
+      "backtest/scripts/evaluate/universe_filter.py"
+    ],
+    "temp_directory": "/private/tmp/qlib-v5b35-s6-full-20261204",
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 1,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 3,
+      "max_no_new_evidence_rounds": 1,
+      "concurrency": 1
+    },
+    "supplementary": {
+      "ledger": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/execution-state.json",
+      "why": "v5 is the materialized reused candidate, and s6 must be extended on identical tape. Supplement records exact artifacts and both recipes while native harness pins the current s6 anchor.",
+      "inferences_max_attempts": 2,
+      "new_fits": 0
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/configs/harness-plan.json",
+    "sha256": "46001b11a933234c1176b4bd84f41b05f584ebb99ae12c5f19ab7ebdb50796dd",
+    "size": 4879
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/configs/pair.json",
+      "sha256": "f20595eda30111db02da4ce12849f5ab5decddb5945556c6c82ff47cdada19a2",
+      "size": 2799
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/e1-target-caps.csv",
+      "sha256": "502d1ce0690255930ab5305c53f721d5ee5ab8541145c358d68dd061f9e333b9",
+      "size": 24181
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/provider-snapshot.json",
+      "sha256": "5772214c32a2d5b4efc090e9fa1d6c98f68d705b088f4ce2b1096ecc68b0eaca",
+      "size": 844
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/signals.csv",
+      "sha256": "47267914842e33cd86cfc01fcee08ece9a61017fbdb51a2773c98fd87be3495b",
+      "size": 119757
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/benchmark.csv",
+      "sha256": "3ed00298df98c945a5eccd8068b2d827a9db646c986fc3cd377e5052865f4602",
+      "size": 49881
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/st_daily.csv",
+      "sha256": "2aabced28ac160e9b23bf2b19a98400053e3919e6ca151c95413b16d5324583f",
+      "size": 30377510
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/provider/calendars/day.txt",
+      "sha256": "27e7835d5972fd27fa26234107509c6c2f8e65197475b61996bdd9c80a525469",
+      "size": 63888
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/provider/instruments/all.txt",
+      "sha256": "45fee54e73f885ec6cf4df205d599cff3f68734e4af97f777fb6ec4742ec4f17",
+      "size": 162843
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "sha256": "e9457fffa1b770a401a4972769bfee4c44b31cd29541f428cb20f53605ea6974",
+      "size": 45550
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8",
+      "size": 287863
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/reproduction-sources.json",
+      "sha256": "b2d7bef60571a8fcffbf9054eaf53b62874fe26079c01f73d22b2ce2fba3a66d",
+      "size": 72072
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/v2_top5_live_fee.yaml",
+      "sha256": "fdf055b02cbb0463eadfb9dd823aa27904d56e51f450e3609b60fddd6fcd3379",
+      "size": 1622
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/decisions.csv.gz",
+      "sha256": "6d05c85984355499bbb71bbedb6f188dbc65f201d9249eef3f9029b8ee97bef6",
+      "size": 4274
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "size": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "size": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "size": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "size": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "size": 59607205
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/provider-snapshot.json",
+      "sha256": "80df2cb1ae74c2dc4721d1093acd4c012e85929ed6b4559385dbd36827e8845e",
+      "size": 864
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/registration-report-verification.json",
+      "sha256": "ee0c3c41c4a057bfca18c1f290145810e88df108ceb1b72a26875cdaf66955e2",
+      "size": 981
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/score-retention.json",
+      "sha256": "e81724250c4c600c804a23c68f0f64cbd8ab1094768d7e8bbef21ed27efd92f5",
+      "size": 1231
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/harness-state.json",
+      "sha256": "35e093c60a5ebe43daa4f0b84c4ccdaae079c8ea9bcbbfe8ba01bbca71064eff",
+      "size": 20716
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/metrics/evaluation.json",
+      "sha256": "ae1a010d0f79d5691e9731b077f56bf14c4204787996c2c062e3d4838fe20c7c",
+      "size": 190929
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/report_normal.csv",
+      "sha256": "3ea8c242f501ce70ec299ff982c2588fbebbe4e4ecc85d605e3f69ca9352defe",
+      "size": 289311
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/metrics.json",
+      "sha256": "6575148b050004f846b6eb00b6dc9c33bde766b5127aeada584059de4102808b",
+      "size": 9245
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/quote-snapshot.json",
+      "sha256": "ff435dcbfd2c014c1648601c042b5fa43a65afc1503a73f64c9a0089b4782aff",
+      "size": 646
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/exposure-audit.csv",
+      "sha256": "7bfa2483cf6dbb400245d5f54b1f8a284f572ab94827b96f56d738c543bc82ec",
+      "size": 157327
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/input-validation.json",
+      "sha256": "c727530a8c563bc84ca8a2a5c4c60552428366384d02f9da29414c304f0690bd",
+      "size": 4162
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "size": 47077
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "size": 8092
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "backtest/scripts/evaluate/ensemble_preds.py",
+      "sha256": "610a1ae3aca04b787cfbc56199d0515052902a3d072509df093b295600a02ef7",
+      "size": 3534
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "size": 11690
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b393fc86bce16740a82a11cdf006507efaafc0ad4069105d2ee882d298cc4593",
+      "size": 12998
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "0911668a6b0f7296cb6e4d4d4f7bcbc4ded066435758d21fbc6a285ee3263d6c",
+      "size": 68568
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "59fc1c77287835f4464b483f03775d97cbbd11b093b755c742b749a11309e2f4",
+      "size": 69823
+    }
+  ],
+  "baseline_sha256": "a14061c0837566e396c5f34a8e7aa2302a9642eed2b2ba36493ef0fccba177fd",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1796397681.4588978,
+  "deadline": 1796408481.4588978,
+  "revision": 6,
+  "status": "closed_with_pending_cleanup",
+  "variants": {},
+  "reflections": [],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "blocked",
+    "audit": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/harness-cleanup.json",
+      "sha256": "9702a23f80fdf6e0c26a9cbc658c068893d2c919a13fe3d62bb0bdad8b2369b8",
+      "size": 526
+    },
+    "reason": "全局平台保留门禁仍有既有错误。本轮无 result 或 MLflow 会话，任务临时文件已清理。"
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1796397689.298549,
+      "event": {
+        "type": "note",
+        "text": "Start inference-a1 per paired frozen plan."
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1796397790.646441,
+      "event": {
+        "type": "note",
+        "text": "Start s6-a1 per paired frozen plan."
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1796397862.949546,
+      "event": {
+        "type": "note",
+        "text": "Full paired accounts and archived s6 overlap verified. v5 真阶梯 0.35 全窗夏普 1.343，s6 同口径回放 1.323，差 +0.019。两者扣费累计分别为 +410.60% 与 +423.87%，CAGR 为 +30.35% 与 +30.89%，最大回撤为 -21.15% 与 -19.89%。"
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1796397862.991564,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1796397865.696269,
+      "event": {
+        "type": "cleanup",
+        "outcome": "blocked",
+        "audit": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/harness-cleanup.json",
+        "reason": "全局平台保留门禁仍有既有错误。本轮无 result 或 MLflow 会话，任务临时文件已清理。"
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1796397865.697837,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "checksum": "4a59482c258cc7efe55bd63d77b3c98e6f89870871dd3b17be53dee249d627e3"
+}

@@ -1,0 +1,15 @@
+{
+  "directory": "/private/tmp/qlib-v5-b35-forward-20261203",
+  "file_count": 43930,
+  "generated_shared_inputs": [
+    "provider cloned at 2026-12-03",
+    "cloned daily ST source",
+    "five predictions and their ensemble"
+  ],
+  "description": "Removed the task-scoped cloned provider, raw predictions, scripts, logs and process outputs after validating permanent prediction gzip and archive evidence.",
+  "retained_paths": [
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/audit.json"
+  ]
+}

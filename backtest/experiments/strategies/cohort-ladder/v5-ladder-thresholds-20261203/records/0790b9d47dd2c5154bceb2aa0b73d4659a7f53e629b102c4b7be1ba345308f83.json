@@ -1,0 +1,44 @@
+{
+  "exp_id": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-03",
+  "state": "failed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 Top3×H5 · 降低趋势＋广度防守阈值 · 广度 0.25",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "evaluation_mode": "historical_selection_window",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "model_baseline_version": "v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-11-03",
+  "hypothesis": "在冻结的 v5 真阶梯 Top3×H5 上降低广度触发阈值可减少防守天数和恢复调仓，可能改善扣费夏普。同期账户比较 s6 和同费率 v5/e1，仓控用 e1 正式大跌日 F1 衡量取舍。",
+  "eval_protocol": "v5 五种子截面 z-score 等权合成 | 真阶梯 Top3×H5，仓位100%/38.2%，三日恢复 | 100万、实盘费率、收盘撮合、100股整手、市场涨跌停 | 日频 ST、成交额、上市龄及连续可交易过滤，等权全A | 历史共同窗 2020-08-03 至 2026-07-31",
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/harness-plan.json"
+  ],
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/execution-state.json",
+  "changed_axes": [
+    "广度阈值"
+  ],
+  "attempt_id": "b25-a2",
+  "arm": "b25",
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b25-a2.html",
+  "evidence": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256783685281000.txt"
+  ],
+  "note": "RuntimeError: post-fill cohort ledger differs from account by 0.034262059336469974: trade date 2025-05-29, differences {'SZ002394': {'ledger': 50733.84601697734, 'position': np.float64(50733.811754918)}}",
+  "conclusion": "RuntimeError: post-fill cohort ledger differs from account by 0.034262059336469974: trade date 2025-05-29, differences {'SZ002394': {'ledger': 50733.84601697734, 'position': np.float64(50733.811754918)}}"
+}

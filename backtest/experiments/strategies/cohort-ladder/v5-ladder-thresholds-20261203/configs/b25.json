@@ -1,0 +1,46 @@
+{
+  "arm": "b25",
+  "role": "candidate",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "account": 1000000,
+  "topk": 3,
+  "horizon": 5,
+  "risk_degree": 1.0,
+  "force_sell_rank": null,
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "deal_price": "close",
+  "limit_threshold": "market_cn",
+  "window": [
+    "2020-08-03",
+    "2026-07-31"
+  ],
+  "exposure_window": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "policy": {
+    "breadth_threshold": 0.25,
+    "recovery_closes": 3,
+    "normal_exposure": 1.0,
+    "defensive_exposure": 0.382,
+    "trend": "ew_below_ma60",
+    "breadth_predicate": "breadth20 < breadth_threshold"
+  },
+  "execution": "prior-close cap; at cap change resize living cohorts proportionally without resetting maturity",
+  "exposure_signal_source": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+  "quote_provider": "backtest/result/20261103_h20_causal_inputs/evaluation-provider",
+  "old_ladder_source": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201",
+  "evaluation_mode": "historical_selection_window"
+}

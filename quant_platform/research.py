@@ -40,7 +40,7 @@ from .strategy_history import strategy_history
 
 SEEDS = [42, 1000, 2000, 3000, 4000]
 WINDOW = ["2020-08-03", "2026-07-31"]
-STRATEGY_WINDOW = ["2020-08-03", "2026-11-26"]
+STRATEGY_WINDOW = ["2020-08-03", "2026-12-04"]
 MODEL_METRICS = [
     ("net_ann", "扣费净年化（算术）", "pct"),
     ("net_ann_vol", "扣费波动（HAC）", "pct"),

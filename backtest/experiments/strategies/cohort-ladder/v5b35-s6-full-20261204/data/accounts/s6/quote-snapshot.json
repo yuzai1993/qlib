@@ -1,0 +1,31 @@
+{
+  "rows": 7356816,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "sha256": "641403a4fd226705ac6ea4976979a48a27eb84ac3510fe4d1e40459ed0c5ef91",
+  "start": "2020-07-31",
+  "end": "2026-12-04",
+  "data_version": "2026-12-04",
+  "fees": {
+    "freq": "day",
+    "deal_price": "close",
+    "limit_threshold": "market_cn",
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "provider": "/private/tmp/qlib-v5b35-s6-full-20261204/provider",
+  "reference": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/quote-snapshot.json",
+    "sha256": "ff435dcbfd2c014c1648601c042b5fa43a65afc1503a73f64c9a0089b4782aff",
+    "bytes": 646
+  },
+  "method": "SHA256 of pandas uint64 hashes over indexed rows and sorted columns"
+}

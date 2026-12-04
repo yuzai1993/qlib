@@ -1,0 +1,1032 @@
+{
+  "campaign_id": "v5-ladder-thresholds-20261203",
+  "state": "settled_with_failed_accounts",
+  "hypothesis": "在冻结的 v5 真阶梯 Top3×H5 上降低广度触发阈值可减少防守天数和恢复调仓，可能改善扣费夏普。同期账户比较 s6 和同费率 v5/e1，仓控用 e1 正式大跌日 F1 衡量取舍。",
+  "jobs": [
+    {
+      "id": "exposure-a1",
+      "kind": "exposure",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/exposure/score_thresholds.py",
+        "--repo-root",
+        "/Users/yuxianqi/Project/qlib",
+        "--threshold",
+        ".20",
+        ".25",
+        ".30",
+        ".35",
+        "--evaluation-output",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/tail-comparison.json",
+        "--caps-output",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv"
+      ],
+      "state": "failed",
+      "started_at": "2026-12-02T16:09:52.104017+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/exposure/score_thresholds.py",
+          "sha256": "3e6c371ceb4d3bb502fe7998c6ac71867b788609fd7def0ee312eb78a8a2f504",
+          "bytes": 9296
+        },
+        {
+          "path": "tests/live_trading/fixtures/market_exposure/decisions_defense382.csv",
+          "sha256": "3ff11169ffe4da506713c2eb5324dab709a04f987e0eacf81cfb50f18a6be792",
+          "bytes": 41497
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+          "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/effective-tail5-csi985-v1.json",
+          "sha256": "965890fd149448d318f63dbbd4eb5e947dc387ec16c32e77c2f72f4c25258f84",
+          "bytes": 5998
+        },
+        {
+          "path": "backtest/scripts/evaluate/exposure_decline_metrics.py",
+          "sha256": "b6803fae3dccd9c72931c9f370ec773fd34ed80adb69a205d7b2c81eed69c715",
+          "bytes": 6519
+        }
+      ],
+      "native_revision": 1,
+      "pid": 64910,
+      "ended_at": "2026-12-02T16:09:52.180464+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/exposure-a1-failure.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/exposure-a1-failure.json",
+          "sha256": "3f2b5ade77d00cdbbadc26a70432df941b943b796d305ccf3e43a4ee3d5d3a63",
+          "bytes": 488
+        }
+      ],
+      "reason": "Exit 2 or missing expected output"
+    },
+    {
+      "id": "exposure-a2",
+      "kind": "exposure",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/exposure/score_thresholds.py",
+        "--repo-root",
+        "/Users/yuxianqi/Project/qlib",
+        "--threshold",
+        "0.20",
+        "0.25",
+        "0.30",
+        "0.35",
+        "--evaluation-output",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/tail-comparison.json",
+        "--caps-output",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:10:01.066064+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/exposure/score_thresholds.py",
+          "sha256": "3e6c371ceb4d3bb502fe7998c6ac71867b788609fd7def0ee312eb78a8a2f504",
+          "bytes": 9296
+        },
+        {
+          "path": "tests/live_trading/fixtures/market_exposure/decisions_defense382.csv",
+          "sha256": "3ff11169ffe4da506713c2eb5324dab709a04f987e0eacf81cfb50f18a6be792",
+          "bytes": 41497
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/configs/winner.yaml",
+          "sha256": "15b882f06c7717ba0673036907348d839aeadc72062dcf12fcc2ee5dd763c9b2",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-e2/metrics/effective-tail5-csi985-v1.json",
+          "sha256": "965890fd149448d318f63dbbd4eb5e947dc387ec16c32e77c2f72f4c25258f84",
+          "bytes": 5998
+        },
+        {
+          "path": "backtest/scripts/evaluate/exposure_decline_metrics.py",
+          "sha256": "b6803fae3dccd9c72931c9f370ec773fd34ed80adb69a205d7b2c81eed69c715",
+          "bytes": 6519
+        }
+      ],
+      "native_revision": 2,
+      "pid": 64967,
+      "ended_at": "2026-12-02T16:10:02.575403+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/tail-comparison.json",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/tail-comparison.json",
+          "sha256": "44a98af626e2b0966a9925e275b808e2cddf9bef05a40d896c158977ea54f29f",
+          "bytes": 183533
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        }
+      ]
+    },
+    {
+      "id": "prepare-a1",
+      "kind": "prepare",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "prepare",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:10:03.063346+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        }
+      ],
+      "native_revision": 3,
+      "pid": 65033,
+      "ended_at": "2026-12-02T16:10:33.306538+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/input-validation.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/input-validation.json",
+          "sha256": "d01d9bf8a32c2f45de7aea7e36ffde7a3c4e9afe9c28cbe3d5bd9c4fbca3514f",
+          "bytes": 5457
+        }
+      ]
+    },
+    {
+      "id": "account-service-a1",
+      "kind": "serve",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:10:33.861489+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        }
+      ],
+      "native_revision": 4,
+      "pid": 65342,
+      "quote_snapshot": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot.json",
+        "sha256": "07aa6de283a9d2a7f448c0959cef7c58238edfbffde89258e59708c12cb7f97e",
+        "bytes": 902
+      },
+      "ended_at": "2026-12-02T16:11:37.641669+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot.json",
+          "sha256": "07aa6de283a9d2a7f448c0959cef7c58238edfbffde89258e59708c12cb7f97e",
+          "bytes": 902
+        }
+      ]
+    },
+    {
+      "id": "e1-a1",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:e1"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:11:02.479941+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+          "sha256": "ca687acbbb11779a538e978a343d4f8fe2a6fae864b83ff687a5aa3ba8ea32f3",
+          "bytes": 1234
+        }
+      ],
+      "arm": "e1",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+      "attempt": 1,
+      "service_pid": 65342,
+      "native_revision": 5,
+      "ended_at": "2026-12-02T16:11:10.149017+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/concentration.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/exposure-audit.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/ledger-audit.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/metrics.json",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/orders.csv.gz",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/positions.csv.gz",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/report_normal.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/validation.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/concentration.csv",
+          "sha256": "ba9f65fb6df53f9bff0ad814d4229b0fd4f5f02ab98eafa2e308f51a38ddeffb",
+          "bytes": 129884
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/exposure-audit.csv",
+          "sha256": "9c7a8f37048df2fb483ae60e33f60156da86b06bde93dd12963cc369b9c0d986",
+          "bytes": 149048
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/ledger-audit.csv",
+          "sha256": "1668c27161a951db81d7393ec7fb6f0aa3d54f5beecd16f25bba2e3a2963edc8",
+          "bytes": 83797
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/metrics.json",
+          "sha256": "e3f2558f943aca07a6b4ee9a4a3313a102dc7238d5b726ef53e158c9f5b2421e",
+          "bytes": 8870
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/orders.csv.gz",
+          "sha256": "1b76b95bde582976e5a67dae1bb959b31b167c350e752a2b21a910ebdd4eda65",
+          "bytes": 348730
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/positions.csv.gz",
+          "sha256": "dbe251f62de4bc069f2ef52228af30451a72c3f0231222581af0b73d57284430",
+          "bytes": 357714
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/report_normal.csv",
+          "sha256": "1c54e1d95e799cedf7496d219f31eb0ed50a995acd5ada895b3e75aa7f5d69f8",
+          "bytes": 273503
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/validation.json",
+          "sha256": "0b81db5cb5641f576b6b034f26a179c7dd5f1bed9e07014a470ae2a9936239f5",
+          "bytes": 235
+        }
+      ]
+    },
+    {
+      "id": "b20-a1",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:b20"
+      ],
+      "state": "failed",
+      "started_at": "2026-12-02T16:11:10.664589+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+          "sha256": "e87f8f964432e99b636fef568ef72a343d40ccc8f454bfacf598883cb8cfb046",
+          "bytes": 1223
+        }
+      ],
+      "arm": "b20",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+      "attempt": 1,
+      "service_pid": 65342,
+      "native_revision": 6,
+      "ended_at": "2026-12-02T16:11:13.844004+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256673841114000.txt"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256673841114000.txt",
+          "sha256": "07983817f7da4c4dc46bcd754b32a1f9918171d82245892d547729c6858c1054",
+          "bytes": 1417
+        }
+      ],
+      "reason": "RuntimeError: post-fill cohort ledger differs from account by 0.03089250935590826"
+    },
+    {
+      "id": "b25-a1",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:b25"
+      ],
+      "state": "failed",
+      "started_at": "2026-12-02T16:11:14.342417+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+          "sha256": "c03aa6e26e15bb9cffe770c21af6d51f15c7c92f2de6a70d32403d8b3fb29115",
+          "bytes": 1224
+        }
+      ],
+      "arm": "b25",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+      "attempt": 1,
+      "service_pid": 65342,
+      "native_revision": 7,
+      "ended_at": "2026-12-02T16:11:20.283950+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256680282368000.txt"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256680282368000.txt",
+          "sha256": "177665e62c00fb6e4407138bb3c620bd738695d9f9ad4777dcdccf362c6fb464",
+          "bytes": 1418
+        }
+      ],
+      "reason": "RuntimeError: post-fill cohort ledger differs from account by 0.034262059336469974"
+    },
+    {
+      "id": "b30-a1",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:b30"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:11:20.778450+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+          "sha256": "ab09d8485f02c20046a21fc35db589c4c194cb511183e35ff5d594b198920149",
+          "bytes": 1223
+        }
+      ],
+      "arm": "b30",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+      "attempt": 1,
+      "service_pid": 65342,
+      "native_revision": 8,
+      "ended_at": "2026-12-02T16:11:28.793284+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/concentration.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/exposure-audit.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/ledger-audit.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/metrics.json",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/orders.csv.gz",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/positions.csv.gz",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/report_normal.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/validation.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/concentration.csv",
+          "sha256": "5b50fd99bbf46633268d4fc153cfd1e6b54cd02d13974a8ff155473eae9661c8",
+          "bytes": 129816
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/exposure-audit.csv",
+          "sha256": "36c5f60fb7a676f263d21e37b605f20fb6edfedcffbbbc6277acfcae757b2f71",
+          "bytes": 148689
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/ledger-audit.csv",
+          "sha256": "113cbd6ddb3780aebc3495a5a85246ebcac20acd48307f7e1a5265fc5e266557",
+          "bytes": 82750
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/metrics.json",
+          "sha256": "9f50bc62c6c7e0b3c83f21c584a9948e176a0c503237f4fd486e1f0eb3b5ec54",
+          "bytes": 8860
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/orders.csv.gz",
+          "sha256": "08e9771eff9f4c4945b5255916486e0e097a88397df58f2b7a23e6266739b306",
+          "bytes": 355300
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/positions.csv.gz",
+          "sha256": "23b10c11ef34de0b8f71046332b973a4ab132cba570a2d7a6c98728480007956",
+          "bytes": 358718
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/report_normal.csv",
+          "sha256": "667df262da0c714d90fbf583d8c326face88ad9a6a405e4a2ddec2fe75fbf1f7",
+          "bytes": 273428
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/validation.json",
+          "sha256": "299b136ec392a99e8eb16c02dbdc5a2235f122ac05c3de31e49194b655806dae",
+          "bytes": 236
+        }
+      ]
+    },
+    {
+      "id": "b35-a1",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:b35"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:11:29.355557+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+          "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+          "bytes": 13687
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+          "sha256": "8fe9caa24fa0993d0488410f97a433d05cd249e805de5a611b94caa334e9015e",
+          "bytes": 1224
+        }
+      ],
+      "arm": "b35",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+      "attempt": 1,
+      "service_pid": 65342,
+      "native_revision": 9,
+      "ended_at": "2026-12-02T16:11:37.111748+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/concentration.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/exposure-audit.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/ledger-audit.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/metrics.json",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/orders.csv.gz",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/positions.csv.gz",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/report_normal.csv",
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/validation.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/concentration.csv",
+          "sha256": "199eed5f2e4745ed93ba784b9c232e1b116f87bafd01fb1e07f4e4e3205fd90c",
+          "bytes": 129796
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/exposure-audit.csv",
+          "sha256": "f30e1773b088bfde6198eeab55a68dcddbf62d5a8a8d8c3602c87dcef934c769",
+          "bytes": 148781
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/ledger-audit.csv",
+          "sha256": "f4d9e71bf3eb8a5396d3d29ce127f3dd530a63d605e7a58a873368367f3068ca",
+          "bytes": 82596
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/metrics.json",
+          "sha256": "90f37ed4fa637defc9d98dac5bf9bef151d8316860a83b14b32f5a8c751f1517",
+          "bytes": 8853
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/orders.csv.gz",
+          "sha256": "1587ec7f3e7b139004bce51d763220f3b0ea2858911e35779be05a31d30b21b9",
+          "bytes": 355489
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/positions.csv.gz",
+          "sha256": "444f4bd876caa244e9f1d0b98a96e969f22ed29c89661cf654b9363f054e1074",
+          "bytes": 358410
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/report_normal.csv",
+          "sha256": "74be5e328d1de2a0a9a35ea26208d084ab5d8c395c6d4009d0e956747f4399ad",
+          "bytes": 273432
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/validation.json",
+          "sha256": "f30e1c28cf620569e4a9a142e10615839c50cd592ca1c9eb0ec07ce72d83469a",
+          "bytes": 236
+        }
+      ]
+    },
+    {
+      "id": "account-service-a2",
+      "kind": "serve",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv"
+      ],
+      "state": "succeeded",
+      "started_at": "2026-12-02T16:12:25.526274+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+          "sha256": "367cf78ffdc4d80b6282a3249a463b149d15e07bcd9234ca9f7de060f1297cbe",
+          "bytes": 11126
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/ladder_adapter.py",
+          "sha256": "8bf883a0e47283cb6406969433e35dcc531feaec391535b744265754348010ee",
+          "bytes": 15212
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        }
+      ],
+      "native_revision": 10,
+      "pid": 67101,
+      "quote_snapshot": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot-retry.json",
+        "sha256": "f519139a974bc7e5f92015a61bb5db956b38510d1fc990df8bf64da1e8e26c9e",
+        "bytes": 2012
+      },
+      "ended_at": "2026-12-02T16:13:04.194462+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot-retry.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot-retry.json",
+          "sha256": "f519139a974bc7e5f92015a61bb5db956b38510d1fc990df8bf64da1e8e26c9e",
+          "bytes": 2012
+        }
+      ]
+    },
+    {
+      "id": "b20-a2",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:b20"
+      ],
+      "state": "failed",
+      "started_at": "2026-12-02T16:12:54.134994+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+          "sha256": "367cf78ffdc4d80b6282a3249a463b149d15e07bcd9234ca9f7de060f1297cbe",
+          "bytes": 11126
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/ladder_adapter.py",
+          "sha256": "8bf883a0e47283cb6406969433e35dcc531feaec391535b744265754348010ee",
+          "bytes": 15212
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+          "sha256": "e87f8f964432e99b636fef568ef72a343d40ccc8f454bfacf598883cb8cfb046",
+          "bytes": 1223
+        }
+      ],
+      "arm": "b20",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+      "attempt": 2,
+      "service_pid": 67101,
+      "native_revision": 11,
+      "ended_at": "2026-12-02T16:12:57.406068+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256777403318000.txt"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256777403318000.txt",
+          "sha256": "a76b98507467fc63277b9a4bb488759175ef33d4281f326785e822d27c0dda9e",
+          "bytes": 1560
+        }
+      ],
+      "reason": "RuntimeError: post-fill cohort ledger differs from account by 0.03089250935590826: trade date 2023-05-25, differences {'SZ300035': {'ledger': 36833.40311084628, 'position': np.float64(36833.372218336925)}}"
+    },
+    {
+      "id": "b25-a2",
+      "kind": "account",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+        "serve",
+        "--archive",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+        "--caps",
+        "/Users/yuxianqi/Project/qlib/backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+        "stdin:b25"
+      ],
+      "state": "failed",
+      "started_at": "2026-12-02T16:12:57.899636+00:00",
+      "source_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+          "sha256": "367cf78ffdc4d80b6282a3249a463b149d15e07bcd9234ca9f7de060f1297cbe",
+          "bytes": 11126
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/prepare_pair.py",
+          "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+          "bytes": 4418
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/run_pair.py",
+          "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+          "bytes": 8062
+        },
+        {
+          "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/ladder_adapter.py",
+          "sha256": "8bf883a0e47283cb6406969433e35dcc531feaec391535b744265754348010ee",
+          "bytes": 15212
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+          "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+          "bytes": 3296
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+          "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+          "bytes": 48917
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+          "sha256": "c03aa6e26e15bb9cffe770c21af6d51f15c7c92f2de6a70d32403d8b3fb29115",
+          "bytes": 1224
+        }
+      ],
+      "arm": "b25",
+      "config": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+      "attempt": 2,
+      "service_pid": 67101,
+      "native_revision": 12,
+      "ended_at": "2026-12-02T16:13:03.686845+00:00",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256783685281000.txt"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256783685281000.txt",
+          "sha256": "b1d53dddaeddddb24dacbcdf9f196cff37d4a8a4bdf5e0e1fa9e1facfc4bffd2",
+          "bytes": 1558
+        }
+      ],
+      "reason": "RuntimeError: post-fill cohort ledger differs from account by 0.034262059336469974: trade date 2025-05-29, differences {'SZ002394': {'ledger': 50733.84601697734, 'position': np.float64(50733.811754918)}}"
+    }
+  ],
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 4,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 3,
+    "max_no_new_evidence_rounds": 1,
+    "concurrency": 1
+  },
+  "temp_directory": "/private/tmp/qlib-v5-ladder-thresholds-20261203",
+  "fits": 0,
+  "counts": {
+    "scientific_candidates": 4,
+    "control_accounts": 1,
+    "started_accounts": 7,
+    "completed_accounts": 3,
+    "failed_attempts": 4,
+    "exposure_scoring_attempts": 2
+  },
+  "verified_registration_receipt": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/registration-report-verification.json",
+    "sha256": "789facfa688135b29ad8757b396f2cc61c61ec6dce5a0fd470605c899e0151cf",
+    "bytes": 4829
+  }
+}

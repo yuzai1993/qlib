@@ -1,0 +1,89 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "cohort-ladder/v5-s5-forward-20261204",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204",
+  "title": "s5 与 v5 真阶梯 · 2026 年 8–11 月同期比较",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "experiment",
+  "experiment_type": "strategy_backtest",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "changed_axes": [],
+  "comparison_baseline": {
+    "ref": "baseline/phase-m-v1-bt-v5",
+    "version": "s5"
+  },
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/configs/forward.json",
+      "sha256": "31f1e3596a9f565426f9afc6a4fab09183e4c8344a0dcaf7d5e02885e10dc880"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/configs/harness-plan.json",
+      "sha256": "93cbb8d2d8b1dfac4b63f2d5344e4bc2b0d9460b7010472e645502dd7c3c73fb"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/records/35cd5e877e525728924bb357b9391f3afd87ed844ac46e986035630bf27af5a7.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/s5/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/rounding-reconciliation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_b35/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/accounts/v5_native/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/b35-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/benchmark.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/data/paired-daily.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/metrics/evaluation.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/harness-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/preparation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/provider-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/audit.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/registration-report-verification.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/retention-check.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/summary.md",
+    "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/temporary-ownership.json"
+  ],
+  "records_directory": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/records",
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "6b2aaa7b4c0876e85169117ef05bb48bc0dd3804d9f825aed292346eabf90bf1"
+  }
+}

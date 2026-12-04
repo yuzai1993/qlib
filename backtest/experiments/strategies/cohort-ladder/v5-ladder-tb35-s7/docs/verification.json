@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-04",
+  "status": "passed",
+  "scope": "s7 promotion and accumulated related experiment archives",
+  "current_strategy": "baseline/phase-m-v1-bt-v7",
+  "platform_scope": "standard",
+  "platform_comparable": true,
+  "source_status": "available",
+  "report_links_verified": 45,
+  "archived_files_verified_in_git_index": 279,
+  "historical_bt_metrics_unchanged": true,
+  "model_and_exposure_baseline_unchanged": true,
+  "production_configs_unchanged": true,
+  "preexisting_unrelated_diff_preserved": true,
+  "tests": {
+    "result": "859 passed, 1 deselected in 71.63s (0:01:11)",
+    "runtime": "Exact staged sources for four modules with unrelated worktree edits; all other runtime modules unchanged.",
+    "excluded_unstaged_tests": [
+      "tests/quant_platform/test_research_catalog_scan.py",
+      "tests/quant_platform/test_cli.py",
+      "test_scan_does_not_treat_payload_directories_as_archives"
+    ],
+    "window_regression": "Current s7 standard/comparable assertion failed with Nov26 constant, passed after Dec04 update."
+  },
+  "worktree_only_test_failure": {
+    "name": "test_report_with_failed_integrity_is_not_offered",
+    "cause": "Pre-existing unstaged resource-integrity optimization; passes against staged runtime.",
+    "included_in_commit": false
+  },
+  "independent_review": "No actionable promotion issues; source metric and 29 report link checks independently passed.",
+  "temporary_verification_code": [
+    {
+      "name": "verify_commit_code.py",
+      "sha256": "1d14f2e4fbb3c1c16b41cce93a412cf0c13dca1a4f7b7d15f0ea4eef0497600b"
+    },
+    {
+      "name": "audit.py",
+      "sha256": "aebe54f66b523930a341f5ea51cb41673176cbe84a1d70607e2af112e6dcc5ad"
+    },
+    {
+      "name": "intended-research.py",
+      "sha256": "150e7fd8b03e8e6ee30fd91b81ee6bfbc4d5900f1db6551a274c6fd6c5bdb92f"
+    },
+    {
+      "name": "docs.py",
+      "sha256": "7c8efe352e008c76629b955e44f198dd095b36dbee03b7e0f75ce4ff59ba5ee3"
+    },
+    {
+      "name": "promote.py",
+      "sha256": "bad446a78813f975b35f8e5784dc7b984d6fc0168da6acef78b88ca23d2d87cd"
+    },
+    {
+      "name": "finalize.py",
+      "sha256": "9e62a829cb3907066c21509999b2c08380602fdc5a891be3d4fdcafa1bd7419c"
+    }
+  ]
+}

@@ -1,0 +1,164 @@
+{
+  "data_version": "2026-12-03",
+  "input_fingerprints": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+      "sha256": "bf295f3510806600d48b380226d165d46fb059d19b9130bbdf500c34905d8ddd",
+      "bytes": 6385415
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/st_daily.csv",
+      "sha256": "23bf48ad9fc683301b7beb1e340df474c78211307a15f40d1d9fb61ed0931f59",
+      "bytes": 30369948
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/provider/calendars/day.txt",
+      "sha256": "5761d838833900fd65ecd96ccdc9bb9ba8a46ab5f6eb7555a8c7c04d50daa5ab",
+      "bytes": 63877
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/provider/instruments/all.txt",
+      "sha256": "b1ae22cf5cd9ecb4148cfed6e2a56eda7d5148d40b8564904a620fdbf68a6a74",
+      "bytes": 162843
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "bytes": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+      "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+      "bytes": 48917
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "bytes": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+      "bytes": 1805
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+      "bytes": 35813
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "sha256": "e9457fffa1b770a401a4972769bfee4c44b31cd29541f428cb20f53605ea6974",
+      "bytes": 45550
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "bytes": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/docs/quote-snapshot.json",
+      "sha256": "eba30f169b82b01dd2e51174b3182e337ecd0582ea81205b6594270eac216f1e",
+      "bytes": 417
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/receipt.json",
+      "sha256": "bd3bb79fdaf33b35375888e7f58b733a4af228a33577fa258835b6dda0ca57d5",
+      "bytes": 1967
+    }
+  ],
+  "s6_reference": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8",
+      "bytes": 287863
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/orders.csv.gz",
+      "sha256": "4877aa6f7a558b1a28aee90fc469d205431aec3b91889de655c54edb75d2e588",
+      "bytes": 317371
+    }
+  ],
+  "runtime_sources": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/replay.py",
+      "sha256": "45457ff23e740ed2055a0cd9977cacb928046f67e286068f30d4b36880b0ff86",
+      "bytes": 24986
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    }
+  ],
+  "signal_usage": "Only the previous available exchange session at the trade close",
+  "warmup_start": "2026-07-01",
+  "scoring_window": [
+    "2026-08-03",
+    "2026-11-26"
+  ],
+  "prediction": {
+    "raw_slice": {
+      "shape": [
+        526967,
+        1
+      ],
+      "columns": [
+        "score"
+      ],
+      "dtypes": [
+        "float64"
+      ],
+      "index_sha256": "1a16efd55fa29e00361b633e47c5240b592a3f2a0b05fae9f611e85ae2bf0488",
+      "values_sha256": "b208dd5362283e18c1c3b82072ea1a36101e8d673a078fd2dc772369e7ae9477"
+    },
+    "filtered": {
+      "shape": [
+        526967,
+        1
+      ],
+      "columns": [
+        "score"
+      ],
+      "dtypes": [
+        "float64"
+      ],
+      "index_sha256": "1a16efd55fa29e00361b633e47c5240b592a3f2a0b05fae9f611e85ae2bf0488",
+      "values_sha256": "4d325512db63a7e67b13575c572a32c601a0bec1645d863a31939acf1905d6f8"
+    },
+    "selected": {
+      "shape": [
+        495644
+      ],
+      "columns": [
+        "score"
+      ],
+      "dtypes": [
+        "float64"
+      ],
+      "index_sha256": "909337c0258297624c55492ac66746b2eaa4e382c8df0d65f6368d513ffade3d",
+      "values_sha256": "dbb978bccace20a463a7e62df3e6e915ae7899bdec544c59160ce499be4361a4"
+    },
+    "filters": {
+      "n_days": 101,
+      "n_raw": 526967,
+      "n_keep": 495644,
+      "keep_rate": 0.9405598453034061,
+      "eligible_min": 4859,
+      "eligible_median": 4904.0,
+      "eligible_max": 4952,
+      "eligible_mean": 4907.366336633663,
+      "sample_day": "2026-09-08",
+      "sample_day_eligible": 4903,
+      "sample_day_raw": 5220,
+      "pool": "all",
+      "min_amount": 10000000.0,
+      "min_listing_days": 60,
+      "st_filter": "daily",
+      "n_st_symbols": 20213,
+      "min_recent_trading_days": 60
+    }
+  },
+  "s6_starting_state": "Continuous published s6 account, sliced on the same scoring dates",
+  "v5_starting_state": "Cash-funded preroll with daily maturity before measured period"
+}

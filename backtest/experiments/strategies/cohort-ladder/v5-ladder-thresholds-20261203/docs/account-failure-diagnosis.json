@@ -1,0 +1,103 @@
+{
+  "status": "strongly_supported_reconstruction",
+  "window": [
+    "2020-08-03",
+    "2026-07-31"
+  ],
+  "calendar": {
+    "path": "backtest/result/20261103_h20_causal_inputs/evaluation-provider/calendars/day.txt",
+    "sha256": "be7df8349fdb87a3f148e18c3f5bda4ded0d17745dfcea7663f6487b3b60fa94",
+    "bytes": 63635
+  },
+  "rounding": "On a partial sell Exchange rounds to a 100-share lot with a 0.1-share tolerance in raw shares. A factor change can make the rounded sell slightly larger than the matured adjusted quantity.",
+  "ledger_behavior": "CohortLedger.settle debits pending and due shares. A negative residual is dropped without debiting remaining newer cohorts, leaving the account slightly below the ledger.",
+  "verification": "Synthetic inputs from frozen factor binaries and inferred integral lot counts reproduced the archived failing ledger and account amounts; there is no saved complete fill ledger for either failed historical replay.",
+  "retry_scope": "The first technical retry recognized only disappearance of an entire position at Qlib's near-full-sell tolerance. Both mismatches remained with positive actual holdings and the guard rejected them. No valid account result, no additional attempt within the frozen budget.",
+  "sources": [
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "bytes": 44661
+    },
+    {
+      "path": "qlib/backtest/position.py",
+      "sha256": "b91246317db2eb6fefccc307441850ce919d93d3d69961120211b076d8485c26",
+      "bytes": 20033
+    },
+    {
+      "path": "qlib/contrib/strategy/cohort_ladder.py",
+      "sha256": "17064220a23f3e06fe19a5d6fff298dfebe50f795cca384d97e848d954f2a0e0",
+      "bytes": 12786
+    }
+  ],
+  "cases": {
+    "b20": {
+      "instrument": "SZ300035",
+      "old_factor_date": "2023-05-18",
+      "sell_date": "2023-05-25",
+      "factors": {
+        "old": 0.9420796632766724,
+        "sell": 0.9531596899032593
+      },
+      "factor_source": {
+        "path": "backtest/result/20261103_h20_causal_inputs/evaluation-provider/features/sz300035/factor.day.bin",
+        "sha256": "90155a321f254a74cce8d55dfaf3cb65ffe41e30e134d8d443877c0d8af6e6c7",
+        "bytes": 16368
+      },
+      "inferred_original_lots": 85,
+      "inferred_survivor_old_factor_lots": 347,
+      "inferred_survivor_new_factor_lots": 0,
+      "inferred_due_quantity": 9022.591540120848,
+      "rounded_sell_quantity": 9022.622432630207,
+      "rounded_quantity_over_due": 0.03089250935954624,
+      "reproduced_error": 0.03089250935590826,
+      "observed_error": 0.03089250935590826,
+      "failure_tracebacks": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256673841114000.txt",
+          "sha256": "07983817f7da4c4dc46bcd754b32a1f9918171d82245892d547729c6858c1054",
+          "bytes": 1417
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256777403318000.txt",
+          "sha256": "a76b98507467fc63277b9a4bb488759175ef33d4281f326785e822d27c0dda9e",
+          "bytes": 1560
+        }
+      ]
+    },
+    "b25": {
+      "instrument": "SZ002394",
+      "old_factor_date": "2025-05-22",
+      "sell_date": "2025-05-29",
+      "factors": {
+        "old": 0.9461145997047424,
+        "sell": 0.9579892158508301
+      },
+      "factor_source": {
+        "path": "backtest/result/20261103_h20_causal_inputs/evaluation-provider/features/sz002394/factor.day.bin",
+        "sha256": "6875bcd01875096ffd64fc99fdc7e1f6ec971007449b73b8c713442dad2ad434",
+        "bytes": 16056
+      },
+      "inferred_original_lots": 239,
+      "inferred_survivor_old_factor_lots": 241,
+      "inferred_survivor_new_factor_lots": 242,
+      "inferred_due_quantity": 25261.21043630292,
+      "rounded_sell_quantity": 25261.24469836226,
+      "rounded_quantity_over_due": 0.03426205934010795,
+      "reproduced_error": 0.034262059336469974,
+      "observed_error": 0.034262059336469974,
+      "failure_tracebacks": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256680282368000.txt",
+          "sha256": "177665e62c00fb6e4407138bb3c620bd738695d9f9ad4777dcdccf362c6fb464",
+          "bytes": 1418
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256783685281000.txt",
+          "sha256": "b1d53dddaeddddb24dacbcdf9f196cff37d4a8a4bdf5e0e1fa9e1facfc4bffd2",
+          "bytes": 1558
+        }
+      ]
+    }
+  }
+}

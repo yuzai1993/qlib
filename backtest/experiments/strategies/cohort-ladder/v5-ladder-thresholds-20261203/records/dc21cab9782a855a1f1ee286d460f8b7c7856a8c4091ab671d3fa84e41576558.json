@@ -1,0 +1,69 @@
+{
+  "exp_id": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-03",
+  "state": "completed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 Top3×H5 · 降低趋势＋广度防守阈值 · 广度 0.35",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "evaluation_mode": "historical_selection_window",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "model_baseline_version": "v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-11-03",
+  "hypothesis": "在冻结的 v5 真阶梯 Top3×H5 上降低广度触发阈值可减少防守天数和恢复调仓，可能改善扣费夏普。同期账户比较 s6 和同费率 v5/e1，仓控用 e1 正式大跌日 F1 衡量取舍。",
+  "eval_protocol": "v5 五种子截面 z-score 等权合成 | 真阶梯 Top3×H5，仓位100%/38.2%，三日恢复 | 100万、实盘费率、收盘撮合、100股整手、市场涨跌停 | 日频 ST、成交额、上市龄及连续可交易过滤，等权全A | 历史共同窗 2020-08-03 至 2026-07-31",
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/harness-plan.json"
+  ],
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/execution-state.json",
+  "changed_axes": [
+    "广度阈值"
+  ],
+  "attempt_id": "b35-a1",
+  "arm": "b35",
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b35-a1.html",
+  "evidence": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/validation.json"
+  ],
+  "eval_output": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/b35-a1.json",
+  "portable_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/b35-a1.json",
+  "metrics_source": "ensemble",
+  "metrics": {
+    "n_days": 1454,
+    "annualized_return": 0.28016559193525326,
+    "annualized_return_arith": 0.2682648355964956,
+    "sharpe_ratio": 1.3026041488260098,
+    "alpha": 0.20054484019559926,
+    "beta": 0.634293396757581,
+    "calmar_ratio": 1.324361043287347,
+    "annualized_volatility": 0.20594501855246894,
+    "max_drawdown": -0.21154774474475813,
+    "annualized_one_way_turnover": 42.283532847159854,
+    "cumulative_return": 3.2059095537193167,
+    "benchmark_annualized_return": 0.08255076926224958,
+    "benchmark_annualized_return_arith": 0.1067644653831673,
+    "benchmark_cumulative_return": 0.5861752007260437
+  },
+  "conclusion": "广度 0.35完成同窗扣费账户回测。"
+}

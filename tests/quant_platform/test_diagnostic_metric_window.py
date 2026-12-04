@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from quant_platform.research import ResearchCatalog
+from quant_platform.research import STRATEGY_WINDOW, ResearchCatalog
 from tests.quant_platform.test_research import catalog, row, strategy_doc
 
 
@@ -87,11 +87,11 @@ def test_explicit_backtest_window_retains_authority_over_nav_and_protocol(tmp_pa
 def test_standard_strategy_with_nav_evidence_remains_comparable(tmp_path):
     doc = strategy_doc()
     del doc["backtest_window"]
-    doc["ensemble"]["nav_curve"] = [["2020-08-03", 1.0], ["2026-07-31", 4.0]]
+    doc["ensemble"]["nav_curve"] = [[STRATEGY_WINDOW[0], 1.0], [STRATEGY_WINDOW[1], 4.0]]
     c = catalog(tmp_path, [row("bt/standard", "strategy")], [doc])
 
     record = c.snapshot()["records"][0]
 
-    assert record["window"] == HISTORICAL
+    assert record["window"] == {"start": STRATEGY_WINDOW[0], "end": STRATEGY_WINDOW[1]}
     assert record["scope"] == "standard"
     assert record["comparable"] is True

@@ -1,0 +1,73 @@
+{
+  "original_ladder_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+    "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+    "bytes": 35813
+  },
+  "successful_account_method": "Restore the original proportional ladder adapter and run_pair account recorder from the source archive. Reuse frozen v5 ensemble and filter provider, replace only the two fee rates with s6 rates, then supply the exact signal-date cap series from data/target-caps.csv. The original runner quotes, sorting, and daily order rules are reused.",
+  "F1_method": "Use score_tail_policy on the SHA-pinned public repository fixtures with the same arm configurations and model-independent cap series, then validate both windows against e1.",
+  "research_fingerprints": [
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+      "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+      "bytes": 13687
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+      "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+      "bytes": 4418
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+      "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+      "bytes": 8062
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/drive.py",
+      "sha256": "367cf78ffdc4d80b6282a3249a463b149d15e07bcd9234ca9f7de060f1297cbe",
+      "bytes": 11126
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/ladder_adapter.py",
+      "sha256": "8bf883a0e47283cb6406969433e35dcc531feaec391535b744265754348010ee",
+      "bytes": 15212
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account_retry/test_reconciliation.py",
+      "sha256": "6a9a20baecc3aceb9a992e69452984f5206527f88d8f8cff982868d85e222785",
+      "bytes": 2659
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/exposure/score_thresholds.py",
+      "sha256": "3e6c371ceb4d3bb502fe7998c6ac71867b788609fd7def0ee312eb78a8a2f504",
+      "bytes": 9296
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/finalize/finalize.py",
+      "sha256": "39fdfc351be20bf9ade81c650ce7f4b710ca07adb517abac3520d1ec73dad072",
+      "bytes": 34033
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/work.py",
+      "sha256": "f866fc587ea237b1d0ef69298f7cc2a74fb57cddcc259a543901ca3f60b294ee",
+      "bytes": 8781
+    }
+  ],
+  "transient_hashes_are_provenance_only": true,
+  "technical_retry_adapter_diff": "--- original\n+++ technical-retry\n@@ -34,6 +34,70 @@\n             if code in layer:\n                 layer[code] *= ratio\n     return CohortLedger.from_state(state)\n+\n+\n+def _prove_position_deletions(ledger, before, actual, fills):\n+    \"\"\"Recognize the positive dust Qlib drops from a nearly closed position.\"\"\"\n+    simulated = dict(before)\n+    drops = {}\n+    for order, value, cost, price in fills:\n+        if value <= 1e-5:\n+            continue\n+        code = order.stock_id\n+        quantity = value / price\n+        if order.direction == Order.BUY:\n+            simulated[code] = simulated.get(code, 0.0) + quantity\n+            # A bought-back position needs the full age reconciliation path.\n+            drops.pop(code, None)\n+            continue\n+        held = simulated[code]\n+        remainder = held - quantity\n+        if not np.isclose(held, quantity):\n+            simulated[code] = remainder\n+            continue\n+        del simulated[code]\n+        if remainder > 1e-5:\n+            drops[code] = {\n+                \"datetime\": str(pd.Timestamp(order.start_time).date()),\n+                \"instrument\": code,\n+                \"side\": \"sell\",\n+                \"position_before_sell\": float(held),\n+                \"requested_amount\": float(order.amount),\n+                \"recorded_deal_amount\": float(order.deal_amount),\n+                \"position_update_amount\": float(quantity),\n+                \"trade_value\": float(value),\n+                \"trade_cost\": float(cost),\n+                \"trade_price\": float(price),\n+                \"discarded_amount\": float(remainder),\n+                \"position_after_sell\": 0.0,\n+            }\n+    all_codes = set(simulated) | set(actual)\n+    if any(abs(simulated.get(code, 0.0) - actual.get(code, 0.0)) > 1e-7 for code in all_codes):\n+        return []\n+\n+    book = ledger.holdings()\n+    deviations = {\n+        code for code in set(book) | set(actual)\n+        if abs(book.get(code, 0.0) - actual.get(code, 0.0)) > 1e-5\n+    }\n+    if not deviations <= drops.keys() or not deviations.isdisjoint(actual):\n+        return []\n+    if any(abs(book.get(code, 0.0) - drops[code][\"discarded_amount\"]) > 1e-7 for code in deviations):\n+        return []\n+    events = []\n+    state = ledger.to_state()\n+    for code in sorted(deviations):\n+        events.append(dict(\n+            drops[code],\n+            ledger_before_removal=float(book[code]),\n+            ledger_after_removal=0.0,\n+            cohorts_before_removal=[\n+                {\"cohort_index\": index, \"amount\": float(cohort[code])}\n+                for index, cohort in enumerate(state[\"cohorts\"]) if code in cohort\n+            ],\n+            pending_before_removal=float(state[\"pending\"].get(code, 0.0)),\n+        ))\n+    return events\n \n \n class ExposureLadderStrategy(CohortLadderStrategy):\n@@ -59,6 +123,7 @@\n         self._retry_until = -1\n         self.exposure_audit = []\n         self.exposure_fills = []\n+        self.reconciliation_events = []\n         self.ledger_audit = []\n         self._order_roles = {}\n \n@@ -78,7 +143,8 @@\n             self._retry_until = step + self.horizon\n         self._last_cap = cap\n         self.risk_degree = cap\n-        self._ledger.reconcile(self.trade_position.get_stock_amount_dict())\n+        self._before_positions = self.trade_position.get_stock_amount_dict()\n+        self._ledger.reconcile(self._before_positions)\n         self._before = self._ledger.to_state()\n         self._order_roles = {}\n         # Native planning owns maturity orders, tradable top-k, daily budgets, and normal execution.\n@@ -218,7 +284,22 @@\n         actual = self.trade_position.get_stock_amount_dict()\n         err = max((abs(book.get(code, 0.0) - actual.get(code, 0.0)) for code in set(book) | set(actual)), default=0.0)\n         if err > 1e-5:\n-            raise RuntimeError(f\"post-fill cohort ledger differs from account by {err}\")\n+            events = _prove_position_deletions(self._ledger, self._before_positions, actual, execute_result or [])\n+            if not events:\n+                deviations = {\n+                    code: {\"ledger\": book.get(code, 0.0), \"position\": actual.get(code, 0.0)}\n+                    for code in set(book) | set(actual)\n+                    if abs(book.get(code, 0.0) - actual.get(code, 0.0)) > 1e-5\n+                }\n+                raise RuntimeError(f\"post-fill cohort ledger differs from account by {err}: \"\n+                                   f\"trade date {self.exposure_audit[-1]['trade_date']}, differences {deviations}\")\n+            self._ledger.extract(event[\"instrument\"] for event in events)\n+            self.reconciliation_events.extend(events)\n+            book = self._ledger.holdings()\n+            err = max((abs(book.get(code, 0.0) - actual.get(code, 0.0))\n+                       for code in set(book) | set(actual)), default=0.0)\n+            if err > 1e-5:\n+                raise RuntimeError(f\"post-fill cohort ledger differs after supported deletion by {err}\")\n         latest = self.exposure_audit[-1]\n         held_weight = 1 - self.trade_position.get_cash() / self.trade_position.calculate_value()\n         latest.update({\"actual_weight\": held_weight, \"stock_weight\": held_weight})\n",
+  "inputs": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/input-validation.json",
+    "sha256": "d01d9bf8a32c2f45de7aea7e36ffde7a3c4e9afe9c28cbe3d5bd9c4fbca3514f",
+    "bytes": 5457
+  },
+  "technical_retry_quotes": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot-retry.json",
+    "sha256": "f519139a974bc7e5f92015a61bb5db956b38510d1fc990df8bf64da1e8e26c9e",
+    "bytes": 2012
+  }
+}

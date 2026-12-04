@@ -1,0 +1,105 @@
+{
+  "v5_read_method": "verified archive of exact v5 addressable eligibility bits and source score parts",
+  "v2_sha256": "047d66c438028c2562bf61f00c90946e2fabfc4ddb8996b37774b232a4a9789a",
+  "definition": "Eligible signals intersect by exact signal-date and instrument. Historical v2 membership is retained from the official archived s6 feed without using the current selection mask.",
+  "full": {
+    "sessions": 1537,
+    "v2_eligible": 6840838,
+    "v5_eligible": 6840876,
+    "shared_eligible": 6840821,
+    "v2_only": 17,
+    "v5_only": 55,
+    "shared_over_union": 0.9999894750583002,
+    "sessions_with_differences": 66
+  },
+  "segments": {
+    "historical_v5": {
+      "sessions": 1454,
+      "v2_eligible": 6432390,
+      "v5_eligible": 6432426,
+      "shared_eligible": 6432373,
+      "v2_only": 17,
+      "v5_only": 53,
+      "shared_over_union": 0.9999891176649369,
+      "sessions_with_differences": 64
+    },
+    "forward_v5_and_frozen_s6": {
+      "sessions": 78,
+      "v2_eligible": 383687,
+      "v5_eligible": 383689,
+      "shared_eligible": 383687,
+      "v2_only": 0,
+      "v5_only": 2,
+      "shared_over_union": 0.9999947874450401,
+      "sessions_with_differences": 2
+    },
+    "new_s6_tail": {
+      "sessions": 5,
+      "v2_eligible": 24761,
+      "v5_eligible": 24761,
+      "shared_eligible": 24761,
+      "v2_only": 0,
+      "v5_only": 0,
+      "shared_over_union": 1.0,
+      "sessions_with_differences": 0
+    }
+  },
+  "new_tail_dates": [
+    {
+      "date": "2026-11-27",
+      "v2": 4958,
+      "v5": 4958,
+      "shared": 4958
+    },
+    {
+      "date": "2026-11-30",
+      "v2": 4960,
+      "v5": 4960,
+      "shared": 4960
+    },
+    {
+      "date": "2026-12-01",
+      "v2": 4953,
+      "v5": 4953,
+      "shared": 4953
+    },
+    {
+      "date": "2026-12-02",
+      "v2": 4939,
+      "v5": 4939,
+      "shared": 4939
+    },
+    {
+      "date": "2026-12-03",
+      "v2": 4951,
+      "v5": 4951,
+      "shared": 4951
+    }
+  ],
+  "independent_v2_proof": {
+    "source_fingerprints_and_output_fingerprints": "verified",
+    "archived_prefix_index_and_scores": "identical",
+    "archived_prefix_rows": 6816077,
+    "new_seed_date_coverage": [
+      "2026-11-27",
+      "2026-11-30",
+      "2026-12-01",
+      "2026-12-02",
+      "2026-12-03"
+    ],
+    "new_rows_sum": 24761,
+    "appended_scores_independently_rebuilt_on_archived_filter_mask": true,
+    "max_absolute_diff_rebuilt_scores": 0.0,
+    "archived_side_of_nine_day_reinference_bridge": "per-seed raw and eligible old scores: old top5/counts independently verified against original files, each receipt overlap rechecked",
+    "current_side_of_nine_day_reinference_bridge": "reported in the verified source receipt; current bridge scores were not saved as experiment dependencies",
+    "eligible_overlap_summary": {
+      "days": 9,
+      "common_rows": 44518,
+      "rank_spearman": 0.9999995120531536,
+      "top5_exact_days": 9,
+      "first_pick_match_days": 9
+    },
+    "minimum_raw_member_bridge_spearman": 0.999997403135206,
+    "source_receipt_sha256": "6382e5305622c1552af837ffd5f626e6e36b8daa3ffb80c66483c492833ea8ff"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "format": "gzip of NumPy packbits bitorder=big; truncate padding to raw_rows",
+  "scope": "same sorted date+instrument concatenation as docs/scores-receipt.json",
+  "raw_rows": 7347864,
+  "kept_rows": 6840876,
+  "selection_file": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/eligible-v5-rows.packbits.gz",
+    "sha256": "fdc09c6b38acdafda98a682f41930f1ecc531f8efac0d503b6e246dff98ed9c0",
+    "bytes": 216938
+  },
+  "raw_parts": [
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+      "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+      "bytes": 83046157
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+      "sha256": "70b3fdd9cd87228f4fa6162493106ea56acb5914de315ba02a5ec5b77cf2b485",
+      "bytes": 4085130
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/predictions/v5-ensemble.pkl.gz",
+      "sha256": "8f53193e01c5da1d72c6af58ead849f21908037380f2d274f115e654021251c4",
+      "bytes": 266778
+    }
+  ],
+  "filtered_index_and_scores_verified": true
+}

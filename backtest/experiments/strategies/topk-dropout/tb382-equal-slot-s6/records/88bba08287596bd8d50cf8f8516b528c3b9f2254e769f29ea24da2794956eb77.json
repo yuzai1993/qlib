@@ -1,0 +1,53 @@
+{
+  "exp_id": "baseline/phase-m-v1-bt-v6",
+  "direction": "phase-m-v1-bt",
+  "phase": "S",
+  "date": "2026-12-04",
+  "state": "completed",
+  "report_kind": "phase_m_v1_bt_baseline",
+  "bt_version": "v6",
+  "current_bt": false,
+  "display_name": "v2 Top5 × TB382 等槽 100%/38.2%（实盘费率）",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "model_baseline_version": "v2",
+  "baseline_ref": "self",
+  "promoted_from": "topk-dropout/equal-slot-exposure-20261128",
+  "experiment_type": "strategy_backtest",
+  "hypothesis": "用户于2026-11-29要求将实盘趋势＋广度 100%/38.2%、三日恢复、等槽新买+老仓等比晋升为执行层对照，并供后续回测沿用。",
+  "eval_protocol": "ensemble daily_zscore_mean | ExposureControlledTopk topk=5 n_drop=1 hold_thresh=1 force_sell_rank=100 TB382 equal-slot 100%/38.2% recovery=3 | market_cn | 日频ST+成交额+上市60+近60日成交 | 等权全A | 2020-08-03~2026-11-26 | live fees 9.54e-05/0.0005954",
+  "eval_output": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+  "portable_eval_output": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+  "source_eval_output": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/metrics/evaluation.json",
+  "metrics_source": "ensemble",
+  "metrics": {
+    "n_days": 1532,
+    "annualized_return": 0.2971299601154158,
+    "annualized_return_arith": 0.28461655702991706,
+    "sharpe_ratio": 1.2880608340570012,
+    "alpha": 0.2388240255347993,
+    "beta": 0.599502758288741,
+    "calmar_ratio": 1.4940683780893462,
+    "annualized_volatility": 0.22096515126033384,
+    "max_drawdown": -0.19887306663661097,
+    "annualized_one_way_turnover": 62.222761802558374,
+    "cumulative_return": 3.9245077978544503,
+    "benchmark_annualized_return": 0.04974336316132555,
+    "benchmark_annualized_return_arith": 0.07638418816592414,
+    "benchmark_cumulative_return": 0.3464724350254198
+  },
+  "evaluation_mode": "historical_selection_window",
+  "note": "历史选型窗口：2020-08-03~2026-11-26。s6 使用当前生产费率（买 9.54e-05、卖 0.0005954、最低 5 元）、risk_degree=1.0 由仓位规则给出 100%/38.2%，等槽新买+老仓等比。与 s5 的 0.00021/0.00071、risk=0.90、截止 2026-07-31 窗口不是同一口径。 2026-12-04 用户批准由 s7 接替研究 current_bt，保留 s6 原窗口、指标及生产引用。",
+  "detail_report": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/reports/phase_m_v1_bt_v6.html",
+  "comparison_baseline_ref": "baseline/phase-m-v1-bt-v5",
+  "configs": [
+    "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml"
+  ],
+  "superseded_by": "baseline/phase-m-v1-bt-v7"
+}

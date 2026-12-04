@@ -1,0 +1,72 @@
+{
+  "exp_id": "cohort-ladder/v5-b35-b382-full-20261204",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-04",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 · 广度 0.35 与 0.382 全窗比较",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "harness_anchor_ref": "baseline/phase-m-v1-bt-v6",
+  "paired_control_ref": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "paired_control_arm": "b35",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "evaluation_mode": "historical_selection_window",
+  "hypothesis": "在同一套全期 v5 真阶梯 Top3×H5、同费率和同一日信号上，仅把广度触发阈值从 0.35 改到 0.382，比较完整连续账户的扣费夏普、CAGR、回撤和实际仓位。",
+  "eval_protocol": "五种子截面 z-score 等权 | 真阶梯 Top3×H5，广度 0.35 和 0.382 | 实盘费率，100 万，等权全 A",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/execution-state.json",
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/configs/harness-plan.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/configs/pair.json"
+  ],
+  "changed_axes": [
+    "广度阈值"
+  ],
+  "data_version": "2026-12-04",
+  "state": "completed",
+  "study_summary": true,
+  "arm": "b382",
+  "conclusion": "广度 0.382 全窗扣费夏普 1.307，CAGR +28.79%，最大回撤 -18.24%。0.35 分别为 1.343、+30.35% 和 -21.15%。",
+  "note": "历史长窗曾用于模型早停与策略研究。全程各运行一套连续账户，其分段收益和回撤均按段首重新归一。两组复用截至 7 月的冻结 v5 合成分数与截至 11 月 25 日的已归档延长分数，再用五个冻结模型补齐最后六个信号日。0.35 是同期账户对照。s6 是研究流程登记锚点，本次两臂均为 v5 真阶梯。",
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/reports/detail.html",
+  "portable_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/metrics/evaluation.json",
+  "eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/metrics/evaluation.json",
+  "metrics_source": "ensemble",
+  "metrics": {
+    "n_days": 1538,
+    "annualized_return": 0.2879291688448824,
+    "annualized_return_arith": 0.2752192657912376,
+    "sharpe_ratio": 1.3073493320415452,
+    "alpha": 0.2196562100222608,
+    "beta": 0.6251136494930696,
+    "calmar_ratio": 1.5787096690188174,
+    "annualized_volatility": 0.21051700493964964,
+    "max_drawdown": -0.18238259668342505,
+    "annualized_one_way_turnover": 41.36069624585229,
+    "cumulative_return": 3.743025458353099,
+    "benchmark_annualized_return": 0.06236552697082787,
+    "benchmark_annualized_return_arith": 0.0888847265037889,
+    "benchmark_cumulative_return": 0.45089993607325796,
+    "actual_mean_exposure": 0.768000827662424,
+    "defensive_exec_days": 534,
+    "fees_yuan": 403190.6544584305,
+    "start": "2020-08-03",
+    "end": "2026-12-04"
+  },
+  "paired_control_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/metrics.json",
+  "attempt_ids": [
+    "inference-a1",
+    "market-a1",
+    "scores-a1",
+    "serve-a1",
+    "b35-a1",
+    "b382-a1"
+  ]
+}

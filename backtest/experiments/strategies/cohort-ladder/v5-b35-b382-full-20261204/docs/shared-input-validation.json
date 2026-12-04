@@ -1,0 +1,130 @@
+{
+  "input_fingerprints": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/scores/filtered-v5.pkl",
+      "sha256": "2da737d31db68a8049369990af5dde66b4038764bd9187b1062b6002a07fbd9f",
+      "bytes": 109527503
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/target-caps.csv",
+      "sha256": "b811900901137c37fe493217f0d41a167152cd78c45b0aa64b76912ea0b8ded9",
+      "bytes": 31307
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/benchmark.csv",
+      "sha256": "3ed00298df98c945a5eccd8068b2d827a9db646c986fc3cd377e5052865f4602",
+      "bytes": 49881
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/calendars/day.txt",
+      "sha256": "27e7835d5972fd27fa26234107509c6c2f8e65197475b61996bdd9c80a525469",
+      "bytes": 63888
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/instruments/all.txt",
+      "sha256": "45fee54e73f885ec6cf4df205d599cff3f68734e4af97f777fb6ec4742ec4f17",
+      "bytes": 162843
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+      "sha256": "0a5463ec1512bb8b6ff792800d25a8c850a4e73e7ba1359f625950b6cfa80b5f",
+      "bytes": 1203
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "bytes": 3296
+    }
+  ],
+  "runtime_sources": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/account/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/account/guarded_overlay.py",
+      "sha256": "85821fd6e2a639caae18df77a7cef1040bc0ff1ea75f0be4588455f73e25a7d7",
+      "bytes": 6499
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/account/replay.py",
+      "sha256": "fe04aabecc0912fc490dcb0803feccb9dd81f616266383cbe098b93790763163",
+      "bytes": 17137
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+      "bytes": 35813
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "bytes": 44661
+    },
+    {
+      "path": "qlib/backtest/position.py",
+      "sha256": "b91246317db2eb6fefccc307441850ce919d93d3d69961120211b076d8485c26",
+      "bytes": 20033
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "bytes": 47077
+    },
+    {
+      "path": "qlib/contrib/strategy/cohort_ladder.py",
+      "sha256": "17064220a23f3e06fe19a5d6fff298dfebe50f795cca384d97e848d954f2a0e0",
+      "bytes": 12786
+    }
+  ],
+  "data_version": "2026-12-04",
+  "score": {
+    "shape": [
+      6840876
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "116616da087ad1e04a62413d029692b475369cc4f8ffc80aee7e1f2310ab1220",
+    "values_sha256": "acb7baf6b25168b7d38abbab6248c5ad965db78022e468591a7930d268458d85"
+  },
+  "prediction_dates": [
+    "2020-08-03",
+    "2026-12-03"
+  ],
+  "trade_dates": [
+    "2020-08-03",
+    "2026-12-04"
+  ],
+  "start_with_no_prior_scores": true,
+  "score_sessions": 1537,
+  "trade_sessions": 1538,
+  "fixed_strategy": {
+    "topk": 3,
+    "horizon": 5,
+    "risk_degree": 1.0,
+    "only_tradable": false,
+    "forbid_all_trade_at_limit": false
+  },
+  "breadth_thresholds": {
+    "b35": 0.35,
+    "b382": 0.382
+  },
+  "defensive_exposure": 0.382,
+  "recovery_closes": 3,
+  "normal_exposure": 1.0,
+  "account": 1000000,
+  "fees": {
+    "freq": "day",
+    "deal_price": "close",
+    "limit_threshold": "market_cn",
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  }
+}

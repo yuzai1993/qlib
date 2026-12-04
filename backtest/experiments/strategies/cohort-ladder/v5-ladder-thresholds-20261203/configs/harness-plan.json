@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "campaign_id": "v5-ladder-thresholds-20261203",
+  "direction": "cohort-ladder",
+  "anchor_exp_id": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "exposure_baseline_ref": "baseline/market-exposure-tb382",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+  "track": "all_a_strategy",
+  "idea": "在冻结的 v5 真阶梯 Top3×H5 上降低广度触发阈值可减少防守天数和恢复调仓，可能改善扣费夏普。同期账户比较 s6 和同费率 v5/e1，仓控用 e1 正式大跌日 F1 衡量取舍。",
+  "data_version": "2026-11-03",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "allowed_changes": [
+    "breadth_threshold"
+  ],
+  "selection_rule": "依同期扣费绝对夏普降序，严格大于 s6 才认定超越，夏普平手看 CAGR，再看绝对回撤较小。仓控按正式整窗大跌日 F1 未舍入值，平手保留 e1。全部预定点完成后结束。",
+  "data": {
+    "account_window": [
+      "2020-08-03",
+      "2026-07-31"
+    ],
+    "official_exposure_window": [
+      "2020-08-03",
+      "2026-11-26"
+    ],
+    "account_provider_version": "2026-11-03",
+    "market_signal_version": "2026-11-26",
+    "s6_provider_version": "2026-11-27"
+  },
+  "budget": {
+    "max_rounds": 1,
+    "max_variants": 4,
+    "max_attempts_per_variant": 2,
+    "max_wall_hours": 3,
+    "max_no_new_evidence_rounds": 1,
+    "concurrency": 1
+  },
+  "forbidden_changes": [
+    "模型，组合结构，恢复日数，防守档位，数据窗口，生产配置，基线晋升",
+    "以历史窗口成绩增加候选"
+  ],
+  "inputs": [
+    "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+    "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s42.pkl",
+    "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s1000.pkl",
+    "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s2000.pkl",
+    "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s3000.pkl",
+    "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+    "backtest/result/20261106_label_grading/quantile10-old-s4000.pkl",
+    "backtest/experiments/models/training-target/quantile10-p50-v5/records/d7006710074b379d06adc716801e5b2feec651d5100ffac51ddc83e8f72033cb.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/records/d6d2885b0090f5471f1547977956739f225f66a89cf51b46e6fa9e33f897c016.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/records/971ea2dcd4e7b678ff947d010cdd1f5682e8f8bd4eeb082607c8f7c53747587b.json",
+    "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+    "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/docs/ladder-signal.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/reproduction-sources.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/data/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/supplements/e1/docs/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/baseline-selections.json",
+    "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+    "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/effective-tail5-csi985-v1.json",
+    "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+    "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+    "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+    "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+    "backtest/result/20261103_h20_causal_inputs/evaluation-provider/calendars/day.txt",
+    "backtest/result/20261103_h20_causal_inputs/evaluation-provider/instruments/all.txt",
+    "backtest/result/20261103_h20_causal_inputs/st_daily.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/bench_ew_all.csv",
+    "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/configs/monthly_regime_labels_eval_window_v1.csv",
+    "qlib/contrib/strategy/cohort_ladder.py",
+    "qlib/contrib/strategy/signal_strategy.py",
+    "qlib/contrib/strategy/market_exposure.py",
+    "qlib/backtest/exchange.py",
+    "backtest/scripts/evaluate/strategy_stability_metrics.py",
+    "backtest/scripts/evaluate/exposure_tail_metrics.py",
+    "backtest/scripts/evaluate/exposure_tail_validation.py",
+    "backtest/scripts/evaluate/universe_filter.py",
+    "backtest/scripts/evaluate/run_pred_backtest.py",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json"
+  ],
+  "supplementary_execution": {
+    "ledger": "docs/execution-state.json",
+    "account_controls": [
+      "e1"
+    ],
+    "account_order": [
+      "e1",
+      "b20",
+      "b25",
+      "b30",
+      "b35"
+    ],
+    "max_account_starts": 10,
+    "max_preparation_starts": 2,
+    "max_fits": 0,
+    "native_scope": "现行 all_a_strategy 对候选结果强制使用 s6 的 v2 model_ref。v5 案例沿用原配对实验的独立逐臂账本，原生工具冻结合同与控制开跑、停机及清理。",
+    "comparison_scope": "对 s6 使用同窗、同费率、同资金；因模型、执行规则与行情快照不同，解释为整体账户对照。广度单变量效应以同批 v5/e1 识别。"
+  },
+  "temp_directory": "/private/tmp/qlib-v5-ladder-thresholds-20261203"
+}

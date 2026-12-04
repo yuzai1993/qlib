@@ -1,0 +1,70 @@
+{
+  "state": "passed",
+  "detail_links_checked": 8,
+  "broker_calendar_days_checked": 78,
+  "continuous_s6_and_matched_s6_verified": true,
+  "matched_effective_cap_dates_differ": 0,
+  "prices_and_limits_match_between_replays": true,
+  "inference_archive_gzip_identity": true,
+  "two_rounding_events_reviewed": true,
+  "position_reconciliation_method": "For a verified maturity overfill, debit the surviving old cohorts and retain the whole executed new cohort. Actual cash, fees and fills remain those recorded by Qlib.",
+  "first_attempt_detail_preserved": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/reports/candidate-a1.html",
+    "sha256": "b64401cafb50f9bea683211c528c42246322de09f7e6336946cf5f567a59d9bf",
+    "bytes": 1194
+  },
+  "script_sources": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/infer_v5.py",
+      "sha256": "ffe2bda76846d120d23ae2ab8bfbbf74b366b66a9c596c1e980c3a75da917588",
+      "bytes": 10063
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/account/replay.py",
+      "sha256": "90583d40bbeeb6145ac5357ae8d840533bb7e741441682cad0aee52f561cf076",
+      "bytes": 23459
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/account/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/replay.py",
+      "sha256": "45457ff23e740ed2055a0cd9977cacb928046f67e286068f30d4b36880b0ff86",
+      "bytes": 24986
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/control/replay_control.py",
+      "sha256": "2b77759f9cee1e9794f281fedb875fc21b309520178f811a1a602c5877af2f7f",
+      "bytes": 16155
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/control/equal_slot.py",
+      "sha256": "befecdeeffdfa6c9fefe457c30459f339c2efb98b04a964de1dec3d437f3a1b2",
+      "bytes": 2102
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/control/account_adapter.py",
+      "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+      "bytes": 12459
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/finalize.py",
+      "sha256": "5b55a05794201fca1db3c913355523b3a58c1c239c80a7a461ce06570da91e0c",
+      "bytes": 26459
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/study.py",
+      "sha256": "d5225486e299344a5be09668c041e3d4d5c3e7305243d94195996ac2609f6c07",
+      "bytes": 13121
+    }
+  ],
+  "temporary_runner_hashes_are_historical_provenance": true,
+  "research_runner_diff_a1_to_a2": "--- a1\n+++ a2\n@@ -179,26 +179,58 @@\n \n \n def prove_partial_maturity_roundup(row, exchange):\n-    \"\"\"Validate a tiny excess against the exact round-lot path and account movement.\"\"\"\n-    if len(row[\"fills\"]) != 1:\n+    \"\"\"Verify an exact round-lot overfill with an optional subsequent fresh buy.\"\"\"\n+    fills = row[\"fills\"]\n+    if len(fills) not in (1, 2):\n         return False\n-    fill = row[\"fills\"][0]\n-    if fill[\"side\"] != \"sell\" or fill[\"role\"] != \"maturity\":\n+    sell = fills[0]\n+    if sell[\"side\"] != \"sell\" or sell[\"role\"] != \"maturity\":\n         return False\n-    due, sold, factor = row[\"maturity_due\"], fill[\"deal_amount\"], fill[\"factor\"]\n+    due, sold, factor = row[\"maturity_due\"], sell[\"deal_amount\"], sell[\"factor\"]\n     held, book, actual = row[\"position_before\"], row[\"ledger_after\"], row[\"position_after\"]\n-    if due <= 0 or not (0 < actual < held) or not np.isfinite(factor) or factor <= 0:\n+    fresh = 0.0\n+    if len(fills) == 2:\n+        buy = fills[1]\n+        if (buy[\"role\"], buy[\"side\"]) != (\"new_layer\", \"buy\"):\n+            return False\n+        fresh = buy[\"deal_amount\"]\n+        if not (0 < fresh <= buy[\"requested_amount\"] + 1e-7\n+                and buy[\"trade_value\"] > 1e-5 and buy[\"trade_price\"] > 0\n+                and abs(buy[\"factor\"] - factor) <= 1e-10\n+                and abs(buy[\"trade_value\"] / buy[\"trade_price\"] - fresh) <= 1e-7):\n+            return False\n+    if due <= 0 or not (0 < actual - fresh < held) or not np.isfinite(factor) or factor <= 0:\n         return False\n     if np.isclose(due, held) or exchange.trade_w_adj_price or exchange.trade_unit != 100:\n         return False\n-    if not (1e-5 < sold - due <= 0.10000001 / factor and fill[\"trade_value\"] > 1e-5):\n+    if not (1e-5 < sold - due <= 0.10000001 / factor\n+            and sell[\"trade_value\"] > 1e-5 and sell[\"trade_price\"] > 0):\n         return False\n-    expected = exchange.round_amount_by_trade_unit(due, factor)\n+    rounded = exchange.round_amount_by_trade_unit(due, factor)\n     return max(\n-        abs(fill[\"requested_amount\"] - due), abs(expected - sold),\n-        abs(fill[\"trade_value\"] / fill[\"trade_price\"] - sold),\n-        abs(held - sold - actual), abs(book - actual - (sold - due)),\n+        abs(sell[\"requested_amount\"] - due), abs(rounded - sold),\n+        abs(sell[\"trade_value\"] / sell[\"trade_price\"] - sold),\n+        abs(held - sold + fresh - actual), abs(book - actual - (sold - due)),\n     ) <= 1e-7\n+\n+\n+def reconcile_surviving_cohorts(ledger, proved_rows):\n+    \"\"\"Debit only older surviving layers; preserve all newly bought quantities.\"\"\"\n+    state = ledger.to_state()\n+    fresh_cohort = state[\"cohorts\"].pop()\n+    older = CohortLedger.from_state(state)\n+    target = older.holdings()\n+    for row in proved_rows:\n+        code = row[\"instrument\"]\n+        fills = row[\"fills\"]\n+        proved_fresh = fills[1][\"deal_amount\"] if len(fills) == 2 else 0.0\n+        booked_fresh = fresh_cohort.get(code, 0.0)\n+        if abs(proved_fresh - booked_fresh) > 1e-7 or state[\"pending\"].get(code, 0.0) > 1e-7:\n+            raise RuntimeError(f\"{code}: unexpected new-layer or pending inventory in maturity reconciliation\")\n+        target[code] = row[\"position_after\"] - booked_fresh\n+    older.reconcile(target)\n+    older.add(fresh_cohort)\n+    return older\n \n \n class AuditedLadder(ExposureLadderStrategy):\n@@ -253,10 +285,12 @@\n                 row[\"proved_partial_maturity_roundup\"] for row in diagnostics\n             ):\n                 raise\n-            # Apply the native cohort ledger's youngest-first reconciliation convention,\n-            # for exactly the proven symbols. Real fills and account remain untouched.\n-            actual_for_roundups = {**book, **{row[\"instrument\"]: row[\"position_after\"] for row in diagnostics}}\n-            self._ledger.reconcile(actual_for_roundups)\n+            # Preserve the new layer, then use the native youngest-first rule\n+            # only among surviving older cohorts. Real fills stay unchanged.\n+            self._ledger = reconcile_surviving_cohorts(self._ledger, diagnostics)\n+            for row in diagnostics:\n+                row[\"real_fresh_shares_preserved\"] = row[\"fills\"][1][\"deal_amount\"] if len(row[\"fills\"]) == 2 else 0.0\n+                row[\"surviving_cohort_debit\"] = row[\"fills\"][0][\"deal_amount\"] - row[\"maturity_due\"]\n             post = self._ledger.holdings()\n             error = max((abs(actual.get(code, 0.0) - post.get(code, 0.0))\n                          for code in actual.keys() | post.keys()), default=0.0)\n@@ -352,7 +386,7 @@\n     summary[\"quality_checks\"][\"proved_roundup_reconciliations\"] = len(strategy.roundup_events)\n     write_json(stage / \"rounding-reconciliation.json\", {\n         \"enabled\": strategy.allow_roundup_reconciliation,\n-        \"convention\": \"Known-good historical adapter by default; exact filled excess may debit surviving cohorts only on verified technical retry.\",\n+        \"convention\": \"Debit proved partial maturity round-ups to surviving older layers; keep the new layer and true fills intact.\",\n         \"events\": strategy.roundup_events,\n     })\n     write_json(stage / \"metrics.json\", summary)\n"
+}

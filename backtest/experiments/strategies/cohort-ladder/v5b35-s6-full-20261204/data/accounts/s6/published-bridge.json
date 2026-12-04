@@ -1,0 +1,45 @@
+{
+  "published_source": {
+    "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+    "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8",
+    "bytes": 287863
+  },
+  "published_window": [
+    "2020-08-03",
+    "2026-11-26"
+  ],
+  "published_full": {
+    "n_days": 1532,
+    "annualized_return": 0.2971299601154278,
+    "annualized_return_arith": 0.28461655702992633,
+    "sharpe_ratio": 1.2880608340570463,
+    "alpha": 0.23882402553480936,
+    "beta": 0.5995027582887407,
+    "calmar_ratio": 1.4940683780894122,
+    "annualized_volatility": 0.2209651512603333,
+    "max_drawdown": -0.1988730666366102,
+    "annualized_one_way_turnover": 62.222761802558374,
+    "cumulative_return": 3.9245077978547265,
+    "benchmark_annualized_return": 0.04974336316133132,
+    "benchmark_annualized_return_arith": 0.0763841881659229,
+    "benchmark_cumulative_return": 0.3464724350254662
+  },
+  "replayed_on_published_window": {
+    "n_days": 1532,
+    "annualized_return": 0.29712995765370054,
+    "annualized_return_arith": 0.28461655532636954,
+    "sharpe_ratio": 1.288060821107281,
+    "alpha": 0.23882402347126205,
+    "beta": 0.5995027630015866,
+    "calmar_ratio": 1.4940683647659083,
+    "annualized_volatility": 0.22096515215927384,
+    "max_drawdown": -0.19887306676241356,
+    "annualized_one_way_turnover": 62.22276222574689,
+    "cumulative_return": 3.9245077405832998,
+    "benchmark_annualized_return": 0.04974336316133132,
+    "benchmark_annualized_return_arith": 0.07638418816592896,
+    "benchmark_cumulative_return": 0.3464724350254662
+  },
+  "daily_net_difference_max": 2.5180626778576604e-08,
+  "daily_benchmark_difference_max": 9.999054535747565e-17
+}

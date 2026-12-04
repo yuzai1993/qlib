@@ -1,0 +1,51 @@
+{
+  "verified_trading_dates": 78,
+  "verified_report_links": 15,
+  "job_evidence": "Three account ledgers and archived bytes verified",
+  "quote_fingerprint": "dd64b94bbd3d49cfaf1278b5959abb5e64ff39156c4b2bf9daacb87a7dc185b7",
+  "eligibility": {
+    "v2_selected": 495642,
+    "v5_selected": 495644,
+    "v5_only": [
+      [
+        "2026-09-17",
+        "SH688370"
+      ],
+      [
+        "2026-11-16",
+        "SH688370"
+      ]
+    ],
+    "v2_only": 0,
+    "differing_instrument_absent_from_all_fills_and_positions": true
+  },
+  "verification_tests": 171,
+  "runner_source_provenance": [
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/replay.py",
+      "sha256": "a0b6ff01c1d3858987910a1414de98c9dbd633797740259df398984d6a7b3693",
+      "bytes": 21390
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/guarded_overlay.py",
+      "sha256": "5d38d779840690d91220be25092d8fb5481ecc4444e6decc60568e3f203e1f81",
+      "bytes": 6363
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/finalize.py",
+      "sha256": "bd6ce9f7de9a28d61808e2a0c9828058e78389c1584bd88c1a0fec77b5b77fbf",
+      "bytes": 24425
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/study.py",
+      "sha256": "3c593f4b4caac85cae53fc0b195c473965aab3a4f6e692ac63fe415ba3f28649",
+      "bytes": 12405
+    }
+  ],
+  "transient_input_reconstruction": "Prepared score slices can be reconstructed from previous frozen v2 continuation, v5 portable raw ensemble and provider eligibility. Portable source paths and fingerprints are in preparation.json."
+}

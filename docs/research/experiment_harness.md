@@ -89,7 +89,7 @@ AI 调用既有正式入口，默认串行执行昂贵训练。先记录启动�
 - 全A当前 v5 训练须显式冻结 H20、等样本10档旧标签及固定仿射编码、patience50、single、`top5_h5_net_ann`、`eval_window` 等参数；确切输入与配方见当前基线清单；不沿用入口的 H40/RankIC 默认值。实验改动轴之外的参数保持不变。
 - 模型实验固定五种子。核对五个成功模型、预测覆盖与索引、配置和数据身份一致；官方数字取五种子日截面 z-score 等权合成信号的一次评估，不用种子指标均值替代。
 - 官方评估使用 `eval_ic_multi_pool.py`；全A主格 Top3×H5、分年/分风格、全局 h5 RankIC、过滤与标签窗口截断遵循实验标准。
-- 执行层只比较冻结模型/信号下的策略改动，按 s5 对照的账户、费用和窗口解释 CAGR、夏普、回撤、Alpha/Beta 等，不与模型主格算术年化直接相减。
+- 执行层只比较冻结模型/信号下的策略改动，按最新current_bt对照冻结的账户、费用和窗口解释 CAGR、夏普、回撤、Alpha/Beta 等，不与模型主格算术年化直接相减。
 - 目录存在或退出码为零不构成完成证据；缺种子、非有限主指标、缺官方 ensemble、协议不一致分别记录为无效或失败，不填零、不伪造结论。
 - 旧预测与当前真实输入不一致时保留旧档案；必要的同源对照用全部固定种子的旧模型在当前正式推理面板重算，再统一评估模型和账户。不能把旧预测与新数据结果直接拼成“同批配对”，也不能放宽预测容差隐藏真实变化。只读诊断扩展要记录为何变更检查来源/范围、哪些容差保持不变；技术核验不改变科学阈值或产生晋升权限。
 
@@ -151,7 +151,7 @@ CLI 仅管理合同和进度，不执行命令、计算指标、追加正式 reg
 
 `data_version` 必须换成实际数据版本；`frozen-candidate.json` 是实际候选的配置证据，须包含完整五种子、窗、早停与评估约束。`inputs` 列出全部相关规则外源码、配置、数据清单/缓存、模型和预测文件，不能只照抄上述三项。工具指纹化显式普通文件，不递归哈希目录，不从 `data_version` 推断数据身份；允许仓库内相对路径或明确的绝对文件路径，拒绝 `..`、符号链接、缺失输入。计划/状态/档案必须在本仓库的正确位置。
 
-轨道支持 `all_a_model`、`all_a_strategy` 和 `all_a_exposure`。策略档案须为 `kind=strategy`、路径在 `strategies/`，对照来自最新明确 `current_bt` 的 s6 稳定 ID `baseline/phase-m-v1-bt-v6`；不是重选模型。仓位控制轨道从各版本最新登记读取唯一的 `current_exposure`，当前为 e1（`baseline/market-exposure-tb382`）。新合同按实验标准第 1.7 节，以中证全指最差 5% 收益日和下跌前已生效的防守仓位计算大跌日 F1。正式评估使用 `exposure_metric_protocol=effective_tail5_csi985_v1` 和 `tail_detection`；既有合同的原次日下跌指标按其冻结定义审计。CSI1000 轨道明确拒绝初始化。工具自动冻结当前基线事件、AGENTS、实验标准、本协议及显式输入；合同 schema 支持 `1`、`2`，初始化状态沿用合同版本。`budget: {}` 使用上文默认值，可覆盖字段为 `max_rounds`、`max_variants`、`max_attempts_per_variant`、`max_wall_hours`、`max_no_new_evidence_rounds`、`concurrency`；只接受 `concurrency=1`。
+轨道支持 `all_a_model`、`all_a_strategy` 和 `all_a_exposure`。策略档案须为 `kind=strategy`、路径在 `strategies/`，对照来自最新明确 `current_bt`，2026-12-04起为s7稳定ID `baseline/phase-m-v1-bt-v7`，冻结模型v5 `training-target/h20-quantile10-p50-v5`；按登记读取，不硬编码s6或v2。旧合同继续保留当时的s6锚点；不是重选模型。仓位控制轨道从各版本最新登记读取唯一的 `current_exposure`，当前为 e1（`baseline/market-exposure-tb382`）。新合同按实验标准第 1.7 节，以中证全指最差 5% 收益日和下跌前已生效的防守仓位计算大跌日 F1。正式评估使用 `exposure_metric_protocol=effective_tail5_csi985_v1` 和 `tail_detection`；既有合同的原次日下跌指标按其冻结定义审计。CSI1000 轨道明确拒绝初始化。工具自动冻结当前基线事件、AGENTS、实验标准、本协议及显式输入；合同 schema 支持 `1`、`2`，初始化状态沿用合同版本。`budget: {}` 使用上文默认值，可覆盖字段为 `max_rounds`、`max_variants`、`max_attempts_per_variant`、`max_wall_hours`、`max_no_new_evidence_rounds`、`concurrency`；只接受 `concurrency=1`。
 
 schema v2 的普通五 session 模型输出、策略输出及原生命周期不变；`jobs` 初始为空。只有 v2 的全A模型合同可选增加下列**执行成本**预算，普通合同可省略；v1 若声明该字段会报错，不会静默忽略：
 

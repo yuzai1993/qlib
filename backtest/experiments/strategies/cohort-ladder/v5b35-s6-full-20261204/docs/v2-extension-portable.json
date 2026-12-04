@@ -1,0 +1,99 @@
+{
+  "official_prefix": {
+    "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+    "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+    "size": 81866157
+  },
+  "receipt": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/v2-extension-receipt.json",
+    "sha256": "6382e5305622c1552af837ffd5f626e6e36b8daa3ffb80c66483c492833ea8ff",
+    "bytes": 47542
+  },
+  "portable_new_score_artifacts": {
+    "v2-extension-eligible.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-extension-eligible.pkl.gz",
+        "sha256": "f117aa633e67dc0cc8a4409e59167a91c2457fbad5c33a5382ab91695e5d6cc1",
+        "bytes": 35775
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-eligible.pkl",
+        "sha256": "188028c5ecd671cccbddb0813cb1174c60bbdb3d4d86abdc20f7f73f0b8b911f",
+        "bytes": 295143
+      }
+    },
+    "v2-extension-filtered.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-extension-filtered.pkl.gz",
+        "sha256": "fb2b575caf359591e46386a1da02373b575deb9c0a48ebeccde3776064737081",
+        "bytes": 214723
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-filtered.pkl",
+        "sha256": "5fd1839a4fac769bae3d77ebbd92a9654c95fef6ba5f66ebd13524af0cf030a8",
+        "bytes": 357157
+      }
+    },
+    "v2-s1000-tail.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s1000-tail.pkl.gz",
+        "sha256": "8b3ef5764d718af0256ca3c80efbe9328678c7daec4810b865ffd900e7c4caee",
+        "bytes": 226370
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s1000-tail.pkl",
+        "sha256": "d9a61ff39299ab42ee3016a96ae4f3733ee11d5a0f0212504cf2663d8327b379",
+        "bytes": 373273
+      }
+    },
+    "v2-s2000-tail.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s2000-tail.pkl.gz",
+        "sha256": "d13b36f041c75cce6316946043fa38e3c7cc09b491287406d6c13c936bcbe514",
+        "bytes": 226309
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s2000-tail.pkl",
+        "sha256": "ea03c465f3c77a4a0636c871f1304d666c98631fef258c227d410a509e3cbd6d",
+        "bytes": 373273
+      }
+    },
+    "v2-s3000-tail.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s3000-tail.pkl.gz",
+        "sha256": "4d86e8ef5c3671a32d3f84555e02a51cf677c1cad98df559d60c0d3952412b92",
+        "bytes": 226281
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s3000-tail.pkl",
+        "sha256": "f43ee0bfec65946408c09bc7cb21ad870fa8a37801576a9fab9173df86dae66f",
+        "bytes": 373273
+      }
+    },
+    "v2-s4000-tail.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s4000-tail.pkl.gz",
+        "sha256": "ad3feb4c3997f72c01d81f1e548a019f2304533cfdbcbace7b4be55d77ec627f",
+        "bytes": 226319
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s4000-tail.pkl",
+        "sha256": "d923e2c577a4baa8a877b4f43e6bbafc9ac23a9ad6e198e9ebc9b1dba0b40c52",
+        "bytes": 373273
+      }
+    },
+    "v2-s42-tail.pkl": {
+      "portable": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/predictions/v2-s42-tail.pkl.gz",
+        "sha256": "9195957afd154f1a8f7f0fb59699341b5262b59af5868069ab732e665afa4a45",
+        "bytes": 226290
+      },
+      "original": {
+        "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s42-tail.pkl",
+        "sha256": "92b3531e637461c8a1505820a1654d3f3df188b0ccb3f42e342ce55c07794d63",
+        "bytes": 373273
+      }
+    }
+  },
+  "stitch": "Concatenate the untouched frozen s6 filter prefix to the saved filtered extension by signal date."
+}

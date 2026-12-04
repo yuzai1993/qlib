@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/harness-state.json",
+  "plan": {
+    "schema_version": 1,
+    "campaign_id": "v5-b35-b382-full-20261204",
+    "track": "all_a_strategy",
+    "direction": "cohort-ladder",
+    "anchor_exp_id": "cohort-ladder/v5-b35-b382-full-20261204",
+    "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204",
+    "baseline_ref": "baseline/phase-m-v1-bt-v6",
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "data_version": "2026-12-04",
+    "idea": "在同一套全期 v5 真阶梯 Top3×H5、同费率和同一日信号上，仅把广度触发阈值从 0.35 改到 0.382，比较完整连续账户的扣费夏普、CAGR、回撤和实际仓位。",
+    "allowed_changes": [
+      "breadth_threshold"
+    ],
+    "selection_rule": "仅预定两档，先比较全窗扣费夏普，再给出 CAGR、累计收益、回撤及分年。全期包含历史选型段，比较至 Dec04 最新本地行情。无汇总后再试阈值。",
+    "inputs": [
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/configs/pair.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/provider-snapshot.json",
+      "/private/tmp/qlib-v5-b35-b382-full-20261204/st_daily.csv",
+      "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/calendars/day.txt",
+      "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/instruments/all.txt",
+      "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+      "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+      "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s42.pkl",
+      "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s1000.pkl",
+      "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s2000.pkl",
+      "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s3000.pkl",
+      "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "backtest/result/20261106_label_grading/quantile10-old-s4000.pkl",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s42.pkl.gz",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s1000.pkl.gz",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s2000.pkl.gz",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s3000.pkl.gz",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s4000.pkl.gz",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/configs/evaluation.yaml",
+      "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/inference-input-2026.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/audit.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/harness-state.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/input-validation.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/harness-state.json",
+      "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "qlib/contrib/strategy/cohort_ladder.py",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "qlib/contrib/strategy/market_exposure.py",
+      "qlib/backtest/exchange.py",
+      "backtest/scripts/evaluate/ensemble_preds.py",
+      "backtest/scripts/evaluate/universe_filter.py",
+      "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "/private/tmp/qlib-v5-b35-b382-full-20261204/scores.py"
+    ],
+    "temp_directory": "/private/tmp/qlib-v5-b35-b382-full-20261204",
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 2,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 3,
+      "max_no_new_evidence_rounds": 1,
+      "concurrency": 1
+    },
+    "supplementary": {
+      "ledger": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/execution-state.json",
+      "why": "Native result schema requires the v2 s6 model. We keep the v5 pair and .35 paired control explicit in the supplemental ledger.",
+      "paired_control": "b35",
+      "max_model_fits": 0,
+      "max_inference_attempts": 2,
+      "max_prepare_attempts": 2
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/configs/harness-plan.json",
+    "sha256": "101388f40013ba904b2b70806fbdf0f9d8379e4a10f7959708352e6f2aec5a7b",
+    "size": 5891
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/configs/pair.json",
+      "sha256": "306447011b64879898de1b58c464d2acea5439dc754ff6991a6f60fafa0e2173",
+      "size": 2059
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/provider-snapshot.json",
+      "sha256": "80df2cb1ae74c2dc4721d1093acd4c012e85929ed6b4559385dbd36827e8845e",
+      "size": 864
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/st_daily.csv",
+      "sha256": "2aabced28ac160e9b23bf2b19a98400053e3919e6ca151c95413b16d5324583f",
+      "size": 30377510
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/calendars/day.txt",
+      "sha256": "27e7835d5972fd27fa26234107509c6c2f8e65197475b61996bdd9c80a525469",
+      "size": 63888
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/instruments/all.txt",
+      "sha256": "45fee54e73f885ec6cf4df205d599cff3f68734e4af97f777fb6ec4742ec4f17",
+      "size": 162843
+    },
+    {
+      "path": "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+      "sha256": "45bdf3c225c399c61f6a79bb50deb31ea68d9e12deb50931d088feb001136583",
+      "size": 9535
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+      "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+      "size": 83046157
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "b9df5f68b212348865fe611ca725c2decdeceec7ce1e165eb8b11af9ab0c3837",
+      "size": 59488457
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s42.pkl",
+      "sha256": "8bad9ee807084e769140728cef32cff0e4ff66ad736504e5ed7b74bbe337e6f2",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f45298b52219c7eeb18c120ab39efb38a5bca1fc5497dbd3a71c3517c8da4340",
+      "size": 59781408
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s1000.pkl",
+      "sha256": "9f52cfa2e9b11b93a7c15af1f7f1dcbf94a0014a34d573f20dc250cd4d14d439",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "9d04213c35c204cb5a2639d01db39a46e8e6b4da18879d0fe594d04633fe779c",
+      "size": 60495908
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s2000.pkl",
+      "sha256": "09f99b5e2a6b8b176f3176dc8c2325a22d0425fbaa271c8fcbbe4f59a0bf3131",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "d7de33924b4947c144e8eae0d443d916d930397ef81fb9171eacc651c26f366d",
+      "size": 59546157
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s3000.pkl",
+      "sha256": "4136b5c13beb1d882170f6f957cdea7c8389c4406bd2069d68b494aabb39cbb4",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/result/labelgrade_20261106_quantile10_old_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0719f8a38ca09bdf2926e068a4d433f4f7aee4e5f3e675a592a04e66c19caba5",
+      "size": 60125167
+    },
+    {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-s4000.pkl",
+      "sha256": "e93ada017614ffd229cefe1b2061c76d9163efee5d253f7ea8c8c8fb0a03586c",
+      "size": 83046132
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s42.pkl.gz",
+      "sha256": "3990128d2e397edef80149907f6de5cb7627097f342df22d264f27afd98ffdd3",
+      "size": 4071307
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s1000.pkl.gz",
+      "sha256": "61a2807e6bd6673eacb594473cc96960fae4de4890e49b536edd264347393c52",
+      "size": 4071990
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s2000.pkl.gz",
+      "sha256": "752fac5c2a733c11d2eb95af19cc0c20c461cc655231a16437ea9343a3186e4c",
+      "size": 4071918
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s3000.pkl.gz",
+      "sha256": "ba7511643ffbeefd4cf3b56491070b0cb5720820f8d90db80caed1ff6a16f126",
+      "size": 4071572
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s4000.pkl.gz",
+      "sha256": "9ef310930c0a92b3b68089e035aae4b96fde2426335062f48215be1f04858bf9",
+      "size": 4071620
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+      "sha256": "70b3fdd9cd87228f4fa6162493106ea56acb5914de315ba02a5ec5b77cf2b485",
+      "size": 4085130
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/configs/evaluation.yaml",
+      "sha256": "9dea069fa03b9448ab44cf951c35d363015ca5d2e2b73da5e4b5c49ef8d24725",
+      "size": 1006
+    },
+    {
+      "path": "backtest/experiments/models/training-target/label-grading-p50-20261106-v1/docs/inference-input-2026.json",
+      "sha256": "456ea7f36729a006aadb8f3107dba03bedb41916d200273cb5389719c663a2c5",
+      "size": 6329
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+      "sha256": "2e4b9ca37538db8eb5d3d1712e4f751b119e8fce861470783e7752f15353ce08",
+      "size": 34102
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/audit.json",
+      "sha256": "d82ae0d591d1b1b27b01a6afc177995f4667e23a34ad82bbf6242a76647fbf5f",
+      "size": 8301
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/harness-state.json",
+      "sha256": "3087418b94e74ee65abc579b41eec9aa617ed07772768558cda00647a09c7606",
+      "size": 19488
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+      "sha256": "3246aa64408fa6e650e33c5ab73722147c88a9d363c61b84ab094be274292a00",
+      "size": 1492
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/input-validation.json",
+      "sha256": "9184ab52dfbf3a4fd290c3d74ca9da204f48054a38198a006173b0dcdb8ec171",
+      "size": 5811
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+      "sha256": "8fe9caa24fa0993d0488410f97a433d05cd249e805de5a611b94caa334e9015e",
+      "size": 1224
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/harness-state.json",
+      "sha256": "a419c8e2e47a581b711a9a779d56ecd8e9fa26dc22ea611c0096f14f56eeb7d8",
+      "size": 25063
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+      "size": 1805
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+      "size": 35813
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "sha256": "e9457fffa1b770a401a4972769bfee4c44b31cd29541f428cb20f53605ea6974",
+      "size": 45550
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/breadth-trend.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "size": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "sha256": "0624e4699eb83f04f7ac98b822e06292ce92ffd2ab3f02d60b96a6946d25f1f3",
+      "size": 32017
+    },
+    {
+      "path": "qlib/contrib/strategy/cohort_ladder.py",
+      "sha256": "17064220a23f3e06fe19a5d6fff298dfebe50f795cca384d97e848d954f2a0e0",
+      "size": 12786
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "size": 47077
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "size": 8092
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    },
+    {
+      "path": "backtest/scripts/evaluate/ensemble_preds.py",
+      "sha256": "610a1ae3aca04b787cfbc56199d0515052902a3d072509df093b295600a02ef7",
+      "size": 3534
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "size": 11690
+    },
+    {
+      "path": "backtest/scripts/evaluate/eval_ic_multi_pool.py",
+      "sha256": "8cc35a510bb1b95d047a963f595dc1a4b8ac8e3102056c2c8a78d5c2b22b6026",
+      "size": 68674
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/scores.py",
+      "sha256": "c9d5a53e842eb02f040ee6a8952cc24cf8fbc7981cea22d20302ce5897d604c3",
+      "size": 9084
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b393fc86bce16740a82a11cdf006507efaafc0ad4069105d2ee882d298cc4593",
+      "size": 12998
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "0911668a6b0f7296cb6e4d4d4f7bcbc4ded066435758d21fbc6a285ee3263d6c",
+      "size": 68568
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "59fc1c77287835f4464b483f03775d97cbbd11b093b755c742b749a11309e2f4",
+      "size": 69823
+    }
+  ],
+  "baseline_sha256": "a14061c0837566e396c5f34a8e7aa2302a9642eed2b2ba36493ef0fccba177fd",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1796397315.129728,
+  "deadline": 1796408115.129728,
+  "revision": 10,
+  "status": "closed_with_pending_cleanup",
+  "variants": {},
+  "reflections": [],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "blocked",
+    "audit": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/harness-cleanup.json",
+      "sha256": "b6d1ca1f82fc072f893978972e6ae260f03f25cb4f35935eacfa6cdab161a7cf",
+      "size": 542
+    },
+    "reason": "全局平台保留门禁仍有既有错误。本任务没有 result 或 MLflow 会话，临时文件均已清理。"
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1796397315.698428,
+      "event": {
+        "type": "note",
+        "text": "Start inference-a1 per frozen paired plan and supplemental ledger."
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1796397404.5351648,
+      "event": {
+        "type": "note",
+        "text": "Start market-a1 per frozen paired plan and supplemental ledger."
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1796397424.961911,
+      "event": {
+        "type": "note",
+        "text": "Start scores-a1 per frozen paired plan and supplemental ledger."
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1796397459.146668,
+      "event": {
+        "type": "note",
+        "text": "Start serve-a1 per frozen paired plan and supplemental ledger."
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1796397494.552578,
+      "event": {
+        "type": "note",
+        "text": "Start b35-a1 per frozen paired plan and supplemental ledger."
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1796397503.822848,
+      "event": {
+        "type": "note",
+        "text": "Start b382-a1 per frozen paired plan and supplemental ledger."
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1796397550.964703,
+      "event": {
+        "type": "note",
+        "text": "Paired full-window account, F1, cap/fee proofs and reports verified. 广度 0.382 全窗扣费夏普 1.307，CAGR +28.79%，最大回撤 -18.24%。0.35 分别为 1.343、+30.35% 和 -21.15%。"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1796397551.0615711,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 9,
+      "time": 1796397554.241994,
+      "event": {
+        "type": "cleanup",
+        "outcome": "blocked",
+        "audit": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/harness-cleanup.json",
+        "reason": "全局平台保留门禁仍有既有错误。本任务没有 result 或 MLflow 会话，临时文件均已清理。"
+      }
+    },
+    {
+      "revision": 10,
+      "time": 1796397554.243906,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "checksum": "bef7efdd69c5bf2d7e0b9dfb978b790890196c09ebf03f304b66088865b8b285"
+}

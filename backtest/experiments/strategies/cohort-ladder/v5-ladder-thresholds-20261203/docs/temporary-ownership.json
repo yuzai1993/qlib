@@ -1,0 +1,90 @@
+{
+  "temporary_directory": "/private/tmp/qlib-v5-ladder-thresholds-20261203",
+  "task_files": [
+    "__pycache__/freeze.cpython-312.pyc",
+    "__pycache__/work.cpython-312.pyc",
+    "account/__pycache__/drive.cpython-312.pyc",
+    "account/__pycache__/ladder_adapter.cpython-312.pyc",
+    "account/__pycache__/prepare_pair.cpython-312.pyc",
+    "account/__pycache__/run_pair.cpython-312.pyc",
+    "account/b20.response.json",
+    "account/b25.response.json",
+    "account/b30.response.json",
+    "account/b35.response.json",
+    "account/drive.py",
+    "account/e1.response.json",
+    "account/filtered.pkl",
+    "account/ladder_adapter.py",
+    "account/prepare_pair.py",
+    "account/ready.json",
+    "account/run_pair.py",
+    "account/test_ladder_adapter.py",
+    "account-service-a1.log",
+    "account-service-a2.log",
+    "account_retry/__pycache__/drive.cpython-312.pyc",
+    "account_retry/__pycache__/ladder_adapter.cpython-312.pyc",
+    "account_retry/__pycache__/prepare_pair.cpython-312.pyc",
+    "account_retry/__pycache__/run_pair.cpython-312.pyc",
+    "account_retry/b20.response.json",
+    "account_retry/b25.response.json",
+    "account_retry/drive.py",
+    "account_retry/ladder_adapter.py",
+    "account_retry/prepare_pair.py",
+    "account_retry/ready.json",
+    "account_retry/run_pair.py",
+    "account_retry/test_ladder_adapter.py",
+    "account_retry/test_reconciliation.py",
+    "archive-audit.py",
+    "audit.py",
+    "closeout.py",
+    "event.json",
+    "exposure/score_thresholds.py",
+    "exposure-a1.log",
+    "exposure-a2.log",
+    "finalize/__pycache__/finalize.cpython-312.pyc",
+    "finalize/dry.log",
+    "finalize/final.log",
+    "finalize/finalize.py",
+    "finalize/partial-all-a1.log",
+    "finalize/partial.log",
+    "freeze.py",
+    "prepare-a1.log",
+    "retention-dry.json",
+    "retention-dry.log",
+    "work.py"
+  ],
+  "purpose": "Shared filtered input, temporary orchestration, synthetic fixtures, process logs and report adapters.",
+  "permanent_evidence": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/reproduction-audit.json",
+      "sha256": "3b5ec4abd7bf12a2f803a6fee71b89c18a31faa8e674ac9ac9afa5352a78262d",
+      "bytes": 8875
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failure-diagnosis.json",
+      "sha256": "4a1b946c37fce6606d34b6dbcf04249604cea3a903555e780b5ee9f85de15289",
+      "bytes": 4698
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/input-validation.json",
+      "sha256": "d01d9bf8a32c2f45de7aea7e36ffde7a3c4e9afe9c28cbe3d5bd9c4fbca3514f",
+      "bytes": 5457
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot.json",
+      "sha256": "07aa6de283a9d2a7f448c0959cef7c58238edfbffde89258e59708c12cb7f97e",
+      "bytes": 902
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot-retry.json",
+      "sha256": "f519139a974bc7e5f92015a61bb5db956b38510d1fc990df8bf64da1e8e26c9e",
+      "bytes": 2012
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/registration-report-verification.json",
+      "sha256": "789facfa688135b29ad8757b396f2cc61c61ec6dce5a0fd470605c899e0151cf",
+      "bytes": 4829
+    }
+  ],
+  "reference_check": "External paths in plan and receipts are technical provenance. No result or report depends on a surviving temporary file."
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-04",
+  "previous_task_temporary_directories": [
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203",
+      "exists": false,
+      "ownership_receipt": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/temporary-ownership.json"
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203",
+      "exists": false,
+      "ownership_receipt": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/temporary-ownership.json"
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204",
+      "exists": false,
+      "ownership_receipt": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/temporary-ownership.json"
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204",
+      "exists": false,
+      "ownership_receipt": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/temporary-ownership.json"
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204",
+      "exists": false,
+      "ownership_receipt": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/temporary-ownership.json"
+    }
+  ],
+  "promotion_temporary_directory": "/private/tmp/qlib-promote-s7-20261204.yb3Q5R",
+  "promotion_temporary_status": "removed",
+  "global_retention": {
+    "command": "cleanup_experiment_artifacts.py --result-retention platform --only-result",
+    "applied": false,
+    "errors": [
+      "multiple current Phase M v1 BT baselines",
+      "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6",
+      "current BT ensemble_session missing: baseline/phase-m-v1-bt-v7"
+    ],
+    "delete_result_dirs": [],
+    "delete_mlruns_dirs": [],
+    "explanation": "Cleaner scans all historical current_bt events and expects legacy ensemble_session. Portable s6/s7 archive dependencies are verified separately; no deletion bypass."
+  },
+  "new_result_sessions": 0,
+  "new_mlruns_sessions": 0,
+  "runtime_flock_sidecars": "Stable ignored harness lock files are retained, not staged as experiment assets.",
+  "temporary_files_removed": 17475
+}

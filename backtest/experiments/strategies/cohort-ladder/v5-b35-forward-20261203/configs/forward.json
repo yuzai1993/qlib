@@ -1,0 +1,54 @@
+{
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "fixed_candidate_source": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+  "sample_window": [
+    "2026-08-03",
+    "2026-11-26"
+  ],
+  "inference_window": [
+    "2026-06-30",
+    "2026-11-25"
+  ],
+  "warm_start": "2026-07-01",
+  "archive_s6_reference": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+  "shared_live_snapshot": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/provider-snapshot.json",
+  "comparison": "official continuous s6 subwindow plus matched v5 and s6 accounts with July pre-roll",
+  "candidate": {
+    "topk": 3,
+    "horizon": 5,
+    "breadth_threshold": 0.35,
+    "recovery_closes": 3,
+    "normal": 1.0,
+    "defensive": 0.382
+  },
+  "starting_cash_per_replay": 1000000,
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "benchmark": "等权全A，原s6逐日序列",
+  "metrics": [
+    "net cumulative return",
+    "net Sharpe",
+    "max_drawdown_with_start_NAV",
+    "average realized exposure"
+  ],
+  "scientific_changes": [
+    "forward_date_window"
+  ],
+  "universe_filter": {
+    "min_amount": 10000000,
+    "min_listing_days": 60,
+    "min_recent_trading_days": 60,
+    "st_daily": "frozen 2026-12-03 file snapshot"
+  }
+}

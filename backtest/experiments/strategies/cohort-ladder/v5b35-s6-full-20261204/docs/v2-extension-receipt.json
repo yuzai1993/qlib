@@ -1,0 +1,1869 @@
+{
+  "schema_version": 1,
+  "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "data_version": "2026-12-04",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "actual_model_fits": 0,
+  "provider": "/private/tmp/qlib-v5b35-s6-full-20261204/provider",
+  "signal_window": [
+    "2020-08-03",
+    "2026-12-03"
+  ],
+  "last_execution_date": "2026-12-04",
+  "frozen_prefix_end": "2026-11-26",
+  "frozen_prefix_rows": 6816077,
+  "frozen_prefix_exact": true,
+  "frozen_prefix_content": {
+    "shape": [
+      6816077,
+      1
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "297563606672de32cc89b67d46fa37ce5c141b620ca3e6d2c11c199f1eb891ab",
+    "values_sha256": "e96c836a29beac1dd707560c9b79376c56655a77f3f928707552f3ab2539bc9a"
+  },
+  "current_tail_dates": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03"
+  ],
+  "current_tail_eligible_per_day": {
+    "2026-11-27": 4958,
+    "2026-11-30": 4960,
+    "2026-12-01": 4953,
+    "2026-12-02": 4939,
+    "2026-12-03": 4951
+  },
+  "historical_inference_source_sha256": "eb8b32da7fcbba5a8949b274fa33150616adde599186ded98e1c4bb506289cca",
+  "formal_recipe": {
+    "handler": "Alpha158Technical",
+    "feature_groups": [
+      "range"
+    ],
+    "name_rule_re": "^(SH60|SH68|SZ00|SZ30)",
+    "handler_start": "2026-05-16",
+    "fit_start": "2004-01-02",
+    "fit_end": "2020-07-31",
+    "inference_processor": "ProcessInf",
+    "feature_key": "DK_I",
+    "dtype": "float32",
+    "label": "Ref($close,-21)/Ref($close,-1)-1",
+    "learn_processors": [],
+    "ensemble": "daily cross-sectional z-score, equal seed mean, then same s6 eligibility",
+    "universe_filter": {
+      "st_daily": "/private/tmp/qlib-v5b35-s6-full-20261204/st_daily.csv",
+      "min_amount": 10000000,
+      "min_listing_days": 60,
+      "min_recent_trading_days": 60,
+      "pool": "all"
+    }
+  },
+  "features": {
+    "shape": [
+      73093,
+      164
+    ],
+    "columns": [
+      "KMID",
+      "KLEN",
+      "KMID2",
+      "KUP",
+      "KUP2",
+      "KLOW",
+      "KLOW2",
+      "KSFT",
+      "KSFT2",
+      "OPEN0",
+      "HIGH0",
+      "LOW0",
+      "VWAP0",
+      "ROC5",
+      "ROC10",
+      "ROC20",
+      "ROC30",
+      "ROC60",
+      "MA5",
+      "MA10",
+      "MA20",
+      "MA30",
+      "MA60",
+      "STD5",
+      "STD10",
+      "STD20",
+      "STD30",
+      "STD60",
+      "BETA5",
+      "BETA10",
+      "BETA20",
+      "BETA30",
+      "BETA60",
+      "RSQR5",
+      "RSQR10",
+      "RSQR20",
+      "RSQR30",
+      "RSQR60",
+      "RESI5",
+      "RESI10",
+      "RESI20",
+      "RESI30",
+      "RESI60",
+      "MAX5",
+      "MAX10",
+      "MAX20",
+      "MAX30",
+      "MAX60",
+      "MIN5",
+      "MIN10",
+      "MIN20",
+      "MIN30",
+      "MIN60",
+      "QTLU5",
+      "QTLU10",
+      "QTLU20",
+      "QTLU30",
+      "QTLU60",
+      "QTLD5",
+      "QTLD10",
+      "QTLD20",
+      "QTLD30",
+      "QTLD60",
+      "RANK5",
+      "RANK10",
+      "RANK20",
+      "RANK30",
+      "RANK60",
+      "RSV5",
+      "RSV10",
+      "RSV20",
+      "RSV30",
+      "RSV60",
+      "IMAX5",
+      "IMAX10",
+      "IMAX20",
+      "IMAX30",
+      "IMAX60",
+      "IMIN5",
+      "IMIN10",
+      "IMIN20",
+      "IMIN30",
+      "IMIN60",
+      "IMXD5",
+      "IMXD10",
+      "IMXD20",
+      "IMXD30",
+      "IMXD60",
+      "CORR5",
+      "CORR10",
+      "CORR20",
+      "CORR30",
+      "CORR60",
+      "CORD5",
+      "CORD10",
+      "CORD20",
+      "CORD30",
+      "CORD60",
+      "CNTP5",
+      "CNTP10",
+      "CNTP20",
+      "CNTP30",
+      "CNTP60",
+      "CNTN5",
+      "CNTN10",
+      "CNTN20",
+      "CNTN30",
+      "CNTN60",
+      "CNTD5",
+      "CNTD10",
+      "CNTD20",
+      "CNTD30",
+      "CNTD60",
+      "SUMP5",
+      "SUMP10",
+      "SUMP20",
+      "SUMP30",
+      "SUMP60",
+      "SUMN5",
+      "SUMN10",
+      "SUMN20",
+      "SUMN30",
+      "SUMN60",
+      "SUMD5",
+      "SUMD10",
+      "SUMD20",
+      "SUMD30",
+      "SUMD60",
+      "VMA5",
+      "VMA10",
+      "VMA20",
+      "VMA30",
+      "VMA60",
+      "VSTD5",
+      "VSTD10",
+      "VSTD20",
+      "VSTD30",
+      "VSTD60",
+      "WVMA5",
+      "WVMA10",
+      "WVMA20",
+      "WVMA30",
+      "WVMA60",
+      "VSUMP5",
+      "VSUMP10",
+      "VSUMP20",
+      "VSUMP30",
+      "VSUMP60",
+      "VSUMN5",
+      "VSUMN10",
+      "VSUMN20",
+      "VSUMN30",
+      "VSUMN60",
+      "VSUMD5",
+      "VSUMD10",
+      "VSUMD20",
+      "VSUMD30",
+      "VSUMD60",
+      "RNG120",
+      "HIGH120",
+      "IMAXC120",
+      "FREQ_UP20",
+      "FREQ_DOWN20",
+      "FREQ_MA60_20"
+    ],
+    "dtypes": [
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32",
+      "float32"
+    ],
+    "index_sha256": "9e2b8aa7de7248c4ea96e9634442b62ee3e3a1511276992359e2313a70fd1bf5",
+    "values_sha256": "09bd9b1012257f08124f43e819e7f2b14f2299897696231e809c9887b345ba95"
+  },
+  "replayed_raw_member_bridge": {
+    "42": {
+      "common_rows": 46971,
+      "old_only_rows": 25,
+      "current_only_rows": 18,
+      "exact_scores": 46944,
+      "mae": 4.183477365587222e-06,
+      "max_abs_delta": 0.021295756362233798,
+      "spearman": 0.999999217937312,
+      "days": {
+        "2026-11-16": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999983977275382,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300870",
+            "SZ300854",
+            "SZ300476",
+            "SZ002851",
+            "SZ300394"
+          ],
+          "current_top5": [
+            "SZ300870",
+            "SZ300854",
+            "SZ300476",
+            "SZ002851",
+            "SZ300394"
+          ]
+        },
+        "2026-11-17": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.999999579033951,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603950",
+            "SZ000838",
+            "SZ301588",
+            "SH688551",
+            "SH603115"
+          ],
+          "current_top5": [
+            "SH603950",
+            "SZ000838",
+            "SZ301588",
+            "SH688551",
+            "SH603115"
+          ]
+        },
+        "2026-11-18": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999991707374261,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603950",
+            "SH601168",
+            "SZ000426",
+            "SH600353",
+            "SZ002515"
+          ],
+          "current_top5": [
+            "SH603950",
+            "SH601168",
+            "SZ000426",
+            "SH600353",
+            "SZ002515"
+          ]
+        },
+        "2026-11-19": {
+          "old_count": 5222,
+          "current_count": 5221,
+          "intersection": 5217,
+          "rank_spearman": 0.9999957939186662,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SH601168",
+            "SZ002515",
+            "SH603398",
+            "SZ300210"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SH601168",
+            "SZ002515",
+            "SH603398",
+            "SZ300210"
+          ]
+        },
+        "2026-11-20": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5216,
+          "rank_spearman": 0.9999995662882251,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688307",
+            "SZ301093",
+            "SZ300870",
+            "SH603306",
+            "SZ300109"
+          ],
+          "current_top5": [
+            "SH688307",
+            "SZ301093",
+            "SZ300870",
+            "SH603306",
+            "SZ300109"
+          ]
+        },
+        "2026-11-23": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300870",
+            "SH688662",
+            "SH688807",
+            "SH688307",
+            "SH600353"
+          ],
+          "current_top5": [
+            "SZ300870",
+            "SH688662",
+            "SH688807",
+            "SH688307",
+            "SH600353"
+          ]
+        },
+        "2026-11-24": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300870",
+            "SZ300776",
+            "SZ300819",
+            "SH688307",
+            "SH600773"
+          ],
+          "current_top5": [
+            "SZ300870",
+            "SZ300776",
+            "SZ300819",
+            "SH688307",
+            "SH600773"
+          ]
+        },
+        "2026-11-25": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688359",
+            "SZ002536",
+            "SZ301123",
+            "SZ300323",
+            "SZ301568"
+          ],
+          "current_top5": [
+            "SH688359",
+            "SZ002536",
+            "SZ301123",
+            "SZ300323",
+            "SZ301568"
+          ]
+        },
+        "2026-11-26": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ301123",
+            "SH688677",
+            "SH688807",
+            "SH603045",
+            "SH603315"
+          ],
+          "current_top5": [
+            "SZ301123",
+            "SH688677",
+            "SH688807",
+            "SH603045",
+            "SH603315"
+          ]
+        }
+      }
+    },
+    "1000": {
+      "common_rows": 46971,
+      "old_only_rows": 25,
+      "current_only_rows": 18,
+      "exact_scores": 46904,
+      "mae": 1.0977759145267504e-05,
+      "max_abs_delta": 0.02046840675327713,
+      "spearman": 0.9999979545448764,
+      "days": {
+        "2026-11-16": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999980792157059,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ002066",
+            "SH688359",
+            "SZ301123",
+            "SZ301219",
+            "SZ000691"
+          ],
+          "current_top5": [
+            "SZ002066",
+            "SH688359",
+            "SZ301123",
+            "SZ301219",
+            "SZ000691"
+          ]
+        },
+        "2026-11-17": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999934945373068,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SH688359",
+            "SZ002726",
+            "SH603359",
+            "SH605100"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SH688359",
+            "SZ002726",
+            "SH603359",
+            "SH605100"
+          ]
+        },
+        "2026-11-18": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999927057327458,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SH603516",
+            "SZ000426",
+            "SZ002547",
+            "SH603950"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SH603516",
+            "SZ000426",
+            "SZ002547",
+            "SH603950"
+          ]
+        },
+        "2026-11-19": {
+          "old_count": 5222,
+          "current_count": 5221,
+          "intersection": 5217,
+          "rank_spearman": 0.9999947967607234,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SZ300205",
+            "SH605100",
+            "SH688148",
+            "SZ300210"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SZ300205",
+            "SH605100",
+            "SH688148",
+            "SZ300210"
+          ]
+        },
+        "2026-11-20": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5216,
+          "rank_spearman": 0.9999987254167318,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH601020",
+            "SZ000691",
+            "SZ300210",
+            "SZ300965",
+            "SH688480"
+          ],
+          "current_top5": [
+            "SH601020",
+            "SZ000691",
+            "SZ300210",
+            "SZ300965",
+            "SH688480"
+          ]
+        },
+        "2026-11-23": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000691",
+            "SH688031",
+            "SH688662",
+            "SZ001365",
+            "SZ301588"
+          ],
+          "current_top5": [
+            "SZ000691",
+            "SH688031",
+            "SH688662",
+            "SZ001365",
+            "SZ301588"
+          ]
+        },
+        "2026-11-24": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688598",
+            "SZ002235",
+            "SH605286",
+            "SH688633",
+            "SH688597"
+          ],
+          "current_top5": [
+            "SH688598",
+            "SZ002235",
+            "SH605286",
+            "SH688633",
+            "SH688597"
+          ]
+        },
+        "2026-11-25": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688359",
+            "SZ301568",
+            "SH688323",
+            "SZ301522",
+            "SZ301489"
+          ],
+          "current_top5": [
+            "SH688359",
+            "SZ301568",
+            "SH688323",
+            "SZ301522",
+            "SZ301489"
+          ]
+        },
+        "2026-11-26": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688807",
+            "SH688662",
+            "SZ300819",
+            "SZ300055",
+            "SZ300540"
+          ],
+          "current_top5": [
+            "SH688807",
+            "SH688662",
+            "SZ300819",
+            "SZ300055",
+            "SZ300540"
+          ]
+        }
+      }
+    },
+    "2000": {
+      "common_rows": 46971,
+      "old_only_rows": 25,
+      "current_only_rows": 18,
+      "exact_scores": 46940,
+      "mae": 6.163215537300376e-06,
+      "max_abs_delta": 0.03992641986744268,
+      "spearman": 0.9999980773668884,
+      "days": {
+        "2026-11-16": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999928893563795,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ001389",
+            "SZ000691",
+            "SH603256",
+            "SZ300985",
+            "SZ000811"
+          ],
+          "current_top5": [
+            "SZ001389",
+            "SZ000691",
+            "SH603256",
+            "SZ300985",
+            "SZ000811"
+          ]
+        },
+        "2026-11-17": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999978183924397,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SZ301123",
+            "SH603398",
+            "SZ001389",
+            "SZ300696"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SZ301123",
+            "SH603398",
+            "SZ001389",
+            "SZ300696"
+          ]
+        },
+        "2026-11-18": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.999998972501608,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300868",
+            "SZ001389",
+            "SH603067",
+            "SH601168",
+            "SH603950"
+          ],
+          "current_top5": [
+            "SZ300868",
+            "SZ001389",
+            "SH603067",
+            "SH601168",
+            "SH603950"
+          ]
+        },
+        "2026-11-19": {
+          "old_count": 5222,
+          "current_count": 5221,
+          "intersection": 5217,
+          "rank_spearman": 0.9999972804860204,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ301042",
+            "SZ000926",
+            "SH688296",
+            "SH601168",
+            "SZ300696"
+          ],
+          "current_top5": [
+            "SZ301042",
+            "SZ000926",
+            "SH688296",
+            "SH601168",
+            "SZ300696"
+          ]
+        },
+        "2026-11-20": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5216,
+          "rank_spearman": 0.9999964870107287,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300868",
+            "SH603083",
+            "SZ002515",
+            "SZ000691",
+            "SH603950"
+          ],
+          "current_top5": [
+            "SZ300868",
+            "SH603083",
+            "SZ002515",
+            "SZ000691",
+            "SH603950"
+          ]
+        },
+        "2026-11-23": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603067",
+            "SZ300870",
+            "SH688807",
+            "SH688662",
+            "SZ300868"
+          ],
+          "current_top5": [
+            "SH603067",
+            "SZ300870",
+            "SH688807",
+            "SH688662",
+            "SZ300868"
+          ]
+        },
+        "2026-11-24": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300870",
+            "SZ300854",
+            "SZ300745",
+            "SZ002235",
+            "SH603045"
+          ],
+          "current_top5": [
+            "SZ300870",
+            "SZ300854",
+            "SZ300745",
+            "SZ002235",
+            "SH603045"
+          ]
+        },
+        "2026-11-25": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ301123",
+            "SZ002536",
+            "SH688521",
+            "SH688307",
+            "SH603137"
+          ],
+          "current_top5": [
+            "SZ301123",
+            "SZ002536",
+            "SH688521",
+            "SH688307",
+            "SH603137"
+          ]
+        },
+        "2026-11-26": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ300854",
+            "SH688221",
+            "SZ301042",
+            "SH603688",
+            "SZ300540"
+          ],
+          "current_top5": [
+            "SZ300854",
+            "SH688221",
+            "SZ301042",
+            "SH603688",
+            "SZ300540"
+          ]
+        }
+      }
+    },
+    "3000": {
+      "common_rows": 46971,
+      "old_only_rows": 25,
+      "current_only_rows": 18,
+      "exact_scores": 46928,
+      "mae": 6.34063584917455e-06,
+      "max_abs_delta": 0.01938386966887362,
+      "spearman": 0.999998630902449,
+      "days": {
+        "2026-11-16": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999925362989787,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688669",
+            "SZ000691",
+            "SZ300854",
+            "SZ301219",
+            "SZ300745"
+          ],
+          "current_top5": [
+            "SH688669",
+            "SZ000691",
+            "SZ300854",
+            "SZ301219",
+            "SZ300745"
+          ]
+        },
+        "2026-11-17": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999983411369978,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603950",
+            "SH603398",
+            "SH600491",
+            "SH688260",
+            "SZ000838"
+          ],
+          "current_top5": [
+            "SH603950",
+            "SH603398",
+            "SH600491",
+            "SH688260",
+            "SZ000838"
+          ]
+        },
+        "2026-11-18": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999968558464736,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603950",
+            "SZ001365",
+            "SH603398",
+            "SH601168",
+            "SH688669"
+          ],
+          "current_top5": [
+            "SH603950",
+            "SZ001365",
+            "SH603398",
+            "SH601168",
+            "SH688669"
+          ]
+        },
+        "2026-11-19": {
+          "old_count": 5222,
+          "current_count": 5221,
+          "intersection": 5217,
+          "rank_spearman": 0.9999992862110361,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000926",
+            "SZ002726",
+            "SH601168",
+            "SH688308",
+            "SZ002515"
+          ],
+          "current_top5": [
+            "SZ000926",
+            "SZ002726",
+            "SH601168",
+            "SH688308",
+            "SZ002515"
+          ]
+        },
+        "2026-11-20": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5216,
+          "rank_spearman": 0.9999986049177497,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000926",
+            "SZ000691",
+            "SZ300854",
+            "SZ300109",
+            "SH603950"
+          ],
+          "current_top5": [
+            "SZ000926",
+            "SZ000691",
+            "SZ300854",
+            "SZ300109",
+            "SH603950"
+          ]
+        },
+        "2026-11-23": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000691",
+            "SZ301522",
+            "SZ000926",
+            "SH600491",
+            "SZ301050"
+          ],
+          "current_top5": [
+            "SZ000691",
+            "SZ301522",
+            "SZ000926",
+            "SH600491",
+            "SZ301050"
+          ]
+        },
+        "2026-11-24": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH605286",
+            "SZ300109",
+            "SZ301522",
+            "SH603950",
+            "SZ300854"
+          ],
+          "current_top5": [
+            "SH605286",
+            "SZ300109",
+            "SZ301522",
+            "SH603950",
+            "SZ300854"
+          ]
+        },
+        "2026-11-25": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ002536",
+            "SH605376",
+            "SZ000695",
+            "SZ300553",
+            "SZ301522"
+          ],
+          "current_top5": [
+            "SZ002536",
+            "SH605376",
+            "SZ000695",
+            "SZ300553",
+            "SZ301522"
+          ]
+        },
+        "2026-11-26": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688677",
+            "SZ000695",
+            "SH688307",
+            "SH600703",
+            "SH603315"
+          ],
+          "current_top5": [
+            "SH688677",
+            "SZ000695",
+            "SH688307",
+            "SH600703",
+            "SH603315"
+          ]
+        }
+      }
+    },
+    "4000": {
+      "common_rows": 46971,
+      "old_only_rows": 25,
+      "current_only_rows": 18,
+      "exact_scores": 46929,
+      "mae": 8.456700458794847e-06,
+      "max_abs_delta": 0.02609191675031662,
+      "spearman": 0.999997403135206,
+      "days": {
+        "2026-11-16": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999962591118957,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688359",
+            "SZ000691",
+            "SH688669",
+            "SH603083",
+            "SH688308"
+          ],
+          "current_top5": [
+            "SH688359",
+            "SZ000691",
+            "SH688669",
+            "SH603083",
+            "SH688308"
+          ]
+        },
+        "2026-11-17": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999973211558567,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SH688359",
+            "SH603256",
+            "SH603950",
+            "SH603398"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SH688359",
+            "SH603256",
+            "SH603950",
+            "SH603398"
+          ]
+        },
+        "2026-11-18": {
+          "old_count": 5223,
+          "current_count": 5221,
+          "intersection": 5218,
+          "rank_spearman": 0.9999976264913838,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603950",
+            "SZ300152",
+            "SH600491",
+            "SH601168",
+            "SZ000838"
+          ],
+          "current_top5": [
+            "SH603950",
+            "SZ300152",
+            "SH600491",
+            "SH601168",
+            "SZ000838"
+          ]
+        },
+        "2026-11-19": {
+          "old_count": 5222,
+          "current_count": 5221,
+          "intersection": 5217,
+          "rank_spearman": 0.9999949700949838,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000838",
+            "SZ300696",
+            "SZ000691",
+            "SZ002726",
+            "SH601168"
+          ],
+          "current_top5": [
+            "SZ000838",
+            "SZ300696",
+            "SZ000691",
+            "SZ002726",
+            "SH601168"
+          ]
+        },
+        "2026-11-20": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5216,
+          "rank_spearman": 0.9999905960057566,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ000691",
+            "SH688635",
+            "SH603950",
+            "SZ300774",
+            "SH600353"
+          ],
+          "current_top5": [
+            "SZ000691",
+            "SH688635",
+            "SH603950",
+            "SZ300774",
+            "SH600353"
+          ]
+        },
+        "2026-11-23": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH688662",
+            "SZ000691",
+            "SH603398",
+            "SH600353",
+            "SH688359"
+          ],
+          "current_top5": [
+            "SH688662",
+            "SZ000691",
+            "SH603398",
+            "SH600353",
+            "SH688359"
+          ]
+        },
+        "2026-11-24": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SH603124",
+            "SZ301123",
+            "SZ002536",
+            "SZ002796",
+            "SZ301489"
+          ],
+          "current_top5": [
+            "SH603124",
+            "SZ301123",
+            "SZ002536",
+            "SZ002796",
+            "SZ301489"
+          ]
+        },
+        "2026-11-25": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ301489",
+            "SZ002654",
+            "SZ301123",
+            "SZ002536",
+            "SH600353"
+          ],
+          "current_top5": [
+            "SZ301489",
+            "SZ002654",
+            "SZ301123",
+            "SZ002536",
+            "SH600353"
+          ]
+        },
+        "2026-11-26": {
+          "old_count": 5221,
+          "current_count": 5221,
+          "intersection": 5221,
+          "rank_spearman": 0.9999999999999999,
+          "top5_overlap": 5,
+          "first_pick_match": true,
+          "old_top5": [
+            "SZ301042",
+            "SH688807",
+            "SH603468",
+            "SZ301489",
+            "SH688677"
+          ],
+          "current_top5": [
+            "SZ301042",
+            "SH688807",
+            "SH603468",
+            "SZ301489",
+            "SH688677"
+          ]
+        }
+      }
+    }
+  },
+  "filtered_score_bridge": {
+    "common_rows": 44518,
+    "old_only_rows": 0,
+    "current_only_rows": 1,
+    "exact_scores": 19793,
+    "mae": 0.0004119707178578612,
+    "max_abs_delta": 0.06379181440561954,
+    "spearman": 0.9999995120531536,
+    "days": {
+      "2026-11-16": {
+        "old_count": 4940,
+        "current_count": 4941,
+        "intersection": 4940,
+        "rank_spearman": 0.9999989133148625,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SZ000691",
+          "SH688359",
+          "SZ300854",
+          "SZ301219",
+          "SH688669"
+        ],
+        "current_top5": [
+          "SZ000691",
+          "SH688359",
+          "SZ300854",
+          "SZ301219",
+          "SH688669"
+        ]
+      },
+      "2026-11-17": {
+        "old_count": 4941,
+        "current_count": 4941,
+        "intersection": 4941,
+        "rank_spearman": 0.9999992618568267,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SH603950",
+          "SZ300476",
+          "SH603256",
+          "SH600673",
+          "SH688359"
+        ],
+        "current_top5": [
+          "SH603950",
+          "SZ300476",
+          "SH603256",
+          "SH600673",
+          "SH688359"
+        ]
+      },
+      "2026-11-18": {
+        "old_count": 4944,
+        "current_count": 4944,
+        "intersection": 4944,
+        "rank_spearman": 0.9999992081879459,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SH603950",
+          "SH601168",
+          "SZ000426",
+          "SH603124",
+          "SZ300696"
+        ],
+        "current_top5": [
+          "SH603950",
+          "SH601168",
+          "SZ000426",
+          "SH603124",
+          "SZ300696"
+        ]
+      },
+      "2026-11-19": {
+        "old_count": 4948,
+        "current_count": 4948,
+        "intersection": 4948,
+        "rank_spearman": 0.9999993066888506,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SZ000926",
+          "SH601168",
+          "SZ300696",
+          "SZ300210",
+          "SZ002515"
+        ],
+        "current_top5": [
+          "SZ000926",
+          "SH601168",
+          "SZ300696",
+          "SZ300210",
+          "SZ002515"
+        ]
+      },
+      "2026-11-20": {
+        "old_count": 4952,
+        "current_count": 4952,
+        "intersection": 4952,
+        "rank_spearman": 0.9999993969091692,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SZ000691",
+          "SH603950",
+          "SZ000926",
+          "SZ300774",
+          "SZ300109"
+        ],
+        "current_top5": [
+          "SZ000691",
+          "SH603950",
+          "SZ000926",
+          "SZ300774",
+          "SZ300109"
+        ]
+      },
+      "2026-11-23": {
+        "old_count": 4952,
+        "current_count": 4952,
+        "intersection": 4952,
+        "rank_spearman": 0.9999999999999999,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SH688662",
+          "SZ000691",
+          "SH688807",
+          "SZ300870",
+          "SH600353"
+        ],
+        "current_top5": [
+          "SH688662",
+          "SZ000691",
+          "SH688807",
+          "SZ300870",
+          "SH600353"
+        ]
+      },
+      "2026-11-24": {
+        "old_count": 4947,
+        "current_count": 4947,
+        "intersection": 4947,
+        "rank_spearman": 1.0,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SZ002235",
+          "SH605286",
+          "SH688323",
+          "SH688598",
+          "SZ300854"
+        ],
+        "current_top5": [
+          "SZ002235",
+          "SH605286",
+          "SH688323",
+          "SH688598",
+          "SZ300854"
+        ]
+      },
+      "2026-11-25": {
+        "old_count": 4947,
+        "current_count": 4947,
+        "intersection": 4947,
+        "rank_spearman": 1.0,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SZ002536",
+          "SH688359",
+          "SZ301123",
+          "SH603950",
+          "SH688323"
+        ],
+        "current_top5": [
+          "SZ002536",
+          "SH688359",
+          "SZ301123",
+          "SH603950",
+          "SH688323"
+        ]
+      },
+      "2026-11-26": {
+        "old_count": 4947,
+        "current_count": 4947,
+        "intersection": 4947,
+        "rank_spearman": 1.0,
+        "top5_overlap": 5,
+        "first_pick_match": true,
+        "old_top5": [
+          "SH688807",
+          "SH603315",
+          "SH688677",
+          "SZ301042",
+          "SZ301123"
+        ],
+        "current_top5": [
+          "SH688807",
+          "SH603315",
+          "SH688677",
+          "SZ301042",
+          "SZ301123"
+        ]
+      }
+    }
+  },
+  "input_fingerprints": [
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "sha256": "e9457fffa1b770a401a4972769bfee4c44b31cd29541f428cb20f53605ea6974",
+      "bytes": 45550
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/configs/inputs.json",
+      "sha256": "4f0c3cb718e102b693a56820961f2f5af876034b7c716b20da44aff386629761",
+      "bytes": 699
+    },
+    {
+      "path": "backtest/experiments/models/training-target/absolute-horizons-20261126/configs/frozen-model.json",
+      "sha256": "57e28f7d7106c4c34d3fc2ff75e5a71500f60c26e2ce60e762a5d82ae24fb675",
+      "bytes": 8843
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "bytes": 13377
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "bytes": 81866157
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s42/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "f9dd882f4d51bf9b22765dc3c2a12f9557eb1495c360a7cc1f4d51500df159d0",
+      "bytes": 59420562
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s1000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "11ef36f8cc3471d63b4e20347bbccfcf88a581921be75c886b5b23bd569fdd5c",
+      "bytes": 59858749
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s2000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e9dc7e206949a7586fe281e6d9dd8381ca53a1082dd808f09c1e58b9adad9a27",
+      "bytes": 59520498
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s3000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "0b99b0ea4404b94621c86e0ed63a3c42a2257ced673d37cdd3f28e97cdda7092",
+      "bytes": 59768134
+    },
+    {
+      "path": "backtest/result/regimeadaptfast_m0h20_t5h5es_s4000/run_01/artifacts_root/artifacts/trained_model",
+      "sha256": "e0149f18d70e6c44b9023644513a563d13eafd42df49c20f62b0f9ad198ecf4c",
+      "bytes": 59607205
+    },
+    {
+      "path": "backtest/datasets/regime-adapt-cache/shared-v1/features/edb1833a2cbb1ff7b1ffd6a408fa9d2e559367cbb49f9d94e8fa34a9f55bdb11/manifest.json",
+      "sha256": "84e3efc14caac86b0978fa5387e89614896113f3276657c107f2dfc7d3feab6b",
+      "bytes": 11178449
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s42-tail.pkl",
+      "sha256": "28e24567153d1e7ca0c6a3693579c4dafe222f55f2a9f336d712092ed9d56de7",
+      "bytes": 310582
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s42-pred.pkl",
+      "sha256": "2354ac9c5a0f962da3d44e658e06476a5b816a6ebd020bdea600f6feb2b932bf",
+      "bytes": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s1000-tail.pkl",
+      "sha256": "d38e4241b143fc80c98e9c9e166d7ed4cfa3e976d2662b3f631a10f5d007a413",
+      "bytes": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s1000-pred.pkl",
+      "sha256": "c60f1a815fc10fd6ea5fa213c6892ad6c9fcda11eabaffe76fd2fecb3acc2d10",
+      "bytes": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s2000-tail.pkl",
+      "sha256": "d81e21005cb12347d652f0acd15f687dd4ec0148a41c4640687d5e544a376133",
+      "bytes": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s2000-pred.pkl",
+      "sha256": "0afcfbc41e857ab8ad2f32c3fa6d7bbf3a09d912493ec38904a7c68761f4759a",
+      "bytes": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s3000-tail.pkl",
+      "sha256": "d779d49d78faf26aefd9ae20a15e21847ab1f7e6271c7b5fe1c4d36a704cb161",
+      "bytes": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s3000-pred.pkl",
+      "sha256": "291b6c28b761c6bfd0f8796500098e3b20a65bd975d2dd89efca49132f0e383c",
+      "bytes": 87682873
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-s4000-tail.pkl",
+      "sha256": "009d438d41fb9cb087261baf7debf1ef07d2b1c7600c7b55b4ac9450cdb7c05c",
+      "bytes": 310594
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/drawdown-20261121/data/v2-s4000-pred.pkl",
+      "sha256": "7d0303518f507e123011a5ddc1e36a142188c8a00151250f7fda1d876be953d7",
+      "bytes": 87682873
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/provider/calendars/day.txt",
+      "sha256": "27e7835d5972fd27fa26234107509c6c2f8e65197475b61996bdd9c80a525469",
+      "bytes": 63888
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/provider/instruments/all.txt",
+      "sha256": "45fee54e73f885ec6cf4df205d599cff3f68734e4af97f777fb6ec4742ec4f17",
+      "bytes": 162843
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/st_daily.csv",
+      "sha256": "2aabced28ac160e9b23bf2b19a98400053e3919e6ca151c95413b16d5324583f",
+      "bytes": 30377510
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/configs/v2_top5.yaml",
+      "sha256": "05b493bd1869259de5b9953533b84069b8daa3d024cd3fff2ec69f383c9dfc76",
+      "bytes": 1607
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/docs/input-validation.json",
+      "sha256": "365df595259c95dea9d7dc9ec514de42c30c421588be531bb92d3e79d8a19469",
+      "bytes": 4197
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/extend_v2.py",
+      "sha256": "c79ea48d5a0c5cb77a043524ff43153812a6147b96719d380297d56166d4fea9",
+      "bytes": 17229
+    },
+    {
+      "path": "backtest/features/technical.py",
+      "sha256": "8f575bae7d93002be22f03fb7828effe0a560c11d714cbb04f1c021c8231a527",
+      "bytes": 6555
+    },
+    {
+      "path": "backtest/scripts/evaluate/ensemble_preds.py",
+      "sha256": "610a1ae3aca04b787cfbc56199d0515052902a3d072509df093b295600a02ef7",
+      "bytes": 3534
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "bytes": 11690
+    },
+    {
+      "path": "qlib/data/dataset/processor.py",
+      "sha256": "097ad352d018406a72363326838d5d8f5eeaf4a40eed17855bfa167c2ddfc202",
+      "bytes": 14933
+    }
+  ],
+  "outputs": {
+    "v2-extension-eligible.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-eligible.pkl",
+      "sha256": "188028c5ecd671cccbddb0813cb1174c60bbdb3d4d86abdc20f7f73f0b8b911f",
+      "bytes": 295143
+    },
+    "v2-extension-filtered.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-extension-filtered.pkl",
+      "sha256": "5fd1839a4fac769bae3d77ebbd92a9654c95fef6ba5f66ebd13524af0cf030a8",
+      "bytes": 357157
+    },
+    "v2-filtered.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-filtered.pkl",
+      "sha256": "047d66c438028c2562bf61f00c90946e2fabfc4ddb8996b37774b232a4a9789a",
+      "bytes": 82163365
+    },
+    "v2-s1000-tail.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s1000-tail.pkl",
+      "sha256": "d9a61ff39299ab42ee3016a96ae4f3733ee11d5a0f0212504cf2663d8327b379",
+      "bytes": 373273
+    },
+    "v2-s2000-tail.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s2000-tail.pkl",
+      "sha256": "ea03c465f3c77a4a0636c871f1304d666c98631fef258c227d410a509e3cbd6d",
+      "bytes": 373273
+    },
+    "v2-s3000-tail.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s3000-tail.pkl",
+      "sha256": "f43ee0bfec65946408c09bc7cb21ad870fa8a37801576a9fab9173df86dae66f",
+      "bytes": 373273
+    },
+    "v2-s4000-tail.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s4000-tail.pkl",
+      "sha256": "d923e2c577a4baa8a877b4f43e6bbafc9ac23a9ad6e198e9ebc9b1dba0b40c52",
+      "bytes": 373273
+    },
+    "v2-s42-tail.pkl": {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/v2/v2-s42-tail.pkl",
+      "sha256": "92b3531e637461c8a1505820a1654d3f3df188b0ccb3f42e342ce55c07794d63",
+      "bytes": 373273
+    }
+  }
+}

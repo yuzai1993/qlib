@@ -1,0 +1,34 @@
+{
+  "records": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/records/42cbe3f46f4d07bf98808b8ed67d9d0a02f924ae0ab8be8c89ee5351963a8a3f.json",
+      "bytes": 3701,
+      "sha256": "42cbe3f46f4d07bf98808b8ed67d9d0a02f924ae0ab8be8c89ee5351963a8a3f"
+    }
+  ],
+  "reports": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/reports/detail.html",
+      "bytes": 25175,
+      "sha256": "3c39d0059ee429c4567906a17163b83a21a1b3ca7f019ab0a26cda7fc0fb9af9"
+    },
+    {
+      "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+      "bytes": 24819,
+      "sha256": "5af8bb04848992699574dfd1122a5e492678f9afc176164dea3c88b7ab906e71"
+    }
+  ],
+  "hub_link": "../strategies/cohort-ladder/v5b35-s6-full-20261204/reports/detail.html",
+  "matched_quote_sha256": "641403a4fd226705ac6ea4976979a48a27eb84ac3510fe4d1e40459ed0c5ef91",
+  "matched_fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "reused_b35_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/metrics/evaluation.json",
+    "bytes": 190929,
+    "sha256": "ae1a010d0f79d5691e9731b077f56bf14c4204787996c2c062e3d4838fe20c7c"
+  }
+}

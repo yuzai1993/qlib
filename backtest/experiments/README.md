@@ -45,6 +45,8 @@ experiments/
 
 2026-11-08：标签实验已完成训练、核验、登记、报告和清理。累计H1～H20原始收益求和的连续版与10档版，均未改善同源H20对照的全窗净年化及夏普；用户据此决定不采纳本轮累计标签，保留v5。H7/H15/H20中，分档后仍分别由H7、H15、H20取得D、F、T最高净年化，但不支持“T普遍变差、D普遍变好”。结论限于本轮配方及历史选型窗口，详见[累计标签与期限分档报告](models/training-target/pathsum-quantile10-p50-20261107-v1/reports/detail.html)；此前v5的执行层比较见[真阶梯回测报告](strategies/cohort-ladder/quantile10-p50-20261107-v1/reports/detail.html)。
 
+2026-12-04：用户将v5真阶梯Top3×H5＋广度0.35晋升为研究执行层s7。正常/防守仓位100%/38.2%，三日恢复，100万实盘费率，冻结窗2020-08-03~2026-12-04。独立档案为[真阶梯s7](strategies/cohort-ladder/v5-ladder-tb35-s7/reports/detail.html)，晋升源为[同口径s6完整对比](strategies/cohort-ladder/v5b35-s6-full-20261204/reports/detail.html)。s6旧指标与生产配置继续保留，模型基线v5及仓位控制Benchmark e1保持不变。
+
 ## 按文件夹维护与平台发现
 
 2026-10-31 按用户追加要求，先删除无可读报告的模型档案，再将重复训练目标和历史v1归入汇总。当前保留全A模型6个、`phase-m-v1-bt`策略源实验17个，共23个源实体、24条登记事件。策略中的14个参数变体归为5组，另有3个独立入口；平台“实验记录”显示6个模型和8个策略入口。共享部署配置与模型原件不在本次删除范围。模型归并证据见 [_catalog/audits/20261031-baseline-comparison-cleanup/archive-consolidation.json](_catalog/audits/20261031-baseline-comparison-cleanup/archive-consolidation.json)，v1来源保留见 [_catalog/audits/20261031-v1-consolidation-v2-current/v1-archive-consolidation.json](_catalog/audits/20261031-v1-consolidation-v2-current/v1-archive-consolidation.json)。

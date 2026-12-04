@@ -1,0 +1,71 @@
+{
+  "date_window": [
+    "2020-08-03",
+    "2026-12-04"
+  ],
+  "score_end": "2026-12-03",
+  "data_version": "2026-12-04",
+  "trade_days": 1538,
+  "starting_cash": 1000000,
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "base_strategy": {
+    "topk": 3,
+    "horizon": 5,
+    "risk_degree_normal": 1.0,
+    "allocation": "proportional active cohorts",
+    "normal_exposure": 1.0,
+    "defensive_exposure": 0.382,
+    "recovery_closes": 3
+  },
+  "arms": {
+    "b35": {
+      "breadth_threshold": 0.35
+    },
+    "b382": {
+      "breadth_threshold": 0.382
+    }
+  },
+  "market_trigger": "ew_below_ma60 and breadth20 < threshold",
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "signal_application": "D+1 close",
+  "benchmark": "equal weighted all-A, frozen prior series through Nov26 and causal extension in latest local stock data",
+  "sources": {
+    "v5_until_2026_07_31": {
+      "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+      "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+      "size": 83046157
+    },
+    "v5_2026_08_03_through_11_25": {
+      "raw": {
+        "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+        "sha256": "bf295f3510806600d48b380226d165d46fb059d19b9130bbdf500c34905d8ddd",
+        "size": 6385415
+      },
+      "portable_gzip": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+        "sha256": "70b3fdd9cd87228f4fa6162493106ea56acb5914de315ba02a5ec5b77cf2b485",
+        "bytes": 4085130
+      }
+    },
+    "new_inference_after": "2026-11-25",
+    "new_inference_overlap": [
+      "2026-11-18",
+      "2026-11-25"
+    ]
+  },
+  "no_inference_after": "2026-12-03",
+  "same_replay_tape": true,
+  "compare": "absolute fee-net Sharpe primary, cumulative/CAGR, drawdown, exposure, year and post-July subwindows"
+}

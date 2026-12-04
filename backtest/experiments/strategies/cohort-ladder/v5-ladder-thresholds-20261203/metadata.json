@@ -1,0 +1,128 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "experiment",
+  "title": "v5 真阶梯 Top3×H5 · 降低广度阈值",
+  "experiment_type": "strategy_backtest",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "activity": "execution_backtest",
+  "changed_axes": [
+    "广度阈值"
+  ],
+  "comparison_baseline": {
+    "ref": "baseline/phase-m-v1-bt-v6",
+    "version": "s6"
+  },
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+      "sha256": "e87f8f964432e99b636fef568ef72a343d40ccc8f454bfacf598883cb8cfb046"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+      "sha256": "c03aa6e26e15bb9cffe770c21af6d51f15c7c92f2de6a70d32403d8b3fb29115"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+      "sha256": "ab09d8485f02c20046a21fc35db589c4c194cb511183e35ff5d594b198920149"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+      "sha256": "8fe9caa24fa0993d0488410f97a433d05cd249e805de5a611b94caa334e9015e"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+      "sha256": "ca687acbbb11779a538e978a343d4f8fe2a6fae864b83ff687a5aa3ba8ea32f3"
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/harness-plan.json",
+      "sha256": "dd99de9a0701597e50b2aa30c21f9ef20092a836843564bd5a5bf621a406fe03"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/e1-a1.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b20-a1.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b25-a1.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b30-a1.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b35-a1.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b20-a2.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/b25-a2.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/2feda4b714d2a89e3755026ffa030a0d10b6cd9dd8be0a5c937b693c0a357457.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/6ef6c02bac10a6b16f695c2fff2743066403c9e907d9c9e925391abead2d1104.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/774d90f0656f54bbb972134ef3751651a7be4d8cbaf68f56686bc0cf653dc471.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/e742485dcea88fe94354daeed33592a04af528a7cc0b239b31b40a50f53810e5.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/dc21cab9782a855a1f1ee286d460f8b7c7856a8c4091ab671d3fa84e41576558.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/8547110558c89fcdfaca6f715c466c22fb208ac09621e41891e82f6f7c4228f2.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/0790b9d47dd2c5154bceb2aa0b73d4659a7f53e629b102c4b7be1ba345308f83.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/96bbda3668b7e0737a7fc5055535bb9fc67b1925e9c21dfa2197e7e981321977.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/e1/validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/e1-a1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/tail-comparison.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b30/validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/concentration.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/exposure-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/ledger-audit.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/metrics.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/orders.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/positions.csv.gz",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/report_normal.csv",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/accounts/b35/validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/b30-a1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/b35-a1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/evaluation.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256673841114000.txt",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256680282368000.txt",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/baseline-selections.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/execution-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/exposure-a1-failure.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/harness-state.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/input-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b20-1796256777403318000.txt",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failures/b25-1796256783685281000.txt",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/quote-snapshot-retry.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/account-failure-diagnosis.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/final-validation.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/harness-cleanup.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/registration-report-verification.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/reproduction-audit.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/retention-check.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/summary.md",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/temporary-ownership.json"
+  ],
+  "records_directory": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records",
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "e8b76517ac16a6a991a65d42de06fd86c42ac6f08755529b645fde9ebce334d4"
+  }
+}

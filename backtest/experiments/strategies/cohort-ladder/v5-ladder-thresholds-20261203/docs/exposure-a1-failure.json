@@ -1,0 +1,4 @@
+{
+  "returncode": 2,
+  "log_tail": "usage: score_thresholds.py [-h] [--repo-root REPO_ROOT] --threshold\n                           {0.20,0.25,0.30,0.35} [{0.20,0.25,0.30,0.35} ...]\n                           [--account-window {official_full,primary}]\n                           --evaluation-output EVALUATION_OUTPUT --caps-output\n                           CAPS_OUTPUT\nscore_thresholds.py: error: argument --threshold: invalid choice: '.20' (choose from 0.20, 0.25, 0.30, 0.35)\n"
+}

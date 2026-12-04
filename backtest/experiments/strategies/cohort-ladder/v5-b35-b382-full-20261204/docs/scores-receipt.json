@@ -1,0 +1,100 @@
+{
+  "data_version": "2026-12-04",
+  "window": [
+    "2020-08-03",
+    "2026-12-03"
+  ],
+  "seed_order": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "source_windows": [
+    [
+      "2020-08-03",
+      "2026-07-31"
+    ],
+    [
+      "2026-08-03",
+      "2026-11-25"
+    ],
+    [
+      "2026-11-26",
+      "2026-12-03"
+    ]
+  ],
+  "source_rows": [
+    6914485,
+    402024,
+    31355
+  ],
+  "original_v5_ensemble": {
+    "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+    "size": 83046157
+  },
+  "reused_forward_manifest": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+    "sha256": "2e4b9ca37538db8eb5d3d1712e4f751b119e8fce861470783e7752f15353ce08",
+    "size": 34102
+  },
+  "extension": {
+    "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/extension/extension.json",
+    "sha256": "6b0954d0abc511595c3e5ac230e769c9ab70bb5ee10512559417aea73b89e35d",
+    "size": 13547
+  },
+  "filter_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+    "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+    "size": 1805
+  },
+  "st_daily": {
+    "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/st_daily.csv",
+    "sha256": "2aabced28ac160e9b23bf2b19a98400053e3919e6ca151c95413b16d5324583f",
+    "size": 30377510
+  },
+  "stats": {
+    "n_days": 1537,
+    "n_raw": 7347864,
+    "n_keep": 6840876,
+    "keep_rate": 0.9310019891494997,
+    "eligible_min": 3239,
+    "eligible_median": 4654.0,
+    "eligible_max": 4960,
+    "eligible_mean": 4450.797657774886,
+    "sample_day": "2023-09-27",
+    "sample_day_eligible": 4757,
+    "sample_day_raw": 4984,
+    "pool": "all",
+    "min_amount": 10000000.0,
+    "min_listing_days": 60,
+    "st_filter": "daily",
+    "n_st_symbols": 195817,
+    "min_recent_trading_days": 60
+  },
+  "filtered_signature": {
+    "shape": [
+      6840876
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "116616da087ad1e04a62413d029692b475369cc4f8ffc80aee7e1f2310ab1220",
+    "values_sha256": "acb7baf6b25168b7d38abbab6248c5ad965db78022e468591a7930d268458d85"
+  },
+  "previous_forward_filter_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/input-validation.json",
+    "sha256": "9184ab52dfbf3a4fd290c3d74ca9da204f48054a38198a006173b0dcdb8ec171",
+    "size": 5811
+  },
+  "filtered_output": {
+    "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/scores/filtered-v5.pkl",
+    "sha256": "2da737d31db68a8049369990af5dde66b4038764bd9187b1062b6002a07fbd9f",
+    "size": 109527503
+  }
+}

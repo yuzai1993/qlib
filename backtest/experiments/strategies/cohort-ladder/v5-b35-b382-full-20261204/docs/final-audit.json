@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "days": 1538,
+  "paired_eff_caps_difference_days": 38,
+  "report_links_verified": 10,
+  "source_provider_reverified": true,
+  "tests": {
+    "exit_code": 0,
+    "output": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 4.05s\n"
+  },
+  "verified_quote_snapshot": "641403a4fd226705ac6ea4976979a48a27eb84ac3510fe4d1e40459ed0c5ef91",
+  "registry_records": 1,
+  "temp_code_fingerprints": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/finalize.py",
+      "sha256": "9027c96ffbfef3690d5e6a77e5d5b40d274f0fd24c5548bdda9ed47e2b5e5761",
+      "bytes": 25052
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/archive_io.py",
+      "sha256": "f6ea61896926db6dca60efe83104df0d0da6be478fb4eadf4a15d57a8e5fdab1",
+      "bytes": 1681
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/verify_close.py",
+      "sha256": "5f7b972429534e30d678777d9ab9d42d8943f8e4797dd026b5d65e0219b30979",
+      "bytes": 9481
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/scores.py",
+      "sha256": "c9d5a53e842eb02f040ee6a8952cc24cf8fbc7981cea22d20302ce5897d604c3",
+      "bytes": 9084
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/study.py",
+      "sha256": "c9d2fdcef4abe18282f11aece86ab9dbaf9b88bffff68479d80d885dbc9ca4d6",
+      "bytes": 15880
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/prepare_market.py",
+      "sha256": "e24a24066d3e917d8899d932d6aad5561b4615193e6d3a0aaf9f5a32a38b6bb5",
+      "bytes": 16848
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/account/guarded_overlay.py",
+      "sha256": "85821fd6e2a639caae18df77a7cef1040bc0ff1ea75f0be4588455f73e25a7d7",
+      "bytes": 6499
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/account/replay.py",
+      "sha256": "fe04aabecc0912fc490dcb0803feccb9dd81f616266383cbe098b93790763163",
+      "bytes": 17137
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/account/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    }
+  ],
+  "temporary_replay_fingerprints_are_audit_references": true
+}

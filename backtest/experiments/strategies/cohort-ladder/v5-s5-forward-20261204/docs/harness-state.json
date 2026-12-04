@@ -1,0 +1,339 @@
+{
+  "schema_version": 1,
+  "repo_root": "/Users/yuxianqi/Project/qlib",
+  "state_path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/harness-state.json",
+  "plan": {
+    "schema_version": 1,
+    "campaign_id": "v5-s5-forward-20261204",
+    "track": "all_a_strategy",
+    "direction": "cohort-ladder",
+    "anchor_exp_id": "cohort-ladder/v5-s5-forward-20261204",
+    "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204",
+    "baseline_ref": "baseline/phase-m-v1-bt-v6",
+    "comparison_baseline_ref": "baseline/phase-m-v1-bt-v5",
+    "data_version": "2026-12-03",
+    "idea": "沿用上一轮 7 月预热与 8 月至 11 月比较窗，检验 s5、原版 v5 真阶梯和广度 0.35 真阶梯在统一费率下的扣费表现。",
+    "allowed_changes": [
+      "account_recipe"
+    ],
+    "seeds": [
+      42,
+      1000,
+      2000,
+      3000,
+      4000
+    ],
+    "selection_rule": "原版 s5 与原版 v5 真阶梯均沿用 risk_degree 0.90，0.35 版按原仓位规则。统一 s5 历史费率。固定比较日内扣费累计收益、夏普、最大回撤、月收益、实际均仓，不按本段挑参数。",
+    "inputs": [
+      "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/provider-snapshot.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/configs/forward.json",
+      "/private/tmp/qlib-v5-s5-forward-20261204/provider/calendars/day.txt",
+      "/private/tmp/qlib-v5-s5-forward-20261204/provider/instruments/all.txt",
+      "/private/tmp/qlib-v5-s5-forward-20261204/st_daily.csv",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/all_top5d1f100_m0h20es.json",
+      "backtest/result/20260822_091415_phase_s_m0h20es_all_top5d1f100_ensemble/meta.json",
+      "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f.json",
+      "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/audit.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/harness-state.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/input-validation.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/quote-snapshot.json",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/target-caps.csv",
+      "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "backtest/scripts/evaluate/run_pred_backtest.py",
+      "backtest/scripts/evaluate/universe_filter.py",
+      "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "qlib/contrib/strategy/signal_strategy.py",
+      "qlib/contrib/strategy/cohort_ladder.py",
+      "qlib/contrib/strategy/market_exposure.py",
+      "qlib/backtest/exchange.py"
+    ],
+    "temp_directory": "/private/tmp/qlib-v5-s5-forward-20261204",
+    "budget": {
+      "max_rounds": 1,
+      "max_variants": 2,
+      "max_attempts_per_variant": 2,
+      "max_wall_hours": 3,
+      "max_no_new_evidence_rounds": 1,
+      "concurrency": 1
+    },
+    "supplementary": {
+      "ledger": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json",
+      "s5_role": "frozen matched control",
+      "model_fits": 0,
+      "why": "Native harness anchors current s6 and requires v2 strategy results. The requested s5 comparator and v5 portfolios use a supplemental attempt ledger."
+    }
+  },
+  "plan_source": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/configs/harness-plan.json",
+    "sha256": "93cbb8d2d8b1dfac4b63f2d5344e4bc2b0d9460b7010472e645502dd7c3c73fb",
+    "size": 4272
+  },
+  "inputs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/provider-snapshot.json",
+      "sha256": "ff66304b4a7b16ce8daf2f0ecbc7d7023ca47a6d9fefe23fcd95c109a0d13c15",
+      "size": 987
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/configs/forward.json",
+      "sha256": "31f1e3596a9f565426f9afc6a4fab09183e4c8344a0dcaf7d5e02885e10dc880",
+      "size": 2731
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/provider/calendars/day.txt",
+      "sha256": "5761d838833900fd65ecd96ccdc9bb9ba8a46ab5f6eb7555a8c7c04d50daa5ab",
+      "size": 63877
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/provider/instruments/all.txt",
+      "sha256": "b1ae22cf5cd9ecb4148cfed6e2a56eda7d5148d40b8564904a620fdbf68a6a74",
+      "size": 162843
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/st_daily.csv",
+      "sha256": "23bf48ad9fc683301b7beb1e340df474c78211307a15f40d1d9fb61ed0931f59",
+      "size": 30369948
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/metrics/all_top5d1f100_m0h20es.json",
+      "sha256": "d823c5b4759473d6d35b9035eda06722a86566e5b184e6560fe0feffec395b04",
+      "size": 150754
+    },
+    {
+      "path": "backtest/result/20260822_091415_phase_s_m0h20es_all_top5d1f100_ensemble/meta.json",
+      "sha256": "0e6d51792fd72a00625beb740978696ef9f69401e561b1e40613c01548ab059f",
+      "size": 1355
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f.json",
+      "sha256": "86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f",
+      "size": 4459
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+      "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+      "size": 1805
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+      "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+      "size": 35813
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+      "sha256": "3246aa64408fa6e650e33c5ab73722147c88a9d363c61b84ab094be274292a00",
+      "size": 1492
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+      "sha256": "2e4b9ca37538db8eb5d3d1712e4f751b119e8fce861470783e7752f15353ce08",
+      "size": 34102
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/audit.json",
+      "sha256": "d82ae0d591d1b1b27b01a6afc177995f4667e23a34ad82bbf6242a76647fbf5f",
+      "size": 8301
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/harness-state.json",
+      "sha256": "3087418b94e74ee65abc579b41eec9aa617ed07772768558cda00647a09c7606",
+      "size": 19488
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/input-validation.json",
+      "sha256": "9184ab52dfbf3a4fd290c3d74ca9da204f48054a38198a006173b0dcdb8ec171",
+      "size": 5811
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/quote-snapshot.json",
+      "sha256": "de13c146b51742b309cc98f80b161c0ae2c78e7cf6bf1f64be320c8a80f44747",
+      "size": 1259
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/target-caps.csv",
+      "sha256": "11d35499da630c7fde90882f627917da3204c3309af4b76d1ff9920d9d7034c4",
+      "size": 1647
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+      "sha256": "70b3fdd9cd87228f4fa6162493106ea56acb5914de315ba02a5ec5b77cf2b485",
+      "size": 4085130
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "size": 13377
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "size": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8",
+      "size": 287863
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "size": 111623
+    },
+    {
+      "path": "backtest/scripts/evaluate/run_pred_backtest.py",
+      "sha256": "9883480618d01063a5c9ed1010e65793495dc29e5336b1445ab3f2259d78ffed",
+      "size": 11636
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "size": 11690
+    },
+    {
+      "path": "backtest/scripts/evaluate/strategy_stability_metrics.py",
+      "sha256": "60571ebbc05e594b14f3663b22b72204762fb083ac8a725224f3b776d3865feb",
+      "size": 7327
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "size": 47077
+    },
+    {
+      "path": "qlib/contrib/strategy/cohort_ladder.py",
+      "sha256": "17064220a23f3e06fe19a5d6fff298dfebe50f795cca384d97e848d954f2a0e0",
+      "size": 12786
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "size": 8092
+    },
+    {
+      "path": "qlib/backtest/exchange.py",
+      "sha256": "55f1a2a40b5c00551980c77f8ef662b8908ab6c3bf76871861b05a4939b56620",
+      "size": 44661
+    }
+  ],
+  "policies": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "b393fc86bce16740a82a11cdf006507efaafc0ad4069105d2ee882d298cc4593",
+      "size": 12998
+    },
+    {
+      "path": "backtest/EXPERIMENT_STANDARD.md",
+      "sha256": "0911668a6b0f7296cb6e4d4d4f7bcbc4ded066435758d21fbc6a285ee3263d6c",
+      "size": 68568
+    },
+    {
+      "path": "docs/research/experiment_harness.md",
+      "sha256": "59fc1c77287835f4464b483f03775d97cbbd11b093b755c742b749a11309e2f4",
+      "size": 69823
+    }
+  ],
+  "baseline_sha256": "a14061c0837566e396c5f34a8e7aa2302a9642eed2b2ba36493ef0fccba177fd",
+  "baseline_model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+  "started_at": 1796314351.002666,
+  "deadline": 1796325151.002666,
+  "revision": 8,
+  "status": "closed_with_pending_cleanup",
+  "variants": {},
+  "reflections": [],
+  "stop": {
+    "type": "stop",
+    "reason": "hypotheses_exhausted"
+  },
+  "cleanup": {
+    "type": "cleanup",
+    "outcome": "blocked",
+    "audit": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/harness-cleanup.json",
+      "sha256": "6a287c8494a5c6fe7db7c1a7dae5505f79e796d4321fa25493a95c3d55cbcb98",
+      "size": 551
+    },
+    "reason": "全局保留门禁存在既有错误。本轮无 result 或 MLflow 会话，任务临时目录已清理。"
+  },
+  "events": [
+    {
+      "revision": 1,
+      "time": 1796314377.2754931,
+      "event": {
+        "type": "note",
+        "text": "Start prepare-a1 under frozen s5 comparison. Ledger backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json."
+      }
+    },
+    {
+      "revision": 2,
+      "time": 1796314390.4479082,
+      "event": {
+        "type": "note",
+        "text": "Start s5-a1 under frozen s5 comparison. Ledger backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json."
+      }
+    },
+    {
+      "revision": 3,
+      "time": 1796314399.704177,
+      "event": {
+        "type": "note",
+        "text": "Start v5_native-a1 under frozen s5 comparison. Ledger backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json."
+      }
+    },
+    {
+      "revision": 4,
+      "time": 1796314408.594709,
+      "event": {
+        "type": "note",
+        "text": "Start v5_b35-a1 under frozen s5 comparison. Ledger backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/execution-state.json."
+      }
+    },
+    {
+      "revision": 5,
+      "time": 1796314470.788734,
+      "event": {
+        "type": "note",
+        "text": "Completed and verified the three fixed replays. Accounts share 78 score dates, fee schedule and identical quotes. v5 native +10.99%, s5 -3.17%, v5 0.35 +14.57%. Registry and links verified."
+      }
+    },
+    {
+      "revision": 6,
+      "time": 1796314470.832673,
+      "event": {
+        "type": "stop",
+        "reason": "hypotheses_exhausted"
+      }
+    },
+    {
+      "revision": 7,
+      "time": 1796314473.593374,
+      "event": {
+        "type": "cleanup",
+        "outcome": "blocked",
+        "audit": "backtest/experiments/strategies/cohort-ladder/v5-s5-forward-20261204/docs/harness-cleanup.json",
+        "reason": "全局保留门禁存在既有错误。本轮无 result 或 MLflow 会话，任务临时目录已清理。"
+      }
+    },
+    {
+      "revision": 8,
+      "time": 1796314473.595058,
+      "event": {
+        "type": "close"
+      }
+    }
+  ],
+  "checksum": "b50f6347f1e79cf47ce1f664c231a1f326277d126d2369c7dfcfbb4f59f5c7a6"
+}

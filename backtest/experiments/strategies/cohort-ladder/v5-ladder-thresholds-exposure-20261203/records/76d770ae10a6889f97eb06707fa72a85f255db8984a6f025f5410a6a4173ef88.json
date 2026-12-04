@@ -1,0 +1,33 @@
+{
+  "exp_id": "cohort-ladder/v5-ladder-thresholds-exposure-20261203",
+  "phase": "S",
+  "direction": "market-exposure",
+  "date": "2026-12-03",
+  "report_kind": "market_exposure",
+  "experiment_type": "market_exposure",
+  "baseline_ref": "baseline/market-exposure-tb382",
+  "hypothesis": "在冻结的 v5 真阶梯 Top3×H5 上降低广度触发阈值可减少防守天数和恢复调仓，可能改善扣费夏普。同期账户比较 s6 和同费率 v5/e1，仓控用 e1 正式大跌日 F1 衡量取舍。",
+  "data_version": "2026-11-26",
+  "changed_axes": [
+    "广度阈值"
+  ],
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b20.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b25.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b30.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/b35.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/e1.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/configs/harness-plan.json"
+  ],
+  "parent_strategy_ref": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/execution-state.json",
+  "state": "failed",
+  "note": "Exit 2 or missing expected output",
+  "conclusion": "Exit 2 or missing expected output",
+  "display_name": "v5 真阶梯仓控联测 · 趋势＋广度 0.20–0.35",
+  "attempt_id": "exposure-a1",
+  "evidence": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/exposure-a1-failure.json"
+  ],
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/reports/exposure-a1.html"
+}

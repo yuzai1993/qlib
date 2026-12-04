@@ -1,0 +1,303 @@
+{
+  "campaign_id": "v5-b35-forward-20261203",
+  "state": "settled",
+  "hypothesis": "固定 v5 真阶梯 Top3×H5 与广度 0.35，检验 2026-07-31 后同窗扣费夏普、累计收益和回撤相对 s6 的实际表现。",
+  "previous_campaign": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/harness-state.json",
+  "jobs": [
+    {
+      "id": "inference-a1",
+      "kind": "inference",
+      "state": "succeeded",
+      "started_at": "2026-12-03T15:52:24.606574+00:00",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-b35-forward-20261203/infer_v5.py",
+        "--provider",
+        "/private/tmp/qlib-v5-b35-forward-20261203/provider",
+        "--output-dir",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference",
+        "--data-version",
+        "2026-12-03"
+      ],
+      "fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/infer_v5.py",
+          "sha256": "ffe2bda76846d120d23ae2ab8bfbbf74b366b66a9c596c1e980c3a75da917588",
+          "bytes": 10063
+        }
+      ],
+      "native_revision": 1,
+      "pid": 30908,
+      "evidence": [
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/inference.json",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s42.pkl",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s1000.pkl",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s2000.pkl",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s3000.pkl",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s4000.pkl"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/inference.json",
+          "sha256": "e6382dd8fe3e17f0706566b148b9e2b1cdddf38fed2e54d64ee96aac5574cc83",
+          "bytes": 32325
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+          "sha256": "bf295f3510806600d48b380226d165d46fb059d19b9130bbdf500c34905d8ddd",
+          "bytes": 6385415
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s42.pkl",
+          "sha256": "65654c73059cdd5be2f0917223d592a593791811a8c04c63098f4a5f7df357ae",
+          "bytes": 6385415
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s1000.pkl",
+          "sha256": "6b19fe2a6f9c9800d1ecb3139e0a358f66e17fa464433286e52bad4f90857d02",
+          "bytes": 6385415
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s2000.pkl",
+          "sha256": "9b4d2976b0f8ff8bac9a381cdb178f94ecd0e78579d660a72ffb1f5782e8c04a",
+          "bytes": 6385415
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s3000.pkl",
+          "sha256": "a53f2f29ddf8aee8dda8fb64545b0be7047d62ec55ce3368e4e0ad2f7ca96e95",
+          "bytes": 6385415
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-s4000.pkl",
+          "sha256": "5b8f81a7129729d1d5e7426fba065c9cdeb5bf2921662bd27015973b16fe2a46",
+          "bytes": 6385415
+        }
+      ],
+      "ended_at": "2026-12-03T15:53:59.470200+00:00",
+      "archive_evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/inference.json",
+          "sha256": "2e4b9ca37538db8eb5d3d1712e4f751b119e8fce861470783e7752f15353ce08",
+          "bytes": 34102
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s42.pkl.gz",
+          "sha256": "3990128d2e397edef80149907f6de5cb7627097f342df22d264f27afd98ffdd3",
+          "bytes": 4071307
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s1000.pkl.gz",
+          "sha256": "61a2807e6bd6673eacb594473cc96960fae4de4890e49b536edd264347393c52",
+          "bytes": 4071990
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s2000.pkl.gz",
+          "sha256": "752fac5c2a733c11d2eb95af19cc0c20c461cc655231a16437ea9343a3186e4c",
+          "bytes": 4071918
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s3000.pkl.gz",
+          "sha256": "ba7511643ffbeefd4cf3b56491070b0cb5720820f8d90db80caed1ff6a16f126",
+          "bytes": 4071572
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-s4000.pkl.gz",
+          "sha256": "9ef310930c0a92b3b68089e035aae4b96fde2426335062f48215be1f04858bf9",
+          "bytes": 4071620
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+          "sha256": "70b3fdd9cd87228f4fa6162493106ea56acb5914de315ba02a5ec5b77cf2b485",
+          "bytes": 4085130
+        }
+      ]
+    },
+    {
+      "id": "candidate-a1",
+      "kind": "candidate",
+      "state": "failed",
+      "started_at": "2026-12-03T15:54:16.518739+00:00",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-b35-forward-20261203/account/replay.py",
+        "--pred",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+        "--provider",
+        "/private/tmp/qlib-v5-b35-forward-20261203/provider",
+        "--st-daily",
+        "/private/tmp/qlib-v5-b35-forward-20261203/st_daily.csv",
+        "--out",
+        "/private/tmp/qlib-v5-b35-forward-20261203/candidate"
+      ],
+      "fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/account/replay.py",
+          "sha256": "90583d40bbeeb6145ac5357ae8d840533bb7e741441682cad0aee52f561cf076",
+          "bytes": 23459
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/account/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+          "sha256": "bf295f3510806600d48b380226d165d46fb059d19b9130bbdf500c34905d8ddd",
+          "bytes": 6385415
+        }
+      ],
+      "native_revision": 2,
+      "pid": 31497,
+      "reason": "candidate exit 1 or incomplete outputs",
+      "evidence": [
+        "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/candidate-a1-failure.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/candidate-a1-failure.json",
+          "sha256": "b0c2426b7aaacdbf0e830a3a7b962d7dce7d2e724692387ae1f81344651ed943",
+          "bytes": 10850
+        }
+      ],
+      "ended_at": "2026-12-03T15:54:34.762340+00:00",
+      "archive_evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/candidate-a1-failure.json",
+          "sha256": "b0c2426b7aaacdbf0e830a3a7b962d7dce7d2e724692387ae1f81344651ed943",
+          "bytes": 10850
+        }
+      ]
+    },
+    {
+      "id": "matched-control-a1",
+      "kind": "matched-control",
+      "state": "succeeded",
+      "started_at": "2026-12-03T15:55:13.711030+00:00",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-b35-forward-20261203/control/replay_control.py",
+        "--provider",
+        "/private/tmp/qlib-v5-b35-forward-20261203/provider",
+        "--out",
+        "/private/tmp/qlib-v5-b35-forward-20261203/control-data"
+      ],
+      "fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/control/account_adapter.py",
+          "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+          "bytes": 12459
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/control/equal_slot.py",
+          "sha256": "befecdeeffdfa6c9fefe457c30459f339c2efb98b04a964de1dec3d437f3a1b2",
+          "bytes": 2102
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/control/replay_control.py",
+          "sha256": "2b77759f9cee1e9794f281fedb875fc21b309520178f811a1a602c5877af2f7f",
+          "bytes": 16155
+        }
+      ],
+      "native_revision": 3,
+      "pid": 31842,
+      "evidence": [
+        "/private/tmp/qlib-v5-b35-forward-20261203/control-data/metrics.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/control-data/metrics.json",
+          "sha256": "7d6ed68a29a55c6ecfaa11e149ad2e4a80e829c0d2e2a9c828ea39f5369875b7",
+          "bytes": 7609
+        }
+      ],
+      "ended_at": "2026-12-03T15:55:22.712706+00:00",
+      "archive_evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/s6_warm/metrics.json",
+          "sha256": "7d6ed68a29a55c6ecfaa11e149ad2e4a80e829c0d2e2a9c828ea39f5369875b7",
+          "bytes": 7609
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/s6_warm/quote-snapshot.json",
+          "sha256": "306fb120538dea1f26ce12f0146fe427898b6da9e587124d5d4267c6d25f014a",
+          "bytes": 439
+        }
+      ]
+    },
+    {
+      "id": "candidate-a2",
+      "kind": "candidate",
+      "state": "succeeded",
+      "started_at": "2026-12-03T15:55:29.700353+00:00",
+      "command": [
+        "/opt/anaconda3/envs/qlib/bin/python",
+        "-u",
+        "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/replay.py",
+        "--pred",
+        "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+        "--provider",
+        "/private/tmp/qlib-v5-b35-forward-20261203/provider",
+        "--st-daily",
+        "/private/tmp/qlib-v5-b35-forward-20261203/st_daily.csv",
+        "--out",
+        "/private/tmp/qlib-v5-b35-forward-20261203/candidate-retry",
+        "--reconcile-maturity-rounding"
+      ],
+      "fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/replay.py",
+          "sha256": "45457ff23e740ed2055a0cd9977cacb928046f67e286068f30d4b36880b0ff86",
+          "bytes": 24986
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/account_retry/ladder_adapter.py",
+          "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+          "bytes": 11590
+        },
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+          "sha256": "bf295f3510806600d48b380226d165d46fb059d19b9130bbdf500c34905d8ddd",
+          "bytes": 6385415
+        }
+      ],
+      "native_revision": 4,
+      "pid": 31975,
+      "evidence": [
+        "/private/tmp/qlib-v5-b35-forward-20261203/candidate-retry/metrics.json"
+      ],
+      "evidence_fingerprints": [
+        {
+          "path": "/private/tmp/qlib-v5-b35-forward-20261203/candidate-retry/metrics.json",
+          "sha256": "bb587c5f1554082e268f285af7776f651abf57f600ddef15e03823754e1d549f",
+          "bytes": 9446
+        }
+      ],
+      "ended_at": "2026-12-03T15:55:46.857330+00:00",
+      "archive_evidence": [
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/metrics.json",
+          "sha256": "bb587c5f1554082e268f285af7776f651abf57f600ddef15e03823754e1d549f",
+          "bytes": 9446
+        },
+        {
+          "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/rounding-reconciliation.json",
+          "sha256": "5761c7d29b02f1fdcc8d231d99b2a8299be6debe81a9dc5261041248da7b396c",
+          "bytes": 1917
+        }
+      ]
+    }
+  ],
+  "zero_new_fits": true,
+  "attempt_count": 2,
+  "science_candidates": 1,
+  "reproduced_published_control": true,
+  "report_verification": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/registration-candidate-a2.json",
+    "sha256": "da949b00a171f5c22365fb0d589ad14ba605fc33f1f99bcb8e1dbad488de177b",
+    "bytes": 741
+  }
+}

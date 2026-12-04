@@ -1,0 +1,75 @@
+{
+  "date_window": [
+    "2020-08-03",
+    "2026-12-04"
+  ],
+  "prediction_end": "2026-12-03",
+  "data_version": "2026-12-04",
+  "trade_sessions": 1538,
+  "starting_cash": 1000000,
+  "fees": {
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "benchmark": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/market/benchmark.csv",
+  "market_snapshot": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/provider-snapshot.json",
+  "e1_signal_caps": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/e1-target-caps.csv",
+    "sha256": "502d1ce0690255930ab5305c53f721d5ee5ab8541145c358d68dd061f9e333b9",
+    "bytes": 24181
+  },
+  "trade_timing": "previous signal, close next trade date",
+  "common_quotes": {
+    "rows": 7356816,
+    "columns": [
+      "$change",
+      "$close",
+      "$factor",
+      "$volume",
+      "limit_buy",
+      "limit_sell"
+    ],
+    "sha256": "641403a4fd226705ac6ea4976979a48a27eb84ac3510fe4d1e40459ed0c5ef91",
+    "start": "2020-07-31",
+    "end": "2026-12-04",
+    "data_version": "2026-12-04",
+    "provider": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider",
+    "method": "SHA256 of pandas uint64 hashes over indexed rows and sorted columns",
+    "fees": {
+      "freq": "day",
+      "deal_price": "close",
+      "limit_threshold": "market_cn",
+      "open_cost": 9.54e-05,
+      "close_cost": 0.0005954,
+      "min_cost": 5.0,
+      "trade_unit": 100
+    }
+  },
+  "candidate": {
+    "arm": "b35",
+    "model_ref": "training-target/h20-quantile10-p50-v5",
+    "threshold": 0.35,
+    "strategy": "cohort ladder Top3×H5",
+    "archive": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35"
+  },
+  "control": {
+    "arm": "s6",
+    "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+    "threshold": 0.4,
+    "strategy": "archived EqualSlotTop5 5/1/hold1/f100",
+    "historical_signal_prefix": {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/v2-filtered.pkl",
+      "sha256": "4cd3494bcab576fded91777acb9013338a7fe302248fa9f2cfccacae31a2fc00",
+      "size": 81866157
+    },
+    "new_signal_window": [
+      "2026-11-27",
+      "2026-12-03"
+    ]
+  },
+  "continuity": "Reused byte-verified v5 continuous account computed on the same frozen tape; s6 continuous replay from same 2020 initial cash.",
+  "universe_policy": "Same daily ST, amount floor and listing/trading-age rules; s6 through Nov26 preserves frozen eligibility from its official historical input, and shares latest data for tail.",
+  "selection": "Primary paired whole-window net Sharpe; direct same-window CAGR, cumulative return and maximum drawdown differences."
+}

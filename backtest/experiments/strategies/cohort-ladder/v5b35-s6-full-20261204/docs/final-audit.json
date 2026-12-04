@@ -1,0 +1,61 @@
+{
+  "status": "passed",
+  "n_dates_verified": 1538,
+  "report_links_verified": 16,
+  "s6_prefix_score_values_verified": true,
+  "b35_shared_provider_and_quote_hashes_verified": true,
+  "b35_and_s6_fee_and_nav_ledgers_verified": true,
+  "snapshot_unchanged_during_replay": true,
+  "unit_tests": {
+    "exit_code": 0,
+    "output": "........................................................................ [ 39%]\n........................................................................ [ 79%]\n......................................                                   [100%]\n182 passed in 4.35s\n"
+  },
+  "used_code": [
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/finalize.py",
+      "sha256": "03a96500d57f979afaa57892559a3e517c57a0e407fa2ca628c1f0d12ac975b4",
+      "bytes": 22766
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/archive_io.py",
+      "sha256": "1968000ca48edfbc46bd04a926b4b1dd7d8690807f061066cd9465247c0a20d7",
+      "bytes": 1824
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/verify_close.py",
+      "sha256": "27951bbff264f00aa9ef1fed43549e494de539c24719dbfb12ecfc4aa9826256",
+      "bytes": 9391
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/study.py",
+      "sha256": "6dc11c44d24af6dd73d9e9e8f56ebbf2841ad878c674b30d7d3cfb92e7bd879f",
+      "bytes": 12601
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/audit_coverage.py",
+      "sha256": "28c5564e80bcdbb9483a91ce922b359b0eef8477d9329ea5f2c29f213067da6f",
+      "bytes": 5104
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/scores/extend_v2.py",
+      "sha256": "c79ea48d5a0c5cb77a043524ff43153812a6147b96719d380297d56166d4fea9",
+      "bytes": 17229
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/control/account_adapter.py",
+      "sha256": "4d479b66771de56d80b9f84506e346b4353a808b154a067e45f2a4aca36698a9",
+      "bytes": 12459
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/control/replay.py",
+      "sha256": "c84b88de0c03c4bc502f8b5b9c0aa66169e2b58fe9d6d851afe0fd4370f0de23",
+      "bytes": 17830
+    },
+    {
+      "path": "/private/tmp/qlib-v5b35-s6-full-20261204/control/equal_slot.py",
+      "sha256": "befecdeeffdfa6c9fefe457c30459f339c2efb98b04a964de1dec3d437f3a1b2",
+      "bytes": 2102
+    }
+  ],
+  "removed_script_paths_are_provenance_only": true
+}

@@ -1,0 +1,37 @@
+{
+  "exp_id": "cohort-ladder/v5-b35-forward-20261203",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-03",
+  "state": "failed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 0.35 · 2026 年 8–11 月与 s6 同期比较",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "model_baseline_version": "v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-12-03",
+  "evaluation_mode": "historical_selection_window",
+  "eval_protocol": "固定 v5 五种子日截面 z-score 等权合成 | 真阶梯 Top3×H5，广度 0.35，三日恢复，100%/38.2% | 7月热身，共同比较窗2026-08-03至2026-11-26，100万、实盘费率与等权全A",
+  "hypothesis": "固定 v5 真阶梯 Top3×H5 与广度 0.35，检验 2026-07-31 后同窗扣费夏普、累计收益和回撤相对 s6 的实际表现。",
+  "attempt_id": "candidate-a1",
+  "changed_axes": [
+    "execution_window"
+  ],
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/harness-plan.json"
+  ],
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/reports/detail.html",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/execution-state.json",
+  "conclusion": "2026-11-25 SH600353 的到期卖单整手向上取整，与同日新梯队买单叠加后，成交持仓和梯队账本差 0.09504025 股，触发账本校验。",
+  "note": "按相同交易日及等权全A基准比较。已发布 s6 从 2020 年连续运行，保留原仓位和资金；同跑对照让两套策略使用同一行情、100 万初始资金和 7 月热身。b35 阈值在截至 7 月的历史回测中选出，本段只有 78 个交易日；结果检验这两个完整组合的历史表现，覆盖模型、轮动和仓位控制的共同差异。",
+  "failure_evidence": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/candidate-a1-failure.json"
+}

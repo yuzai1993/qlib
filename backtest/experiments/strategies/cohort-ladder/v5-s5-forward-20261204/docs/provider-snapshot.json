@@ -1,0 +1,28 @@
+{
+  "calendar_version": "2026-12-03",
+  "tree": {
+    "format": "sorted relative filename, file bytes, file SHA256 per line",
+    "sha256": "ce6b7df01c36352800453dbe8aa52053337114dfcfebb867d3d296bd0cc020cd",
+    "files": 43872,
+    "bytes": 542113763
+  },
+  "calendar": {
+    "path": "/private/tmp/qlib-v5-s5-forward-20261204/provider/calendars/day.txt",
+    "sha256": "5761d838833900fd65ecd96ccdc9bb9ba8a46ab5f6eb7555a8c7c04d50daa5ab",
+    "bytes": 63877
+  },
+  "st_daily": {
+    "path": "/private/tmp/qlib-v5-s5-forward-20261204/st_daily.csv",
+    "sha256": "23bf48ad9fc683301b7beb1e340df474c78211307a15f40d1d9fb61ed0931f59",
+    "bytes": 30369948
+  },
+  "equality_to_prior": {
+    "full_provider_tree": true,
+    "st_daily": true,
+    "prior_receipt": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/provider-snapshot.json",
+      "sha256": "0d1dbd289c05cf02f9d8b957ba7d7b75a0da2d61438cf64729755225492aa7cd",
+      "bytes": 996
+    }
+  }
+}

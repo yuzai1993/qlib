@@ -1,0 +1,61 @@
+{
+  "events": [
+    {
+      "trade_date": "2026-11-25",
+      "instrument": "SH600353",
+      "maturity_due": 1699.9049597470616,
+      "position_before": 3399.9049597470616,
+      "position_after": 3599.9049597470616,
+      "ledger_after": 3600.0,
+      "fills": [
+        {
+          "role": "maturity",
+          "side": "sell",
+          "requested_amount": 1699.9049597470616,
+          "deal_amount": 1700.0,
+          "factor": 1.0,
+          "trade_value": 25313.00058364868,
+          "trade_cost": 17.972230414390566,
+          "trade_price": 14.890000343322754
+        },
+        {
+          "role": "new_layer",
+          "side": "buy",
+          "requested_amount": 1900.0,
+          "deal_amount": 1900.0,
+          "factor": 1.0,
+          "trade_value": 28291.000652313232,
+          "trade_cost": 5.941110136985779,
+          "trade_price": 14.890000343322754
+        }
+      ],
+      "proved_partial_maturity_roundup": true,
+      "real_fresh_shares_preserved": 1900.0,
+      "surviving_cohort_debit": 0.09504025293836094
+    },
+    {
+      "trade_date": "2026-11-26",
+      "instrument": "SH601168",
+      "maturity_due": 1099.9234252833885,
+      "position_before": 2199.846850566777,
+      "position_after": 1099.846850566777,
+      "ledger_after": 1099.9234252833885,
+      "fills": [
+        {
+          "role": "maturity",
+          "side": "sell",
+          "requested_amount": 1099.9234252833885,
+          "deal_amount": 1100.0,
+          "factor": 1.0,
+          "trade_value": 27114.9995803833,
+          "trade_cost": 19.251649702072143,
+          "trade_price": 24.649999618530273
+        }
+      ],
+      "proved_partial_maturity_roundup": true,
+      "real_fresh_shares_preserved": 0.0,
+      "surviving_cohort_debit": 0.07657471661150339
+    }
+  ],
+  "description": "Verified partial maturity overfills debit surviving older layers; fresh buys and actual fills stay intact."
+}

@@ -1,0 +1,45 @@
+{
+  "data_version": "2026-12-03",
+  "preparation": {
+    "path": "/private/tmp/qlib-v5-s5-forward-20261204/inputs/preparation.json",
+    "sha256": "ca7643ceb5818f779ec8d90ebb07c55b1f9574e045177425e54476f7d6f2b0c4",
+    "bytes": 7828
+  },
+  "prediction": {
+    "path": "/private/tmp/qlib-v5-s5-forward-20261204/inputs/v5-filtered.pkl",
+    "sha256": "4c320bb508a82f8ce782ee86bbd5c2a3994835074634bae144fbbc6d06aac678",
+    "bytes": 7992293
+  },
+  "runtime_sources": [
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/replay.py",
+      "sha256": "a0b6ff01c1d3858987910a1414de98c9dbd633797740259df398984d6a7b3693",
+      "bytes": 21390
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/guarded_overlay.py",
+      "sha256": "5d38d779840690d91220be25092d8fb5481ecc4444e6decc60568e3f203e1f81",
+      "bytes": 6363
+    },
+    {
+      "path": "/private/tmp/qlib-v5-s5-forward-20261204/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    },
+    {
+      "path": "qlib/contrib/strategy/signal_strategy.py",
+      "sha256": "bce72a477271f1f87a712f76527db8b0512772f00b35f4d2b61f9ed117e21b51",
+      "bytes": 47077
+    }
+  ],
+  "strategy": {
+    "horizon": 5,
+    "risk_degree": 1.0,
+    "only_tradable": false,
+    "forbid_all_trade_at_limit": false,
+    "topk": 3,
+    "breadth_threshold": 0.35,
+    "recovery_closes": 3,
+    "defensive_exposure": 0.382
+  }
+}

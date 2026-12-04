@@ -1,0 +1,67 @@
+{
+  "exp_id": "cohort-ladder/v5b35-s6-full-20261204",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-04",
+  "state": "completed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 0.35 与 s6 · 全窗同口径比较",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "evaluation_mode": "historical_selection_window",
+  "data_version": "2026-12-04",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "hypothesis": "比较同窗、同撮合行情、同基准和费率的两个连续账户，核验 v5 真阶梯广度 0.35 全期扣费夏普是否超过 s6，并给出累计收益、CAGR 和最大回撤差。",
+  "eval_protocol": "各自固定五种子日截面 z-score 等权合成 | v5 真阶梯 Top3×H5、广度 0.35，与 s6 历史 v2 Top5/d1/hold1/f100 等槽、广度 0.40 | 均用趋势＋广度 100%/38.2%、三日恢复、100 万、相同行情、等权全 A、实盘费率和 100 股整手。",
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/configs/harness-plan.json",
+    "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/configs/pair.json"
+  ],
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/docs/execution-state.json",
+  "changed_axes": [
+    "整套组合"
+  ],
+  "study_summary": true,
+  "arm": "b35",
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/reports/detail.html",
+  "eval_output": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/metrics/evaluation.json",
+  "metrics": {
+    "n_days": 1538,
+    "annualized_return": 0.3034591862647067,
+    "annualized_return_arith": 0.28806986512655863,
+    "sharpe_ratio": 1.3425054594043284,
+    "alpha": 0.23142968915499465,
+    "beta": 0.6372318192276777,
+    "calmar_ratio": 1.4344713584313866,
+    "annualized_volatility": 0.21457630813238976,
+    "max_drawdown": -0.21154774857027703,
+    "annualized_one_way_turnover": 42.09840220448754,
+    "cumulative_return": 4.105983809063621,
+    "benchmark_annualized_return": 0.06236552697082787,
+    "benchmark_annualized_return_arith": 0.0888847265037889,
+    "benchmark_cumulative_return": 0.45089993607325796,
+    "actual_mean_exposure": 0.7828552931735676,
+    "defensive_exec_days": 496,
+    "start": "2020-08-03",
+    "end": "2026-12-04"
+  },
+  "metrics_source": "ensemble",
+  "paired_control_ref": "baseline/phase-m-v1-bt-v6",
+  "control_variant": "same_window_s6_replay",
+  "paired_control_eval_output": "backtest/experiments/strategies/cohort-ladder/v5b35-s6-full-20261204/data/accounts/s6/metrics.json",
+  "reused_candidate_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/data/accounts/b35/metrics.json",
+  "conclusion": "v5 真阶梯 0.35 全窗夏普 1.343，s6 同口径回放 1.323，差 +0.019。两者扣费累计分别为 +410.60% 与 +423.87%，CAGR 为 +30.35% 与 +30.89%，最大回撤为 -21.15% 与 -19.89%。",
+  "note": "全窗包含历史早停和选型区间。两套组合同时存在模型、持有与仓位阈值差异，结论描述组合表现。两组共用逐行核验的同一撮合行情。s6 保留原冻结合格分数至 11 月 26 日，以原模型补齐余下五个信号日。v5 复用在同行情上完成的全期连续账本。已发布 s6 账户截至 2026-11-26，留作历史口径参照。",
+  "attempt_ids": [
+    "inference-a1",
+    "s6-a1"
+  ]
+}

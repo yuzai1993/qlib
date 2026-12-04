@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "data_version": "2026-12-04",
+  "strategy_window": [
+    "2020-08-03",
+    "2026-12-04"
+  ],
+  "frozen_prefix_end": "2026-11-26",
+  "warmup_start": "2026-05-19",
+  "frozen_sessions": 1532,
+  "new_sessions": [
+    "2026-11-27",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04"
+  ],
+  "reconstructed_bridge": {
+    "dates": [
+      "2026-10-23",
+      "2026-11-26"
+    ],
+    "sessions": 25,
+    "max_absolute_benchmark_return_difference": 2.927648630468571e-09,
+    "max_absolute_diff_breadth": 0.00040551500405511254,
+    "trend_weak_disagreements": 0,
+    "caps_vs_frozen": {
+      "e1": {
+        "mismatch_days": 0,
+        "mismatch_dates": []
+      },
+      "b35": {
+        "mismatch_days": 0,
+        "mismatch_dates": []
+      },
+      "b382": {
+        "mismatch_days": 0,
+        "mismatch_dates": []
+      }
+    },
+    "max_absolute_index_close_difference": 0.0002359375002924935
+  },
+  "historical_benchmark": "published s6 daily equal-weight account comparator, verified against original benchmark CSV",
+  "new_benchmark_and_breadth": "official build_market_signals on copied provider with frozen ST and eligibility, using adjusted closes",
+  "new_trend": "carry exact Nov 26 frozen equal-weight NAV into appended daily returns, then apply 60-session MA including old frozen NAV marks",
+  "policy_application": "CSV cap indexed by decision close; strategy consumes prior decision on the next trade close",
+  "policies": {
+    "e1": {
+      "trend_window": 60,
+      "breadth_window": 20,
+      "breadth_threshold": 0.4,
+      "recovery_closes": 3,
+      "normal_exposure": 1.0,
+      "defensive_exposure": 0.382
+    },
+    "b35": {
+      "trend_window": 60,
+      "breadth_window": 20,
+      "breadth_threshold": 0.35,
+      "recovery_closes": 3,
+      "normal_exposure": 1.0,
+      "defensive_exposure": 0.382
+    },
+    "b382": {
+      "trend_window": 60,
+      "breadth_window": 20,
+      "breadth_threshold": 0.382,
+      "recovery_closes": 3,
+      "normal_exposure": 1.0,
+      "defensive_exposure": 0.382
+    }
+  },
+  "input_fingerprints": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/calendars/day.txt",
+      "sha256": "27e7835d5972fd27fa26234107509c6c2f8e65197475b61996bdd9c80a525469",
+      "bytes": 63888
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/provider/instruments/all.txt",
+      "sha256": "45fee54e73f885ec6cf4df205d599cff3f68734e4af97f777fb6ec4742ec4f17",
+      "bytes": 162843
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/st_daily.csv",
+      "sha256": "2aabced28ac160e9b23bf2b19a98400053e3919e6ca151c95413b16d5324583f",
+      "bytes": 30377510
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+      "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+      "bytes": 111623
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/sh000985_20261126.csv",
+      "sha256": "0624e4699eb83f04f7ac98b822e06292ce92ffd2ab3f02d60b96a6946d25f1f3",
+      "bytes": 32017
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/data/benchmark-ew.csv",
+      "sha256": "a74cb6528ad9ea1156fefe63175be7209972d6da68dcf6aeadd47ff7605b21ff",
+      "bytes": 39670
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/equal-slot-exposure-20261128/data/accounts/slots/report_normal.csv",
+      "sha256": "39dd13830e4b9096e04c2cf7c885e610b51131953da338696561f156c24fd1e8",
+      "bytes": 287863
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+      "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+      "bytes": 3296
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+      "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+      "bytes": 48917
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/target-caps.csv",
+      "sha256": "11d35499da630c7fde90882f627917da3204c3309af4b76d1ff9920d9d7034c4",
+      "bytes": 1647
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/h7-market-error-risk-20261127/docs/input-extension.json",
+      "sha256": "498625bd6cca6ea1c78c6d103d22c5f33895c599a00b1d460baeaafb92b3ed4d",
+      "bytes": 13377
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/metrics/s6_tb382.json",
+      "sha256": "e9457fffa1b770a401a4972769bfee4c44b31cd29541f428cb20f53605ea6974",
+      "bytes": 45550
+    },
+    {
+      "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/metrics/effective-tail5-csi985-v1.json",
+      "sha256": "cce478ef4b73d55aa2381becef1c902768bbf5e29b386a902f34b291d7fa7bef",
+      "bytes": 6013
+    },
+    {
+      "path": "tests/live_trading/fixtures/market_exposure/decisions_defense382.csv",
+      "sha256": "3ff11169ffe4da506713c2eb5324dab709a04f987e0eacf81cfb50f18a6be792",
+      "bytes": 41497
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/tail-comparison.json",
+      "sha256": "44a98af626e2b0966a9925e275b808e2cddf9bef05a40d896c158977ea54f29f",
+      "bytes": 183533
+    },
+    {
+      "path": "backtest/scripts/evaluate/market_exposure_signals.py",
+      "sha256": "93fe22e33fd6c0b9fde9dffce699a9b37913a1bc37199e793ec1cbffa2991cc8",
+      "bytes": 3048
+    },
+    {
+      "path": "backtest/scripts/evaluate/exposure_tail_metrics.py",
+      "sha256": "9b4858eabe1fe39d112fa0df8c5a882178d3ed346e062e25fca65d40b6c7b0fa",
+      "bytes": 7186
+    },
+    {
+      "path": "backtest/scripts/evaluate/universe_filter.py",
+      "sha256": "5fde0cd96154c2d098f4800e7eb6650eefedb7320a5fb66f5105efdeba40ccee",
+      "bytes": 11690
+    },
+    {
+      "path": "qlib/contrib/strategy/market_exposure.py",
+      "sha256": "e1b20b84ea1cde4377ca258ed6336cf82b76841920db9593738f365012b219aa",
+      "bytes": 8092
+    }
+  ],
+  "output_fingerprints": [
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/benchmark.csv",
+      "sha256": "3ed00298df98c945a5eccd8068b2d827a9db646c986fc3cd377e5052865f4602",
+      "bytes": 49881
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/bridge.csv",
+      "sha256": "e8c4c2262d8365dfb7bbf666974416417d23eacfccc0a50fec40630960dd2f90",
+      "bytes": 4351
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/index-close.csv",
+      "sha256": "6607ef10d94fb1ec2f0741ab8232a79344c5b158d5210b09c91649889ae975d7",
+      "bytes": 32182
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/signals.csv",
+      "sha256": "47267914842e33cd86cfc01fcee08ece9a61017fbdb51a2773c98fd87be3495b",
+      "bytes": 119757
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/tail-comparison.json",
+      "sha256": "efe82ace233521196364c7b13aed0a6328833b19f2001d1190072c34ae336534",
+      "bytes": 65150
+    },
+    {
+      "path": "/private/tmp/qlib-v5-b35-b382-full-20261204/market/outputs/target-caps.csv",
+      "sha256": "b811900901137c37fe493217f0d41a167152cd78c45b0aa64b76912ea0b8ded9",
+      "bytes": 31307
+    }
+  ]
+}

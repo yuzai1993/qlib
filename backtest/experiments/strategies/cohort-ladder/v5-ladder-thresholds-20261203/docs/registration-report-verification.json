@@ -1,0 +1,102 @@
+{
+  "status": "passed",
+  "account_attempts": [
+    "e1-a1",
+    "b20-a1",
+    "b25-a1",
+    "b30-a1",
+    "b35-a1",
+    "b20-a2",
+    "b25-a2"
+  ],
+  "exposure_attempts": [
+    "exposure-a1",
+    "exposure-a2"
+  ],
+  "strategy_exp_id": "cohort-ladder/v5-ladder-thresholds-20261203",
+  "exposure_exp_id": "cohort-ladder/v5-ladder-thresholds-exposure-20261203",
+  "strategy_hub_link": "../strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/detail.html",
+  "exposure_hub_link": "../strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/reports/detail.html",
+  "verified": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/0790b9d47dd2c5154bceb2aa0b73d4659a7f53e629b102c4b7be1ba345308f83.json",
+      "sha256": "0790b9d47dd2c5154bceb2aa0b73d4659a7f53e629b102c4b7be1ba345308f83",
+      "bytes": 2721
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/2feda4b714d2a89e3755026ffa030a0d10b6cd9dd8be0a5c937b693c0a357457.json",
+      "sha256": "2feda4b714d2a89e3755026ffa030a0d10b6cd9dd8be0a5c937b693c0a357457",
+      "bytes": 4074
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/6ef6c02bac10a6b16f695c2fff2743066403c9e907d9c9e925391abead2d1104.json",
+      "sha256": "6ef6c02bac10a6b16f695c2fff2743066403c9e907d9c9e925391abead2d1104",
+      "bytes": 2477
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/774d90f0656f54bbb972134ef3751651a7be4d8cbaf68f56686bc0cf653dc471.json",
+      "sha256": "774d90f0656f54bbb972134ef3751651a7be4d8cbaf68f56686bc0cf653dc471",
+      "bytes": 2479
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/8547110558c89fcdfaca6f715c466c22fb208ac09621e41891e82f6f7c4228f2.json",
+      "sha256": "8547110558c89fcdfaca6f715c466c22fb208ac09621e41891e82f6f7c4228f2",
+      "bytes": 2725
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/96bbda3668b7e0737a7fc5055535bb9fc67b1925e9c21dfa2197e7e981321977.json",
+      "sha256": "96bbda3668b7e0737a7fc5055535bb9fc67b1925e9c21dfa2197e7e981321977",
+      "bytes": 3915
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/dc21cab9782a855a1f1ee286d460f8b7c7856a8c4091ab671d3fa84e41576558.json",
+      "sha256": "dc21cab9782a855a1f1ee286d460f8b7c7856a8c4091ab671d3fa84e41576558",
+      "bytes": 4072
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/records/e742485dcea88fe94354daeed33592a04af528a7cc0b239b31b40a50f53810e5.json",
+      "sha256": "e742485dcea88fe94354daeed33592a04af528a7cc0b239b31b40a50f53810e5",
+      "bytes": 4073
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/records/76d770ae10a6889f97eb06707fa72a85f255db8984a6f025f5410a6a4173ef88.json",
+      "sha256": "76d770ae10a6889f97eb06707fa72a85f255db8984a6f025f5410a6a4173ef88",
+      "bytes": 1921
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/records/de48b9f4217749e5ba08332565b8822075dab8f2a0ca23bdfd3e45dcf1cf0395.json",
+      "sha256": "de48b9f4217749e5ba08332565b8822075dab8f2a0ca23bdfd3e45dcf1cf0395",
+      "bytes": 6482
+    },
+    {
+      "path": "backtest/experiments/reports/phase_m_v1_bt_report.html",
+      "sha256": "648078f753a22a12b63e39faa78c48ce579146ab53eec8a1f3c7e7581d4ee837",
+      "bytes": 23539
+    },
+    {
+      "path": "backtest/experiments/reports/market_exposure_report.html",
+      "sha256": "36ba1cd799e6e53596385a5ba32ccee95699140563718b122dff1b0167cdb20c",
+      "bytes": 7735
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/reports/detail.html",
+      "sha256": "b9f2e65aa6cde66787604b94600da3a40b971e402b262971fe2112b78a1a68bc",
+      "bytes": 19710
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/reports/detail.html",
+      "sha256": "4d84c394329b86319da2aa1ea8226a867ab6d807cc71ef77524e0c33e2bb6e1b",
+      "bytes": 5831
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/metrics/evaluation.json",
+      "sha256": "e8b76517ac16a6a991a65d42de06fd86c42ac6f08755529b645fde9ebce334d4",
+      "bytes": 392623
+    },
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/metrics/evaluation.json",
+      "sha256": "9031237fc4034ff1ebde4b8c96ec46a643078191302ee3abf31903fb51e3b3fe",
+      "bytes": 194958
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "result": "blocked",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "cleanup_scope": "No per-study result/MLflow sessions. Repository-wide apply remains blocked by the existing retention gate.",
+  "existing_global_gate_errors": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "dry_run": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/retention-check.json",
+    "sha256": "44a7223a99bfd23f031dc0f526b5b473977ab250e2c8643cc05409a80696d332",
+    "bytes": 908
+  },
+  "temporary_directory_absent": "/private/tmp/qlib-v5-ladder-thresholds-20261203",
+  "ownership": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/docs/temporary-ownership.json",
+    "sha256": "4400f8e60d75cf866b037b6600d9a0a0e304ae605559de739c89080683bdd1b8",
+    "bytes": 3606
+  }
+}

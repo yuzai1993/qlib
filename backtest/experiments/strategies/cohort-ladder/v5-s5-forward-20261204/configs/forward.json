@@ -1,0 +1,78 @@
+{
+  "score_window": [
+    "2026-08-03",
+    "2026-11-26"
+  ],
+  "warm_start": "2026-07-01",
+  "starting_cash": 1000000,
+  "fees": {
+    "freq": "day",
+    "deal_price": "close",
+    "limit_threshold": "market_cn",
+    "open_cost": 0.00021,
+    "close_cost": 0.00071,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "market": "全A",
+  "benchmark": "等权全A复用上一轮日序列",
+  "variants": {
+    "s5": {
+      "source": {
+        "path": "backtest/experiments/strategies/topk-dropout/v2-top5-hold-f100/variants/bt-v5/records/86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f.json",
+        "sha256": "86bbbcc8948dca4763fd79f804afb65ea75eeb3d59251b4e0b0ade1b2956f50f",
+        "bytes": 4459
+      },
+      "model_ref": "regime-adapt/m0-h20-t5h5-es-v1",
+      "strategy": {
+        "class": "TopkDropoutStrategy",
+        "risk_degree": 0.9,
+        "only_tradable": false,
+        "forbid_all_trade_at_limit": false,
+        "force_sell_rank": 100,
+        "topk": 5,
+        "n_drop": 1,
+        "hold_thresh": 1
+      }
+    },
+    "v5_native": {
+      "source": {
+        "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+        "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+        "bytes": 1805
+      },
+      "model_ref": "training-target/h20-quantile10-p50-v5",
+      "topk": 3,
+      "horizon": 5,
+      "risk_degree": 0.9
+    },
+    "v5_b35": {
+      "source": {
+        "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+        "sha256": "3246aa64408fa6e650e33c5ab73722147c88a9d363c61b84ab094be274292a00",
+        "bytes": 1492
+      },
+      "model_ref": "training-target/h20-quantile10-p50-v5",
+      "topk": 3,
+      "horizon": 5,
+      "breadth_threshold": 0.35,
+      "recovery_closes": 3,
+      "normal_exposure": 1.0,
+      "defensive_exposure": 0.382
+    }
+  },
+  "comparison_rule": "原版 s5 与原版 v5 真阶梯均沿用 risk_degree 0.90，0.35 版按原仓位规则。统一 s5 历史费率。固定比较日内扣费累计收益、夏普、最大回撤、月收益、实际均仓，不按本段挑参数。",
+  "v5_forward_frozen": {
+    "raw": {
+      "path": "/private/tmp/qlib-v5-b35-forward-20261203/inference/v5-ensemble.pkl",
+      "sha256": "bf295f3510806600d48b380226d165d46fb059d19b9130bbdf500c34905d8ddd",
+      "size": 6385415
+    },
+    "portable_gzip": {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/predictions/v5-ensemble.pkl.gz",
+      "sha256": "70b3fdd9cd87228f4fa6162493106ea56acb5914de315ba02a5ec5b77cf2b485",
+      "bytes": 4085130
+    }
+  },
+  "data_version": "2026-12-03"
+}

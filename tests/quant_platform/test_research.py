@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 import pytest
 
 from backtest.scripts.register.experiment_registry import V2_SCHEMA, _index, _json_bytes
-from quant_platform.research import ResearchCatalog
+from quant_platform.research import STRATEGY_WINDOW, ResearchCatalog
 
 
 SEEDS = [42, 1000, 2000, 3000, 4000]
@@ -56,7 +56,7 @@ def model_doc(seeds=SEEDS):
 
 def strategy_doc(seeds=SEEDS):
     return {
-        "backtest_window": WINDOW,
+        "backtest_window": STRATEGY_WINDOW,
         "pool": "all",
         "seeds": {},
         "account": 1000000,

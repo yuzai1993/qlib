@@ -1,0 +1,170 @@
+{
+  "v5_input_validation": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/input-validation.json",
+    "sha256": "c249ee37ccc64e83198a4b866688b3545a61eada5333524eb2a3cd65ebfb026b",
+    "bytes": 3422
+  },
+  "v5_signal_manifest": {
+    "path": "backtest/experiments/models/training-target/quantile10-p50-v5/configs/model-manifest.json",
+    "sha256": "45bdf3c225c399c61f6a79bb50deb31ea68d9e12deb50931d088feb001136583",
+    "bytes": 9535
+  },
+  "official_prediction": {
+    "path": "backtest/result/20261106_label_grading/quantile10-old-ensemble.pkl",
+    "sha256": "45ad0d4f05e84bd2594b95fd6fd660acb2345668ec3488813893d78c7d0155f0",
+    "size": 83046157
+  },
+  "verified_components": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "provider_calendar_version": "2026-11-03",
+  "market_signals": {
+    "path": "tests/live_trading/fixtures/market_exposure/breadth_trend_20261126.csv",
+    "sha256": "4b76391e9bbae4f8cac1adfdb7c0854efdc289205623968bcfc0a688be18ebcf",
+    "bytes": 111623
+  },
+  "prior_ladder_market_signals": {
+    "path": "backtest/experiments/strategies/topk-dropout/tb382-live-rule-20261128/data/market-signals.csv.gz",
+    "sha256": "1f07753682649ebcc9980695d759ee2dd5de3803ef274f281760d2f5f12a088f",
+    "bytes": 58346
+  },
+  "target_caps": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203/data/target-caps.csv",
+    "sha256": "fb7f666f7bdf93da61433cd31d92c729fcc2cf05c6c825fe97fb8274ebb1379b",
+    "bytes": 48917
+  },
+  "sources": [
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/drive.py",
+      "sha256": "e23a27a7f4277ece53145bbce553385435475924faa2ae698daec5098c8f6afe",
+      "bytes": 13687
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/prepare_pair.py",
+      "sha256": "4620fe7eaebf51a87ad8dd8ba30189310c166565dc292f8b30f959f915ee312b",
+      "bytes": 4418
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/run_pair.py",
+      "sha256": "0b454c2377147c0924eaba5bde562ffd1002eede6e73b27dd420a3654bedd656",
+      "bytes": 8062
+    },
+    {
+      "path": "/private/tmp/qlib-v5-ladder-thresholds-20261203/account/ladder_adapter.py",
+      "sha256": "0d5c36164356a1ade4b3c0d0308a47c54093495064838dc5057c8380146b74ad",
+      "bytes": 11590
+    }
+  ],
+  "inherited_source_archive": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-e2-pair-20261201/docs/reproduction-sources.json",
+    "sha256": "68259911f5352c80d3b32e1048eba5d643d07c71384ed8adafd185aba3b8dd00",
+    "bytes": 35813
+  },
+  "strategy_config": {
+    "path": "backtest/experiments/strategies/cohort-ladder/quantile10-p50-20261107-v1/configs/ladder.yaml",
+    "sha256": "ca7e723308b5b51cdb721a28ab18232d86d8b68b0282a68a3a4b6b45c803d522",
+    "bytes": 1805
+  },
+  "s6_fee_config": {
+    "path": "backtest/experiments/strategies/topk-dropout/tb382-equal-slot-s6/configs/s6_tb382.yaml",
+    "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+    "bytes": 3296
+  },
+  "e1_policy_config": {
+    "path": "backtest/experiments/strategies/topk-dropout/market-exposure-tb382-e1/configs/tb382.yaml",
+    "sha256": "464d5f329e10732c5b856ff36b5d54d6e6eb0cae7e6aff71154bde68b100e244",
+    "bytes": 3296
+  },
+  "temporary_filtered_sha256": "ecece7c17fe323b4124dda42b5ce2633fb5f07298825141ed67cb0e1c331ff0d",
+  "filter_stats": {
+    "n_days": 1454,
+    "n_raw": 6914485,
+    "n_keep": 6432354,
+    "keep_rate": 0.930272319630457,
+    "eligible_min": 3239,
+    "eligible_median": 4600.0,
+    "eligible_max": 4930,
+    "eligible_mean": 4423.902338376892,
+    "sample_day": "2023-08-01",
+    "sample_day_eligible": 4671,
+    "sample_day_raw": 4946,
+    "pool": "all",
+    "min_amount": 10000000.0,
+    "min_listing_days": 60,
+    "st_filter": "daily",
+    "n_st_symbols": 179474,
+    "min_recent_trading_days": 60
+  },
+  "raw": {
+    "shape": [
+      6914485,
+      1
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "ca3f03c500137cf593cf688d11a42167d2edf5d3f5c3a06e2964f5be03da4fb3",
+    "values_sha256": "cd011a94a6b73084f4b86ddcccd036c4e0abfd9373ba7c477366cb658be58ba8"
+  },
+  "filtered": {
+    "shape": [
+      6914485,
+      1
+    ],
+    "columns": [
+      "score"
+    ],
+    "dtypes": [
+      "float64"
+    ],
+    "index_sha256": "ca3f03c500137cf593cf688d11a42167d2edf5d3f5c3a06e2964f5be03da4fb3",
+    "values_sha256": "e3c7b3369be9aa06062a7b4f445d6478e0897af4259e2cbed4d2b2da134d6f34"
+  },
+  "provider": "backtest/result/20261103_h20_causal_inputs/evaluation-provider",
+  "days": 1454,
+  "window": [
+    "2020-08-03",
+    "2026-07-31"
+  ],
+  "fees": {
+    "freq": "day",
+    "deal_price": "close",
+    "limit_threshold": "market_cn",
+    "open_cost": 9.54e-05,
+    "close_cost": 0.0005954,
+    "min_cost": 5.0,
+    "trade_unit": 100
+  },
+  "account": 1000000,
+  "comparison_scope": "v5 frozen quote/filter snapshot versus the archived s6 account on the shared dates and live fees.",
+  "cap_timing": "Signal close t; t+1 execution close with the starting portfolio at 100%.",
+  "execution_close_cap_counts": {
+    "b20": {
+      "1.0": 1242,
+      "0.382": 212
+    },
+    "b25": {
+      "1.0": 1126,
+      "0.382": 328
+    },
+    "b30": {
+      "1.0": 1049,
+      "0.382": 405
+    },
+    "b35": {
+      "1.0": 999,
+      "0.382": 455
+    },
+    "e1": {
+      "1.0": 948,
+      "0.382": 506
+    }
+  }
+}

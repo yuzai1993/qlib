@@ -1,0 +1,60 @@
+{
+  "exp_id": "cohort-ladder/v5-b35-forward-20261203",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "date": "2026-12-03",
+  "state": "completed",
+  "report_kind": "phase_m_v1_bt",
+  "experiment_type": "strategy_backtest",
+  "display_name": "v5 真阶梯 0.35 · 2026 年 8–11 月与 s6 同期比较",
+  "baseline_ref": "baseline/phase-m-v1-bt-v6",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "model_baseline_version": "v5",
+  "seeds": [
+    42,
+    1000,
+    2000,
+    3000,
+    4000
+  ],
+  "data_version": "2026-12-03",
+  "evaluation_mode": "historical_selection_window",
+  "eval_protocol": "固定 v5 五种子日截面 z-score 等权合成 | 真阶梯 Top3×H5，广度 0.35，三日恢复，100%/38.2% | 7月热身，共同比较窗2026-08-03至2026-11-26，100万、实盘费率与等权全A",
+  "hypothesis": "固定 v5 真阶梯 Top3×H5 与广度 0.35，检验 2026-07-31 后同窗扣费夏普、累计收益和回撤相对 s6 的实际表现。",
+  "attempt_id": "candidate-a2",
+  "changed_axes": [
+    "execution_window"
+  ],
+  "configs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/forward.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/configs/harness-plan.json"
+  ],
+  "detail_report": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/reports/detail.html",
+  "supplementary_execution_ledger": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/docs/execution-state.json",
+  "conclusion": "v5 真阶梯 0.35 扣费收益 +14.88%，夏普 1.539。已发布 s6 同期收益 +10.48%，夏普 1.097。同行情同热身回放 s6 收益 +10.45%，夏普 1.100。",
+  "note": "按相同交易日及等权全A基准比较。已发布 s6 从 2020 年连续运行，保留原仓位和资金。同跑对照让两套策略使用同一行情、100 万初始资金和 7 月热身。预热首日沿用各自的初始化规则，v5 目标为 100%，s6 为 38.2%。b35 候选来自截至 7 月的账户回测，前次仓控评分已覆盖到 11 月 26 日。这 78 日的账户比较涵盖模型、持仓规则和执行的共同差异。",
+  "eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/metrics/evaluation.json",
+  "portable_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/metrics/evaluation.json",
+  "metrics_source": "ensemble",
+  "backtest_window": [
+    "2026-08-03",
+    "2026-11-26"
+  ],
+  "metrics": {
+    "n_days": 78,
+    "annualized_return": 0.5599997224080528,
+    "annualized_return_arith": 0.4950947959910531,
+    "sharpe_ratio": 1.5392011405975219,
+    "alpha": 0.8460305122431065,
+    "beta": 0.7162898737346306,
+    "calmar_ratio": 3.7943576464699027,
+    "annualized_volatility": 0.3216569835693183,
+    "max_drawdown": -0.14758749031711627,
+    "annualized_one_way_turnover": 39.80102949178443,
+    "cumulative_return": 0.14882757314306883,
+    "benchmark_annualized_return": -0.4085155809429125,
+    "benchmark_annualized_return_arith": -0.4899353308212023,
+    "benchmark_cumulative_return": -0.15111997880062655
+  },
+  "paired_control_eval_output": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/s6_warm/metrics.json"
+}

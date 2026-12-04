@@ -1,0 +1,27 @@
+{
+  "mode": "dry-run",
+  "command": [
+    "/opt/anaconda3/envs/qlib/bin/python",
+    "backtest/scripts/maintenance/cleanup_experiment_artifacts.py",
+    "--repo-root",
+    "/Users/yuxianqi/Project/qlib",
+    "--result-retention",
+    "platform",
+    "--only-result"
+  ],
+  "existing_global_errors": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "same_errors_excluding_new_registry_records": true,
+  "retained_result_session_count": 184,
+  "candidate_result_count": 0,
+  "candidate_mlruns_count": 0,
+  "task_result_sessions": [],
+  "task_mlruns_sessions": [],
+  "all_new_outputs_written_to": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-20261203",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203",
+    "/private/tmp/qlib-v5-ladder-thresholds-20261203"
+  ]
+}

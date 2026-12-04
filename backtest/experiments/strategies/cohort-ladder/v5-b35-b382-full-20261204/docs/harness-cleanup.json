@@ -1,0 +1,15 @@
+{
+  "result": "blocked",
+  "mlruns": "not_applicable",
+  "temporary": "cleaned",
+  "global_gate_errors": [
+    "multiple current Phase M v1 BT baselines",
+    "current BT ensemble_session missing: baseline/phase-m-v1-bt-v6"
+  ],
+  "temporary_directory_removed": "/private/tmp/qlib-v5-b35-b382-full-20261204",
+  "dry_run": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-b382-full-20261204/docs/retention-check.json",
+    "sha256": "d635d5ac6377180906c9cbd69e7817b5f0a8dbd63846aa372d1ce6029f95cc18",
+    "bytes": 301
+  }
+}

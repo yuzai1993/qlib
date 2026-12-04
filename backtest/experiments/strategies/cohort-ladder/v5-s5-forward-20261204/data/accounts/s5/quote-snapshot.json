@@ -1,0 +1,22 @@
+{
+  "rows": 532193,
+  "columns": [
+    "$change",
+    "$close",
+    "$factor",
+    "$volume",
+    "limit_buy",
+    "limit_sell"
+  ],
+  "sha256": "dd64b94bbd3d49cfaf1278b5959abb5e64ff39156c4b2bf9daacb87a7dc185b7",
+  "start": "2026-06-30",
+  "end": "2026-11-26",
+  "data_version": "2026-12-03",
+  "provider": "/private/tmp/qlib-v5-s5-forward-20261204/provider",
+  "prior_receipt": {
+    "path": "backtest/experiments/strategies/cohort-ladder/v5-b35-forward-20261203/data/accounts/v5_b35/quote-snapshot.json",
+    "sha256": "de13c146b51742b309cc98f80b161c0ae2c78e7cf6bf1f64be320c8a80f44747",
+    "bytes": 1259
+  },
+  "method": "SHA256 of pandas uint64 row hashes with index, sorted columns"
+}

@@ -1,0 +1,36 @@
+{
+  "kind": "strategy",
+  "track": "all_a",
+  "activity": "market_exposure",
+  "role": "experiment",
+  "changed_axes": [
+    "广度阈值"
+  ],
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "cohort-ladder/v5-ladder-thresholds-exposure-20261203",
+  "title": "v5 真阶梯仓控联测 · 趋势＋广度 0.20–0.35",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "experiment_type": "market_exposure",
+  "phase": "S",
+  "direction": "market-exposure",
+  "configs": [],
+  "reports": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/reports/exposure-a1.html",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/records/76d770ae10a6889f97eb06707fa72a85f255db8984a6f025f5410a6a4173ef88.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/records/de48b9f4217749e5ba08332565b8822075dab8f2a0ca23bdfd3e45dcf1cf0395.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/metrics/evaluation.json"
+  ],
+  "docs": [],
+  "records_directory": "backtest/experiments/strategies/cohort-ladder/v5-ladder-thresholds-exposure-20261203/records",
+  "metrics_source": {
+    "path": "metrics/evaluation.json",
+    "sha256": "9031237fc4034ff1ebde4b8c96ec46a643078191302ee3abf31903fb51e3b3fe"
+  }
+}

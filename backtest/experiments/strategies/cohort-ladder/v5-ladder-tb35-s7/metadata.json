@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "entity_type": "experiment",
+  "exp_id": "baseline/phase-m-v1-bt-v7",
+  "archive_path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7",
+  "kind": "strategy",
+  "track": "all_a",
+  "role": "baseline",
+  "title": "v5 真阶梯 Top3×H5 × 趋势＋广度 0.35（100%/38.2%）",
+  "experiment_type": "strategy_backtest",
+  "inventory_kind": "asset_snapshot",
+  "registry_authority": "backtest/experiments/registry.jsonl",
+  "phase": "S",
+  "direction": "phase-m-v1-bt",
+  "model_ref": "training-target/h20-quantile10-p50-v5",
+  "strategy_summary": {
+    "name": "真阶梯 Top3×H5 · 广度0.35",
+    "description": "v5 五种子日截面 z-score 等权合成。每日新建 Top3 层，持满5日到期卖，允许同票多层。趋势＋广度0.35、三日恢复、目标仓位100%/38.2%，存续层等比调仓。"
+  },
+  "comparison_baseline": {
+    "ref": "baseline/phase-m-v1-bt-v6",
+    "version": "s6"
+  },
+  "analysis": {
+    "conclusion": "2026-12-04 用户在同口径完整对比后明确晋升。历史选型窗 2020-08-03~2026-12-04，1538 个交易日，不是独立样本外检验。相对同窗 s6 回放，夏普 1.342505/1.323094，CAGR 30.3459%/30.8906%，累计收益 410.5984%/423.8660%，最大回撤 -21.1548%/-19.8873%。夏普略高，收益较低、回撤更深。旧 s6 官方窗口截至 2026-11-26，冻结指标保持原样。同窗差异仅取配对研究。研究策略晋升不改变生产配置，生产仍用历史 v2 Top5 TB382，仓位控制 Benchmark 仍为 e1（广度 0.40）。",
+    "evidence": [
+      "metrics/s7_ladder_tb35.json",
+      "docs/promotion.json"
+    ],
+    "review_status": "reviewed",
+    "updated_at": "2026-12-04"
+  },
+  "activity": "execution_backtest",
+  "changed_axes": [],
+  "configs": [
+    {
+      "path": "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/configs/s7_ladder_tb35.json",
+      "sha256": "6eaf15c43bac87dbb2ebdeabd8ade0d7a41395ef8a9dd3f4427d399e7341d34e"
+    }
+  ],
+  "reports": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/reports/detail.html"
+  ],
+  "records": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/records/07ca7b07147d81cd541831eef3e9928e6e920f238e0b09784a4598b0aeff3dae.json"
+  ],
+  "data": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/metrics/s7_ladder_tb35.json"
+  ],
+  "docs": [
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/docs/promotion.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/docs/cleanup.json",
+    "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/docs/verification.json"
+  ],
+  "records_directory": "backtest/experiments/strategies/cohort-ladder/v5-ladder-tb35-s7/records",
+  "metrics_source": {
+    "path": "metrics/s7_ladder_tb35.json",
+    "sha256": "bfdb77cd2588b96c42a687c82caf3479a18f1b818dd29072df34df541d421b81"
+  }
+}
